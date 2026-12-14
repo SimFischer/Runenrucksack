@@ -1296,7 +1296,12 @@
       "rucksack-flaeche": "ui/rucksack-flaeche.webp",
       "lager-truhe": "ui/lager-truhe.webp",
       "haendlerstand": "ui/haendlerstand.webp",
-      "reisekarte": "ui/reisekarte.webp"
+      "reisekarte": "ui/reisekarte.webp",
+      "laufen/borga": "ui/laufen/borga.webp",
+      "laufen/eadrun": "ui/laufen/eadrun.webp",
+      "laufen/faelith": "ui/laufen/faelith.webp",
+      "laufen/theron": "ui/laufen/theron.webp",
+      "laufen/ysolde": "ui/laufen/ysolde.webp"
     },
     "symbole": {
       "gold": "ui/symbole/gold.webp",

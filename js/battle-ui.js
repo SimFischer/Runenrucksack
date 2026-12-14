@@ -448,3 +448,21 @@ function muenzenFliegen(box) {
     ], { duration: 900, delay: i * 90, easing: 'ease-in', fill: 'forwards' }).onfinish = () => { c.remove(); ziel.classList.remove('bump'); void ziel.offsetWidth; ziel.classList.add('bump'); };
   }
 }
+
+// Kurzer Kampf im Minispiel „Die verstreuten Runen“: echter Rucksack gegen einen Ork, der etwas stärker ist als der Gegner der Nacht
+// (in Orks hineinzulaufen soll sich nicht lohnen), ohne Rüstungsfehler,
+// ohne Herzverlust. Liefert den Kampf; abspielen und anzeigen übernimmt das Minispiel.
+export function kurzerKampf(foeId, staerke = 1.2) {
+  const run = G.run;
+  const foeDef = G.ENEMIES.find((e) => e.id === foeId) || G.ENEMIES[0];
+  const best = bestandVon(run);
+  const rng = Math.random;
+  const gegner = makeEnemy(run.day, { ...foeDef, ...best, budgetFaktor: best.budgetFaktor * staerke }, enemyPool(G.ITEMS, G.COMPOUNDS, run.day, run.freieItems || []), G.DEFS, rng, enemyPool(G.ITEMS, G.COMPOUNDS, run.day));
+  const ctx = playerCtx();
+  const bag = itemsIn('bag');
+  const player = makeFighter(hero()?.name || 'Dein Rucksack', bag, G.DEFS, run.day, {
+    info: evaluateBag(bag, G.DEFS, ctx), leben: ctx.leben, tempo: ctx.tempo, selbstschaden: ctx.selbstschaden, rng, ersterAngriffDoppelt: ctx.ersterAngriffDoppelt,
+  });
+  const foe = makeFighter(gegner.name, gegner.items, G.DEFS, run.day, { rng, klug: gegner.klug });
+  return { battle: new Battle(player, foe), name: foeDef.name, bild: gegnerBild(foeDef.id), heldBild: hero() && figurBild(hero().id) };
+}

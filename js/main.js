@@ -26,11 +26,13 @@ import {
 import { startNight, zeigeKampfErgebnis, battleControl } from './battle-ui.js';
 import { frageImSpiel, wortschatz, einstellungen } from './aufgaben/spiel.js';
 import { BEGLEITER_PREFIX, begleiterFrei, istBegleiter } from './begleiter.js';
-import { stufenBereich, stufeFuer, aufgabenStand, schaetzeLernstand, themaAn } from './aufgaben/wahl.js';
+import { stufenBereich, stufeFuer, aufgabenStand, schaetzeLernstand, themaAn, lernstandVon } from './aufgaben/wahl.js';
 import { zeigeBrief } from './brief-ui.js';
 import { wochenKnopfHtml, zeigeWochenStart, zeigeWochenErgebnis } from './wochenrune-ui.js';
 import { verbSatz, verbSatzInhalt, PERSONEN_FOLGE, kurzName } from './aufgaben/verbsatz.js';
 import { runEncounter } from './encounters.js';
+import { starteRunen } from './minispiel.js';
+import { runenStufe } from './runen.js';
 import { initTutorial, startTutorial, tutorialDone, showHelp, tipsOn, setTips, tutorialDarf, tutorialAbgebrochen } from './tutorial.js';
 import { zurueckInLaden } from './tutorial-logic.js';
 import { entdeckungenIn } from './buch.js';
@@ -325,9 +327,20 @@ function continueFlow() {
   else if (step === 'schicksal') showFate(next);
   else if (step === 'unterklasse') chooseSubclass(next);
   else if (step === 'begegnung') runEncounter(next, render);
+  else if (step === 'runen') zeigeRunenspiel(next);
   // Brief statt Begegnung – hat die Lehrkraft das Leseverständnis ausgeschaltet, kommt doch eine Begegnung
   else if (step === 'brief') (themaAn(einstellungen(), 'lesen') && G.BOTSCHAFTEN?.length ? zeigeBrief(next, laufRng(G.run, 'brief')) : runEncounter(next, render));
   else next(); // z. B. „verschmelzen“ aus älteren Spielständen – Komposita entstehen jetzt sofort
+}
+
+// Minispiel „Die verstreuten Runen“: Tag 4 auf dem Marktplatz von Kleinwurzel, Tag 8 in der Hrossmark oder der Zwergenmine.
+// Hat die Lehrkraft Wortarten und Fälle ausgeschaltet, fällt es aus.
+function zeigeRunenspiel(weiter, ort = null) {
+  const run = G.run;
+  const stufe = runenStufe(run.day, (t) => themaAn(einstellungen(), t), (t) => lernstandVon(G.PROFIL, t).stufe);
+  if (run.tutorial || !stufe || !G.WORTSCHATZ) { weiter(); return; }
+  ort ||= run.day < 6 ? 'kleinwurzel' : laufRng(run, 'runen')() < 0.5 ? 'hrossmark' : 'zwergenmine';
+  starteRunen(() => { render(); weiter(); }, { ort, stufe });
 }
 
 function applyTheme() {

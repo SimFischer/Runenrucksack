@@ -1,0 +1,315 @@
+// Minispiel „Die verstreuten Runen“ (Konzept: MINISPIEL.md). Die Figur läuft über eine große Karte, sammelt
+// Runensteine mit Wörtern ein und bringt sie zur passenden Station. Orks laufen Runden – wer in einen hineinläuft,
+// muss kurz mit dem eigenen Rucksack gegen einen starken Ork kämpfen (ohne Herzverlust, aber ohne Gold).
+import { G, hero, figurBild, save } from './state.js';
+import { erstelleWelt, bildLaden } from './laufwelt.js';
+import { KARTEN } from './laufkarten.js';
+import { STATIONEN, stationenFuer, runenWoerter, falschText, runenLohn, RUNEN_ANZAHL } from './runen.js';
+import { kurzerKampf } from './battle-ui.js';
+import { sym } from './symbole.js';
+
+const SCHRIFT = 'Andika, "Andika New Basic", sans-serif';
+const mische = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+
+// Welche Orks auf welcher Karte (Bilder aus assets/gegner, bis es Laufbögen gibt)
+const ORKS = {
+  kleinwurzel: () => ({ id: 'spaeher', tempo: 120 }),
+  hrossmark: (q) => (q.art === 'wolfsreiter' ? { id: 'wolfsreiter', tempo: 165, hoehe: 150 } : { id: 'spaeher', tempo: 125 }),
+  zwergenmine: () => ({ id: 'schildork', tempo: 115 }),
+};
+
+// Ein Schild mit Text (Pergament, Andika). Zeilen: [text, groesse, farbe]
+function schild(g, x, y, zeilen, opts = {}) {
+  g.save();
+  let b = 0, h = 18;
+  for (const [t, gr] of zeilen) { g.font = `${opts.fett === false ? '' : 'bold '}${gr}px ${SCHRIFT}`; b = Math.max(b, g.measureText(t).width); h += gr * 1.2; }
+  b += 36;
+  const ox = x - b / 2, oy = y - h;
+  g.fillStyle = 'rgba(0,0,0,.3)'; g.beginPath(); g.roundRect(ox + 4, oy + 6, b, h, 14); g.fill();
+  g.fillStyle = opts.hell || '#f6e8c6'; g.beginPath(); g.roundRect(ox, oy, b, h, 14); g.fill();
+  g.strokeStyle = opts.rand || '#6b4423'; g.lineWidth = 4; g.stroke();
+  g.textAlign = 'center'; g.textBaseline = 'top';
+  let ty = oy + 10;
+  for (const [t, gr, f] of zeilen) { g.font = `${opts.fett === false ? '' : 'bold '}${gr}px ${SCHRIFT}`; g.fillStyle = f || '#3a2410'; g.fillText(t, x, ty); ty += gr * 1.2; }
+  g.restore();
+}
+
+function maleStein(g, x, y, t, hell) {
+  const puls = 0.5 + Math.sin(t * 3 + x) * 0.5;
+  const gl = g.createRadialGradient(x, y - 10, 4, x, y - 10, 70);
+  gl.addColorStop(0, `rgba(120,200,255,${0.45 + puls * 0.25 + (hell ? 0.3 : 0)})`); gl.addColorStop(1, 'rgba(120,200,255,0)');
+  g.fillStyle = gl; g.fillRect(x - 80, y - 90, 160, 160);
+  g.fillStyle = 'rgba(0,0,0,.3)'; g.beginPath(); g.ellipse(x + 4, y + 6, 34, 12, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#8d8f95'; g.beginPath(); g.ellipse(x, y - 8, 34, 22, 0, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#7fd0ff'; g.lineWidth = 4; g.stroke();
+  g.fillStyle = '#a9acb3'; g.beginPath(); g.ellipse(x - 6, y - 14, 18, 9, 0, 0, Math.PI * 2); g.fill();
+}
+
+// Platzhalter für die Stationen, bis runen-stationen.png da ist
+function maleStation(g, x, y, figur) {
+  g.save();
+  g.fillStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.ellipse(x + 6, y + 8, 80, 26, 0, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#2a1a0c'; g.lineWidth = 5;
+  if (figur === 'truhe') {
+    g.fillStyle = '#8a5a2b'; g.fillRect(x - 70, y - 70, 140, 74); g.strokeRect(x - 70, y - 70, 140, 74);
+    g.fillStyle = '#6e4420'; g.beginPath(); g.moveTo(x - 74, y - 70); g.lineTo(x - 60, y - 118); g.lineTo(x + 60, y - 118); g.lineTo(x + 74, y - 70); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = '#ffd77a'; g.fillRect(x - 62, y - 74, 124, 8);
+    g.fillStyle = '#c9a24e'; for (const dx of [-48, 40]) g.fillRect(x + dx, y - 70, 10, 74);
+  } else if (figur === 'schmiede') {
+    const gl = g.createRadialGradient(x + 40, y - 40, 4, x + 40, y - 40, 90); gl.addColorStop(0, 'rgba(255,160,60,.8)'); gl.addColorStop(1, 'rgba(255,120,30,0)');
+    g.fillStyle = gl; g.fillRect(x - 60, y - 140, 200, 200);
+    g.fillStyle = '#5a524a'; g.fillRect(x + 10, y - 90, 70, 90); g.strokeRect(x + 10, y - 90, 70, 90);
+    g.fillStyle = '#ff9a3c'; g.fillRect(x + 24, y - 50, 42, 30);
+    g.fillStyle = '#3c3a3a'; g.beginPath(); g.moveTo(x - 80, y - 46); g.lineTo(x, y - 46); g.lineTo(x - 14, y - 26); g.lineTo(x - 50, y - 26); g.lineTo(x - 50, y); g.lineTo(x - 70, y); g.lineTo(x - 70, y - 30); g.closePath(); g.fill(); g.stroke();
+  } else if (figur === 'farben') {
+    g.fillStyle = '#8a5a34'; g.fillRect(x - 80, y - 50, 160, 54); g.strokeRect(x - 80, y - 50, 160, 54);
+    ['#c0392b', '#2e86c1', '#f1c40f', '#27ae60'].forEach((f, i) => { g.fillStyle = f; g.beginPath(); g.arc(x - 54 + i * 36, y - 58, 15, 0, Math.PI * 2); g.fill(); g.stroke(); });
+    for (let i = 0; i < 6; i++) { g.fillStyle = i % 2 ? '#7d3cb0' : '#e67e22'; g.fillRect(x - 80 + i * 27, y - 130, 27, 44); }
+    g.strokeRect(x - 80, y - 130, 160, 44);
+  } else if (figur === 'siegel') {
+    g.fillStyle = '#8f8a80'; g.fillRect(x - 40, y - 80, 80, 84); g.strokeRect(x - 40, y - 80, 80, 84);
+    g.fillStyle = '#e8b23a'; g.beginPath(); g.arc(x, y - 96, 26, 0, Math.PI * 2); g.fill(); g.stroke();
+  } else {
+    g.fillStyle = '#7a4a26'; g.fillRect(x - 8, y - 140, 16, 144); g.strokeRect(x - 8, y - 140, 16, 144);
+    for (const [dy, r] of [[-130, 1], [-96, -1], [-62, 1]]) { g.beginPath(); g.moveTo(x, dy + y); g.lineTo(x + 70 * r, dy + y); g.lineTo(x + 86 * r, dy + y + 13); g.lineTo(x + 70 * r, dy + y + 26); g.lineTo(x, dy + y + 26); g.closePath(); g.fillStyle = '#a8743f'; g.fill(); g.stroke(); }
+  }
+  g.restore();
+}
+
+// fertig(lohn) – nach dem Abschlussfenster. opts: { ort, stufe }
+export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1 } = {}) {
+  const karte = KARTEN[ort];
+  const h = hero();
+  const bogen = h && G.BILDER.ui?.flaechen?.['laufen/' + h.id];
+  const held = { bogen: bogen ? 'assets/' + bogen : null, bild: h && figurBild(h.id), hoehe: 190 };
+
+  const arten = stationenFuer(stufe);
+  const stationen = arten.map((key, i) => ({ key, x: karte.stellen[i][0], y: karte.stellen[i][1], ...STATIONEN[key], wackel: 0 }));
+  const woerter = runenWoerter(stufe, G.WORTSCHATZ ? { ...G.WORTSCHATZ } : null, Math.random, RUNEN_ANZAHL);
+  const steine = mische(karte.runen).slice(0, woerter.length).map(([x, y], i) => ({ x, y, ox: x, oy: y, rune: woerter[i], zustand: 'liegt', fehler: 0 }));
+  let getragen = null, ersterVersuch = 0, orksBesiegt = 0, zeit = 0, vorbei = false, sperre = 0;
+
+  const el = document.createElement('div');
+  el.id = 'runenspiel';
+  el.className = 'runenspiel';
+  el.innerHTML = `
+    <div class="rs-oben">
+      <div class="rs-titel">${sym('stern')} Die verstreuten Runen · ${karte.name}</div>
+      <div class="rs-zaehler"></div>
+      <button class="btn rs-aufhoeren">Aufhören</button>
+    </div>
+    <div class="rs-nachricht" hidden></div>
+    <div class="rs-trage" hidden></div>
+    <canvas class="rs-mini"></canvas>`;
+  document.body.appendChild(el);
+  const $q = (s) => el.querySelector(s);
+
+  let nachrichtTimer = 0;
+  function nachricht(html, art = '', ms = 5200) {
+    const n = $q('.rs-nachricht');
+    n.innerHTML = html;
+    n.className = 'rs-nachricht ' + art;
+    n.hidden = false;
+    clearTimeout(nachrichtTimer);
+    if (ms) nachrichtTimer = setTimeout(() => { n.hidden = true; }, ms);
+  }
+  function zaehler() {
+    const fertigZahl = steine.filter((s) => s.zustand === 'fertig').length;
+    $q('.rs-zaehler').innerHTML = `Runen: <b>${fertigZahl} von ${steine.length}</b> · ${sym('gold')} ${runenLohn(ersterVersuch, orksBesiegt)}`;
+    const t = $q('.rs-trage');
+    if (getragen) {
+      t.hidden = false;
+      t.innerHTML = getragen.rune.satz ? `Du trägst: „<b>${getragen.rune.wort}</b>“<span>${getragen.rune.satz.replace(getragen.rune.wort, `<u>${getragen.rune.wort}</u>`)}</span>` : `Du trägst: „<b>${getragen.rune.wort}</b>“`;
+    } else t.hidden = true;
+  }
+
+  const gegner = karte.gegner.map((q) => {
+    const o = ORKS[ort](q);
+    return { ...q, foeId: o.id, tempo: q.tempo || o.tempo, hoehe: o.hoehe || 130, bild: `assets/gegner/${o.id}.webp`, schautNativLinks: true, sicht: 260 };
+  });
+
+  const welt = erstelleWelt({
+    karte, held, gegner,
+    objekte: () => [
+      ...stationen.map((s) => ({ y: s.y, male: (g) => {
+        const w = s.wackel > 0 ? Math.sin(s.wackel * 40) * 6 : 0;
+        maleStation(g, s.x + w, s.y, s.figur);
+        schild(g, s.x, s.y - 150, [[s.art, 34, s.key.length === 1 ? '#7a2e1e' : '#3a2410'], [s.frage, 24, '#6b4423']]);
+      } })),
+      ...steine.filter((s) => s.zustand === 'liegt').map((s) => ({ y: s.y, male: (g) => {
+        maleStein(g, s.x, s.y, zeit, false);
+        schild(g, s.x, s.y - 40, [[s.rune.wort, 30]], { hell: '#eaf6ff', rand: '#4a7fa8' });
+      } })),
+    ],
+    ueberHeld: (g, P) => {
+      if (!getragen) return;
+      const y = P.y - 228 - Math.abs(Math.sin(zeit * 4)) * 4;
+      maleStein(g, P.x, y + 20, zeit, true);
+      schild(g, P.x, y - 14, [[getragen.rune.wort, 32]], { hell: '#eaf6ff', rand: '#4a7fa8' });
+    },
+    ueberAllem: (g, { kamera, sichtB, sichtH }) => {
+      if (karte.dunkel) { // Mine: nur um die Figur und an den Fackeln ist es hell
+        const P = welt.held;
+        const gl = g.createRadialGradient(P.x, P.y - 60, 120, P.x, P.y - 60, 620);
+        gl.addColorStop(0, 'rgba(10,6,4,0)'); gl.addColorStop(1, 'rgba(10,6,4,.62)');
+        g.fillStyle = gl; g.fillRect(kamera.x - sichtB, kamera.y - sichtH, sichtB * 2, sichtH * 2);
+      }
+      mini(kamera, sichtB, sichtH);
+    },
+    beiSchritt: (P, dt) => {
+      zeit += dt;
+      if (sperre > 0) sperre -= dt;
+      for (const s of stationen) if (s.wackel > 0) s.wackel -= dt;
+      if (!getragen) {
+        const s = steine.find((x) => x.zustand === 'liegt' && Math.hypot(x.x - P.x, x.y - P.y) < 70);
+        if (s) {
+          getragen = s; s.zustand = 'getragen';
+          nachricht(s.rune.satz ? `Bring „<b>${s.rune.wort}</b>“ zum passenden Fall. Frag im Satz nach diesem Satzglied.` : `Wohin gehört „<b>${s.rune.wort}</b>“? Bring den Stein zur passenden Station.`, '', 3800);
+          zaehler();
+        }
+      } else if (sperre <= 0) {
+        const st = stationen.find((x) => Math.hypot(x.x - P.x, x.y - P.y) < 115);
+        if (st) abgeben(st);
+      }
+    },
+    beiTreffen: (q) => kampf(q),
+  });
+  el.prepend(welt.el);
+
+  function abgeben(st) {
+    const s = getragen;
+    getragen = null;
+    if (s.rune.ziel === st.key) {
+      s.zustand = 'fertig';
+      if (!s.fehler) ersterVersuch++;
+      nachricht(`Richtig! „<b>${s.rune.wort}</b>“ ist ${STATIONEN[s.rune.ziel].eins}.${s.fehler ? '' : ` ${sym('gold')} +1`}`, 'gut', 2600);
+      zaehler();
+      if (steine.every((x) => x.zustand === 'fertig')) setTimeout(() => ende(true), 900);
+    } else {
+      s.fehler++;
+      s.zustand = 'liegt'; s.x = s.ox; s.y = s.oy; // der Stein fliegt an seinen Fundort zurück
+      st.wackel = 0.5;
+      sperre = 1;
+      nachricht(`${falschText(s.rune, st.key)}<br><small>Der Stein ist an seinen Fundort zurückgeflogen.</small>`, 'falsch', 7000);
+      zaehler();
+    }
+  }
+
+  // ---------- Übersichtskarte ----------
+  const mc = $q('.rs-mini'), mg = mc.getContext('2d');
+  function mini(kamera, sichtB, sichtH) {
+    const b = mc.clientWidth, hh = mc.clientHeight;
+    if (!b) return;
+    if (mc.width !== b * 2) { mc.width = b * 2; mc.height = hh * 2; }
+    const f = mc.width / karte.b;
+    mg.clearRect(0, 0, mc.width, mc.height);
+    mg.fillStyle = karte.dunkel ? 'rgba(40,30,24,.85)' : 'rgba(70,96,46,.85)';
+    mg.fillRect(0, 0, mc.width, mc.height);
+    mg.fillStyle = 'rgba(0,0,0,.35)';
+    for (const [x, y, w, h2] of karte.hindernisse) mg.fillRect(x * f, y * f, w * f, h2 * f);
+    mg.strokeStyle = 'rgba(255,255,255,.7)'; mg.lineWidth = 2;
+    mg.strokeRect((kamera.x - sichtB / 2) * f, (kamera.y - sichtH / 2) * f, sichtB * f, sichtH * f);
+    const punkt = (x, y, r, farbe) => { mg.fillStyle = farbe; mg.beginPath(); mg.arc(x * f, y * f, r, 0, Math.PI * 2); mg.fill(); };
+    for (const s of stationen) { mg.fillStyle = '#ffd77a'; mg.fillRect(s.x * f - 6, s.y * f - 6, 12, 12); }
+    for (const s of steine) if (s.zustand === 'liegt') punkt(s.x, s.y, 5, '#8fdcff');
+    for (const q of welt.gegner) if (!q.weg) punkt(q.x, q.y, 5, '#e74c3c');
+    punkt(welt.held.x, welt.held.y, 7, '#fff');
+  }
+
+  // ---------- Kurzer Kampf ----------
+  function kampf(q) {
+    welt.pause();
+    const k = kurzerKampf(q.foeId);
+    const box = document.createElement('div');
+    box.className = 'rs-kampf';
+    box.innerHTML = `
+      <div class="rs-kampf-karte">
+        <h2>${k.name} stellt sich dir in den Weg!</h2>
+        <div class="rs-kampf-buehne">
+          <div class="rs-kaempfer held">${k.heldBild ? `<img src="${k.heldBild}" alt="">` : ''}<div class="hpbar"><div class="fill"></div></div></div>
+          <div class="rs-gegen">${sym('kampf')}</div>
+          <div class="rs-kaempfer ork">${k.bild ? `<img src="${k.bild}" alt="">` : ''}<div class="hpbar"><div class="fill"></div></div></div>
+        </div>
+        <p class="rs-kampf-text">Dein Rucksack kämpft …</p>
+      </div>`;
+    el.appendChild(box);
+    const fills = box.querySelectorAll('.fill');
+    const kaempfer = box.querySelectorAll('.rs-kaempfer');
+    const { battle } = k;
+    let t0 = 0, raf = 0, alt = { p: battle.sides.player.hp, e: battle.sides.enemy.hp };
+    const schritt = (t) => {
+      const dt = t0 ? Math.min(0.05, (t - t0) / 1000) : 0;
+      t0 = t;
+      if (!battle.result) {
+        battle.advance(dt * 4); // viermal so schnell wie der Nachtkampf
+        if (battle.time > 40 && !battle.result) battle.result = battle.sides.player.hp / battle.sides.player.maxHp >= battle.sides.enemy.hp / battle.sides.enemy.maxHp ? 'win' : 'lose';
+      }
+      const p = battle.sides.player, e = battle.sides.enemy;
+      fills[0].style.width = Math.max(0, (p.hp / p.maxHp) * 100) + '%';
+      fills[1].style.width = Math.max(0, (e.hp / e.maxHp) * 100) + '%';
+      if (p.hp < alt.p) kaempfer[0].classList.add('getroffen'); else kaempfer[0].classList.remove('getroffen');
+      if (e.hp < alt.e) kaempfer[1].classList.add('getroffen'); else kaempfer[1].classList.remove('getroffen');
+      alt = { p: p.hp, e: e.hp };
+      if (battle.result) { aus(battle.result === 'win'); return; }
+      raf = requestAnimationFrame(schritt);
+    };
+    raf = requestAnimationFrame(schritt);
+    function aus(sieg) {
+      cancelAnimationFrame(raf);
+      const text = box.querySelector('.rs-kampf-text');
+      kaempfer[sieg ? 1 : 0].classList.add('besiegt');
+      if (sieg) {
+        orksBesiegt++;
+        text.innerHTML = `Gewonnen! ${k.name} rennt davon, der Weg ist frei.`;
+      } else {
+        text.innerHTML = `${k.name} war stärker. Du kehrst zum Startplatz zurück${getragen ? ', und dein Stein fliegt an seinen Fundort zurück' : ''}.`;
+      }
+      setTimeout(() => {
+        box.remove();
+        if (sieg) q.weg = true;
+        else {
+          if (getragen) { getragen.zustand = 'liegt'; getragen.x = getragen.ox; getragen.y = getragen.oy; getragen = null; }
+          welt.setze(karte.start.x, karte.start.y);
+        }
+        welt.schutz(2.2);
+        zaehler();
+        if (!vorbei) welt.weiter();
+      }, G.ohneUebergang ? 0 : 1900);
+    }
+  }
+
+  // ---------- Ende ----------
+  function ende(alle) {
+    if (vorbei) return;
+    vorbei = true;
+    welt.pause();
+    const lohn = runenLohn(ersterVersuch, orksBesiegt);
+    const fertigZahl = steine.filter((s) => s.zustand === 'fertig').length;
+    const box = document.createElement('div');
+    box.className = 'rs-kampf rs-ende';
+    box.innerHTML = `
+      <div class="rs-kampf-karte">
+        <h2>${alle ? 'Alle Runen sind zurück!' : 'Für heute genug gesucht'}</h2>
+        <p>Du hast <b>${fertigZahl} von ${steine.length}</b> Runen an die richtige Station gebracht, <b>${ersterVersuch}</b> davon gleich beim ersten Versuch.</p>
+        ${orksBesiegt ? `<p>Du hast ${orksBesiegt === 1 ? 'einen Ork' : `${orksBesiegt} Orks`} in die Flucht geschlagen.</p>` : ''}
+        <p class="rs-lohn">${sym('gold')} ${lohn} Gold</p>
+        <button class="btn primary rs-weiter">Weiter</button>
+      </div>`;
+    el.appendChild(box);
+    box.querySelector('.rs-weiter').onclick = () => {
+      if (G.run) { G.run.gold += lohn; save(); }
+      welt.zerstoere();
+      el.remove();
+      fertig(lohn);
+    };
+  }
+  $q('.rs-aufhoeren').onclick = () => ende(false);
+
+  zaehler();
+  const liste = stationen.map((s) => `<b>${s.art}</b>`).join(', ').replace(/, ([^,]*)$/, ' und $1');
+  nachricht(stufe === 3
+    ? `Die Runensteine tragen Satzglieder. Bring jedes zu seinem Fall: ${liste}. Tippe dorthin, wo du hinlaufen willst, und weiche den Orks aus!`
+    : `Die Runensteine tragen Wörter. Bring jedes zu seiner Station: ${liste}. Tippe dorthin, wo du hinlaufen willst, und weiche den Orks aus!`, '', 9000);
+  bildLaden(held.bogen);
+  return { welt, steine, stationen, ende };
+}

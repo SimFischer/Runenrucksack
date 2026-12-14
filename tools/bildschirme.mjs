@@ -181,6 +181,14 @@ const BILDSCHIRME = [
   { name: 'reisekarte', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.run.day = 7; await __klick('#stat-day', 900);` },
   { name: 'reisekarte-wandert', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.ohneUebergang = false; __G.run.day = 5;
       (await import(new URL('js/reisekarte.js', location.href).href)).zeigeReisekarte(() => {}, { held: __G.HEROES?.[0], wandern: true, auto: 9000 }); await __s(700);` },
+  { name: 'runen-markt', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);
+      window.__rs = __m.starteRunen(() => {}, { ort: 'kleinwurzel', stufe: 1 }); await __s(1500);` },
+  { name: 'runen-tragen', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);
+      window.__rs = __m.starteRunen(() => {}, { ort: 'hrossmark', stufe: 2 }); await __s(1500); const __st = window.__rs.steine[0]; window.__rs.welt.setze(__st.x, __st.y + 20); await __s(800);` },
+  { name: 'runen-mine', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);
+      window.__rs = __m.starteRunen(() => {}, { ort: 'zwergenmine', stufe: 3 }); await __s(1500); const __st = window.__rs.steine[0]; window.__rs.welt.setze(__st.x, __st.y + 20); await __s(800);` },
+  { name: 'runen-kampf', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);
+      window.__rs = __m.starteRunen(() => {}, { ort: 'kleinwurzel', stufe: 1 }); await __s(1500); __G.ohneUebergang = false; const __o = window.__rs.welt.gegner[0]; window.__rs.welt.setze(__o.x + 40, __o.y); await __s(1100);` },
   { name: 'karten-kampf', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}${KARTEN} await __klick('#btn-fight', 1200);` },
   { name: 'wuerfeln-teuer', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}
       __G.run.gold = 30; for (let k = 0; k < 3; k++) await __klick('#btn-reroll', 250); await __s(300);` },

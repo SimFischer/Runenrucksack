@@ -39,9 +39,9 @@ Arme läuft, muss kämpfen.
 ## Orks
 
 - Späher laufen feste Runden durch die Gassen, Wachen stehen und schwenken den Blick (wie im „anderen Heimweg“).
-- **Läuft man in einen Ork:** kurzer Kampf mit dem eigenen Rucksack gegen einen schwachen Späher (der richtige Kampf, nur kürzer,
-  ohne Herzverlust).
-  - Gewonnen: Der Ork flieht und lässt 2 Gold fallen.
+- **Läuft man in einen Ork:** kurzer Kampf mit dem eigenen Rucksack (der richtige Kampf, viermal so schnell,
+  ohne Herzverlust). Der Ork ist etwas stärker als der Gegner der Nacht: Nur mit einem sehr guten Rucksack gewinnt man.
+  - Gewonnen: Der Ork flieht, der Weg ist frei. Kein Gold – absichtlich in Orks zu laufen soll sich nicht lohnen.
   - Verloren: Der getragene Stein fällt zurück an seinen Platz, man beginnt wieder am Brunnen. Keine Herzen weg.
 - In Hrossmark reiten Wolfsreiter (schneller, aber auf festen Wegen), in der Mine schleichen Höhlen-Orks mit Fackeln
   (ihr Lichtkegel zeigt, wohin sie schauen).

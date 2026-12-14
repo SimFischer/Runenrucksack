@@ -88,6 +88,12 @@ const UI_EINZELN = [
   { datei: 'lager-truhe.png', id: 'lager-truhe', breite: 1024 },
   { datei: 'haendlerstand.png', id: 'haendlerstand', breite: 1600 },
   { datei: 'reisekarte.png', id: 'reisekarte', breite: 1600, qualitaet: 0.8 },
+  // Laufbögen der Helden (3 × 4 Felder: Stand, Schritt, Schritt × unten, links, rechts, oben) für Minispiel und Reisekarte
+  { datei: 'laufen-borga.png', id: 'laufen/borga', breite: 768, qualitaet: 0.85 },
+  { datei: 'laufen-eadrun.png', id: 'laufen/eadrun', breite: 768, qualitaet: 0.85 },
+  { datei: 'laufen-faelith.png', id: 'laufen/faelith', breite: 768, qualitaet: 0.85 },
+  { datei: 'laufen-theron.png', id: 'laufen/theron', breite: 768, qualitaet: 0.85 },
+  { datei: 'laufen-ysolde.png', id: 'laufen/ysolde', breite: 768, qualitaet: 0.85 },
 ];
 
 // Schriftrollen ohne passendes Verb im Spiel – für neue Verben vorgemerkt.

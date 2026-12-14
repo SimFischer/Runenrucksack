@@ -6,12 +6,11 @@ Es fehlen:
 
 | Bild | Wofür | Ersatz bis dahin | Ablage |
 | --- | --- | --- | --- |
-| Laufbögen der fünf Helden | Reisekarte (die Figur läuft über den Weg) und später das Minispiel zum Herumlaufen | Figur im runden Medaillon | `assets/roh/laufen-<id>.png` → `assets/ui/laufen/<id>.webp` |
 | Minispiel: drei Karten in Draufsicht | „Die verstreuten Runen“ (siehe MINISPIEL.md): Marktplatz Kleinwurzel, Hrossmark, Zwergenmine | gezeichnete Platzhalter | `assets/roh/welt-<ort>.png` |
 | Minispiel: Laufbögen der Gegner | Ork-Späher, Wolfsreiter, Höhlen-Ork mit Fackel | gezeichnete Platzhalter | `assets/roh/laufen-<gegner>.png` |
 | Minispiel: Runenstein und Stationen | Steine zum Einsammeln, Truhe, Schmiede, Farbenstand | gezeichnete Platzhalter | `assets/roh/runen-stationen.png` |
 
-### Laufbögen der Helden (je ein Bild pro Held)
+### Laufbögen der Helden (erledigt, als Vorlage für weitere Figuren)
 
 Format wie in „Rettet das Krippenspiel“ (`player-sheet`): Draufsicht, 3 × 4 Felder. Jeweils das passende Heldenbild aus
 `assets/figur-<id>.webp` als Vorlage mitgeben. Pro Held ein eigener Prompt, nichts mischen. Ungenaue Bögen sind kein Problem –
