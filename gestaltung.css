@@ -837,12 +837,57 @@ h2 .amboss { width: 40px; height: 26px; margin-right: 6px; }
 #game .shop-panel > :not(.haendler-figur) { position: relative; z-index: 1; }
 #game .shop-panel > .sell-hint { position: absolute; z-index: 3; }
 #game .shop-panel > .haendler-blase { position: absolute; z-index: 4; }
-.haendler-figur { position: absolute; z-index: 0; right: 15%; bottom: 26%; height: 52%; pointer-events: none; transform-origin: 50% 100%; }
-.haendler-figur img { height: 100%; width: auto; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .45)); }
-.haendler-figur.nickt img { animation: haendler-nickt .7s ease-in-out; transform-origin: 50% 100%; }
-@keyframes haendler-nickt { 30% { transform: rotate(-3deg) translateY(3px); } 60% { transform: rotate(2deg); } }
+/* Der Händler steht rechts hinter seinem Tresen (freie Stelle im Bild bei etwa 74 %), die Angebote liegen links davon */
+#game .shop-slots { margin-right: 25%; }
+.haendler-figur { position: absolute; z-index: 0; left: 74.5%; bottom: 35%; height: 50%; aspect-ratio: 400 / 395; transform: translateX(-50%);
+  pointer-events: none; transform-origin: 50% 100%; animation: haendler-atmet 3.6s ease-in-out infinite; }
+.haendler-figur img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .18s; filter: drop-shadow(0 4px 5px rgba(0, 0, 0, .4)); }
+.haendler-figur img.an { opacity: 1; }
+.haendler-figur img[data-pose="blinzeln"] { transition: none; }
+@keyframes haendler-atmet { 50% { transform: translateX(-50%) scale(1.012, 1.018); } }
 .haendler-blase { pointer-events: none; width: max-content; max-width: 230px; padding: 7px 12px 8px; border-radius: 14px;
   background: #fff6dc; color: var(--tinte); font-size: 16px; font-weight: 700; line-height: 1.25; box-shadow: 0 3px 0 rgba(0, 0, 0, .35), 0 0 0 2px #8a5a34;
   animation: blase-auf .3s ease-out; }
 .haendler-blase::after { content: ''; position: absolute; right: -9px; bottom: 12px; border: 7px solid transparent; border-left: 10px solid #fff6dc; }
 @keyframes blase-auf { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------- Reisekarte ----------
+   Gemalte Karte, darauf Wegmarken (Tag 1–10, Anführer mit gekreuzten Schwertern) und die Heldenfigur, die
+   jeden Morgen ein Stück weiterwandert. Die Karte behält ihr Seitenverhältnis (16:9) und passt immer ganz hinein. */
+#stat-day { cursor: pointer; }
+.reise { position: fixed; inset: 0; z-index: 255; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  background: radial-gradient(ellipse at center, rgba(40, 24, 10, .82), rgba(12, 7, 3, .94)); animation: ue-rein .35s ease-out both; padding: 12px; }
+.reise.weg { animation: ue-raus .35s ease-in both; }
+.reise-karte { position: relative; width: min(96vw, calc((var(--hoehe, 100vh) - 110px) * 16 / 9)); aspect-ratio: 16 / 9;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .7)); animation: karte-auf .5s ease-out both; }
+@keyframes karte-auf { from { transform: scale(.94) rotate(-1deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.reise-bild { width: 100%; height: 100%; display: block; border-radius: 6px; }
+.reise-ort { position: absolute; transform: translate(-50%, -50%); font-family: var(--titel); font-weight: 900; font-size: clamp(16px, 2.1vw, 28px);
+  color: #3a210c; text-shadow: 0 0 6px #f6e3b4, 0 0 12px #f6e3b4, 0 0 3px #f6e3b4; white-space: nowrap; pointer-events: none; }
+.reise-marke { position: absolute; transform: translate(-50%, -50%); width: clamp(20px, 2.4vw, 30px); height: clamp(20px, 2.4vw, 30px); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-family: var(--titel); font-size: clamp(11px, 1.2vw, 15px); color: #5a3518;
+  background: rgba(246, 227, 180, .9); border: 2px solid #8a5a34; box-shadow: 0 2px 3px rgba(0, 0, 0, .45); }
+.reise-marke.war { background: #e8b23a; border-color: #6d4a10; color: #3a210c; }
+.reise-marke.heute { background: #fff3c4; border-color: #c0392b; box-shadow: 0 0 0 3px rgba(192, 57, 43, .35), 0 2px 3px rgba(0, 0, 0, .45); }
+.reise-marke.boss { width: clamp(30px, 3.4vw, 44px); height: clamp(30px, 3.4vw, 44px); background: #a8241a; border-color: #e8b23a; }
+.reise-marke.boss .sym { height: 72%; }
+.reise-marke.boss.war { filter: grayscale(.5) brightness(.85); }
+.reise-figur { position: absolute; transform: translate(-50%, -88%); transition: left 1.4s ease-in-out, top 1.4s ease-in-out; z-index: 2; pointer-events: none; }
+.reise-figur.laeuft > * { animation: schritt .35s ease-in-out infinite alternate; }
+@keyframes schritt { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-8%) rotate(4deg); } }
+.reise-medaillon { display: block; width: clamp(48px, 5.4vw, 72px); height: clamp(48px, 5.4vw, 72px); border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #fff6dc, #d9b77a); border: 3px solid #e8b23a; box-shadow: 0 4px 8px rgba(0, 0, 0, .55), 0 0 0 2px #5a3518; }
+.reise-medaillon img { width: 100%; height: 200%; object-fit: cover; object-position: 50% 0; }
+.reise-avatar { display: block; height: clamp(64px, 8vw, 110px); width: auto; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .55)); }
+.reise-unten { display: flex; align-items: center; gap: 18px; color: #fff3d6; font-size: 20px; text-shadow: 0 1px 3px #000; }
+.reise-unten p { margin: 0; }
+.reise-unten .btn { min-height: 52px; min-width: 150px; }
+
+/* ---------- Kampf bei Nacht ----------
+   Der Kampf findet nachts statt: ein Abendhimmel aus Blau und Violett über dem Gebietsbild, unten dunkler.
+   Liegt als Hintergrund des Kampfbildschirms über dem Bild – Figuren, Rucksäcke und Zahlen bleiben hell. */
+#battle { background:
+  radial-gradient(ellipse 60% 40% at 50% 0%, rgba(255, 170, 90, .16), transparent 70%),
+  linear-gradient(180deg, rgba(26, 30, 84, .62) 0%, rgba(54, 36, 92, .42) 38%, rgba(24, 18, 46, .5) 70%, rgba(8, 6, 18, .66) 100%); }
+#schwebelicht[data-art="nacht"] { z-index: 1; }
+#battle .arena { position: relative; z-index: 2; }

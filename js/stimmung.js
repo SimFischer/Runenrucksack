@@ -43,7 +43,7 @@ export function zeigeUebergang(art, text, bildUrl, weiter) {
     weiter();
   };
   el.addEventListener('pointerdown', ende);
-  setTimeout(ende, art === 'nacht' ? 2600 : 2200);
+  setTimeout(ende, art === 'nacht' ? 2600 : 1900);
 }
 
 export function nachtText(ortName, bossName) {
@@ -91,36 +91,60 @@ const HAENDLER_SAETZE = {
   arm: ['Komm wieder, wenn du mehr Gold hast.'],
 };
 
-// Setzt die Händlerfigur in den Laden (einmal) – sie bleibt beim Neuzeichnen des Ladens erhalten.
+// Pose zu jedem Anlass (Bilder in assets/ui/haendler/, alle gleich groß und deckungsgleich)
+const POSE = { morgen: 'gruss', kauf: 'freude', verkauf: 'lupe', wuerfeln: 'kramen', vertrauen: 'freude', arm: 'schulterzucken' };
+const POSEN = ['ruhig', 'blinzeln', 'gruss', 'freude', 'kramen', 'lupe', 'schulterzucken'];
+
+// Stellt den Händler hinter seinen Stand (einmal) – er bleibt beim Neuzeichnen des Ladens erhalten.
+// Er steht ruhig, atmet und blinzelt ab und zu; bei Anlässen wechselt er kurz die Pose.
 export function haendlerAufstellen(shop) {
   if (shop.querySelector('.haendler-figur')) return;
   const f = document.createElement('div');
   f.className = 'haendler-figur';
   f.setAttribute('aria-hidden', 'true');
-  f.innerHTML = `<img src="${bild('begegnung', 'haendler')}" alt="" draggable="false">`;
+  f.innerHTML = POSEN.map((p) => `<img data-pose="${p}" src="${bild('haendler', p)}" alt="" draggable="false"${p === 'ruhig' ? ' class="an"' : ''}>`).join('');
   shop.prepend(f);
-  // Die Sprechblase liegt über den Angeboten (die Figur steht dahinter) – eigenes Element im Laden
+  // Die Sprechblase liegt über den Angeboten – eigenes Element im Laden
   const b = document.createElement('div');
   b.className = 'haendler-blase';
   b.hidden = true;
   shop.append(b);
+  blinzeln();
+}
+
+let pose = 'ruhig', poseUhr = 0;
+function zeigePose(p) {
+  const f = document.querySelector('#shop .haendler-figur');
+  if (!f) return;
+  pose = p;
+  for (const img of f.querySelectorAll('img')) img.classList.toggle('an', img.dataset.pose === p);
+}
+function blinzeln() {
+  setTimeout(() => {
+    if (pose === 'ruhig' && !document.hidden) {
+      zeigePose('blinzeln');
+      setTimeout(() => { if (pose === 'blinzeln') zeigePose('ruhig'); }, 160);
+    }
+    blinzeln();
+  }, 2500 + Math.random() * 4000);
 }
 
 let blasenUhr = 0;
-// anlass: Schlüssel aus HAENDLER_SAETZE. Im Tutorial schweigt er (dort erklärt Fenwick).
+// anlass: Schlüssel aus HAENDLER_SAETZE. Im Tutorial schweigt er (dort erklärt Fenwick), zeigt aber seine Posen.
 export function haendlerSagt(anlass) {
   const f = document.querySelector('#shop .haendler-figur');
-  if (!f || G.run?.tutorial) return;
+  if (!f) return;
+  zeigePose(POSE[anlass] || 'gruss');
+  clearTimeout(poseUhr);
+  poseUhr = setTimeout(() => zeigePose('ruhig'), 2200);
+  if (G.run?.tutorial) return;
   const blase = document.querySelector('#shop .haendler-blase');
   blase.textContent = zufall(HAENDLER_SAETZE[anlass] || HAENDLER_SAETZE.morgen);
   blase.hidden = false;
-  // neben den Kopf setzen: rechte Kante der Blase links vom Gesicht
+  // links neben den Kopf: rechte Kante der Blase kurz vor dem Gesicht
   const p = f.parentElement.getBoundingClientRect(), r = f.getBoundingClientRect();
-  blase.style.right = `${Math.round(p.right - r.left - r.width * 0.25)}px`;
-  blase.style.top = `${Math.round(r.top - p.top + r.height * 0.08)}px`;
-  f.classList.remove('nickt');
-  void f.offsetWidth;
-  f.classList.add('nickt');
+  blase.style.right = `${Math.round(p.right - r.left - r.width * 0.42)}px`;
+  blase.style.top = `${Math.round(r.top - p.top + r.height * 0.1)}px`;
   clearTimeout(blasenUhr);
   blasenUhr = setTimeout(() => { blase.hidden = true; }, 3200);
 }

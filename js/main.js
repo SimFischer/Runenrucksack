@@ -17,6 +17,7 @@ import {
 import { evaluateBag, GLANZ_BONUS } from './mods.js';
 import { istSockelTeil, kannEinsetzen, einsetzen, herausnehmen, sockelVon, sockelPlaetze } from './sockel.js';
 import { sym, symbolPfad } from './symbole.js';
+import { zeigeReisekarte } from './reisekarte.js';
 import { zeigeUebergang, nachtText, morgenText, schwebelicht, haendlerAufstellen, haendlerSagt } from './stimmung.js';
 import {
   $, fmt, fullName, genusChip, toast, bump, openModal, closeModal, modal, itemEl, buildGrid, drawItems, mergeAnimation, syncGold, iconHtml, baenderEinpassen,
@@ -81,8 +82,8 @@ async function boot() {
   $('haendler-stufe').onclick = zeigeHaendler;
   $('amboss').onclick = onAmboss;
   $('btn-fight').onclick = onFight;
-  // Händlerfigur am Stand: wartet auf eigene Bilder (neuer Stand mit Platz für ihn, Posen – siehe BILDER-OFFEN.md)
-  if (G.haendlerFigur) haendlerAufstellen($('shop'));
+  haendlerAufstellen($('shop'));
+  $('stat-day').onclick = () => { if (G.run && !G.run.tutorial) zeigeReisekarte(() => {}, { held: hero() }); }; // der Händler hinter seinem Stand (rechts, die Angebote liegen links)
   $('btn-menu').onclick = () => openMenu();
   $('btn-menu-kampf').onclick = () => { battleControl.pause(); openMenu(true); };
 
@@ -483,9 +484,11 @@ function renderShop() {
   const box = $('shop-slots');
   box.innerHTML = '';
   // Item-Größe im Laden an den verfügbaren Platz anpassen.
+  // Jedes Fach ist so breit wie sein Angebot (1 oder 2 Felder) – so bleiben die Angebote groß, obwohl rechts der Händler steht.
   const n = run.shop.length;
-  const slotW = (box.clientWidth - (n - 1) * 10) / n;
-  mini = Math.max(36, Math.floor(Math.min((slotW - 16) / 2, (box.clientHeight - 48) / 2, cell * 0.85)));
+  const felder = run.shop.reduce((sum, s) => sum + (s ? G.DEFS[s.id].w : 1), 0);
+  const proFeld = (box.clientWidth - (n - 1) * 10 - n * 16) / felder;
+  mini = Math.max(36, Math.floor(Math.min(proFeld, (box.clientHeight - 48) / 2, cell * 0.85)));
   document.documentElement.style.setProperty('--mini', mini + 'px');
   run.shop.forEach((s, i) => {
     const slot = document.createElement('div');
@@ -497,6 +500,7 @@ function renderShop() {
       return;
     }
     const def = G.DEFS[s.id];
+    slot.style.flex = `${def.w} 1 0`;
     const holder = document.createElement('div');
     holder.className = 'holder';
     const it = itemEl(def, 0, mini);
@@ -1724,9 +1728,12 @@ function afterBattle() {
   showGame();
   // Der Morgen graut – danach Begegnung, Gebiet usw. und der Händler grüßt
   const reg = region();
+  // … dann die Reisekarte: Die Figur wandert ein Stück weiter
   zeigeUebergang('morgen', morgenText(reg.name, letzteNachtGewonnen, G.run.day, CFG.lastDay, income(G.run.day)), hintergrundBild(reg.id), () => {
-    continueFlow();
-    haendlerSagt('morgen');
+    zeigeReisekarte(() => {
+      continueFlow();
+      haendlerSagt('morgen');
+    }, { held: hero(), wandern: true, auto: 3400 });
   });
 }
 

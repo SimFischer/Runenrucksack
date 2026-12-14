@@ -75,11 +75,19 @@ const UI_SHEETS = [
   { datei: '../begleiter.webp', gruppe: 'begleiter', max: 360, reihen: [['eule', 'pony', 'rabe'], ['fuchs', 'igel', 'falke']] },
   { datei: '../satzschmiede.webp', gruppe: 'satzschmiede', max: 420, reihen: [['amboss', 'wochenrune'], ['brief', 'spruchrolle']] },
 ];
+// Posen einer Figur: feste, gleich große Felder statt Zuschneiden – so liegt die Figur in jeder Pose genau gleich
+// und kann überblendet werden. start/schritt/zelle in px des Bogens, breite = Zielbreite.
+const UI_RASTER = [
+  // Händler hinter seinem Stand: sieben Posen, an der Hüfte abgeschnitten
+  { datei: '../haendler-posen.png', gruppe: 'haendler', start: [8, 0], schritt: [443, 445], zelle: [430, 425], breite: 400,
+    reihen: [['ruhig', 'blinzeln', 'gruss', 'freude'], ['kramen', 'lupe', 'schulterzucken']] },
+];
 const UI_EINZELN = [
   { datei: 'tafel-rahmen.png', id: 'tafel-rahmen', breite: 724, qualitaet: 0.9, zuschneiden: true }, // für border-image
   { datei: 'rucksack-flaeche.png', id: 'rucksack-flaeche', breite: 1024 },
   { datei: 'lager-truhe.png', id: 'lager-truhe', breite: 1024 },
-  { datei: 'haendlerstand.png', id: 'haendlerstand', breite: 1280 },
+  { datei: 'haendlerstand.png', id: 'haendlerstand', breite: 1600 },
+  { datei: 'reisekarte.png', id: 'reisekarte', breite: 1600, qualitaet: 0.8 },
 ];
 
 // Schriftrollen ohne passendes Verb im Spiel – für neue Verben vorgemerkt.
@@ -215,6 +223,25 @@ async function zerschneideUi() {
       z.quelle[pfad] = { sheet: 'ui/' + sheet.datei, ausschnitt: r.out[k].box };
     });
     console.log(`${sheet.datei}: ${ids.length} Teile`);
+  }
+  for (const e of UI_RASTER) {
+    const b64 = readFileSync(ROH + 'ui/' + e.datei).toString('base64');
+    mkdirSync(`assets/ui/${e.gruppe}`, { recursive: true });
+    z.ui[e.gruppe] ||= {};
+    for (const [zeile, ids] of e.reihen.entries()) for (const [spalte, id] of ids.entries()) {
+      const [x, y] = [e.start[0] + spalte * e.schritt[0], e.start[1] + zeile * e.schritt[1]], [w, h] = e.zelle;
+      const r = await chrome.run(`(async () => { const img = new Image(); img.src = 'data:image/png;base64,${b64}'; await img.decode();
+        const o = document.createElement('canvas'); o.width = ${e.breite}; o.height = Math.round(${h} * ${e.breite} / ${w});
+        const g = o.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, ${x}, ${y}, ${w}, ${h}, 0, 0, o.width, o.height);
+        return o.toDataURL('image/webp', 0.85); })()`);
+      const buf = Buffer.from(r.split(',')[1], 'base64');
+      const pfad = `ui/${e.gruppe}/${id}.webp`;
+      writeFileSync(`assets/${pfad}`, buf);
+      summe += buf.length;
+      z.ui[e.gruppe][id] = pfad;
+      z.quelle[pfad] = { sheet: 'ui/' + e.datei, ausschnitt: [x, y, w, h] };
+    }
+    console.log(`${e.datei}: ${e.reihen.flat().length} Posen`);
   }
   for (const e of UI_EINZELN) {
     const b64 = readFileSync(ROH + 'ui/' + e.datei).toString('base64');

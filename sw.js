@@ -1,6 +1,6 @@
 // Offline-Unterstützung: zuerst aus dem Netz laden (damit Änderungen an items.json sofort ankommen),
 // ohne Netz aus dem Zwischenspeicher. Bei neuen Dateien die Versionsnummer erhöhen.
-const CACHE = 'runenrucksack-v26';
+const CACHE = 'runenrucksack-v27';
 const FILES = [
   './',
   'index.html',
@@ -50,6 +50,14 @@ const FILES = [
   'assets/ui/fenwick/jubelt.webp',
   'assets/ui/fenwick/tipp.webp',
   'assets/ui/haendlerstand.webp',
+  'assets/ui/haendler/ruhig.webp',
+  'assets/ui/haendler/blinzeln.webp',
+  'assets/ui/haendler/gruss.webp',
+  'assets/ui/haendler/freude.webp',
+  'assets/ui/haendler/kramen.webp',
+  'assets/ui/haendler/lupe.webp',
+  'assets/ui/haendler/schulterzucken.webp',
+  'assets/ui/reisekarte.webp',
   'assets/ui/lager-truhe.webp',
   'assets/ui/rucksack-flaeche.webp',
   'assets/ui/rucksack-zwergenstahl.webp',
@@ -86,6 +94,7 @@ const FILES = [
   'js/main.js',
   'js/state.js',
   'js/stimmung.js',
+  'js/reisekarte.js',
   'js/ui.js',
   'js/logic.js',
   'js/grammar.js',

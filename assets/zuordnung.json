@@ -1208,6 +1208,69 @@
         599,
         788
       ]
+    },
+    "ui/haendler/ruhig.webp": {
+      "sheet": "ui/../haendler-posen.png",
+      "ausschnitt": [
+        8,
+        0,
+        430,
+        425
+      ]
+    },
+    "ui/haendler/blinzeln.webp": {
+      "sheet": "ui/../haendler-posen.png",
+      "ausschnitt": [
+        451,
+        0,
+        430,
+        425
+      ]
+    },
+    "ui/haendler/gruss.webp": {
+      "sheet": "ui/../haendler-posen.png",
+      "ausschnitt": [
+        894,
+        0,
+        430,
+        425
+      ]
+    },
+    "ui/haendler/freude.webp": {
+      "sheet": "ui/../haendler-posen.png",
+      "ausschnitt": [
+        1337,
+        0,
+        430,
+        425
+      ]
+    },
+    "ui/haendler/kramen.webp": {
+      "sheet": "ui/../haendler-posen.png",
+      "ausschnitt": [
+        8,
+        445,
+        430,
+        425
+      ]
+    },
+    "ui/haendler/lupe.webp": {
+      "sheet": "ui/../haendler-posen.png",
+      "ausschnitt": [
+        451,
+        445,
+        430,
+        425
+      ]
+    },
+    "ui/haendler/schulterzucken.webp": {
+      "sheet": "ui/../haendler-posen.png",
+      "ausschnitt": [
+        894,
+        445,
+        430,
+        425
+      ]
     }
   },
   "figuren": {
@@ -1232,7 +1295,8 @@
       "tafel-rahmen": "ui/tafel-rahmen.webp",
       "rucksack-flaeche": "ui/rucksack-flaeche.webp",
       "lager-truhe": "ui/lager-truhe.webp",
-      "haendlerstand": "ui/haendlerstand.webp"
+      "haendlerstand": "ui/haendlerstand.webp",
+      "reisekarte": "ui/reisekarte.webp"
     },
     "symbole": {
       "gold": "ui/symbole/gold.webp",
@@ -1315,6 +1379,15 @@
       "wochenrune": "ui/satzschmiede/wochenrune.webp",
       "brief": "ui/satzschmiede/brief.webp",
       "spruchrolle": "ui/satzschmiede/spruchrolle.webp"
+    },
+    "haendler": {
+      "ruhig": "ui/haendler/ruhig.webp",
+      "blinzeln": "ui/haendler/blinzeln.webp",
+      "gruss": "ui/haendler/gruss.webp",
+      "freude": "ui/haendler/freude.webp",
+      "kramen": "ui/haendler/kramen.webp",
+      "lupe": "ui/haendler/lupe.webp",
+      "schulterzucken": "ui/haendler/schulterzucken.webp"
     }
   }
 }

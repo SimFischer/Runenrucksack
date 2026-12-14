@@ -178,6 +178,9 @@ const BILDSCHIRME = [
   { name: 'morgen', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.ohneUebergang = false;
       __stimmung.zeigeUebergang('morgen', __stimmung.morgenText('Kleinwurzel', true, 2, 10, 10), 'assets/hintergrund-kleinwurzel.webp', () => {}); await __s(1300);` },
   { name: 'haendler-spricht', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __stimmung.haendlerSagt('morgen'); await __s(600);` },
+  { name: 'reisekarte', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.run.day = 7; await __klick('#stat-day', 900);` },
+  { name: 'reisekarte-wandert', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.ohneUebergang = false; __G.run.day = 5;
+      (await import(new URL('js/reisekarte.js', location.href).href)).zeigeReisekarte(() => {}, { held: __G.HEROES?.[0], wandern: true, auto: 9000 }); await __s(700);` },
   { name: 'karten-kampf', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}${KARTEN} await __klick('#btn-fight', 1200);` },
   { name: 'wuerfeln-teuer', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}
       __G.run.gold = 30; for (let k = 0; k < 3; k++) await __klick('#btn-reroll', 250); await __s(300);` },

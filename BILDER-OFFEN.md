@@ -6,18 +6,37 @@ Es fehlen:
 
 | Bild | Wofür | Ersatz bis dahin | Ablage |
 | --- | --- | --- | --- |
-| Händlerstand mit Platz für den Händler | Laden: der Händler steht hinter seinem Tresen statt halb verdeckt zwischen den Angeboten | bisheriger Stand ohne Händler | `assets/roh/ui/haendlerstand.png` (ersetzt den alten) |
-| Händler in sieben Posen | Laden: grüßt, freut sich beim Kauf, kramt beim Neu-Würfeln … (Bildwechsel mit kleiner Bewegung) | keine Figur (Code liegt bereit: `js/stimmung.js`, `G.haendlerFigur`) | `assets/roh/haendler-posen.png` → `assets/ui/haendler/` |
-| Reisekarte | Karte der Reise: Kleinwurzel bis Dunkelturm, eine Figur wandert jeden Tag ein Stück | Tageszähler oben | `assets/roh/ui/reisekarte.png` |
+| Laufbögen der fünf Helden | Reisekarte (die Figur läuft über den Weg) und später das Minispiel zum Herumlaufen | Figur im runden Medaillon | `assets/roh/laufen-<id>.png` → `assets/ui/laufen/<id>.webp` |
 
-### Händlerstand mit Platz für den Händler
+### Laufbögen der Helden (je ein Bild pro Held)
+
+Format wie in „Rettet das Krippenspiel“ (`player-sheet`): Draufsicht, 3 × 4 Felder. Jeweils das passende Heldenbild aus
+`assets/figur-<id>.webp` als Vorlage mitgeben. Pro Held ein eigener Prompt, nichts mischen. Ungenaue Bögen sind kein Problem –
+ich schneide die Felder aus und richte die Füße auf eine Linie.
+
+**`assets/roh/laufen-borga.png`** – 768 × 1024, transparent, 3 Spalten × 4 Reihen (je 256 × 256)
+> Top-down game character sprite sheet, seen from above at a slight 3/4 angle so the face is visible. Use the attached character as exact reference. Borga, a stout red-haired dwarf smith woman with thick braids, leather apron over chainmail, a big double-bladed axe on her back. Hand-painted storybook fantasy style, warm earthy palette, thick dark ink outline, small slightly chibi proportions (big head, short body). 4 rows = facing down, left, right, up. 3 columns = standing, left foot forward, right foot forward. Same size, centred, feet on the same line in every cell, no ground shadow, no background, no text, transparent background.
+
+**`assets/roh/laufen-eadrun.png`** – 768 × 1024, transparent, 3 Spalten × 4 Reihen (je 256 × 256)
+> Top-down game character sprite sheet, seen from above at a slight 3/4 angle so the face is visible. Use the attached character as exact reference. Eadrun, a young blonde rider with long braids, a winged helmet, green cloak, a round shield with a white horse and a spear. Hand-painted storybook fantasy style, warm earthy palette, thick dark ink outline, small slightly chibi proportions (big head, short body). 4 rows = facing down, left, right, up. 3 columns = standing, left foot forward, right foot forward. Same size, centred, feet on the same line in every cell, no ground shadow, no background, no text, transparent background.
+
+**`assets/roh/laufen-faelith.png`** – 768 × 1024, transparent, 3 Spalten × 4 Reihen (je 256 × 256)
+> Top-down game character sprite sheet, seen from above at a slight 3/4 angle so the face is visible. Use the attached character as exact reference. Faelith, an elf archer with long dark curly hair and pointed ears, a green leaf-patterned cloak, a quiver of arrows and a longbow. Hand-painted storybook fantasy style, warm earthy palette, thick dark ink outline, small slightly chibi proportions (big head, short body). 4 rows = facing down, left, right, up. 3 columns = standing, left foot forward, right foot forward. Same size, centred, feet on the same line in every cell, no ground shadow, no background, no text, transparent background.
+
+**`assets/roh/laufen-theron.png`** – 768 × 1024, transparent, 3 Spalten × 4 Reihen (je 256 × 256)
+> Top-down game character sprite sheet, seen from above at a slight 3/4 angle so the face is visible. Use the attached character as exact reference. Theron, a captain in dark steel armour with a winged helmet, a black cloak, a sword and a tall shield with a white tower and star. Hand-painted storybook fantasy style, warm earthy palette, thick dark ink outline, small slightly chibi proportions (big head, short body). 4 rows = facing down, left, right, up. 3 columns = standing, left foot forward, right foot forward. Same size, centred, feet on the same line in every cell, no ground shadow, no background, no text, transparent background.
+
+**`assets/roh/laufen-ysolde.png`** – 768 × 1024, transparent, 3 Spalten × 4 Reihen (je 256 × 256)
+> Top-down game character sprite sheet, seen from above at a slight 3/4 angle so the face is visible. Use the attached character as exact reference. Ysolde, a knight in shining silver armour with a blue tabard, a blue banner on a spear and a shield with a white heron. Hand-painted storybook fantasy style, warm earthy palette, thick dark ink outline, small slightly chibi proportions (big head, short body). 4 rows = facing down, left, right, up. 3 columns = standing, left foot forward, right foot forward. Same size, centred, feet on the same line in every cell, no ground shadow, no background, no text, transparent background.
+
+### Händlerstand mit Platz für den Händler (erledigt)
 
 Breitbild, weil der Laden sehr breit und flach ist (iPad etwa 2,8 : 1, PC über 3 : 1). Wichtig: **kein Händler im Bild** –
 er kommt als eigene Figur dazu. Links und in der Mitte liegen später die Angebote auf dem Tresen, rechts steht der Händler.
 
 > Hand-painted storybook fantasy illustration, warm earthy palette, fine dark ink outlines, textured gouache look, cozy medieval market town, same style as a children's fantasy adventure game. Wide panoramic view, 3:1 aspect ratio, of the inside of a merchant's market stall, seen from the customer's side. A long, sturdy wooden counter runs across the whole lower third of the image, its top surface flat, empty and clearly visible so that goods can be placed on it later. Two carved wooden posts frame the stall left and right, with hanging lanterns, dried herbs and a striped canvas awning at the top edge. On the right quarter of the image, behind the counter, there is a clear open space in front of a back wall with shelves, potion bottles, rolled carpets, a brass scale and a hanging lantern – the empty spot where the shopkeeper will stand. Through the open middle part of the stall you can see a sunny cobblestone market square with half-timbered houses. Keep the area directly above the counter in the left two thirds calm and uncluttered. No people, no shopkeeper, no characters, no text, no letters on signs.
 
-### Händler in sieben Posen (ein Bogen)
+### Händler in sieben Posen (erledigt)
 
 Damit der Händler in allen Posen gleich aussieht, alle Posen **auf einem Bogen** erzeugen und das alte Händlerbild aus
 `assets/roh/begegnungen.webp` (unten links) als Vorlage mitgeben. Jede Pose ist an der Hüfte waagerecht abgeschnitten –
@@ -29,7 +48,7 @@ Zuordnung später (Reihenfolge auf dem Bogen): `ruhig`, `blinzeln`, `gruss`, `fr
 Im Spiel: ruhig mit gelegentlichem Blinzeln; Morgen = Gruß, Kauf = Freude, Neu würfeln = Kramen, Verkauf = Lupe,
 zu wenig Gold = Schulterzucken – jeweils mit kurzem Überblenden und leichtem Wippen.
 
-### Reisekarte
+### Reisekarte (erledigt)
 
 > Hand-painted storybook fantasy map in the style of an old illustrated parchment map from a classic fantasy novel, warm earthy palette, fine dark ink outlines, textured gouache look, aged paper with soft burnt edges. 16:9 landscape. A winding dotted footpath leads from the lower left to the upper right through these places: a cozy village of round hobbit-hole doors in green hills (lower left), a dark old forest, the stone entrance of a dwarven mine in a mountainside, wide grassy horse plains with a wooden hall and a river, rocky hills, and far away in the upper right a sinister dark tower under grey clouds. Small painted details: tiny trees, sheep, a bridge, a compass rose in one corner. Leave the path and the places clearly visible and uncluttered. No text, no letters, no labels, no names on the map.
 
@@ -55,6 +74,7 @@ Bildern: Begegnungsfiguren wie `assets/roh/begegnungen.webp`, Orks wie `assets/g
 
 Erledigt:
 
+- Händlerstand mit Platz, Händler in sieben Posen (`assets/ui/haendler/`, feste Felder in `tools/zerschneide.mjs` → UI_RASTER), Reisekarte (`assets/ui/reisekarte.webp`, Wegpunkte in `js/reisekarte.js`).
 - Fundbüro-Hüterin, Strohpuppen-Ork, Laterne aus/an (`assets/roh/fundbuero.png`, `strohpuppe.png`, `ui/laterne-*.png`; eingetragen in `tools/zerschneide.mjs`).
 
 - Begleiter-Tiere (`assets/roh/begleiter.webp` → `assets/ui/begleiter/`) und Satzschmiede (`assets/roh/satzschmiede.webp` → `assets/ui/satzschmiede/`: Amboss – auch für den Schmied im Laden –, Wochenrune, Brief, Spruchrolle).
