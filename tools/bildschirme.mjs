@@ -302,6 +302,13 @@ const BILDSCHIRME = [
   { name: 'aufgabe', profil: PROFIL, ohneScroll: false, schritte: `${LAUF}
       const { frageImSpiel } = await import(new URL('js/aufgaben/spiel.js', location.href).href);
       frageImSpiel({ format: 'sortieren', nein: 'Aufgeben' }); await __s(700);` },
+  // Nach einem Fehler beim Sortieren: Die neue Aufgabe muss wieder Karten zum Einsortieren zeigen (früher hing sie)
+  { name: 'sortieren-nach-fehler', profil: PROFIL, ohneScroll: false, schritte: `${LAUF}
+      const { frageImSpiel } = await import(new URL('js/aufgaben/spiel.js', location.href).href);
+      frageImSpiel({ kandidaten: ['artikel'], format: 'sortieren', nein: 'Aufgeben' }); await __s(700);
+      const kiste = () => document.querySelector('#aufgabe .af-kiste');
+      for (let k = 0; k < 8; k++) { const karte = document.querySelector('#aufgabe .af-ablage .af-karte'); if (!karte) break; karte.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); window.dispatchEvent(new PointerEvent('pointerup')); await __s(80); kiste().click(); await __s(120); }
+      await __s(700);` },
   { name: 'aufgabe-neben', profil: PROFIL, ohneScroll: true, frei: ['#aufgabe .af-fenster', '#grid-bag'], schritte: `${LAUF}
       const { frageImSpiel } = await import(new URL('js/aufgaben/spiel.js', location.href).href);
       const items = [...document.querySelectorAll('#grid-bag .item')];

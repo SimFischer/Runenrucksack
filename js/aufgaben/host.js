@@ -48,7 +48,9 @@ export function stelleAufgabe(a, opts = {}) {
           ${pleite && opts.trotzdem ? '<button class="btn small primary" data-trotzdem>Trotzdem verbinden</button>' : ''}
           ${opts.eule && !euleText ? '<button class="btn small" data-eule><img class="sym" src="assets/ui/begleiter/eule.webp" alt=""> Eule fragen</button>' : ''}
           ${opts.nein ? `<button class="btn small quick-no" data-nein>${opts.nein}</button>` : ''}</div>`;
-      if (!pleite) format.darstelle(karte.querySelector('.af-inhalt'), a, melde, vorher);
+      // Nach einer neuen Aufgabe zählt die alte Antwort nicht mehr – sonst lägen beim Sortieren schon alle Karten
+      // in den Kisten (nach der alten Lösung) und es gäbe nichts mehr anzutippen.
+      if (!pleite) format.darstelle(karte.querySelector('.af-inhalt'), a, melde, vorher?.neu ? null : vorher);
       karte.querySelector('[data-nein]')?.addEventListener('click', () => schliessen({ abgebrochen: true, versuche }));
       karte.querySelector('[data-eule]')?.addEventListener('click', () => { euleText = opts.eule.text; opts.eule.nutzen(); zeichne(); });
       karte.querySelector('[data-trotzdem]')?.addEventListener('click', () => schliessen({ richtig: false, trotzdem: true, versuche }));

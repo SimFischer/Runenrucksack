@@ -470,7 +470,15 @@ button, input, select, textarea { font-family: inherit; }
 .f-zeile { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: nowrap; min-height: 48px; max-width: 100%; }
 #battle .f-status { flex-wrap: nowrap; min-height: 0; overflow: hidden; }
 .armor-word.btn { min-height: 44px; padding: 4px 12px 7px; white-space: nowrap; }
-@media (max-width: 1100px) { .armor-word.btn { font-size: 13px; padding: 4px 9px 6px; } #battle .chip { font-size: 14px; padding: 1px 6px 1px 2px; } #battle .chip .sym { height: 22px; } }
+/* Rüstungsfehler vor dem Kampf: groß, rot-golden und pulsierend, damit ihn niemand übersieht */
+.armor-word.btn.armor-gross { display: inline-flex; flex-direction: column; align-items: center; gap: 1px; white-space: normal; max-width: 330px; min-height: 58px;
+  padding: 6px 16px 9px; background: linear-gradient(#e0473a, #a8241a); color: #fff8e6; border: 3px solid var(--gold); text-shadow: 0 1px 0 rgba(0, 0, 0, .5);
+  animation: ruestung-ruf 1.3s ease-in-out infinite; }
+#battle .f-armor .armor-gross b { font-family: var(--titel); font-size: 19px; letter-spacing: .02em; color: #fff8e6; }
+#battle .f-armor .armor-gross span { color: #ffe9b8; font-family: var(--font); font-size: 13px; font-weight: 700; line-height: 1.15; }
+@keyframes ruestung-ruf { 0%, 100% { transform: scale(1); box-shadow: 0 4px 0 rgba(0, 0, 0, .45), 0 0 0 rgba(232, 178, 58, 0); }
+  50% { transform: scale(1.04); box-shadow: 0 4px 0 rgba(0, 0, 0, .45), 0 0 26px 6px rgba(232, 178, 58, .85); } }
+@media (max-width: 1100px) { .armor-word.btn { font-size: 13px; padding: 4px 9px 6px; } .armor-word.btn.armor-gross { padding: 5px 12px 8px; } #battle .f-armor .armor-gross b { font-size: 16px; } #battle .f-armor .armor-gross span { font-size: 12px; } #battle .chip { font-size: 14px; padding: 1px 6px 1px 2px; } #battle .chip .sym { height: 22px; } }
 
 /* ---------- Lerninhalte: immer Leseschrift (Andika) in normaler Groß- und Kleinschreibung ----------
    Antwortknöpfe, Lückensätze, Aufgabentexte, Item-Namen, Buch der Wörter, Regelkarten und Heldencode.

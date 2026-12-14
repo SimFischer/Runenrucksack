@@ -299,7 +299,8 @@ function armorHtml() {
   if (armor.satz) {
     if (armor.status === 'richtig') return `Rüstung: <b class="ok">${armor.richtig || 'Fehler'} ✓</b> · geschwächt!`;
     if (armor.status === 'falsch' || armor.status === 'vorbei') return '';
-    return '<button class="armor-word btn small" id="armor-word" data-tut="ruestung">Fehler auf der Rüstung</button>';
+    // Groß und auffällig: Hier kann das Kind den Gegner vor dem Kampf schwächen
+    return `<button class="armor-word btn armor-gross" id="armor-word" data-tut="ruestung"><b>Fehler auf der Rüstung!</b><span>Verbessere ihn und schwäche den Ork</span></button>`;
   }
   if (armor.status === 'falsch' || armor.status === 'vorbei') return `Auf der Rüstung steht: <b>${armor.falsch}</b>`;
   return `Auf der Rüstung steht: <button class="armor-word" id="armor-word" data-tut="ruestung">${armor.falsch}</button>`;
