@@ -33,6 +33,13 @@ export function kampfZelle(w, h, cols, rows) {
   const hoch = h - 64 - KAMPF_OBEN - 2 * LEDER - 24;
   return Math.max(22, Math.min(100, Math.floor(Math.min(breit / cols, hoch / rows))));
 }
+// Die Figur bekommt den Platz, den der Rucksack übrig lässt: Auf breiten Bildschirmen (PC) steht sie dann groß
+// und nah am Rucksack, statt klein am Rand. Nie schmaler als vorher (iPad bleibt gleich), nie höher als die Szene.
+export function kampfFigur(w, h, cols, zelle) {
+  const seite = (w - KAMPF_MITTE - 2 * 10 - 28) / 2;
+  const frei = seite - cols * zelle - 2 * LEDER - 12;
+  return Math.round(Math.max(figurBreite(w), Math.min(frei, (h - 64 - KAMPF_OBEN) * 0.8, 520)));
+}
 function cellSize(cols, rows) {
   return kampfZelle(window.innerWidth, window.innerHeight, cols, rows);
 }
@@ -70,7 +77,8 @@ export function startNight(done) {
   const playerGrid = gridOf('bag');
   const enemyGrid = rectGrid(CFG.bagCols, CFG.bagRows);
   // beide Rucksäcke gleich groß: nach dem größeren
-  bcell = cellSize(Math.max(playerGrid.cols, enemyGrid.cols, 4), Math.max(playerGrid.rows, enemyGrid.rows, 3));
+  const kampfCols = Math.max(playerGrid.cols, enemyGrid.cols, 4);
+  bcell = cellSize(kampfCols, Math.max(playerGrid.rows, enemyGrid.rows, 3));
 
   $('battle-title').innerHTML = `${sym('nacht')} ${reg.name} · Nacht ${run.day}${enemy.boss ? ' · Anführer!' : ''}`;
   $('battle-gold').innerHTML = `${sym('gold')}${run.gold}`;
@@ -83,7 +91,7 @@ export function startNight(done) {
   setSpeed(speed);
   $('btn-start-battle').hidden = false;
   $('btn-start-battle').innerHTML = `${sym('kampf')} Los!`;
-  document.documentElement.style.setProperty('--figur-b', figurBreite(window.innerWidth) + 'px');
+  document.documentElement.style.setProperty('--figur-b', kampfFigur(window.innerWidth, window.innerHeight, kampfCols, bcell) + 'px');
   $('btn-start-battle').onclick = beginBattle;
   $('btn-skip').onclick = skipBattle;
   $('btn-skip').disabled = false;
