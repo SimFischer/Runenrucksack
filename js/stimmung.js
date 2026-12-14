@@ -112,12 +112,18 @@ export function haendlerAufstellen(shop) {
   blinzeln();
 }
 
-let pose = 'ruhig', poseUhr = 0;
+let pose = 'ruhig', poseUhr = 0, abUhr = 0, ebene = 1;
+// Neue Pose oben einblenden; die vorige bleibt sichtbar, bis die neue ganz da ist. Blinzeln wechselt ohne Überblenden.
 function zeigePose(p) {
   const f = document.querySelector('#shop .haendler-figur');
-  if (!f) return;
+  const neu = f?.querySelector(`img[data-pose="${p}"]`);
+  if (!neu || p === pose) return;
+  f.classList.toggle('sofort', p === 'blinzeln' || pose === 'blinzeln');
   pose = p;
-  for (const img of f.querySelectorAll('img')) img.classList.toggle('an', img.dataset.pose === p);
+  neu.style.zIndex = ++ebene;
+  neu.classList.add('an');
+  clearTimeout(abUhr);
+  abUhr = setTimeout(() => { for (const img of f.querySelectorAll('img.an')) if (img !== neu) img.classList.remove('an'); }, 240);
 }
 function blinzeln() {
   setTimeout(() => {

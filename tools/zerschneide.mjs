@@ -79,7 +79,7 @@ const UI_SHEETS = [
 // und kann überblendet werden. start/schritt/zelle in px des Bogens, breite = Zielbreite.
 const UI_RASTER = [
   // Händler hinter seinem Stand: sieben Posen, an der Hüfte abgeschnitten
-  { datei: '../haendler-posen.png', gruppe: 'haendler', start: [8, 0], schritt: [443, 445], zelle: [430, 425], breite: 400,
+  { datei: '../haendler-posen.png', gruppe: 'haendler', start: [8, 0], schritt: [443, 445], zelle: [430, 425], breite: 430,
     reihen: [['ruhig', 'blinzeln', 'gruss', 'freude'], ['kramen', 'lupe', 'schulterzucken']] },
 ];
 const UI_EINZELN = [

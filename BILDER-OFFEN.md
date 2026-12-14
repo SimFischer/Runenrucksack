@@ -85,7 +85,17 @@ dort verschwindet er hinter dem Tresen. Gleiche Größe, gleiche Höhe der Schni
 
 Zuordnung später (Reihenfolge auf dem Bogen): `ruhig`, `blinzeln`, `gruss`, `freude` / `kramen`, `lupe`, `schulterzucken`.
 Im Spiel: ruhig mit gelegentlichem Blinzeln; Morgen = Gruß, Kauf = Freude, Neu würfeln = Kramen, Verkauf = Lupe,
-zu wenig Gold = Schulterzucken – jeweils mit kurzem Überblenden und leichtem Wippen.
+zu wenig Gold = Schulterzucken – jeweils mit kurzem Überblenden.
+
+### Händler-Posen in doppelter Größe (freiwillig, nur für sehr große Bildschirme)
+
+Die jetzigen Posen sind 430 Pixel groß – auf dem iPad und normalen PC-Bildschirmen reicht das. Wirkt der Händler auf einem
+großen Bildschirm noch weich, denselben Prompt wie oben noch einmal nutzen, mit `assets/ui/haendler/ruhig.webp` als Vorlage und
+diesem Zusatz am Ende:
+
+> Very high resolution: the whole sheet at least 3600 × 1800 pixels, so that every single pose is at least 850 pixels wide. Crisp, sharp details, no blur.
+
+Datei: `assets/roh/haendler-posen.png` (ersetzt den alten Bogen; ich passe das Raster dann an).
 
 ### Reisekarte (erledigt)
 
