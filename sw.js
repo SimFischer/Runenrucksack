@@ -1,6 +1,6 @@
 // Offline-Unterstützung: zuerst aus dem Netz laden (damit Änderungen an items.json sofort ankommen),
 // ohne Netz aus dem Zwischenspeicher. Bei neuen Dateien die Versionsnummer erhöhen.
-const CACHE = 'runenrucksack-v30';
+const CACHE = 'runenrucksack-v31';
 const FILES = [
   './',
   'index.html',
@@ -104,6 +104,7 @@ const FILES = [
   'assets/ui/laufen/faelith.webp',
   'assets/ui/laufen/theron.webp',
   'assets/ui/laufen/ysolde.webp',
+  'assets/ui/welt/zwergenmine.webp',
   'assets/ui/laufen/spaeher.webp',
   'assets/ui/laufen/wolfsreiter.webp',
   'assets/ui/laufen/hoehlenork.webp',

@@ -35,6 +35,8 @@ test('Runen-Karten: Start, alle Fundorte, Stationen und Ork-Runden sind erreichb
     assert.ok(k.stellen.length >= 5, `${k.id}: Platz für fünf Stationen`);
     for (const [x, y] of k.runen) assert.ok(ok(x, y), `${k.id}: Rune bei ${x}, ${y} nicht erreichbar`);
     for (const [x, y] of k.stellen) assert.ok(ok(x, y), `${k.id}: Station bei ${x}, ${y} nicht erreichbar`);
+    assert.equal(k.schaetze.length, 3, `${k.id}: drei Schatzkisten`);
+    for (const [x, y] of k.schaetze) assert.ok(ok(x, y), `${k.id}: Schatzkiste bei ${x}, ${y} nicht erreichbar`);
     for (const g of k.gegner) for (const [x, y] of g.pfad) assert.ok(ok(x, y), `${k.id}: Ork-Wegpunkt ${x}, ${y} liegt im Hindernis`);
     // Die Karte ist größer als der Bildschirm (die Kamera folgt)
     assert.ok(k.b >= 2400 && k.h >= 1600);

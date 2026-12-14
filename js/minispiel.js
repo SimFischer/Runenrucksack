@@ -6,6 +6,7 @@ import { erstelleWelt, bildLaden } from './laufwelt.js';
 import { KARTEN } from './laufkarten.js';
 import { STATIONEN, stationenFuer, runenWoerter, falschText, runenLohn, RUNEN_ANZAHL } from './runen.js';
 import { kurzerKampf } from './battle-ui.js';
+import { shopPool, rarityWeights, randomShopItem, addItem } from './logic.js';
 import { sym } from './symbole.js';
 
 const SCHRIFT = 'Andika, "Andika New Basic", sans-serif';
@@ -14,9 +15,9 @@ const mische = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--)
 // Welche Orks auf welcher Karte (Bilder aus assets/gegner, bis es Laufbögen gibt)
 // id: Gegner für den Kampf (enemies.json), bogen: Laufbogen (assets/ui/laufen)
 const ORKS = {
-  kleinwurzel: () => ({ id: 'spaeher', bogen: 'spaeher', tempo: 120 }),
-  hrossmark: (q) => (q.art === 'wolfsreiter' ? { id: 'wolfsreiter', bogen: 'wolfsreiter', tempo: 165, hoehe: 175 } : { id: 'spaeher', bogen: 'spaeher', tempo: 125 }),
-  zwergenmine: () => ({ id: 'schildork', bogen: 'hoehlenork', tempo: 115, hoehe: 175 }),
+  kleinwurzel: () => ({ id: 'spaeher', bogen: 'spaeher', tempo: 120, hoehe: 125 }),
+  hrossmark: (q) => (q.art === 'wolfsreiter' ? { id: 'wolfsreiter', bogen: 'wolfsreiter', tempo: 165, hoehe: 210, schattenBreite: 0.42 } : { id: 'spaeher', bogen: 'spaeher', tempo: 125, hoehe: 125 }),
+  zwergenmine: () => ({ id: 'schildork', bogen: 'hoehlenork', tempo: 115, hoehe: 170 }),
 };
 const uiBild = (gruppe, id) => (G.BILDER.ui?.[gruppe]?.[id] ? 'assets/' + G.BILDER.ui[gruppe][id] : null);
 const bogenVon = (id) => (G.BILDER.ui?.flaechen?.['laufen/' + id] ? 'assets/' + G.BILDER.ui.flaechen['laufen/' + id] : null);
@@ -56,6 +57,25 @@ function maleStein(g, x, y, t, hell) {
   g.fillStyle = '#8d8f95'; g.beginPath(); g.ellipse(x, y - 8, 34, 22, 0, 0, Math.PI * 2); g.fill();
   g.strokeStyle = '#7fd0ff'; g.lineWidth = 4; g.stroke();
   g.fillStyle = '#a9acb3'; g.beginPath(); g.ellipse(x - 6, y - 14, 18, 9, 0, 0, Math.PI * 2); g.fill();
+}
+
+// Schatzkiste: Holz mit Goldbeschlägen; offen ist der Deckel hochgeklappt und sie ist leer
+function maleTruhe(g, x, y, offen, t) {
+  g.fillStyle = 'rgba(0,0,0,.3)'; g.beginPath(); g.ellipse(x + 4, y + 4, 62, 16, 0, 0, Math.PI * 2); g.fill();
+  if (!offen) { // Glitzern, damit man sie von Weitem sieht
+    const p = 0.5 + Math.sin(t * 2.5 + x) * 0.5;
+    const gl = g.createRadialGradient(x, y - 40, 6, x, y - 40, 110);
+    gl.addColorStop(0, `rgba(255,220,110,${0.35 + p * 0.3})`); gl.addColorStop(1, 'rgba(255,220,110,0)');
+    g.fillStyle = gl; g.fillRect(x - 120, y - 150, 240, 220);
+  }
+  g.lineWidth = 4; g.strokeStyle = '#2a1a0c';
+  g.fillStyle = '#7a4a24'; g.beginPath(); g.roundRect(x - 55, y - 60, 110, 60, 6); g.fill(); g.stroke();
+  if (offen) { g.fillStyle = '#3a2412'; g.beginPath(); g.roundRect(x - 50, y - 62, 100, 18, 4); g.fill();
+    g.fillStyle = '#8b5a2e'; g.beginPath(); g.roundRect(x - 55, y - 112, 110, 48, 10); g.fill(); g.stroke(); }
+  else { g.fillStyle = '#8b5a2e'; g.beginPath(); g.roundRect(x - 57, y - 92, 114, 40, [18, 18, 4, 4]); g.fill(); g.stroke(); }
+  g.fillStyle = '#e2b23c';
+  for (const dx of [-38, 30]) g.fillRect(x + dx, offen ? y - 60 : y - 92, 9, offen ? 60 : 92);
+  if (!offen) { g.beginPath(); g.roundRect(x - 11, y - 62, 22, 22, 4); g.fill(); g.strokeStyle = '#6b4a10'; g.lineWidth = 3; g.stroke(); }
 }
 
 // Platzhalter für die Stationen, bis runen-stationen.png da ist
@@ -101,12 +121,13 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   const karte = KARTEN[ort];
   const h = hero();
   const bogen = h && G.BILDER.ui?.flaechen?.['laufen/' + h.id];
-  const held = { bogen: bogen ? 'assets/' + bogen : null, bild: h && figurBild(h.id), hoehe: 190 };
+  const held = { bogen: bogen ? 'assets/' + bogen : null, bild: h && figurBild(h.id), hoehe: 150 };
 
   const arten = stationenFuer(stufe);
   const stationen = arten.map((key, i) => ({ key, x: karte.stellen[i][0], y: karte.stellen[i][1], ...STATIONEN[key], wackel: 0 }));
   const woerter = runenWoerter(stufe, G.WORTSCHATZ ? { ...G.WORTSCHATZ } : null, Math.random, RUNEN_ANZAHL);
   const steine = mische(karte.runen).slice(0, woerter.length).map(([x, y], i) => ({ x, y, ox: x, oy: y, rune: woerter[i], zustand: 'liegt', fehler: 0 }));
+  const truhen = (karte.schaetze || []).map(([x, y]) => ({ x, y, offen: false }));
   let getragen = null, ersterVersuch = 0, orksBesiegt = 0, zeit = 0, vorbei = false, sperre = 0;
 
   const el = document.createElement('div');
@@ -145,7 +166,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
 
   const gegner = karte.gegner.map((q) => {
     const o = ORKS[ort](q);
-    return { ...q, foeId: o.id, tempo: q.tempo || o.tempo, hoehe: o.hoehe || 160, bogen: bogenVon(o.bogen), bild: `assets/gegner/${o.id}.webp`, schautNativLinks: true, sicht: 260 };
+    return { ...q, foeId: o.id, tempo: q.tempo || o.tempo, hoehe: o.hoehe || 140, schattenBreite: o.schattenBreite, bogen: bogenVon(o.bogen), bild: `assets/gegner/${o.id}.webp`, schautNativLinks: true, sicht: 260 };
   });
 
   const welt = erstelleWelt({
@@ -156,6 +177,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
         maleStation(g, s.x + w, s.y, s.figur);
         schild(g, s.x, s.y - 215, [[s.art, 34, s.key.length === 1 ? '#7a2e1e' : '#3a2410'], [s.frage, 24, '#6b4423']]);
       } })),
+      ...truhen.map((t) => ({ y: t.y, male: (g) => maleTruhe(g, t.x, t.y, t.offen, zeit) })),
       ...steine.filter((s) => s.zustand === 'liegt').map((s) => ({ y: s.y, male: (g) => {
         maleStein(g, s.x, s.y, zeit, false);
         schild(g, s.x, s.y - 62, [[s.rune.wort, 30]], { hell: '#eaf6ff', rand: '#4a7fa8' });
@@ -163,7 +185,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
     ],
     ueberHeld: (g, P) => {
       if (!getragen) return;
-      const y = P.y - 228 - Math.abs(Math.sin(zeit * 4)) * 4;
+      const y = P.y - 185 - Math.abs(Math.sin(zeit * 4)) * 4;
       maleStein(g, P.x, y + 20, zeit, true);
       schild(g, P.x, y - 40, [[getragen.rune.wort, 32]], { hell: '#eaf6ff', rand: '#4a7fa8' });
     },
@@ -180,6 +202,8 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
       zeit += dt;
       if (sperre > 0) sperre -= dt;
       for (const s of stationen) if (s.wackel > 0) s.wackel -= dt;
+      const truhe = truhen.find((t) => !t.offen && Math.hypot(t.x - P.x, t.y - P.y) < 90);
+      if (truhe) oeffne(truhe);
       if (!getragen) {
         const s = steine.find((x) => x.zustand === 'liegt' && Math.hypot(x.x - P.x, x.y - P.y) < 70);
         if (s) {
@@ -195,6 +219,19 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
     beiTreffen: (q) => kampf(q),
   });
   el.prepend(welt.el);
+
+  // Schatzkiste: ein Gegenstand wie aus dem Laden, nur etwas besser – er kommt gleich in den Rucksack (oder ins Lager)
+  // und hilft schon im nächsten Kampf gegen einen Ork
+  function oeffne(t) {
+    t.offen = true;
+    const pool = G.run && G.ITEMS ? shopPool(G.run, G.ITEMS, G.REGIONS).filter((d) => d.art !== 'tasche') : [];
+    const def = pool.length ? randomShopItem(pool, rarityWeights((G.run.day || 1) + 2), Math.random) : null;
+    const p = def && addItem(G.run, G.DEFS, def.id);
+    if (!p) { nachricht('Die Kiste ist leer – oder dein Rucksack und dein Lager sind schon voll.', '', 3500); return; }
+    if (!probe) save();
+    const wo = p.area === 'bag' ? 'in deinem Rucksack' : 'in deinem Lager';
+    nachricht(`${sym('truhe')} Schatz! Du findest <b>${def.artikel ? def.artikel + ' ' : ''}${def.name}</b>. Es liegt jetzt ${wo} – damit bist du stärker gegen die Orks.`, 'gut', 5200);
+  }
 
   function abgeben(st) {
     const s = getragen;
@@ -232,6 +269,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
     const punkt = (x, y, r, farbe) => { mg.fillStyle = farbe; mg.beginPath(); mg.arc(x * f, y * f, r, 0, Math.PI * 2); mg.fill(); };
     for (const s of stationen) { mg.fillStyle = '#ffd77a'; mg.fillRect(s.x * f - 6, s.y * f - 6, 12, 12); }
     for (const s of steine) if (s.zustand === 'liegt') punkt(s.x, s.y, 5, '#8fdcff');
+    for (const t of truhen) if (!t.offen) { mg.fillStyle = '#f0b93a'; mg.save(); mg.translate(t.x * f, t.y * f); mg.rotate(Math.PI / 4); mg.fillRect(-5, -5, 10, 10); mg.restore(); }
     for (const q of welt.gegner) if (!q.weg) punkt(q.x, q.y, 5, '#e74c3c');
     punkt(welt.held.x, welt.held.y, 7, '#fff');
   }

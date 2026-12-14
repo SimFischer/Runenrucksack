@@ -97,6 +97,8 @@ const UI_EINZELN = [
   { datei: 'laufen-faelith.png', id: 'laufen/faelith', breite: 768, qualitaet: 0.85 },
   { datei: 'laufen-theron.png', id: 'laufen/theron', breite: 768, qualitaet: 0.85 },
   { datei: 'laufen-ysolde.png', id: 'laufen/ysolde', breite: 768, qualitaet: 0.85 },
+  // Gemalte Karten des Minispiels (nach den Skizzen aus tools/kartenvorlage.mjs), volle Auflösung
+  { datei: 'welt-zwergenmine.png', id: 'welt/zwergenmine', breite: 4096, qualitaet: 0.8 },
   // Laufbögen der Orks im Minispiel
   { datei: 'laufen-spaeher.png', id: 'laufen/spaeher', breite: 768, qualitaet: 0.85 },
   { datei: 'laufen-wolfsreiter.png', id: 'laufen/wolfsreiter', breite: 768, qualitaet: 0.85 },

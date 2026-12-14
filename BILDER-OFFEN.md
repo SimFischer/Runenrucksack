@@ -6,7 +6,8 @@ Es fehlen:
 
 | Bild | Wofür | Ersatz bis dahin | Ablage |
 | --- | --- | --- | --- |
-| Minispiel: drei Karten nach Vorlage | „Die verstreuten Runen“: Kleinwurzel, Hrossmark, Zwergenmine – nach den Skizzen `assets/roh/vorlage-welt-<ort>.png` | gezeichnete Platzhalter (der Grundriss) | `assets/roh/welt-<ort>.png` |
+| Minispiel: Kleinwurzel und Hrossmark nach Vorlage | „Die verstreuten Runen“ – nach den Skizzen `assets/roh/vorlage-welt-<ort>.png` (die Zwergenmine ist fertig) | gezeichnete Platzhalter (der Grundriss) | `assets/roh/welt-<ort>.png` |
+| Minispiel: Schatzkiste (freiwillig) | zu und offen | gezeichnete Kiste | `assets/roh/ui/schatzkiste.png` |
 
 ### Laufbögen der Helden (erledigt, als Vorlage für weitere Figuren)
 
@@ -29,29 +30,32 @@ ich schneide die Felder aus und richte die Füße auf eine Linie.
 **`assets/roh/laufen-ysolde.png`** – 768 × 1024, transparent, 3 Spalten × 4 Reihen (je 256 × 256)
 > Top-down game character sprite sheet, seen from above at a slight 3/4 angle so the face is visible. Use the attached character as exact reference. Ysolde, a knight in shining silver armour with a blue tabard, a blue banner on a spear and a shield with a white heron. Hand-painted storybook fantasy style, warm earthy palette, thick dark ink outline, small slightly chibi proportions (big head, short body). 4 rows = facing down, left, right, up. 3 columns = standing, left foot forward, right foot forward. Same size, centred, feet on the same line in every cell, no ground shadow, no background, no text, transparent background.
 
-### Minispiel: Karten nach Vorlage (neu – die erste Runde war zu einfach)
+### Minispiel: Karten nach Vorlage (dritte Runde – Kleinwurzel und Hrossmark mit eigenem Charakter)
 
-Die Karten sind jetzt **verwobene Dörfer**: Häuserblöcke mit krummen Gassen dazwischen, kein zentraler Platz, um jeden Block
-führt ein Rundweg. So kann man einem Ork immer ausweichen. Den Grundriss gibt das Spiel vor: Für jede Karte gibt es eine
-**Skizze** (`assets/roh/vorlage-welt-<ort>.png`), die man der Bild-App **als Vorlage mitgibt**. Die App soll genau diesen
-Grundriss schön ausmalen – Gassen, Häuser, Wasser und Brücken an denselben Stellen. Nur dann passen Bild und Spiel zusammen
-(die Figur läuft nicht durch Häuser). Neu erzeugen: `node tools/kartenvorlage.mjs`.
+Die Zwergenmine ist fertig und im Spiel. Kleinwurzel und Hrossmark sahen in der zweiten Runde gleich aus (Straßenraster wie ein
+Spielteppich). Jetzt sind beide **Landschaften**: Die Wiese ist überall begehbar, Hindernisse sind nur Häuser, Hecken, Zäune,
+Bäume, Felsen und Wasser. Die geschwungenen Wege sind nur Schmuck – man kann um jedes Haus herumlaufen. Den Grundriss gibt das
+Spiel vor: Die **Skizze** (`assets/roh/vorlage-welt-<ort>.png`) wird der Bild-App **als Vorlage mitgegeben**, sie malt genau
+diesen Grundriss aus. Nur dann passen Bild und Spiel zusammen. Neu erzeugen: `node tools/kartenvorlage.mjs`.
 
-Wichtig: **so groß wie möglich** erzeugen (am besten 4096 × 2731, mindestens 3000 × 2000), Seitenverhältnis 3:2 wie die
-Skizze. Die Karte ist etwa vier Bildschirme breit und drei hoch; das Spiel zeigt immer nur einen Ausschnitt.
+Wichtig: **so groß wie möglich** (am besten 4096 × 2731), Seitenverhältnis 3:2 wie die Skizze.
 
-Gemeinsamer Anfang für alle drei Karten:
+Gemeinsamer Anfang für beide Karten:
 
-> Repaint the attached layout sketch as a beautiful hand-painted top-down game map. Keep the layout EXACTLY: every path, building, fence, field, tree group, water and bridge must stay at the same position, with the same size and shape as in the sketch. All light sandy areas in the sketch are walkable paths and must stay open and clearly walkable; the green areas inside the blocks are walkable grass; everything drawn as a building, fence, garden bed, tree, rock, water or pit stays an obstacle. Seen from directly above with a slight 3/4 tilt, so that buildings and trees show a little of their front side (like a classic top-down RPG). Hand-painted storybook fantasy illustration, fine dark ink outlines, textured gouache look, rich small details everywhere (stones in the paths, flowers, barrels, crates, carts, lanterns, small props along the paths), but no props blocking the paths. No characters, no people, no animals walking on the paths, no text, no letters. Landscape 3:2, the highest resolution possible (4096 × 2731 if possible), the same level of detail in every part of the image.
+> Repaint the attached layout sketch as a beautiful hand-painted top-down game map. Keep the layout EXACTLY: every building, hedge, fence, paddock, field, tree, rock, river, bridge and path must stay at the same position, with the same size and shape as in the sketch. The whole green ground is open walkable meadow – keep it open (grass, flowers, small stones), do not add new buildings, walls, fences, trees or other obstacles anywhere. The sandy lines are winding dirt paths. Seen from directly above with a slight 3/4 tilt, so that buildings and trees show a little of their front side (like a classic top-down RPG). Hand-painted storybook fantasy illustration, fine dark ink outlines, textured gouache look, rich small details on the ground (flowers, clover, little stones, puddles, tufts of grass). No characters, no people, no animals outside of fences, no text, no letters. Landscape 3:2, the highest resolution possible (4096 × 2731 if possible), the same level of detail in every part of the image.
 
 **`assets/roh/welt-kleinwurzel.png`** – Vorlage: `assets/roh/vorlage-welt-kleinwurzel.png`
-> A cozy hobbit village like the Shire: every green hill block is a round hobbit hole built into a grassy hill, with a round green or yellow door, round windows, a little chimney and a small garden; brown dotted blocks are vegetable gardens with low wooden fences; dark green circles are big old trees; small blue squares are ponds with reeds. The big brown building at the top is a wooden windmill. The winding sandy lanes between the blocks are cobbled or dirt lanes with flower borders, wooden benches and mailboxes at the edges. A creek crosses the village from left to right with three wooden bridges exactly where the sketch shows them. Sunny warm morning light.
+> A cozy, playful hobbit countryside like the Shire, NOT a town grid: soft rolling green hills full of wildflowers. The large lighter oval in the upper left is "the Hill": a big grassy hill with hobbit holes dug into its slopes on winding terraces; the large one at the very top is the grandest hobbit hole with a big round green door and a bench in front. Every rounded green shape with a door is a round hobbit hole built into a small grassy mound, with a round green, yellow or red door, round windows, a smoking chimney, a mailbox and flower pots. Brown dotted patches are vegetable gardens with pumpkins and cabbages behind low wooden fences; long dark green rows are thick hedges; dark green circles are big old oaks and apple trees (the very big one at the left is the ancient party tree with lanterns in its branches). The creek winds from top to bottom with three small arched wooden bridges exactly where the sketch shows them; next to it the brown building is an old wooden watermill. The blue pond has reeds and water lilies. Golden rectangles are small wheat and barley fields, golden circles are hay bales. Sunny warm late-summer morning light, everything small, round, soft and friendly.
 
 **`assets/roh/welt-hrossmark.png`** – Vorlage: `assets/roh/vorlage-welt-hrossmark.png`
-> A proud village of horse-riding people, inspired by early medieval Northern Europe: brown roofed blocks are wooden houses and stables with thatched roofs and carved horse heads on the gables, golden long blocks are long halls with thatched roofs, the large building at the top left is the great golden hall of the king with banners. Green fenced rectangles are paddocks with horses grazing inside the fences (horses stay inside the fences). Small golden round shapes are hay stacks. Dark green circles are birch trees. The winding sandy lanes between the blocks are dirt roads with hoof prints, water troughs, wooden carts and hitching posts at the edges. A river flows from top to bottom with three wooden bridges exactly where the sketch shows them. Bright windy afternoon light, tall grass between the buildings.
+> The proud hill town of a horse-riding people, inspired by early medieval Northern Europe, NOT a town grid: in the middle a broad green hill, ringed by a tall wooden palisade of sharpened logs with four wooden gate towers exactly at the gaps in the sketch. On top of the hill stands the great golden hall of the king: a long hall with a golden thatched roof, carved horse heads crossing on the gables, green and white banners and wide stone steps; next to it a stone well. Inside the palisade, wooden long houses with golden thatched roofs and carved gables, and wooden stables, stand loosely on the grassy slopes along a winding road that zigzags up from the south gate to the hall. Outside the wall: wide golden-green grassland. Fenced rectangles are horse paddocks with horses grazing inside the fences (horses stay inside). Along the road south of the gate, the green mounds are ancient burial mounds covered with small white flowers. Golden rectangles are wheat fields, golden circles are hay stacks, dark green circles are lone birch trees, grey shapes are boulders. In the west a river flows from top to bottom with two sturdy wooden bridges and a shallow stony ford exactly where the sketch shows the gaps. Bright windy afternoon light, long grass moving in the wind, wide open sky feeling.
 
-**`assets/roh/welt-zwergenmine.png`** – Vorlage: `assets/roh/vorlage-welt-zwergenmine.png`
-> An abandoned dwarven mine deep under a mountain, like an ancient forgotten dwarf kingdom: dark blocks are massive carved rock walls and solid stone masses with geometric dwarven patterns; the orange glowing squares are great pillar halls with four mighty carved pillars and old iron braziers that still glow; grey rubble blocks are collapsed stone, broken statues and fallen pillars; small black holes are deep shafts; the two small buildings with a roof are cold old forges with a faint glow. The winding corridors between the blocks have worn stone floors, broken mine-cart rails, old crates, cobwebs and scattered tools. A deep dark chasm crosses the whole mine from left to right with three narrow stone bridges exactly where the sketch shows them. Dark and gloomy, mostly lit by the warm glow of the braziers, cold blue shadows, mysterious but not scary for children.
+### Minispiel: Schatzkiste (freiwillig)
+
+Auf jeder Karte liegen drei Schatzkisten mit Ausrüstung. Bis es ein Bild gibt, zeichnet das Spiel eine einfache Kiste.
+
+**`assets/roh/ui/schatzkiste.png`** – 1024 × 512, transparent, zwei Felder nebeneinander (je 512 × 512)
+> Two game sprites side by side on a transparent background, same size and position: left a closed wooden treasure chest with golden metal bands and a golden lock, glowing softly; right the same chest open and empty, lid tilted back. Seen from above at a slight 3/4 angle like a classic top-down RPG. Hand-painted storybook fantasy style, thick dark ink outline, warm colours. No ground shadow, no background, no text.
 
 ### Minispiel: Laufbögen der Gegner (erledigt)
 

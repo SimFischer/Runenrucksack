@@ -18,19 +18,60 @@ export function bildLaden(src) {
 }
 
 const ZELLE = 40, R = 20; // Raster für die Wegsuche, Radius der Figur
-export const SICHT_H = 1050; // so viel Welt-Höhe zeigt der Bildschirm (Rest scrollt)
+export const SICHT_H = 1350; // so viel Welt-Höhe zeigt der Bildschirm (Rest scrollt)
+const SCHRITT_LAENGE = 40; // Weg (Welt-Einheiten) je Bild der Laufanimation
+
+// Die Bild-App setzt die Figur nicht in jedem Feld an dieselbe Stelle (bis zu 40 px Versatz) – ohne Ausgleich springt
+// sie bei jedem Schritt zur Seite. Deshalb wird jedes Feld einmal ausgemessen: Füße (unterste Zeile) und die Mitte von
+// Kopf und Oberkörper (Median der Spalten im oberen Teil). Gezeichnet wird so, dass diese Punkte immer gleich liegen.
+const ANKER = new WeakMap();
+function ankerVon(bogen) {
+  if (ANKER.has(bogen)) return ANKER.get(bogen);
+  const W = bogen.width, H = bogen.height, fw = Math.floor(W / 3), fh = Math.floor(H / 4);
+  let felder = null;
+  try {
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const cg = c.getContext('2d', { willReadFrequently: true });
+    cg.drawImage(bogen, 0, 0);
+    const d = cg.getImageData(0, 0, W, H).data;
+    const deckt = (x, y) => d[(y * W + x) * 4 + 3] > 80;
+    felder = [];
+    for (let r = 0; r < 4; r++) {
+      const reihe = [];
+      for (let s = 0; s < 3; s++) {
+        let oben = -1, unten = -1;
+        for (let y = r * fh; y < (r + 1) * fh && oben < 0; y++) for (let x = s * fw; x < (s + 1) * fw; x += 2) if (deckt(x, y)) { oben = y; break; }
+        for (let y = (r + 1) * fh - 1; y >= r * fh && unten < 0; y--) for (let x = s * fw; x < (s + 1) * fw; x += 2) if (deckt(x, y)) { unten = y; break; }
+        if (oben < 0) { reihe.push({ mx: fw / 2, unten: fh, hoehe: fh }); continue; }
+        const xs = [];
+        const bis = oben + (unten - oben) * 0.5;
+        for (let y = Math.round(oben + (unten - oben) * 0.08); y < bis; y += 2) for (let x = s * fw; x < (s + 1) * fw; x += 2) if (deckt(x, y)) xs.push(x - s * fw);
+        xs.sort((a, b) => a - b);
+        reihe.push({ mx: xs[Math.floor(xs.length / 2)] ?? fw / 2, unten: unten - r * fh, hoehe: unten - oben });
+      }
+      felder.push(reihe);
+    }
+  } catch { felder = null; } // z. B. Bild von fremder Adresse
+  const a = { fw, fh, felder, hoehe: felder?.[0][0].hoehe || fh };
+  ANKER.set(bogen, a);
+  return a;
+}
 
 // Laufbogen 3 × 4 (Reihen: unten, links, rechts, oben; Spalten: Stand, Schritt 1, Schritt 2)
 // oder ersatzweise ein einzelnes Figurenbild, das beim Laufen wippt und sich zur Laufrichtung dreht.
+// hoehe: sichtbare Höhe der stehenden Figur in Welt-Einheiten (so passen die Größen zueinander)
 export function maleFigur(g, f, x, y, hoehe, laeuft, schritt, schaut) {
   const bogen = bildLaden(f.bogen);
   if (bogen) {
+    const a = ankerVon(bogen);
     const reihe = { unten: 0, links: 1, rechts: 2, oben: 3 }[schaut] ?? 0;
-    const spalte = laeuft ? [1, 0, 2, 0][Math.floor(schritt / 26) % 4] : 0;
-    const fw = bogen.width / 3, fh = bogen.height / 4, s = hoehe / fh;
+    const spalte = laeuft ? [1, 0, 2, 0][Math.floor(schritt / SCHRITT_LAENGE) % 4] : 0;
+    const feld = a.felder?.[reihe][spalte] || { mx: a.fw / 2, unten: a.fh - 10 };
+    const s = hoehe / a.hoehe;
     g.fillStyle = 'rgba(0,0,0,.28)';
-    g.beginPath(); g.ellipse(x, y + 4, hoehe * 0.17, hoehe * 0.055, 0, 0, Math.PI * 2); g.fill();
-    g.drawImage(bogen, spalte * fw, reihe * fh, fw, fh, x - (fw * s) / 2, y - fh * s + 10, fw * s, fh * s);
+    g.beginPath(); g.ellipse(x, y + 2, hoehe * (f.schattenBreite || 0.24), hoehe * 0.07, 0, 0, Math.PI * 2); g.fill();
+    g.drawImage(bogen, spalte * a.fw, reihe * a.fh, a.fw, a.fh, x - feld.mx * s, y - feld.unten * s, a.fw * s, a.fh * s);
     return;
   }
   const im = bildLaden(f.bild);
@@ -125,8 +166,8 @@ export function erstelleWelt(o) {
     dpr = Math.min(2, window.devicePixelRatio || 1);
     cv.width = Math.round(r.width * dpr);
     cv.height = Math.round(r.height * dpr);
-    // Mindestens SICHT_H Welt-Höhe, auf breiten Bildschirmen auch nicht mehr als 1700 Breite (sonst wäre alles winzig)
-    mass = Math.max(r.height / SICHT_H, r.width / 1900) * dpr;
+    // Mindestens SICHT_H Welt-Höhe, auf breiten Bildschirmen nicht mehr als 2500 Breite (sonst wäre alles winzig)
+    mass = Math.max(r.height / SICHT_H, r.width / 2500) * dpr;
     sichtB = cv.width / mass;
     sichtH = cv.height / mass;
   }

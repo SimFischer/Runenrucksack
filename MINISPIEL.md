@@ -19,9 +19,18 @@ Arme läuft, muss kämpfen.
   Am PC zusätzlich Pfeiltasten und WASD.
 - **Große Welt mit Kamera:** Die Karte ist etwa vier Bildschirme breit und drei hoch. Die Kamera folgt
   der Figur weich und hält am Kartenrand an. Wer nach rechts läuft, sieht neue Teile der Karte.
-- **Verwobene Dörfer statt Platz mit vier Wegen:** Häuserblöcke mit krummen Gassen dazwischen, um jeden Block führt ein
-  Rundweg – wer einem Ork begegnet, kann immer ausweichen. Der Grundriss entsteht im Code (js/laufkarten.js), daraus die
-  Skizze, nach der die Bild-App die Karte ausmalt (tools/kartenvorlage.mjs).
+- **Jede Karte hat ihren eigenen Charakter, kein Straßenraster:**
+  - Kleinwurzel: Hügelland wie im Auenland – der Bühl mit Höhlen in Terrassen, die Festwiese mit dem alten Baum, ein Bach mit
+    Mühle und drei Brücken, Weiher, Obstgarten, Hecken und Gemüsegärten.
+  - Hrossmark: Reiterstadt auf einem Hügel – Palisade mit vier Toren, oben die goldene Halle, Serpentine hinauf, Langhäuser
+    und Ställe; draußen Grasland mit Koppeln, Kornfeldern, Hügelgräbern am Südweg und einem Fluss mit Brücken und Furt.
+  - Zwergenmine: verlassene Gänge zwischen Felsmassen, Säulenhallen mit Feuerschalen, eine Schlucht mit drei Brücken.
+- In Kleinwurzel und Hrossmark ist die Wiese begehbar, Hindernisse sind nur Häuser, Hecken, Zäune, Bäume und Wasser – man
+  kann um jedes Haus herumlaufen und einem Ork immer ausweichen. Der Grundriss entsteht im Code (js/laufkarten.js), daraus die
+  Skizze, nach der die Bild-App die Karte ausmalt (tools/kartenvorlage.mjs; mit --pruefen legt es die Hindernisse über das
+  gemalte Bild).
+- **Schatzkisten:** Auf jeder Karte liegen drei Kisten weit weg vom Start. Darin ist ein Gegenstand wie aus dem Laden, nur
+  etwas besser. Er kommt sofort in den Rucksack (oder ins Lager) – so wird man stärker und schafft vielleicht doch einen Ork.
 - **Laufbilder:** Bogen mit 3 × 4 Feldern (Blickrichtung unten, links, rechts, oben; Stand, linker Fuß, rechter Fuß) – derselbe
   Bogen wie für die Reisekarte.
 - **Kleine Karte unten rechts:** zeigt, wo noch Steine liegen und wo die Stationen sind, damit niemand sucht und sucht.
@@ -41,7 +50,7 @@ Arme läuft, muss kämpfen.
 
 ## Orks
 
-- Späher laufen feste Runden durch die Gassen, Wachen stehen und schwenken den Blick (wie im „anderen Heimweg“).
+- Späher laufen feste Runden auf den Wegen und um Wahrzeichen, Wachen stehen und schwenken den Blick (wie im „anderen Heimweg“).
 - **Läuft man in einen Ork:** kurzer Kampf mit dem eigenen Rucksack (der richtige Kampf, viermal so schnell,
   ohne Herzverlust). Der Ork ist etwas stärker als der Gegner der Nacht: Nur mit einem sehr guten Rucksack gewinnt man.
   - Gewonnen: Der Ork flieht, der Weg ist frei. Kein Gold – absichtlich in Orks zu laufen soll sich nicht lohnen.
