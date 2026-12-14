@@ -16,7 +16,7 @@ import {
 } from './state.js';
 import { evaluateBag, GLANZ_BONUS } from './mods.js';
 import { istSockelTeil, kannEinsetzen, einsetzen, herausnehmen, sockelVon, sockelPlaetze } from './sockel.js';
-import { sym } from './symbole.js';
+import { sym, symbolPfad } from './symbole.js';
 import {
   $, fmt, fullName, genusChip, toast, bump, openModal, closeModal, modal, itemEl, buildGrid, drawItems, mergeAnimation, syncGold, iconHtml, baenderEinpassen,
   openQuick, closeQuick, sternVon, abzeichenHtml,
@@ -831,7 +831,8 @@ function renderSummary(box) {
 
 // ---------- Händler-Vertrauen ----------
 
-const laternen = (stufe) => Array.from({ length: HAENDLER.max }, (_, i) => `<span class="laterne${i < stufe ? ' an' : ''}"></span>`).join('');
+// Eine Laterne pro Stufe: angezündet bis zur jetzigen Stufe (Bilder aus assets/ui/symbole/)
+const laternen = (stufe) => Array.from({ length: HAENDLER.max }, (_, i) => `<img class="laterne${i < stufe ? ' an' : ''}" src="${symbolPfad(i < stufe ? 'laterneAn' : 'laterneAus')}" alt="" draggable="false">`).join('');
 const SPERRE_TEXT = { max: 'Höchste Stufe', heute: 'Morgen wieder' };
 
 // Laternen am Stand (eine pro Stufe) und der Knopf mit Preis

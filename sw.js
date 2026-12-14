@@ -1,6 +1,6 @@
 // Offline-Unterstützung: zuerst aus dem Netz laden (damit Änderungen an items.json sofort ankommen),
 // ohne Netz aus dem Zwischenspeicher. Bei neuen Dateien die Versionsnummer erhöhen.
-const CACHE = 'runenrucksack-v23';
+const CACHE = 'runenrucksack-v24';
 const FILES = [
   './',
   'index.html',
@@ -28,6 +28,7 @@ const FILES = [
   'assets/ui/satzschmiede/spruchrolle.webp',
   'assets/ui/satzschmiede/wochenrune.webp',
   'assets/ui/begegnung/eule.webp',
+  'assets/ui/begegnung/fundbuero.webp',
   'assets/ui/begegnung/haendler.webp',
   'assets/ui/begegnung/hirtin.webp',
   'assets/ui/begegnung/kobold.webp',
@@ -62,6 +63,8 @@ const FILES = [
   'assets/ui/symbole/herz.webp',
   'assets/ui/symbole/kampf.webp',
   'assets/ui/symbole/karte.webp',
+  'assets/ui/symbole/laterne-an.webp',
+  'assets/ui/symbole/laterne-aus.webp',
   'assets/ui/symbole/menue.webp',
   'assets/ui/symbole/nacht.webp',
   'assets/ui/symbole/pokal.webp',
@@ -208,6 +211,7 @@ const FILES = [
   'assets/items/rune-gross.webp',
   'assets/items/rune-stark.webp',
   'assets/items/rune-hell.webp',
+  'assets/gegner/strohpuppe.webp',
   'assets/gegner/spaeher.webp',
   'assets/gegner/schildork.webp',
   'assets/gegner/schamane.webp',

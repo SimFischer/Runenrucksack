@@ -5,6 +5,7 @@ const PFADE = {
   tag: 'symbole/tag', nacht: 'symbole/nacht', sanduhr: 'symbole/sanduhr', schloss: 'symbole/schloss',
   stern: 'symbole/stern', buch: 'symbole/buch', truhe: 'symbole/truhe', karte: 'symbole/karte',
   menue: 'symbole/menue', wuerfel: 'symbole/wuerfel', kampf: 'symbole/kampf', eule: 'symbole/eule',
+  laterneAn: 'symbole/laterne-an', laterneAus: 'symbole/laterne-aus',
   brand: 'zustand/brand', gift: 'zustand/gift', kaelte: 'zustand/kaelte', betaeubung: 'zustand/betaeubung',
   block: 'zustand/block', heilung: 'zustand/heilung', tempo: 'zustand/tempo', glueck: 'zustand/glueck',
 };

@@ -2,15 +2,11 @@
 
 Bilder, die noch fehlen oder ersetzt werden könnten. Bis dahin gibt es einen sauberen Ersatz aus CSS oder vorhandenen Bildern.
 
-Es fehlen:
+Zurzeit fehlt kein Bild.
 
-| Bild | Wofür | Ersatz bis dahin | Ablage |
-| --- | --- | --- | --- |
-| Fundbüro-Hüterin | Begegnung „Fundbüro am Marktplatz“ (die vier Fälle): Auswahl am Morgen und Begegnungsfenster | Kartensymbol | `assets/roh/` → `assets/ui/begegnung/fundbuero.webp` |
-| Strohpuppen-Ork | Übungsgegner im Tutorial (`strohpuppe` in `enemies.json`) | keine Figur, nur Namensband und Rucksack | `assets/roh/` → `assets/gegner/strohpuppe.webp` |
-| Laterne aus und an | Händler-Vertrauen: eine Laterne pro Stufe am Händlerstand und auf der Tafel | Laternen aus CSS (`.laterne` in `gestaltung.css`) | `assets/roh/` → `assets/ui/symbole/laterne-aus.webp`, `laterne-an.webp` |
+## Prompts (Vorlage für neue Bilder)
 
-## Prompts
+So wurden die letzten Bilder erzeugt – als Vorlage für den Stil.
 
 Jedes Bild einzeln erzeugen, als PNG mit transparentem (sonst reinweißem) Hintergrund. Der Stil passt zu den vorhandenen
 Bildern: Begegnungsfiguren wie `assets/roh/begegnungen.webp`, Orks wie `assets/gegner/`, Symbole wie `assets/ui/symbole/`.
@@ -28,6 +24,8 @@ Bildern: Begegnungsfiguren wie `assets/roh/begegnungen.webp`, Orks wie `assets/g
 > Game UI icon, hand-painted fantasy style, thick dark outline, warm brown and brass colors, soft shading, matching a set of cozy medieval UI icons like a wooden treasure chest and a gold coin. A small old iron-and-brass hanging lantern with a ring on top, front view, centered. Version 1: unlit, dark smoky glass, dull metal. Version 2: the same lantern lit, warm yellow-orange flame inside, bright glowing glass and a soft golden glow around it. No background, no text, transparent background, square 1:1 image, both lanterns exactly the same size and position.
 
 Erledigt:
+
+- Fundbüro-Hüterin, Strohpuppen-Ork, Laterne aus/an (`assets/roh/fundbuero.png`, `strohpuppe.png`, `ui/laterne-*.png`; eingetragen in `tools/zerschneide.mjs`).
 
 - Begleiter-Tiere (`assets/roh/begleiter.webp` → `assets/ui/begleiter/`) und Satzschmiede (`assets/roh/satzschmiede.webp` → `assets/ui/satzschmiede/`: Amboss – auch für den Schmied im Laden –, Wochenrune, Brief, Spruchrolle).
 

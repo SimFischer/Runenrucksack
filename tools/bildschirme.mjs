@@ -169,6 +169,8 @@ const BILDSCHIRME = [
   { name: 'karten', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}${KARTEN} await __klick('#btn-reroll', 400);` },
   { name: 'menue', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}${KARTEN} await __klick('#btn-menu', 600);` },
   { name: 'menue-kampf', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}${KARTEN} await __klick('#btn-fight', 1200); await __klick('#btn-menu-kampf', 600);` },
+  // Übungskampf gegen den Strohpuppen-Ork (wie im Tutorial)
+  { name: 'kampf-uebung', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}${KARTEN} __G.run.tutorial = true; await __klick('#btn-fight', 1200);` },
   { name: 'karten-kampf', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}${KARTEN} await __klick('#btn-fight', 1200);` },
   { name: 'wuerfeln-teuer', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}
       __G.run.gold = 30; for (let k = 0; k < 3; k++) await __klick('#btn-reroll', 250); await __s(300);` },

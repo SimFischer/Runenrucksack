@@ -44,6 +44,7 @@ const SHEETS = [
     ['spaeher', 'schildork'],
     ['schamane', 'wolfsreiter'],
   ] },
+  { datei: 'strohpuppe.png', ziel: 'gegner', reihen: [['strohpuppe']] }, // Übungsgegner im Tutorial
 ];
 // Oberfläche (assets/roh/ui/): Sheets an den transparenten Lücken zerschneiden, jedes Teil behält sein
 // Seitenverhältnis (max = längste Kante in px). Einzelbilder werden nur verkleinert (breite in px).
@@ -68,6 +69,9 @@ const UI_SHEETS = [
   // Nachlieferung, liegt direkt in assets/roh/
   { datei: '../anfuehrer-besiegt.webp', gruppe: 'besiegt', max: 560, reihen: [['pluenderer', 'haeuptling']] },
   { datei: '../begegnungen.webp', gruppe: 'begegnung', max: 420, reihen: [['eule', 'zwerg', 'wirtin'], ['haendler', 'hirtin', 'kobold']] },
+  { datei: '../fundbuero.png', gruppe: 'begegnung', max: 420, reihen: [['fundbuero']] },
+  { datei: 'laterne-aus.png', gruppe: 'symbole', max: 160, reihen: [['laterne-aus']] }, // Händler-Vertrauen
+  { datei: 'laterne-an.png', gruppe: 'symbole', max: 160, reihen: [['laterne-an']] },
   { datei: '../begleiter.webp', gruppe: 'begleiter', max: 360, reihen: [['eule', 'pony', 'rabe'], ['fuchs', 'igel', 'falke']] },
   { datei: '../satzschmiede.webp', gruppe: 'satzschmiede', max: 420, reihen: [['amboss', 'wochenrune'], ['brief', 'spruchrolle']] },
 ];

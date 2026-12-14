@@ -61,7 +61,8 @@
     "spaeher": "gegner/spaeher.webp",
     "schildork": "gegner/schildork.webp",
     "schamane": "gegner/schamane.webp",
-    "wolfsreiter": "gegner/wolfsreiter.webp"
+    "wolfsreiter": "gegner/wolfsreiter.webp",
+    "strohpuppe": "gegner/strohpuppe.webp"
   },
   "vorgemerkt": {
     "verb-rufen": {
@@ -1171,6 +1172,42 @@
         647,
         412
       ]
+    },
+    "gegner/strohpuppe.webp": {
+      "sheet": "strohpuppe.png",
+      "ausschnitt": [
+        8,
+        0,
+        1238,
+        1254
+      ]
+    },
+    "ui/begegnung/fundbuero.webp": {
+      "sheet": "ui/../fundbuero.png",
+      "ausschnitt": [
+        41,
+        0,
+        1171,
+        1254
+      ]
+    },
+    "ui/symbole/laterne-aus.webp": {
+      "sheet": "ui/laterne-aus.png",
+      "ausschnitt": [
+        236,
+        63,
+        414,
+        746
+      ]
+    },
+    "ui/symbole/laterne-an.webp": {
+      "sheet": "ui/laterne-an.png",
+      "ausschnitt": [
+        148,
+        63,
+        599,
+        788
+      ]
     }
   },
   "figuren": {
@@ -1213,7 +1250,9 @@
       "menue": "ui/symbole/menue.webp",
       "wuerfel": "ui/symbole/wuerfel.webp",
       "kampf": "ui/symbole/kampf.webp",
-      "eule": "ui/symbole/eule.webp"
+      "eule": "ui/symbole/eule.webp",
+      "laterne-aus": "ui/symbole/laterne-aus.webp",
+      "laterne-an": "ui/symbole/laterne-an.webp"
     },
     "zustand": {
       "brand": "ui/zustand/brand.webp",
@@ -1260,7 +1299,8 @@
       "wirtin": "ui/begegnung/wirtin.webp",
       "haendler": "ui/begegnung/haendler.webp",
       "hirtin": "ui/begegnung/hirtin.webp",
-      "kobold": "ui/begegnung/kobold.webp"
+      "kobold": "ui/begegnung/kobold.webp",
+      "fundbuero": "ui/begegnung/fundbuero.webp"
     },
     "begleiter": {
       "eule": "ui/begleiter/eule.webp",
