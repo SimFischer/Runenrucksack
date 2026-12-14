@@ -268,6 +268,31 @@ const BILDSCHIRME = [
       const { runEncounter } = await import(new URL('js/encounters.js', location.href).href);
       __G.run.begegnung = { tag: __G.run.day, ids: ['zwerg', 'eule', 'haendler'] };
       runEncounter(() => {}, () => {}); await __s(500); await __klick('[data-id="zwerg"]', 500); await __klick('#modal [data-go]', 800);` },
+  // Die vier Fälle: Fundbüro und die Aufgaben je Stufe
+  { name: 'fundbuero', profil: PROFIL, ohneScroll: false, schritte: `${LAUF}
+      const { runEncounter } = await import(new URL('js/encounters.js', location.href).href);
+      __G.run.begegnung = { tag: __G.run.day, ids: ['fundbuero', 'zwerg', 'haendler'] };
+      runEncounter(() => {}, () => {}); await __s(500); await __klick('[data-id="fundbuero"]', 500);` },
+  { name: 'fundbuero-aufgabe', profil: PROFIL, ohneScroll: false, schritte: `${LAUF}
+      const { runEncounter } = await import(new URL('js/encounters.js', location.href).href);
+      __G.run.begegnung = { tag: __G.run.day, ids: ['fundbuero', 'zwerg', 'haendler'] };
+      runEncounter(() => {}, () => {}); await __s(500); await __klick('[data-id="fundbuero"]', 500); await __klick('#modal [data-go]', 800);` },
+  { name: 'fall-frage', profil: PROFIL, ohneScroll: false, schritte: `${LAUF}
+      __G.PROFIL.lernstand = { ...(__G.PROFIL.lernstand || {}), faelle: { stufe: 1, sicher: 0 } };
+      const { frageImSpiel } = await import(new URL('js/aufgaben/spiel.js', location.href).href);
+      frageImSpiel({ kandidaten: ['faelle'], format: 'auswahl', nein: 'Aufgeben' }); await __s(700);` },
+  { name: 'fall-antippen', profil: PROFIL, ohneScroll: false, schritte: `${LAUF}
+      __G.PROFIL.lernstand = { ...(__G.PROFIL.lernstand || {}), faelle: { stufe: 2, sicher: 0 } };
+      const { frageImSpiel } = await import(new URL('js/aufgaben/spiel.js', location.href).href);
+      frageImSpiel({ kandidaten: ['faelle'], format: 'ordnen', nein: 'Aufgeben' }); await __s(700);` },
+  { name: 'fall-luecke', profil: PROFIL, ohneScroll: false, schritte: `${LAUF}
+      __G.PROFIL.lernstand = { ...(__G.PROFIL.lernstand || {}), faelle: { stufe: 3, sicher: 0 } };
+      const { frageImSpiel } = await import(new URL('js/aufgaben/spiel.js', location.href).href);
+      frageImSpiel({ kandidaten: ['faelle'], format: 'luecke', nein: 'Aufgeben' }); await __s(700);` },
+  { name: 'fall-fehler', profil: PROFIL, ohneScroll: false, schritte: `${LAUF}
+      __G.PROFIL.lernstand = { ...(__G.PROFIL.lernstand || {}), faelle: { stufe: 3, sicher: 0 } };
+      const { frageImSpiel } = await import(new URL('js/aufgaben/spiel.js', location.href).href);
+      frageImSpiel({ kandidaten: ['faelle'], format: 'fehler', nein: 'Aufgeben' }); await __s(700);` },
   { name: 'sieg-anfuehrer', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}
       __G.run.day = 5;
       __G.run.items = [0, 1, 2].map((k) => ({ uid: 950 + k, id: 'feuer+schwert', area: 'bag', x: k, y: 0, rot: 0, stern: 4 }));

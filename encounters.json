@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Begegnungen am Morgen. Nach jedem Kampf (außer dem letzten) stehen 'auswahl' zufällige Begegnungen zur Wahl. gebiete: nur in diesen Gebieten (fehlt = überall). aufgabe.typ: format (aufgabe.format = Aufgabenformat aus js/aufgaben/formate, anzahl Aufgaben; Thema und Stufe nach Lernstand), speisekarte (Fehler finden mit 2–3 Fehlern), satzordnen (Satzglieder in die richtige Reihenfolge), kobold (Buchstaben ergänzen, Namen aus exercises.json). belohnung.typ: feld, item, gold, mod, rabatt (die nächsten Käufe billiger), kobold.",
+  "_hinweis": "Begegnungen am Morgen. Nach jedem Kampf (außer dem letzten) stehen 'auswahl' zufällige Begegnungen zur Wahl. gebiete: nur in diesen Gebieten (fehlt = überall). aufgabe.typ: format (aufgabe.format = Aufgabenformat aus js/aufgaben/formate, anzahl Aufgaben; Thema und Stufe nach Lernstand), speisekarte (Fehler finden mit 2–3 Fehlern), satzordnen (Satzglieder in die richtige Reihenfolge), kobold (Buchstaben ergänzen, Namen aus exercises.json), thema (aufgabe.thema: Aufgaben nur aus diesem Thema; die Begegnung kommt nur, wenn das Thema an ist). belohnung.typ: feld, item, gold, mod, rabatt (die nächsten Käufe billiger), kobold.",
   "auswahl": 3,
   "begegnungen": [
     {
@@ -46,6 +46,15 @@
         "mod": { "filter": { "art": "verb" }, "abklingzeit": -15, "text": "Pferdehirtin: Schriftrollen laden 15 % schneller" },
         "text": "alle Schriftrollen 15 % schneller"
       }
+    },
+    {
+      "id": "fundbuero",
+      "name": "Fundbüro am Marktplatz",
+      "emoji": "🔍",
+      "thema": "faelle",
+      "text": "„Die Orks haben im Dorf alles durcheinandergeworfen! Wessen Helm ist das? Wem gehört der Schild? Hilf mir mit den Fall-Fragen. Dafür bekommst du Finderlohn.“",
+      "aufgabe": { "typ": "thema", "thema": "faelle", "anzahl": 3 },
+      "belohnung": { "typ": "gold", "menge": 4, "text": "4 Gold Finderlohn" }
     },
     {
       "id": "kobold",

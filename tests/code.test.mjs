@@ -255,7 +255,7 @@ test('Klassen-Code: THEMEN-…, kurz, exakt dieselben Einstellungen, Tippfehler 
   const code = klassenCode(einst, REG);
   t.diagnostic(`Klassen-Code: ${code}`);
   assert.match(code, /^THEMEN-[23456789A-HJKMNP-Z-]+$/);
-  assert.ok(saeubern(code).length <= 6 + 10, 'kurz genug zum Abtippen');
+  assert.ok(saeubern(code).length <= 6 + 11, 'kurz genug zum Abtippen');
   assert.ok(istKlassenCode(code.toLowerCase().replace(/-/g, ' ')));
   assert.ok(!istKlassenCode(GOLDEN));
   assert.deepEqual(leseKlassenCode(code, REG), einst);

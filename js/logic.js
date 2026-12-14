@@ -360,7 +360,7 @@ export const COMPOUNDS_FROM_DAY = 4; // ab diesem Tag bringen Orks auch Komposit
 // damit die Siegquote von Tag zu Tag gleichmäßig sinkt (Ziel und Prüfung: tests/balance.test.mjs).
 export const GEGNER_KURVE = [0.98, 1.19, 1.36, 1.045, 0.8, 1.06, 0.93, 0.89, 0.88, 1.0];
 // Dieselbe Kurve für einen Lauf nur mit dem Startpaket; dazwischen wird nach dem Anteil des Bestands gemischt.
-export const GEGNER_KURVE_START = [0.98, 1.3, 1.4, 0.98, 0.6, 1.17, 0.98, 0.99, 0.99, 1.02];
+export const GEGNER_KURVE_START = [0.98, 1.22, 1.43, 0.98, 0.56, 1.17, 0.98, 1.0, 1.01, 1.04];
 // Einstieg: In den ersten Läufen eines Kindes bekommen die Gegner weniger Gold (Lauf 1, 2, 3), danach gilt die Kurve.
 export const EINSTIEG = [0.65, 0.71, 0.79];
 export const einstiegFaktor = (fertigeLaeufe = 0) => EINSTIEG[fertigeLaeufe] ?? 1;
@@ -541,9 +541,10 @@ export function addItem(run, defs, id, extra = {}) {
 }
 
 // Wählt die Begegnungen für den Morgen (passend zum Gebiet, nicht dieselbe wie gestern zuerst).
-export function pickEncounters(run, data, regions, rng = Math.random) {
+// themaAn: Begegnungen mit eigenem Thema (Fundbüro: Fälle) nur, wenn die Lehrkraft das Thema nicht ausgeschaltet hat
+export function pickEncounters(run, data, regions, rng = Math.random, themaAn = () => true) {
   const reg = regionOf(run.day, regions).id;
-  const ok = data.begegnungen.filter((b) => !b.gebiete || b.gebiete.includes(reg));
+  const ok = data.begegnungen.filter((b) => (!b.gebiete || b.gebiete.includes(reg)) && (!b.thema || themaAn(b.thema)));
   const last = run.history.at(-1)?.begegnung;
   const fresh = shuffle(ok.filter((b) => b.id !== last), rng);
   return fresh.slice(0, data.auswahl || 3).map((b) => b.id);

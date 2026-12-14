@@ -596,6 +596,15 @@
   "thema:lesen",
   "regel:lesen-finden",
   "regel:lesen-wort",
-  "regel:lesen-schliessen"
+  "regel:lesen-schliessen",
+  "begegnung:fundbuero",
+  "thema:faelle",
+  "regel:fall-fragen",
+  "regel:fall-bestimmen",
+  "regel:fall-artikel",
+  "regel:fall-nominativ",
+  "regel:fall-genitiv",
+  "regel:fall-dativ",
+  "regel:fall-akkusativ"
  ]
 }

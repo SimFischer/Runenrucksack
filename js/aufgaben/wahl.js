@@ -1,6 +1,7 @@
 // Welche Aufgabe kommt? (ohne Darstellung, testbar)
 // - Das Item bestimmt das Thema (nicht das Wort): Nomen → Mehrzahl oder Artikel, Komposita → Komposita,
-//   Verben → Personalformen oder Zeitformen, Runen → Steigerung, Ork-Rüstung → Rechtschreibung.
+//   Verben → Personalformen oder Zeitformen, Runen → Steigerung, Siegel → Artikel oder Fälle,
+//   Ork-Rüstung → Rechtschreibung oder ein Artikel im falschen Fall.
 // - Die Item-Stufe bestimmt die Mindeststufe der Aufgabe: ★★ ab 1, ★★★ ab 2, ★★★★ = 3 (oder zwei Aufgaben).
 // - Der Lernstand des Kindes (pro Thema) bestimmt die Stufe – auch über den Bereich des Items hinaus, damit
 //   sichere Kinder nicht mit leichten Aufgaben unterfordert werden; die Lehrkraft kann begrenzen.
@@ -8,12 +9,12 @@ import { erzeugeInhalt, zufall } from './themen.js';
 import { FORMATE } from './formate/index.js';
 
 export const ITEM_THEMEN = {
-  nomen: ['mehrzahl', 'artikel'],
+  nomen: ['mehrzahl', 'artikel', 'faelle'],
   kompositum: ['komposita'],
   verb: ['personalformen', 'zeitformen'],
   rune: ['steigerung'],
-  siegel: ['artikel'],
-  ork: ['verlaengerung', 'ableitung', 'doppel', 'ie', 'tzck'],
+  siegel: ['artikel', 'faelle'],
+  ork: ['verlaengerung', 'ableitung', 'doppel', 'ie', 'tzck', 'faelle'],
 };
 
 // Stufen-Bereich für die Ziel-Stufe eines Items (★★ … ★★★★); Komposita entstehen mit Bereich 1–2.

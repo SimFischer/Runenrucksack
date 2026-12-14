@@ -1,6 +1,7 @@
 // Morgen: Begegnungen am Wegesrand. Jede Begegnung hat ihr eigenes Aufgabenformat (encounters.json):
 // Eule sortiert, Zwerg baut Wörter, Wirtin verbessert die Speisekarte, Hirtin ordnet Sätze, Händler fragt
-// „Was passt nicht?“ (Belohnung: Rabatt), Kobold verdreht einen Namen (Buchstaben ergänzen).
+// „Was passt nicht?“ (Belohnung: Rabatt), Kobold verdreht einen Namen (Buchstaben ergänzen),
+// Fundbüro fragt nach den vier Fällen (Wessen Helm? Wem gehört der Schild?).
 // Regeln wie überall: erster Versuch kostenlos, jeder weitere 1 Gold, nach jeder Antwort eine Merkhilfe.
 import {
   pickEncounters, growBag, shopPool, pickOne, RABATT, laufRng,
@@ -42,7 +43,7 @@ export function runEncounter(fertig, neuZeichnen, erzwungen = null) {
     return;
   }
   if (!run.begegnung || run.begegnung.tag !== run.day) {
-    run.begegnung = { tag: run.day, ids: pickEncounters(run, G.ENCOUNTERS, G.REGIONS, laufRng(run, 'begegnung')) };
+    run.begegnung = { tag: run.day, ids: pickEncounters(run, G.ENCOUNTERS, G.REGIONS, laufRng(run, 'begegnung'), (t) => themaAn(einstellungen(), t)) };
     save();
   }
   const list = run.begegnung.ids.map(findEnc).filter(Boolean);
@@ -106,7 +107,8 @@ function startTask(enc) {
     for (let i = 0; i < n; i++) {
       const kopf = `<span class="af-wer">${figur(enc.id, 'af-wer-bild')}${enc.name}${n > 1 ? ` · ${i + 1}/${n}` : ''}</span>`;
       const inhalt = a.typ === 'speisekarte' ? speisekarteInhalt(ctx) : a.typ === 'satzordnen' ? satzOrdnenInhalt(ctx) : null;
-      const r = await frageImSpiel(inhalt ? { inhalt, kopf, nein: 'Aufgeben' } : { format: a.format, kopf, nein: 'Aufgeben' });
+      const r = await frageImSpiel(inhalt ? { inhalt, kopf, nein: 'Aufgeben' }
+        : a.typ === 'thema' ? { kandidaten: [a.thema], kopf, nein: 'Aufgeben' } : { format: a.format, kopf, nein: 'Aufgeben' });
       if (inhalt) ctx.benutzt.add(inhalt.wort);
       if (!r.richtig) { giveUp(enc); return; }
     }

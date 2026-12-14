@@ -415,6 +415,58 @@ const THEMEN = {
       wort: 's:' + satzText(s), regel: 'satz-umstellen', merke: `${ws.regelText('satz-umstellen')} Richtig: ${richtig}` };
   },
 
+  // Die vier Fälle: Sätze aus wortschatz.faelle mit markierten Satzgliedern ({D:dem Kind}).
+  // Stufe 1: Mit welcher Frage findest du das Satzglied? Stufe 2: In welchem Fall steht es?
+  // Stufe 3: den Artikel im richtigen Fall einsetzen oder den falschen Artikel verbessern (auch auf der Ork-Rüstung).
+  faelle(stufe, format, ctx) {
+    const { ws, rng } = ctx;
+    const saetze = ws.faelle.map(fallSatz);
+    if (stufe === 3) {
+      const mitLuecke = saetze.filter((x) => x.teile.some((t) => t.luecke));
+      const satz = waehle(mitLuecke, (x) => 'f:' + x.text, ctx);
+      const teil = zufall(satz.teile.filter((t) => t.luecke), rng);
+      const [artikel, ...rest] = teil.text.split(' ');
+      const fall = FALL[teil.fall];
+      const basis = { wort: 'f:' + satz.text, regel: 'fall-artikel',
+        merke: `${fall.frage} – <b>${teil.text}</b>. Das ist der ${fall.name}, der ${fall.nr}. Fall. Richtig: ${satz.text}` };
+      if (format === 'fehler') {
+        const woerter = satz.text.slice(0, -1).split(' ');
+        const i = satz.wortIndex(teil);
+        const falsch = FALL_FEHLER[teil.fall][artikel.toLowerCase()];
+        const gross = i === 0;
+        const form = (w) => (gross ? w.charAt(0).toUpperCase() + w.slice(1) : w);
+        woerter[i] = form(falsch);
+        const dritter = artikelReihe(artikel).find((a) => a !== artikel.toLowerCase() && a !== falsch);
+        return { ...basis, format, modus: 'verbessern', frage: 'Ein Artikel steht im falschen Fall. Tippe ihn an und verbessere ihn.',
+          woerter, ziele: [i], korrektur: { [i]: artikel }, optionen: mische([artikel, form(falsch), form(dritter)], rng), satzEnde: '.' };
+      }
+      const optionen = mische([...new Set([artikel, FALL_FEHLER[teil.fall]?.[artikel], ...artikelReihe(artikel)].filter(Boolean))].slice(0, 4), rng);
+      return { ...basis, format: 'luecke', frage: 'Welcher Artikel passt? Tipp: Frag nach dem Satzglied.',
+        satz: satz.text.replace(teil.text, ['___', ...rest].join(' ')), optionen, richtig: artikel };
+    }
+    // Stufe 1 und 2: ein Satzglied, dessen Fall im Satz nur einmal vorkommt
+    const satz = waehle(saetze, (x) => 'f:' + x.text, ctx);
+    const einmal = satz.teile.filter((t) => t.fall && satz.teile.filter((u) => u.fall === t.fall).length === 1);
+    // Der Nominativ (das Subjekt) steht in jedem Satz – darum meist ein anderer Fall
+    const andere = einmal.filter((t) => t.fall !== 'N');
+    const teil = zufall(andere.length && rng() < 0.8 ? andere : einmal, rng);
+    const fall = FALL[teil.fall];
+    const merke = `${fall.frage} – <b>${teil.text}</b>. Das ist der ${fall.name}, der ${fall.nr}. Fall.`;
+    const basis = { wort: 'f:' + satz.text, merke };
+    if (format === 'ordnen') {
+      return { ...basis, format, modus: 'antippen', regel: stufe === 1 ? 'fall-fragen' : 'fall-bestimmen',
+        frage: stufe === 1 ? `Tippe auf das Satzglied, das auf die Frage „${fall.frage}“ antwortet.` : `Tippe auf das Satzglied im ${fall.name}.`,
+        karten: satz.karten, richtig: satz.karten.indexOf(satz.karte(teil)) };
+    }
+    const text = satz.text.replace(teil.text, `<b>${teil.text}</b>`);
+    if (stufe === 1) {
+      return { ...basis, format: 'auswahl', regel: 'fall-' + fall.id, frage: `Mit welcher Frage findest du „${teil.text}“?`, text,
+        optionen: Object.values(FALL).map((x) => x.frage), richtig: fall.frage };
+    }
+    return { ...basis, format: 'auswahl', regel: 'fall-' + fall.id, frage: `In welchem Fall steht „${teil.text}“?`, text,
+      optionen: Object.values(FALL).map((x) => x.name), richtig: fall.name };
+  },
+
   wortfelder(stufe, format, ctx) {
     const { ws, rng } = ctx;
     if (stufe === 1) {
@@ -435,6 +487,47 @@ const THEMEN = {
 };
 
 // ---------- gemeinsame Bausteine ----------
+
+// Die vier Fälle mit Frage und Nummer
+const FALL = {
+  N: { id: 'nominativ', name: 'Nominativ', nr: 1, frage: 'Wer oder was?' },
+  G: { id: 'genitiv', name: 'Genitiv', nr: 2, frage: 'Wessen?' },
+  D: { id: 'dativ', name: 'Dativ', nr: 3, frage: 'Wem?' },
+  A: { id: 'akkusativ', name: 'Akkusativ', nr: 4, frage: 'Wen oder was?' },
+};
+// Typische Verwechslung je Fall und Artikel (für den Fehler-Satz): dem statt den, die statt der, dem statt des …
+const FALL_FEHLER = {
+  G: { des: 'dem', der: 'die' },
+  D: { dem: 'den', der: 'die' },
+  A: { den: 'dem', das: 'dem', die: 'der' },
+};
+// Vier Artikel zur Auswahl: der richtige und drei, die bei diesem Nomen sicher falsch sind
+const artikelReihe = (artikel) => {
+  const a = artikel.toLowerCase();
+  const reihe = { der: ['der', 'des', 'dem', 'den'], des: ['der', 'des', 'dem', 'den'], dem: ['der', 'des', 'dem', 'den'], den: ['der', 'des', 'dem', 'den'],
+    die: ['die', 'der', 'dem', 'den'], das: ['das', 'des', 'dem', 'den'] }[a];
+  return reihe.includes(a) ? reihe : [a, ...reihe.slice(1)];
+};
+
+// „{N:Der Zwerg} gibt {D*:dem Kind} {A:einen Apfel}.“ → Satz, Teile (Satzglieder mit Fall), Karten zum Antippen
+export function fallSatz(roh) {
+  const teile = [];
+  for (const m of roh.matchAll(/\{([NGDA])(\*?):([^}]+)\}|([^{}]+)/g)) {
+    if (m[1]) teile.push({ fall: m[1], luecke: !!m[2], text: m[3] });
+    else for (const w of m[4].trim().split(/\s+/).filter((x) => x && x !== '.')) teile.push({ text: w.replace(/\.$/, '') });
+  }
+  const text = teile.map((t) => t.text).join(' ') + '.';
+  // Karten: Satzglieder als Ganzes, die übrigen Wörter zusammen (z. B. „ist schwer“)
+  const karten = [];
+  let frei = [];
+  const karteVon = new Map();
+  for (const t of teile) {
+    if (t.fall) { if (frei.length) { karten.push(frei.join(' ')); frei = []; } karteVon.set(t, t.text); karten.push(t.text); } else frei.push(t.text);
+  }
+  if (frei.length) karten.push(frei.join(' '));
+  const wortIndex = (teil) => teile.slice(0, teile.indexOf(teil)).reduce((n, t) => n + t.text.split(' ').length, 0);
+  return { text, teile, karten, karte: (t) => karteVon.get(t), wortIndex };
+}
 
 function artikelSortieren(quelle, ctx, regel, merkeFn) {
   const { rng } = ctx;

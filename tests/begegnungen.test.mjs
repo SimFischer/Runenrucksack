@@ -26,7 +26,7 @@ test('Mindestens sechs Begegnungen, jede mit eigenem Aufgabenformat und bekannte
   const belohnungen = ['feld', 'item', 'gold', 'mod', 'rabatt', 'kobold'];
   assert.ok(ENC.begegnungen.length >= 6);
   for (const b of ENC.begegnungen) {
-    assert.ok(['format', 'speisekarte', 'satzordnen', 'kobold'].includes(b.aufgabe.typ), b.id);
+    assert.ok(['format', 'speisekarte', 'satzordnen', 'kobold', 'thema'].includes(b.aufgabe.typ), b.id);
     if (b.aufgabe.typ === 'format') assert.ok(FORMATE[b.aufgabe.format], `${b.id}: Format ${b.aufgabe.format}`);
     assert.ok(belohnungen.includes(b.belohnung.typ), b.id);
     assert.ok(b.name && b.emoji && b.text && b.belohnung.text, b.id);
