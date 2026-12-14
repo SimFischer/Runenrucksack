@@ -1,0 +1,58 @@
+# Minispiel „Die verstreuten Runen“
+
+Stand: Konzept, noch nicht gebaut. Die Bilder dafür stehen in `BILDER-OFFEN.md` unter „Minispiel“.
+
+## Worum es geht
+
+In der Nacht haben Orks Runensteine verstreut. Auf jedem Stein steht ein Wort. Die Heldin oder der Held läuft frei durch
+eine große Karte, sammelt die Steine ein und bringt jeden zur richtigen Station. Ork-Späher streifen umher: Wer einem in die
+Arme läuft, muss kämpfen.
+
+- **Wann:** nach dem 3. und nach dem 7. Tag (statt einer Begegnung), etwa drei Minuten.
+- **Wo:** passend zum Gebiet. Nach Tag 3 der Marktplatz von Kleinwurzel, nach Tag 7 Hrossmark. Die Zwergenmine kommt als
+  dritte Karte dazu (zum Beispiel in der Rune der Woche oder als Bonus, wenn die Lehrkraft sie freigibt).
+- **Belohnung:** Gold für jeden richtig abgegebenen Stein, für eine fehlerfreie Runde eine Rune für den Rucksack.
+
+## Bewegung wie in „Rettet das Krippenspiel“, aber auf großer Karte
+
+- **Steuerung:** Antippen, die Figur läuft hin und weicht Hindernissen aus (Wegsuche auf einem Raster wie in `walk.js`).
+  Am PC zusätzlich Pfeiltasten und WASD.
+- **Große Welt mit Kamera:** Die Karte ist deutlich größer als der Bildschirm (etwa doppelt so breit und hoch). Die Kamera folgt
+  der Figur weich und hält am Kartenrand an. Wer nach rechts läuft, sieht neue Teile der Karte.
+- **Laufbilder:** Bogen mit 3 × 4 Feldern (Blickrichtung unten, links, rechts, oben; Stand, linker Fuß, rechter Fuß) – derselbe
+  Bogen wie für die Reisekarte.
+- **Kleine Karte oben rechts:** zeigt, wo noch Steine liegen und wo die Stationen sind, damit niemand sucht und sucht.
+
+## Grammatik
+
+- **Stufe 1 – Wortarten:** drei Stationen. Nomen in die Truhe des Zwergs, Verben zur Schmiede, Adjektive zum Farbenstand.
+  Die Steine sehen alle gleich aus (keine Farben, die die Wortart verraten). Die Wörter stehen in der Leseschrift und in
+  normaler Groß- und Kleinschreibung – auch die Großschreibung der Nomen ist ein Hinweis, den die Kinder nutzen dürfen.
+- **Stufe 2 – mehr Wortarten:** dazu Artikel und Pronomen (vier oder fünf Stationen).
+- **Stufe 3 – die vier Fälle:** Statt Wörtern liegen verlorene Dinge herum (Helm, Schild, Laterne …). Bewohner fragen:
+  „Wem gehört der Helm?“ Wer den Helm zum Zwerg bringt, wählt den Satz „Der Helm gehört dem Zwerg.“
+  (Dativ) – passend zum Fundbüro.
+- Die Wörter kommen aus den Themen, die die Lehrkraft eingeschaltet hat (wie bei allen Aufgaben im Spiel).
+- **Falsch abgegeben:** Der Stein springt zurück, die Station erklärt kurz („Laufen ist etwas, das man tut – ein Verb.“), kein
+  Gold für diesen Stein. Keine Strafe darüber hinaus.
+
+## Orks
+
+- Späher laufen feste Runden durch die Gassen, Wachen stehen und schwenken den Blick (wie im „anderen Heimweg“).
+- **Läuft man in einen Ork:** kurzer Kampf mit dem eigenen Rucksack gegen einen schwachen Späher (der richtige Kampf, nur kürzer,
+  ohne Herzverlust).
+  - Gewonnen: Der Ork flieht und lässt 2 Gold fallen.
+  - Verloren: Der getragene Stein fällt zurück an seinen Platz, man beginnt wieder am Brunnen. Keine Herzen weg.
+- In Hrossmark reiten Wolfsreiter (schneller, aber auf festen Wegen), in der Mine schleichen Höhlen-Orks mit Fackeln
+  (ihr Lichtkegel zeigt, wohin sie schauen).
+
+## Was es braucht
+
+1. Laufbögen der fünf Helden (Prompts liegen schon vor).
+2. Drei Karten in Draufsicht: Marktplatz Kleinwurzel, Hrossmark, Zwergenmine.
+3. Laufbögen der Gegner: Ork-Späher, Wolfsreiter, Höhlen-Ork mit Fackel.
+4. Runenstein (liegend und leuchtend) und die Stationen (Truhe, Schmiede, Farbenstand, später mehr).
+
+Bauen lässt sich die Spielmechanik schon vorher mit gezeichneten Platzhaltern (wie im Krippenspiel): laufen, Kamera, Orks,
+Steine, Stationen, Kampf. Sobald die Bilder kommen, ersetzen sie die Platzhalter; die Hindernisse messe ich dann an der
+gemalten Karte aus.
