@@ -17,6 +17,7 @@ import {
 import { evaluateBag, GLANZ_BONUS } from './mods.js';
 import { istSockelTeil, kannEinsetzen, einsetzen, herausnehmen, sockelVon, sockelPlaetze } from './sockel.js';
 import { sym, symbolPfad } from './symbole.js';
+import { zeigeUebergang, nachtText, morgenText, schwebelicht, haendlerAufstellen, haendlerSagt } from './stimmung.js';
 import {
   $, fmt, fullName, genusChip, toast, bump, openModal, closeModal, modal, itemEl, buildGrid, drawItems, mergeAnimation, syncGold, iconHtml, baenderEinpassen,
   openQuick, closeQuick, sternVon, abzeichenHtml,
@@ -80,6 +81,8 @@ async function boot() {
   $('haendler-stufe').onclick = zeigeHaendler;
   $('amboss').onclick = onAmboss;
   $('btn-fight').onclick = onFight;
+  // Händlerfigur am Stand: wartet auf eigene Bilder (neuer Stand mit Platz für ihn, Posen – siehe BILDER-OFFEN.md)
+  if (G.haendlerFigur) haendlerAufstellen($('shop'));
   $('btn-menu').onclick = () => openMenu();
   $('btn-menu-kampf').onclick = () => { battleControl.pause(); openMenu(true); };
 
@@ -298,6 +301,7 @@ function startNewRun(h, b = null, extra = {}) {
 
 function showScreen(name) {
   for (const id of ['start', 'heroes', 'game', 'battle']) $(id).hidden = id !== name;
+  schwebelicht({ game: 'tag', battle: 'nacht' }[name] || null);
 }
 
 function showGame() {
@@ -877,6 +881,7 @@ function onVertrauen() {
   if (sperre === 'gold') { toast(`Dir fehlen noch ${vertrauenKosten(run) - run.gold} Gold.`); return; }
   if (!vertrauenErhoehen(run)) return;
   bump('stat-gold');
+  haendlerSagt('vertrauen');
   render();
   // Belohnung: Der Stand leuchtet auf, die neue Laterne geht an
   const neu = $('haendler-stufe').querySelectorAll('.laterne')[run.haendler - 1];
@@ -972,12 +977,13 @@ function onReroll() {
   }
   if (selected?.src === 'shop') selected = null;
   bump('stat-gold');
+  haendlerSagt('wuerfeln');
   render();
 }
 
 function buyAuto(slot) {
   const def = G.DEFS[G.run.shop[slot].id];
-  if (G.run.gold < preisVon(G.run, def)) { toast('Zu wenig Gold'); return; }
+  if (G.run.gold < preisVon(G.run, def)) { toast('Zu wenig Gold'); haendlerSagt('arm'); return; }
   if (def.art === 'tasche') { buyTasche(slot); return; }
   // Rucksack, sonst Lager – und ist alles voll, aber ein gleiches da, wird es trotzdem sofort verbunden.
   const p = placeNew(G.run, G.DEFS, def.id);
@@ -1002,6 +1008,7 @@ function paid(slot, p, mit = null) {
   run.shop[slot] = null;
   selected = run.tutorial || p.area === 'neu' ? null : { src: p.area, uid: p.uid }; // im Tutorial zeigt erst das Antippen die Infos
   bump('stat-gold');
+  haendlerSagt('kauf');
   // Gibt es schon ein gleiches? Dann verbinden sie sich sofort.
   pruefe(mit ? { uid: p.uid, mit, kauf: { slot, id: def.id, preis, rabatt } } : { uid: p.uid, paar: true, kauf: { slot, id: def.id, preis, rabatt } });
   render();
@@ -1127,6 +1134,7 @@ function sell(uid) {
   G.run.gold += wert;
   selected = null;
   toast(`${fullName(def)} verkauft: +${wert} Gold`);
+  haendlerSagt('verkauf');
   bump('stat-gold');
   render();
 }
@@ -1171,8 +1179,11 @@ function onFight() {
     return;
   }
   selected = null;
-  startNight(battleOver);
-  emit('kampfStart');
+  const los = () => { startNight(battleOver); emit('kampfStart'); };
+  if (G.run.tutorial) { los(); return; } // im Tutorial führt Fenwick ohne Pause weiter
+  // Erst bricht die Nacht herein, dann beginnt der Kampf
+  const reg = region(), boss = G.run.day === reg.tage[1] ? G.ENEMIES.find((e) => e.id === reg.boss) : null;
+  zeigeUebergang('nacht', nachtText(reg.name, boss?.name), hintergrundBild(reg.id), los);
 }
 
 // Menü: oben der Stand, dann die drei großen Knöpfe, darunter gleich große Symbolknöpfe, der Schalter für die
@@ -1687,8 +1698,10 @@ function tap(ref) {
 
 // ---------- Nach dem Kampf ----------
 
+let letzteNachtGewonnen = true;
 function battleOver(won, enemyName) {
   const run = G.run;
+  letzteNachtGewonnen = won;
   finishBattle(run, G.ITEMS, G.REGIONS, won, enemyName);
   if (run.over && !run.tutorial && !run.abgeschlossen) {
     run.abgeschlossen = true;
@@ -1709,8 +1722,12 @@ function afterBattle() {
   if (G.run.tutorial) { showGame(); render(); emit('nachKampf'); return; } // das Tutorial führt weiter
   if (G.run.over) { showRunEnd(); return; }
   showGame();
-  toast(`Neuer Tag: +${income(G.run.day)} Gold`);
-  continueFlow();
+  // Der Morgen graut – danach Begegnung, Gebiet usw. und der Händler grüßt
+  const reg = region();
+  zeigeUebergang('morgen', morgenText(reg.name, letzteNachtGewonnen, G.run.day, CFG.lastDay, income(G.run.day)), hintergrundBild(reg.id), () => {
+    continueFlow();
+    haendlerSagt('morgen');
+  });
 }
 
 function showRunEnd() {

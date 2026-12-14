@@ -9,6 +9,7 @@ import { frageImSpiel } from './aufgaben/spiel.js';
 import { $, fmt, buildGrid, drawItems, openModal, closeModal, toast } from './ui.js';
 import { hinweisMods, hinweiseImKampf } from './botschaften.js';
 import { sym, bild, symbolPfad } from './symbole.js';
+import { schwebelicht } from './stimmung.js';
 
 let battle = null, enemy = null, speed = 1, rafId = 0, lastFrame = 0, itemEls = {}, onDone = null;
 let bcell = 100, selfHit = 0, armor = null, paused = false;
@@ -97,6 +98,7 @@ export function startNight(done) {
   $('btn-skip').disabled = false;
   $('speed').onclick = (e) => { const b = e.target.closest('[data-speed]'); if (b) setSpeed(+b.dataset.speed); };
   for (const id of ['start', 'heroes', 'game', 'battle']) $(id).hidden = id !== 'battle';
+  schwebelicht('nacht');
   if (!run.tutorial) meldeHinweise(run, foeDef, bag);
   if (enemy.boss) emit('tipp', { key: 'boss' });
   else if (armor) emit('tipp', { key: 'ruestung' });

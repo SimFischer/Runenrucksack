@@ -56,6 +56,8 @@ const HILFEN = `
   window.__klick = async (sel, warten = 350) => { const e = typeof sel === 'string' ? document.querySelector(sel) : sel; if (!e) throw new Error('fehlt: ' + sel); e.click(); await __s(warten); };
   window.__knopf = async (text, warten = 400) => { const b = [...document.querySelectorAll('button')].find((x) => x.offsetParent && x.textContent.includes(text)); if (!b) throw new Error('Knopf fehlt: ' + text); b.click(); await __s(warten); };
   window.__G = (await import(new URL('js/state.js', location.href).href)).G;
+  __G.ohneUebergang = true; // Nacht/Morgen-Übergang nur in den eigenen Szenen
+  window.__stimmung = await import(new URL('js/stimmung.js', location.href).href);
 `;
 
 async function laden(profil = null) {
@@ -171,6 +173,11 @@ const BILDSCHIRME = [
   { name: 'menue-kampf', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}${KARTEN} await __klick('#btn-fight', 1200); await __klick('#btn-menu-kampf', 600);` },
   // Übungskampf gegen den Strohpuppen-Ork (wie im Tutorial)
   { name: 'kampf-uebung', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}${KARTEN} __G.run.tutorial = true; await __klick('#btn-fight', 1200);` },
+  // Stimmung: Nacht bricht herein, Morgen graut, Händler spricht
+  { name: 'nacht', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.ohneUebergang = false; await __klick('#btn-fight', 2000);` },
+  { name: 'morgen', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.ohneUebergang = false;
+      __stimmung.zeigeUebergang('morgen', __stimmung.morgenText('Kleinwurzel', true, 2, 10, 10), 'assets/hintergrund-kleinwurzel.webp', () => {}); await __s(1300);` },
+  { name: 'haendler-spricht', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __stimmung.haendlerSagt('morgen'); await __s(600);` },
   { name: 'karten-kampf', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}${KARTEN} await __klick('#btn-fight', 1200);` },
   { name: 'wuerfeln-teuer', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}
       __G.run.gold = 30; for (let k = 0; k < 3; k++) await __klick('#btn-reroll', 250); await __s(300);` },
