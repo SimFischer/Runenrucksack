@@ -56,3 +56,12 @@ for (const bestand of ['start', 'alles']) test(`600 Läufe je Strategie (${besta
   }
 });
 
+
+// Einstieg: In den ersten drei Läufen eines Kindes sind die Gegner schwächer. Ein Neuling (Zufallsstrategie,
+// Startpaket) schafft im ersten Lauf etwa 5–6 Siege, danach wird es Lauf für Lauf schwerer bis zur normalen Kurve.
+test('Einstieg: erster Lauf etwa 5–6 Siege, danach Lauf für Lauf schwerer', (t) => {
+  const siege = [1, 2, 3, 4].map((lauf) => summarize(simulateMany(data, 500, 5, { strategie: 'zufall', bestand: 'start', lauf, satzschmiede: 1 })).siegeDurchschnitt);
+  t.diagnostic(`Zufall, Startpaket – Siege in Lauf 1–4: ${siege.map((s) => s.toFixed(2)).join(' · ')}`);
+  assert.ok(siege[0] >= 5 && siege[0] <= 6.5, `Lauf 1: ${siege[0]}`);
+  for (let i = 1; i < 4; i++) assert.ok(siege[i] < siege[i - 1], `Lauf ${i + 1} nicht schwerer als Lauf ${i}`);
+});

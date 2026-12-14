@@ -119,6 +119,20 @@ const LAUF = `
 `;
 
 // Kampf bis zum Ende: Spieler stark oder schwach machen, dann „Überspringen“
+const KARTEN = `
+  __G.run.items = [
+    { uid: 801, id: 'feuer+axt', area: 'bag', x: 0, y: 0, rot: 0, stern: 3, sockel: { siegel: 'siegel-die', runen: ['rune-scharf', 'rune-schwer'] } },
+    { uid: 802, id: 'schild', area: 'bag', x: 1, y: 0, rot: 0, stern: 2, sockel: { siegel: 'siegel-der', runen: [] } },
+    { uid: 803, id: 'dolch', area: 'bag', x: 3, y: 0, rot: 0, sockel: { siegel: 'siegel-der', runen: ['rune-scharf'] } },
+    { uid: 805, id: 'apfel', area: 'bag', x: 3, y: 1, rot: 0 },
+    { uid: 806, id: 'eis+bogen', area: 'bag', x: 1, y: 2, rot: 1 },
+    { uid: 804, id: 'feuer+schwert', area: 'store', x: 0, y: 0, rot: 0, stern: 2 },
+    { uid: 808, id: 'rune-scharf', area: 'store', x: 1, y: 0, rot: 0 },
+    { uid: 809, id: 'siegel-das', area: 'store', x: 2, y: 0, rot: 0 },
+  ];
+  __G.run.gold = 20;
+`;
+
 const KAMPF = (sieg) => `${LAUF}
   ${sieg ? '' : "__G.run.items = [{ uid: 900, id: 'apfel', area: 'bag', x: 0, y: 0, rot: 0 }];"}
   await __klick('#btn-fight', 800);
@@ -151,6 +165,11 @@ const BILDSCHIRME = [
   { name: 'figur-detail', profil: PROFIL, ohneScroll: true, schritte: `await __klick('#btn-known'); await __klick('#btn-new', 600);
       const k = [...document.querySelectorAll('.hero-card, .figur-karte')].find((x) => x.textContent.includes('Borga')); await __klick(k, 600);` },
   { name: 'spielfeld', profil: PROFIL, ohneScroll: true, schritte: LAUF },
+  // Gegenstandskarten mit Sternen, Kraft-Abzeichen, Sockeln und Nominalgruppe (Rucksack, Lager, Laden)
+  { name: 'karten', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}${KARTEN} await __klick('#btn-reroll', 400);` },
+  { name: 'menue', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}${KARTEN} await __klick('#btn-menu', 600);` },
+  { name: 'menue-kampf', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}${KARTEN} await __klick('#btn-fight', 1200); await __klick('#btn-menu-kampf', 600);` },
+  { name: 'karten-kampf', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}${KARTEN} await __klick('#btn-fight', 1200);` },
   { name: 'wuerfeln-teuer', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}
       __G.run.gold = 30; for (let k = 0; k < 3; k++) await __klick('#btn-reroll', 250); await __s(300);` },
   { name: 'haendler-stufe', profil: PROFIL, ohneScroll: true, frei: ['.shop-head h2', '#haendler-stufe', '#amboss', '#shop-gold', '#btn-vertrauen', '#btn-reroll'], schritte: `${LAUF}

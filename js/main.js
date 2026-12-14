@@ -1,7 +1,7 @@
 // Runenrucksack – Ablauf eines Laufs, Laden, Rucksack (Ziehen und Drehen) und Info-Feld.
 import {
   CFG, income, baseHp, sellValue, newRun, reroll, finishBattle, wuerfelPreis, WUERFEL,
-  HAENDLER, haendlerStufe, vertrauenKosten, vertrauenSperre, vertrauenErhoehen, SCHMIED, laufRng, seededRng, hashText,
+  HAENDLER, haendlerStufe, vertrauenKosten, vertrauenSperre, vertrauenErhoehen, SCHMIED, laufRng, seededRng, hashText, einstiegFaktor,
   canPlace, overlapping, findSpot, sizeOf, shuffle, attachTasche, ownedCount, MAX_STERN, STERN_FAKTOR, preisVon,
 } from './logic.js';
 import {
@@ -283,7 +283,9 @@ function startNewRun(h, b = null, extra = {}) {
   // Bestand: freigeschaltete Gegenstände, dazu das größere Paket eines höheren Pfads (G.PROFIL.pfad)
   const frei = extra.freieItems || [...new Set([...freieItems(G.PROFIL, G.ITEMS, fortschrittCtx()), ...pfadItems(G.PAKETE, G.PROFIL.pfad || 'lehrling')])];
   G.run = newRun(G.ITEMS, G.REGIONS, { hero: h, fates: G.FATES, freieItems: frei,
-    begleiter: b ? G.DEFS[BEGLEITER_PREFIX + b.id] : null, rng: extra.rng, neuImLaden: extra.woche ? [] : G.PROFIL.neuImLaden || [] });
+    begleiter: b ? G.DEFS[BEGLEITER_PREFIX + b.id] : null, rng: extra.rng, neuImLaden: extra.woche ? [] : G.PROFIL.neuImLaden || [],
+    // Die ersten Läufe sind leichter (nicht bei der Rune der Woche, die für alle gleich ist)
+    einstieg: extra.woche ? 1 : einstiegFaktor(G.PROFIL.stats?.laeufe || 0) });
   if (G.PROFIL.neuImLaden?.length && !extra.woche) { delete G.PROFIL.neuImLaden; saveProfil(); }
   if (extra.woche) G.run.woche = extra.woche;
   schaetzeLernstand(G.PROFIL, rangVon(G.PROFIL.xp, G.ACH.raenge).nr, G.THEMEN.themen.map((t) => t.id));

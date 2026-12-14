@@ -250,7 +250,7 @@ function wackeln(side) {
 // Bestand des Laufs für die Gegnerstärke: Anteil der freigeschalteten Gegenstände
 function bestandVon(run) {
   const anteil = Math.min(1, (run.freieItems || []).length / Math.max(1, G.ITEMS.filter((d) => d.freischaltung).length));
-  return { anteil, budgetFaktor: bestandFaktor(anteil) };
+  return { anteil, budgetFaktor: bestandFaktor(anteil), einstieg: run.einstieg ?? 1 };
 }
 
 // Boss-Fähigkeit für den Kampf (eigene Kopie, damit „erledigt“ nicht im Gegner hängen bleibt)

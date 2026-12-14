@@ -237,6 +237,7 @@ export function newRun(items, regions, opts = {}) {
     unterklasse: null,
     freieItems: opts.freieItems || [], // freigeschaltete Items (Gegenstandspakete, Drachenfeuerschwert …)
     neuImLaden: opts.neuImLaden || [], // gerade freigeschaltet: mindestens eins davon kommt in diesem Lauf in den Laden
+    einstieg: opts.einstieg ?? 1, // leichtere Gegner in den ersten Läufen (EINSTIEG)
   };
   if (opts.fates?.length) {
     const fate = pickOne(opts.fates, rng);
@@ -360,6 +361,9 @@ export const COMPOUNDS_FROM_DAY = 4; // ab diesem Tag bringen Orks auch Komposit
 export const GEGNER_KURVE = [0.98, 1.19, 1.36, 1.045, 0.8, 1.06, 0.93, 0.89, 0.88, 1.0];
 // Dieselbe Kurve für einen Lauf nur mit dem Startpaket; dazwischen wird nach dem Anteil des Bestands gemischt.
 export const GEGNER_KURVE_START = [0.98, 1.3, 1.4, 0.98, 0.6, 1.17, 0.98, 0.99, 0.99, 1.02];
+// Einstieg: In den ersten Läufen eines Kindes bekommen die Gegner weniger Gold (Lauf 1, 2, 3), danach gilt die Kurve.
+export const EINSTIEG = [0.65, 0.71, 0.79];
+export const einstiegFaktor = (fertigeLaeufe = 0) => EINSTIEG[fertigeLaeufe] ?? 1;
 export const gegnerKurve = (day, anteil = 1) => (GEGNER_KURVE_START[day - 1] ?? 1) * (1 - anteil) + (GEGNER_KURVE[day - 1] ?? 1) * anteil;
 // Gegner-Gold nach Bestand: Mit kleinem Bestand (Neuling, nur Startpaket) findet man seltener Paare und gute
 // Kombinationen – die Gegner bekommen dann etwas weniger Gold. anteil = freigeschaltete Gegenstände / alle mit Freischaltung.
@@ -404,7 +408,7 @@ export const sternPreis = (preis, stern = 1) => preis * 2 ** (stern - 1);
 // items: Angebot des Gegners (freigeschalteter Bestand); bossItems: woraus der Boss sein legendäres Item wählt (alles)
 export function makeEnemy(day, enemy, items, defs, rng = Math.random, bossItems = items) {
   // Kurve je Tag (ohne Sprünge beim Gebietswechsel), Stärke des Gegnertyps (enemies.json) und Bestand des Laufs
-  let budget = Math.floor(enemyBudget(day, enemy.boss) * gegnerKurve(day, enemy.anteil ?? 1) * (enemy.staerke || 1) * (enemy.budgetFaktor || 1));
+  let budget = Math.floor(enemyBudget(day, enemy.boss) * gegnerKurve(day, enemy.anteil ?? 1) * (enemy.staerke || 1) * (enemy.budgetFaktor || 1) * (enemy.einstieg || 1));
   const weights = rarityWeights(day, gegnerHaendler(day));
   const grid = rectGrid(CFG.bagCols, CFG.bagRows);
   const placed = [];

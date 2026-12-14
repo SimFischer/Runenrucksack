@@ -8,7 +8,7 @@
 import {
   CFG, newRun, finishBattle, rollShop, pickEnemy, makeEnemy, findSpot, bagGrid, STORE_GRID,
   growBag, attachTasche, enemyPool, shopPool, pickEncounters, pickOne, sellValue, seededRng, ARMOR_BONUS, reroll, wuerfelPreis,
-  HAENDLER, haendlerStufe, vertrauenKosten, vertrauenErhoehen, STERN_FAKTOR, canPlace, bestandFaktor,
+  HAENDLER, haendlerStufe, vertrauenKosten, vertrauenErhoehen, STERN_FAKTOR, canPlace, bestandFaktor, einstiegFaktor,
 } from './logic.js';
 import { buildCompounds, buildRuneLevels, isVerb, isNoun, verbTargetCell } from './grammar.js';
 import { partnerOf, compoundPartner, kompositumAus, placeNew, verbindeAlles, schmiedZiel, schmiedPreis, schmiedSperre, schmiedAufwerten } from './sterne.js';
@@ -296,7 +296,8 @@ export function simulateRun(data, rng, opts = {}) {
   const begleiter = data.begleiter?.length ? data.defs['begleiter-' + pickOne(data.begleiter, rng).id] : null;
   // Bestand: „start“ = nur das Startpaket (Neuling), sonst alle Gegenstände
   const freieItems = opts.bestand === 'start' ? [] : data.items.filter((d) => d.freischaltung).map((d) => d.id);
-  const run = newRun(data.items, data.regions, { hero, fates: data.fates, rng, begleiter, freieItems });
+  // opts.lauf: der wievielte Lauf eines Kindes (1, 2, 3 … mit leichterem Einstieg); ohne Angabe die normale Kurve
+  const run = newRun(data.items, data.regions, { hero, fates: data.fates, rng, begleiter, freieItems, einstieg: opts.lauf ? einstiegFaktor(opts.lauf - 1) : 1 });
   const ctxData = { heroes: data.heroes, fates: data.fates, begleiter: data.begleiter };
   const days = [];
   while (!run.over) {
@@ -312,7 +313,7 @@ export function simulateRun(data, rng, opts = {}) {
       ersterAngriffDoppelt: ctx.ersterAngriffDoppelt,
     });
     const anteil = run.freieItems.length / Math.max(1, data.items.filter((d) => d.freischaltung).length);
-    const enemy = makeEnemy(run.day, { ...foeDef, anteil: Math.min(1, anteil), budgetFaktor: bestandFaktor(Math.min(1, anteil)) }, enemyPool(data.items, data.compounds, run.day, run.freieItems), data.defs, rng, enemyPool(data.items, data.compounds, run.day));
+    const enemy = makeEnemy(run.day, { ...foeDef, anteil: Math.min(1, anteil), budgetFaktor: bestandFaktor(Math.min(1, anteil)), einstieg: run.einstieg }, enemyPool(data.items, data.compounds, run.day, run.freieItems), data.defs, rng, enemyPool(data.items, data.compounds, run.day));
     const armor = rng() < skill;
     merkeAntwort(run, 'rechtschreibung', armor, true);
     if (armor) laufStand(run).orkFehler++;
