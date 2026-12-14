@@ -1271,6 +1271,78 @@
         430,
         425
       ]
+    },
+    "ui/runen/stein.webp": {
+      "sheet": "ui/../runen-stationen.png",
+      "ausschnitt": [
+        0,
+        0,
+        443,
+        443
+      ]
+    },
+    "ui/runen/stein-hell.webp": {
+      "sheet": "ui/../runen-stationen.png",
+      "ausschnitt": [
+        443.5,
+        0,
+        443,
+        443
+      ]
+    },
+    "ui/runen/truhe.webp": {
+      "sheet": "ui/../runen-stationen.png",
+      "ausschnitt": [
+        887,
+        0,
+        443,
+        443
+      ]
+    },
+    "ui/runen/schmiede.webp": {
+      "sheet": "ui/../runen-stationen.png",
+      "ausschnitt": [
+        1330.5,
+        0,
+        443,
+        443
+      ]
+    },
+    "ui/runen/farben.webp": {
+      "sheet": "ui/../runen-stationen.png",
+      "ausschnitt": [
+        0,
+        443.5,
+        443,
+        443
+      ]
+    },
+    "ui/runen/siegel.webp": {
+      "sheet": "ui/../runen-stationen.png",
+      "ausschnitt": [
+        443.5,
+        443.5,
+        443,
+        443
+      ]
+    },
+    "ui/runen/wegweiser.webp": {
+      "sheet": "ui/../runen-stationen.png",
+      "ausschnitt": [
+        887,
+        443.5,
+        443,
+        443
+      ]
+    },
+    "ui/runen/brunnen.webp": {
+      "sheet": "ui/../runen-stationen.png",
+      "ausschnitt": [
+        1330.5,
+        443.5,
+        443,
+        443
+      ]
     }
   },
   "figuren": {
@@ -1301,7 +1373,10 @@
       "laufen/eadrun": "ui/laufen/eadrun.webp",
       "laufen/faelith": "ui/laufen/faelith.webp",
       "laufen/theron": "ui/laufen/theron.webp",
-      "laufen/ysolde": "ui/laufen/ysolde.webp"
+      "laufen/ysolde": "ui/laufen/ysolde.webp",
+      "laufen/spaeher": "ui/laufen/spaeher.webp",
+      "laufen/wolfsreiter": "ui/laufen/wolfsreiter.webp",
+      "laufen/hoehlenork": "ui/laufen/hoehlenork.webp"
     },
     "symbole": {
       "gold": "ui/symbole/gold.webp",
@@ -1393,6 +1468,16 @@
       "kramen": "ui/haendler/kramen.webp",
       "lupe": "ui/haendler/lupe.webp",
       "schulterzucken": "ui/haendler/schulterzucken.webp"
+    },
+    "runen": {
+      "stein": "ui/runen/stein.webp",
+      "stein-hell": "ui/runen/stein-hell.webp",
+      "truhe": "ui/runen/truhe.webp",
+      "schmiede": "ui/runen/schmiede.webp",
+      "farben": "ui/runen/farben.webp",
+      "siegel": "ui/runen/siegel.webp",
+      "wegweiser": "ui/runen/wegweiser.webp",
+      "brunnen": "ui/runen/brunnen.webp"
     }
   }
 }

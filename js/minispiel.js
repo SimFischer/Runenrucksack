@@ -12,11 +12,14 @@ const SCHRIFT = 'Andika, "Andika New Basic", sans-serif';
 const mische = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
 // Welche Orks auf welcher Karte (Bilder aus assets/gegner, bis es Laufbögen gibt)
+// id: Gegner für den Kampf (enemies.json), bogen: Laufbogen (assets/ui/laufen)
 const ORKS = {
-  kleinwurzel: () => ({ id: 'spaeher', tempo: 120 }),
-  hrossmark: (q) => (q.art === 'wolfsreiter' ? { id: 'wolfsreiter', tempo: 165, hoehe: 150 } : { id: 'spaeher', tempo: 125 }),
-  zwergenmine: () => ({ id: 'schildork', tempo: 115 }),
+  kleinwurzel: () => ({ id: 'spaeher', bogen: 'spaeher', tempo: 120 }),
+  hrossmark: (q) => (q.art === 'wolfsreiter' ? { id: 'wolfsreiter', bogen: 'wolfsreiter', tempo: 165, hoehe: 175 } : { id: 'spaeher', bogen: 'spaeher', tempo: 125 }),
+  zwergenmine: () => ({ id: 'schildork', bogen: 'hoehlenork', tempo: 115, hoehe: 175 }),
 };
+const uiBild = (gruppe, id) => (G.BILDER.ui?.[gruppe]?.[id] ? 'assets/' + G.BILDER.ui[gruppe][id] : null);
+const bogenVon = (id) => (G.BILDER.ui?.flaechen?.['laufen/' + id] ? 'assets/' + G.BILDER.ui.flaechen['laufen/' + id] : null);
 
 // Ein Schild mit Text (Pergament, Andika). Zeilen: [text, groesse, farbe]
 function schild(g, x, y, zeilen, opts = {}) {
@@ -36,6 +39,16 @@ function schild(g, x, y, zeilen, opts = {}) {
 
 function maleStein(g, x, y, t, hell) {
   const puls = 0.5 + Math.sin(t * 3 + x) * 0.5;
+  const im = bildLaden(uiBild('runen', hell ? 'stein-hell' : 'stein'));
+  if (im) { // Feld 443 × 443: die Platte liegt etwa zwischen 30 % und 80 % der Höhe
+    const b = 130, h = (b * im.height) / im.width;
+    g.save();
+    g.shadowColor = 'rgba(120, 200, 255, ' + (0.5 + puls * 0.4) + ')';
+    g.shadowBlur = 18 + puls * 12;
+    g.drawImage(im, x - b / 2, y - h * 0.78, b, h);
+    g.restore();
+    return;
+  }
   const gl = g.createRadialGradient(x, y - 10, 4, x, y - 10, 70);
   gl.addColorStop(0, `rgba(120,200,255,${0.45 + puls * 0.25 + (hell ? 0.3 : 0)})`); gl.addColorStop(1, 'rgba(120,200,255,0)');
   g.fillStyle = gl; g.fillRect(x - 80, y - 90, 160, 160);
@@ -47,6 +60,13 @@ function maleStein(g, x, y, t, hell) {
 
 // Platzhalter für die Stationen, bis runen-stationen.png da ist
 function maleStation(g, x, y, figur) {
+  const im = bildLaden(uiBild('runen', figur));
+  if (im) { // Feld 443 × 443, Boden bei etwa 93 %
+    const b = 250, h = (b * im.height) / im.width;
+    g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(x + 6, y + 6, 100, 26, 0, 0, Math.PI * 2); g.fill();
+    g.drawImage(im, x - b / 2, y - h * 0.93, b, h);
+    return;
+  }
   g.save();
   g.fillStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.ellipse(x + 6, y + 8, 80, 26, 0, 0, Math.PI * 2); g.fill();
   g.strokeStyle = '#2a1a0c'; g.lineWidth = 5;
@@ -76,8 +96,8 @@ function maleStation(g, x, y, figur) {
   g.restore();
 }
 
-// fertig(lohn) – nach dem Abschlussfenster. opts: { ort, stufe }
-export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1 } = {}) {
+// fertig(lohn) – nach dem Abschlussfenster. opts: { ort, stufe, probe: true → kein Gold, nichts speichern (Lehrkraft) }
+export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = false } = {}) {
   const karte = KARTEN[ort];
   const h = hero();
   const bogen = h && G.BILDER.ui?.flaechen?.['laufen/' + h.id];
@@ -125,7 +145,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1 } = {}) {
 
   const gegner = karte.gegner.map((q) => {
     const o = ORKS[ort](q);
-    return { ...q, foeId: o.id, tempo: q.tempo || o.tempo, hoehe: o.hoehe || 130, bild: `assets/gegner/${o.id}.webp`, schautNativLinks: true, sicht: 260 };
+    return { ...q, foeId: o.id, tempo: q.tempo || o.tempo, hoehe: o.hoehe || 160, bogen: bogenVon(o.bogen), bild: `assets/gegner/${o.id}.webp`, schautNativLinks: true, sicht: 260 };
   });
 
   const welt = erstelleWelt({
@@ -134,18 +154,18 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1 } = {}) {
       ...stationen.map((s) => ({ y: s.y, male: (g) => {
         const w = s.wackel > 0 ? Math.sin(s.wackel * 40) * 6 : 0;
         maleStation(g, s.x + w, s.y, s.figur);
-        schild(g, s.x, s.y - 150, [[s.art, 34, s.key.length === 1 ? '#7a2e1e' : '#3a2410'], [s.frage, 24, '#6b4423']]);
+        schild(g, s.x, s.y - 215, [[s.art, 34, s.key.length === 1 ? '#7a2e1e' : '#3a2410'], [s.frage, 24, '#6b4423']]);
       } })),
       ...steine.filter((s) => s.zustand === 'liegt').map((s) => ({ y: s.y, male: (g) => {
         maleStein(g, s.x, s.y, zeit, false);
-        schild(g, s.x, s.y - 40, [[s.rune.wort, 30]], { hell: '#eaf6ff', rand: '#4a7fa8' });
+        schild(g, s.x, s.y - 62, [[s.rune.wort, 30]], { hell: '#eaf6ff', rand: '#4a7fa8' });
       } })),
     ],
     ueberHeld: (g, P) => {
       if (!getragen) return;
       const y = P.y - 228 - Math.abs(Math.sin(zeit * 4)) * 4;
       maleStein(g, P.x, y + 20, zeit, true);
-      schild(g, P.x, y - 14, [[getragen.rune.wort, 32]], { hell: '#eaf6ff', rand: '#4a7fa8' });
+      schild(g, P.x, y - 40, [[getragen.rune.wort, 32]], { hell: '#eaf6ff', rand: '#4a7fa8' });
     },
     ueberAllem: (g, { kamera, sichtB, sichtH }) => {
       if (karte.dunkel) { // Mine: nur um die Figur und an den Fackeln ist es hell
@@ -297,7 +317,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1 } = {}) {
       </div>`;
     el.appendChild(box);
     box.querySelector('.rs-weiter').onclick = () => {
-      if (G.run) { G.run.gold += lohn; save(); }
+      if (G.run && !probe) { G.run.gold += lohn; save(); }
       welt.zerstoere();
       el.remove();
       fertig(lohn);

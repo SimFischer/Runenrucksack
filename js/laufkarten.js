@@ -1,9 +1,12 @@
-// Karten für „Die verstreuten Runen“: Kleinwurzel, Hrossmark, Zwergenmine (je 3200 × 2000 Welt-Einheiten).
-// hindernisse: [x, y, b, h, art] – blockieren. deko: nur gemalt (Wege, Plätze, Brücken, Schienen).
-// stellen: Plätze für die Stationen, runen: mögliche Fundorte, gegner: Runden der Orks.
-// bild: gemalte Karte (sobald vorhanden, siehe BILDER-OFFEN.md) – sonst zeichnet male() den Platzhalter.
+// Karten für „Die verstreuten Runen“: Kleinwurzel, Hrossmark, Zwergenmine (je 4800 × 3200 Welt-Einheiten, etwa drei
+// Bildschirme hoch und vier breit). Die Karten sind verwobene Dörfer: Häuserblöcke mit Gassen dazwischen, kein zentraler
+// Platz – um jeden Block führt ein Rundweg, so kann man einem Ork immer ausweichen.
+// Der Grundriss entsteht hier im Code (fester Zufall); daraus wird die Vorlagen-Skizze für die gemalte Karte
+// (tools/kartenvorlage.mjs, BILDER-OFFEN.md). So passen Bild und Hindernisse zusammen.
+// hindernisse: [x, y, b, h, art] – blockieren. deko: nur gemalt. stellen: Plätze für Stationen, runen: Fundorte,
+// gegner: Runden der Orks. bild: gemalte Karte (sobald vorhanden) – sonst zeichnet male() den Platzhalter.
 
-const B = 3200, H = 2000;
+const B = 4800, H = 3200;
 const rand = (b, h, art) => [[0, 0, b, 90, art], [0, h - 90, b, 90, art], [0, 0, 90, h, art], [b - 90, 0, 90, h, art]];
 
 // ---------- Platzhalter-Malerei ----------
@@ -83,8 +86,8 @@ function maleHindernis(g, [x, y, b, h, art]) {
       g.fillStyle = '#28506e'; g.beginPath(); g.ellipse(x + b / 2, y + h / 2, b / 3, h / 3, 0, 0, Math.PI * 2); g.fill();
       g.fillStyle = '#7a4a26'; g.fillRect(x + 6, y - 30, 10, h * 0.6); g.fillRect(x + b - 16, y - 30, 10, h * 0.6); g.fillRect(x - 6, y - 40, b + 12, 16);
       break;
-    case 'muehle': case 'halle': case 'stall': case 'esse': {
-      const dach = { muehle: '#9a6a3a', halle: '#c9a24e', stall: '#8a5a34', esse: '#5a524a' }[art];
+    case 'muehle': case 'halle': case 'stall': case 'esse': case 'stollen': {
+      const dach = { muehle: '#9a6a3a', halle: '#c9a24e', stall: '#8a5a34', esse: '#5a524a', stollen: '#3a322c' }[art];
       g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(x + 14, y + 18, b, h);
       g.fillStyle = art === 'esse' ? '#4a443e' : '#7a4a26'; g.fillRect(x, y + h * 0.35, b, h * 0.65);
       g.fillStyle = dach; g.beginPath(); g.moveTo(x - 10, y + h * 0.45); g.lineTo(x + b / 2, y); g.lineTo(x + b + 10, y + h * 0.45); g.closePath(); g.fill(); umriss();
@@ -107,10 +110,44 @@ function maleHindernis(g, [x, y, b, h, art]) {
       g.fillStyle = '#0d0806'; rund(g, x, y, b, h, 40); g.fill();
       g.strokeStyle = '#5a4a3a'; g.lineWidth = 14; g.stroke();
       break;
-    case 'wand':
-      g.fillStyle = '#3a2f28'; g.fillRect(x, y, b, h);
-      flecken(g, 'rgba(0,0,0,.15)', 0, 0, 1);
+    case 'wand': {
+      const z = zufall(Math.round(x * 7 + y * 3));
+      g.fillStyle = '#2a211b'; g.fillRect(x, y, b, h);
+      g.fillStyle = '#3d3229';
+      for (let i = 0; i < 6; i++) { const w = b * (0.3 + z() * 0.4), hh = h * (0.3 + z() * 0.4); g.fillRect(x + z() * (b - w), y + z() * (h - hh), w, hh); }
+      g.strokeStyle = '#120c08'; g.lineWidth = 6; g.strokeRect(x, y, b, h);
       break;
+    }
+    case 'garten': // Gemüsebeet mit Zaun
+      g.fillStyle = '#6b4a2b'; g.fillRect(x, y, b, h);
+      g.fillStyle = '#4f8a35';
+      for (let yy = y + 18; yy < y + h - 10; yy += 34) for (let xx = x + 18; xx < x + b - 10; xx += 30) { g.beginPath(); g.arc(xx, yy, 9, 0, Math.PI * 2); g.fill(); }
+      g.strokeStyle = '#7a5230'; g.lineWidth = 8; g.strokeRect(x, y, b, h);
+      break;
+    case 'koppel': { // Pferdekoppel mit Zaun und Pferden
+      g.fillStyle = '#9fbf55'; g.fillRect(x, y, b, h);
+      g.strokeStyle = '#7a5230'; g.lineWidth = 10; g.strokeRect(x, y, b, h);
+      const z = zufall(Math.round(x * 3 + y));
+      for (let i = 0; i < Math.max(1, Math.round((b * h) / 60000)); i++) {
+        const px = x + 50 + z() * (b - 100), py = y + 40 + z() * (h - 80);
+        g.fillStyle = ['#8a5a34', '#f1e5c9', '#3a2a1e'][i % 3]; g.beginPath(); g.ellipse(px, py, 34, 15, 0, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.ellipse(px + 34, py - 8, 12, 8, -0.5, 0, Math.PI * 2); g.fill();
+      }
+      break;
+    }
+    case 'langhaus': // Langhaus der Hrossmark: Strohdach mit First
+      g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(x + 14, y + 18, b, h);
+      g.fillStyle = '#c9a24e'; g.fillRect(x, y, b, h);
+      g.fillStyle = '#b48c3c'; if (b > h) g.fillRect(x, y + h / 2, b, h / 2); else g.fillRect(x + b / 2, y, b / 2, h);
+      g.strokeStyle = '#6b4423'; g.lineWidth = 8; g.beginPath(); if (b > h) { g.moveTo(x, y + h / 2); g.lineTo(x + b, y + h / 2); } else { g.moveTo(x + b / 2, y); g.lineTo(x + b / 2, y + h); } g.stroke();
+      g.strokeStyle = '#2a1a0c'; g.lineWidth = 5; g.strokeRect(x, y, b, h);
+      break;
+    case 'truemmer': { // eingestürzte Steinblöcke
+      const z = zufall(Math.round(x + y * 5));
+      for (let i = 0; i < 7; i++) { g.fillStyle = i % 2 ? '#5e554c' : '#6e655a'; const w = b * (0.25 + z() * 0.3), hh = h * (0.25 + z() * 0.3); g.fillRect(x + z() * (b - w), y + z() * (h - hh), w, hh); }
+      g.strokeStyle = 'rgba(0,0,0,.5)'; g.lineWidth = 4; g.strokeRect(x, y, b, h);
+      break;
+    }
     default:
       g.fillStyle = '#6a5a4a'; g.fillRect(x, y, b, h);
   }
@@ -137,111 +174,180 @@ function maler(farbe, punkte, extra) {
   };
 }
 
-// ---------- Kleinwurzel: Marktplatz zwischen Hobbithöhlen ----------
+// ---------- Grundriss-Erzeuger: verwobenes Dorf ----------
+// Das Raster (spalten × zeilen) besteht aus Blöcken. Auf den Rasterlinien laufen Gassen – jeder Block hat einen Rundweg.
+// plan: Zeilen aus Buchstaben (zeichen → Blockart), „=“ verbindet mit dem Block links davon (große Hallen, Koppeln),
+// „P“ ist ein freier Platz (dort stehen die Stationen). fluss: Wasser oder Schlucht auf einer Rasterlinie mit Brücken.
+const RAND = 60, M = 170;
+function dorf(o) {
+  const z = zufall(o.seed);
+  const zeilen = o.plan.length, spalten = o.plan[0].length;
+  const sw = (B - 2 * M) / spalten, sh = (H - 2 * M) / zeilen, halb = o.gasse / 2;
+  // Kreuzungen, zufällig verschoben: Die Gassen knicken und laufen schräg (am Rand nur entlang des Randes)
+  const knick = (i, j) => (o.fluss && (o.fluss.achse === 'x' ? j === o.fluss.linie : i === o.fluss.linie) ? 0.3 : 1) * o.knick;
+  const P = Array.from({ length: spalten + 1 }, (_, i) => Array.from({ length: zeilen + 1 }, (_, j) => {
+    const dx = i === 0 || i === spalten ? 0 : (z() * 2 - 1) * knick(i, j), dy = j === 0 || j === zeilen ? 0 : (z() * 2 - 1) * knick(i, j);
+    return [M + i * sw + dx, M + j * sh + dy];
+  }));
+  const hindernisse = [...rand(B, H, o.randArt).map(([x, y, b2, h2, art]) => [x, y, b2 === B ? B : RAND, h2 === H ? H : RAND, art])];
+  const plaetze = [];
+  for (let r = 0; r < zeilen; r++) {
+    for (let c = 0; c < spalten; c++) {
+      const ch = o.plan[r][c];
+      if (ch === '=') continue;
+      let breite = 1;
+      while (o.plan[r][c + breite] === '=') breite++;
+      const e = c + breite;
+      const x0 = Math.max(P[c][r][0], P[c][r + 1][0]) + halb, x1 = Math.min(P[e][r][0], P[e][r + 1][0]) - halb;
+      const y0 = Math.max(...Array.from({ length: breite + 1 }, (_, k) => P[c + k][r][1])) + halb;
+      const y1 = Math.min(...Array.from({ length: breite + 1 }, (_, k) => P[c + k][r + 1][1])) - halb;
+      const bw = x1 - x0, bh = y1 - y0;
+      if (ch === 'P') { plaetze.push([(x0 + x1) / 2, (y0 + y1) / 2]); o.platz?.(hindernisse, x0, y0, bw, bh, z); continue; }
+      const w = o.wackel, l = z() * w, t = z() * w, rr = z() * w, bb = z() * w;
+      o.block(hindernisse, o.arten[ch], x0 + l, y0 + t, bw - l - rr, bh - t - bb, z);
+    }
+  }
+  const deko = [];
+  // Gassen (nur gemalt): alle Rasterlinien als geknickte Wege
+  for (let i = 0; i <= spalten; i++) deko.push({ art: 'weg', pkt: [[P[i][0][0], P[i][0][1] - 80], ...P[i], [P[i][zeilen][0], P[i][zeilen][1] + 80]], breite: o.gasse - 30, farbe: o.wegFarbe, rand: o.wegRand });
+  for (let j = 0; j <= zeilen; j++) deko.push({ art: 'weg', pkt: [[P[0][j][0] - 80, P[0][j][1]], ...P.map((sp) => sp[j]), [P[spalten][j][0] + 80, P[spalten][j][1]]], breite: o.gasse - 30, farbe: o.wegFarbe, rand: o.wegRand });
+  // Fluss oder Schlucht auf einer Rasterlinie, Brücken an den kreuzenden Gassen
+  if (o.fluss) {
+    const f = o.fluss, dicke = o.gasse + 20, quer = f.achse === 'x';
+    const pkt = quer ? P.map((sp) => sp[f.linie]) : P[f.linie];
+    const brueckeBei = (k) => f.bruecken.includes(k);
+    const lang = (p) => (quer ? p[0] : p[1]), lage = (p) => (quer ? p[1] : p[0]);
+    const stueck = (von, bis, a, b2) => {
+      if (bis - von < 10) return;
+      const lo = Math.min(a, b2) - dicke / 2, hi = Math.max(a, b2) + dicke / 2;
+      hindernisse.push(quer ? [von, lo, bis - von, hi - lo, f.art] : [lo, von, hi - lo, bis - von, f.art]);
+    };
+    stueck(0, lang(pkt[0]) - (brueckeBei(0) ? 110 : 0), lage(pkt[0]), lage(pkt[0]));
+    for (let k = 0; k < pkt.length - 1; k++) stueck(lang(pkt[k]) + (brueckeBei(k) ? 110 : 0), lang(pkt[k + 1]) - (brueckeBei(k + 1) ? 110 : 0), lage(pkt[k]), lage(pkt[k + 1]));
+    const ende = pkt[pkt.length - 1];
+    stueck(lang(ende) + (brueckeBei(pkt.length - 1) ? 110 : 0), quer ? B : H, lage(ende), lage(ende));
+    for (const k of f.bruecken) { const [x, y] = pkt[k]; deko.push(quer ? { art: 'bruecke', x: x - 120, y: y - dicke / 2 - 30, b: 240, h: dicke + 60 } : { art: 'bruecke', x: x - dicke / 2 - 30, y: y - 120, b: dicke + 60, h: 240 }); }
+  }
+  const frei = (x, y, r = 34) => x > r && y > r && x < B - r && y < H - r && !hindernisse.some(([hx, hy, hb, hh]) => x + r > hx && x - r < hx + hb && y + r > hy && y - r < hy + hh);
+  const streckeFrei = (a, b2) => { for (let t = 0; t <= 1; t += 0.02) if (!frei(a[0] + (b2[0] - a[0]) * t, a[1] + (b2[1] - a[1]) * t, 24)) return false; return true; };
+  const [sx, sy] = P[o.start[0]][o.start[1]];
+  const start = { x: sx, y: sy };
+  const weit = (p, q, d) => Math.hypot(p[0] - q[0], p[1] - q[1]) >= d;
+  // weit verteilt auswählen (immer der Punkt, der am weitesten von den schon gewählten liegt)
+  const verteilt = (kandidaten, n, ab) => {
+    const aus = [];
+    const pool = kandidaten.filter((p) => weit(p, [sx, sy], ab));
+    while (aus.length < n && pool.length) {
+      let best = 0, bestD = -1;
+      pool.forEach((p, i) => { const d = aus.length ? Math.min(...aus.map((q) => Math.hypot(p[0] - q[0], p[1] - q[1]))) : z(); if (d > bestD) { bestD = d; best = i; } });
+      aus.push(pool.splice(best, 1)[0]);
+    }
+    return aus;
+  };
+  const stellen = verteilt(plaetze.filter((p) => frei(...p, 60)), 5, 500);
+  // Fundorte: Kreuzungen und Gassenmitten, nicht an Stationen
+  const kandidaten = [];
+  const mitte = (a, b2) => [(a[0] + b2[0]) / 2, (a[1] + b2[1]) / 2];
+  for (let i = 0; i <= spalten; i++) for (let j = 0; j <= zeilen; j++) {
+    kandidaten.push(P[i][j]);
+    if (i < spalten) kandidaten.push(mitte(P[i][j], P[i + 1][j]));
+    if (j < zeilen) kandidaten.push(mitte(P[i][j], P[i][j + 1]));
+  }
+  const runen = verteilt(kandidaten.filter((p) => frei(...p, 40) && stellen.every((q) => weit(p, q, 300))), 18, 600);
+  // Orks: Runden um einen Block oder Strecken entlang einer Gasse – nie direkt am Start, nie zwei auf derselben Runde
+  const gegner = [];
+  for (let n = 0; n < 600 && gegner.length < o.orks; n++) {
+    let pfad;
+    const wahl = z();
+    if (wahl < 0.5) {
+      const c = Math.floor(z() * spalten), r = Math.floor(z() * zeilen);
+      pfad = [P[c][r], P[c + 1][r], P[c + 1][r + 1], P[c][r + 1]];
+      if (z() < 0.5) pfad.reverse();
+    } else if (wahl < 0.75) {
+      const j = Math.floor(z() * (zeilen + 1)), a = Math.floor(z() * (spalten - 2)), l = 2 + Math.floor(z() * 3);
+      pfad = P.slice(a, Math.min(spalten, a + l) + 1).map((sp) => sp[j]);
+      pfad = [...pfad, ...pfad.slice(1, -1).reverse()];
+    } else {
+      const i = Math.floor(z() * (spalten + 1)), a = Math.floor(z() * (zeilen - 2)), l = 2 + Math.floor(z() * 2);
+      pfad = P[i].slice(a, Math.min(zeilen, a + l) + 1);
+      pfad = [...pfad, ...pfad.slice(1, -1).reverse()];
+    }
+    const ring = [...pfad, pfad[0]];
+    if (!pfad.every((p) => frei(...p) && weit(p, [sx, sy], 900))) continue;
+    if (!ring.slice(1).every((p, k) => streckeFrei(ring[k], p))) continue;
+    if (gegner.some((g) => g.pfad.some((p) => pfad.some((q) => !weit(p, q, 300))))) continue;
+    gegner.push({ pfad, ...(o.orkArt?.(pfad, wahl >= 0.5, z) || {}) });
+  }
+  return { b: B, h: H, start, hindernisse, deko, stellen, runen, gegner };
+}
+
+// Bäume, Häuser usw. in einem Block: ein großes Hindernis, bei Bedarf in Teile zerlegt
+function teile(liste, x, y, w, h, art, n, z) {
+  if (n <= 1 || w < 260) { liste.push([x, y, w, h, art]); return; }
+  const luecke = 0, tw = (w - luecke * (n - 1)) / n;
+  for (let i = 0; i < n; i++) liste.push([x + i * (tw + luecke), y + z() * 10, tw, h - z() * 20, art]);
+}
+
+// ---------- Kleinwurzel: Hobbit-Dorf aus Hügelhäusern, Gärten und kleinen Plätzen ----------
 const kleinwurzel = {
-  id: 'kleinwurzel', name: 'Marktplatz von Kleinwurzel', b: B, h: H, bild: null,
-  start: { x: 1600, y: 1110 },
-  hindernisse: [
-    ...rand(B, H, 'baum'),
-    [250, 200, 420, 260, 'haus'], [820, 170, 380, 240, 'haus'], [2300, 180, 420, 260, 'haus'], [2860, 300, 230, 280, 'haus'],
-    [250, 1330, 360, 240, 'haus'], [2500, 1470, 420, 280, 'haus'], [1350, 1620, 360, 230, 'haus'],
-    [1540, 900, 120, 110, 'brunnen'], [2080, 1230, 150, 150, 'baum'], [1450, 120, 220, 220, 'muehle'],
-    [1270, 690, 190, 90, 'stand'], [1720, 1260, 190, 90, 'stand'], [1980, 640, 190, 90, 'stand'],
-    [0, 1150, 700, 110, 'wasser'], [700, 1150, 110, 330, 'wasser'], [700, 1610, 110, 390, 'wasser'],
-    [1000, 470, 260, 24, 'zaun'], [2000, 470, 280, 24, 'zaun'], [2040, 1500, 24, 240, 'zaun'],
-    [2700, 900, 120, 90, 'fels'], [1040, 960, 100, 80, 'fels'], [380, 760, 90, 70, 'fels'],
-    [2600, 760, 110, 110, 'baum'], [2860, 800, 110, 110, 'baum'], [2620, 1080, 110, 110, 'baum'], [2880, 1120, 110, 110, 'baum'],
-  ],
-  deko: [
-    { art: 'blumen', farbe: '#e8c84a', n: 90, seed: 7 }, { art: 'blumen', farbe: '#d86a8a', n: 70, seed: 11 },
-    { art: 'weg', pkt: [[1600, 1000], [1600, 420], [1560, 300]] },
-    { art: 'weg', pkt: [[1600, 1000], [900, 1000], [500, 900], [150, 900]] },
-    { art: 'weg', pkt: [[1600, 1000], [2400, 1000], [3100, 960]] },
-    { art: 'weg', pkt: [[1600, 1000], [1250, 1350], [760, 1545], [300, 1700]] },
-    { art: 'weg', pkt: [[1600, 1000], [2100, 1600], [2300, 1880]] },
-    { art: 'platz', x: 1600, y: 980, rx: 430, ry: 330 },
-    { art: 'bruecke', x: 660, y: 1480, b: 190, h: 130 },
-  ],
-  stellen: [[1310, 1010], [1890, 1010], [1600, 760], [1420, 1230], [2240, 960]],
-  runen: [[400, 640], [1050, 520], [1920, 360], [2700, 640], [2980, 1020], [2720, 1290], [2200, 1800], [1250, 1470], [420, 1780],
-    [1000, 1820], [300, 1000], [2420, 880], [1100, 720], [2950, 1780], [700, 560], [3000, 200]],
-  gegner: [
-    { pfad: [[450, 1020], [980, 1020]] },
-    { pfad: [[2380, 560], [2380, 1380]] },
-    { pfad: [[900, 1460], [2300, 1460]] },
-    { pfad: [[2540, 650], [3020, 650], [3020, 1320], [2540, 1320]] },
-  ],
+  id: 'kleinwurzel', name: 'Kleinwurzel', bild: null,
+  ...dorf({
+    seed: 11, gasse: 190, wackel: 30, knick: 110, randArt: 'baum', orks: 7, start: [4, 5],
+    plan: ['HGHTPM=GH', 'THPHGHHPT', 'HWHHPHTHG', 'GHHTHHPHH', 'HPHGHTHHW', 'THHHGHPHT'],
+    arten: { H: 'haus', G: 'garten', T: 'baum', W: 'wasser', M: 'muehle' },
+    fluss: { achse: 'x', linie: 4, bruecken: [1, 4, 7], art: 'wasser' },
+    wegFarbe: '#d6bd86', wegRand: 'rgba(120,90,50,.35)',
+    block(l, art, x, y, w, h, z) {
+      if (art === 'haus') { // Hügelhaus vorn, Garten dahinter
+        l.push([x, y + h * 0.35, w, h * 0.65, 'haus']);
+        l.push([x + w * 0.1, y, w * 0.8, h * 0.35, z() < 0.5 ? 'garten' : 'baum']);
+      } else if (art === 'baum') teile(l, x, y, w, h, 'baum', 2, z);
+      else l.push([x, y, w, h, art]);
+    },
+  }),
 };
-kleinwurzel.male = maler('#7fa84a', [['#8cb455', 260, 30, 5], ['#6e9a3e', 200, 26, 9]]);
+kleinwurzel.male = maler('#7fa84a', [['#8cb455', 520, 30, 5], ['#6e9a3e', 400, 26, 9]]);
 
-// ---------- Hrossmark: Pferdesteppe mit Langhalle, Fluss und Koppeln ----------
+// ---------- Hrossmark: Reiterdorf mit Langhäusern, Ställen und Koppeln, ein Fluss mit drei Brücken ----------
 const hrossmark = {
-  id: 'hrossmark', name: 'Hrossmark', b: B, h: H, bild: null,
-  start: { x: 1600, y: 640 },
-  hindernisse: [
-    ...rand(B, H, 'baum'),
-    [1300, 160, 600, 340, 'halle'], [400, 230, 380, 220, 'stall'], [2480, 230, 420, 220, 'stall'],
-    [0, 1000, 900, 110, 'wasser'], [1060, 1000, 1140, 110, 'wasser'], [2360, 1000, 840, 110, 'wasser'],
-    [300, 600, 520, 24, 'zaun'], [300, 600, 24, 280, 'zaun'], [796, 600, 24, 280, 'zaun'],
-    [2400, 600, 520, 24, 'zaun'], [2896, 600, 24, 280, 'zaun'], [2400, 600, 24, 280, 'zaun'],
-    [1150, 640, 110, 100, 'heu'], [1960, 660, 110, 100, 'heu'], [1500, 1500, 140, 110, 'heu'],
-    [600, 1350, 110, 110, 'baum'], [2700, 1400, 110, 110, 'baum'], [2000, 1700, 110, 110, 'baum'], [1050, 1650, 120, 100, 'fels'], [2950, 1700, 120, 100, 'fels'],
-  ],
-  deko: [
-    { art: 'blumen', farbe: '#d8c060', n: 110, seed: 21 }, { art: 'blumen', farbe: '#b890d0', n: 50, seed: 23 },
-    { art: 'weg', pkt: [[150, 820], [1600, 760], [3050, 820]] },
-    { art: 'weg', pkt: [[980, 760], [980, 1350], [600, 1800]] },
-    { art: 'weg', pkt: [[2280, 800], [2280, 1350], [2700, 1850]] },
-    { art: 'weg', pkt: [[1600, 760], [1600, 520]] },
-    { art: 'weg', pkt: [[980, 1350], [2280, 1350]] },
-    { art: 'bruecke', x: 880, y: 970, b: 200, h: 170 }, { art: 'bruecke', x: 2180, y: 970, b: 200, h: 170 },
-  ],
-  stellen: [[1360, 640], [1840, 640], [1600, 1320], [700, 1500], [2500, 1530]],
-  runen: [[500, 520], [560, 760], [2650, 760], [2950, 480], [300, 1300], [800, 1800], [1300, 1250], [1900, 1250], [2500, 1250],
-    [3000, 1250], [2300, 1800], [1700, 1850], [1200, 860], [2050, 860], [200, 200], [3000, 160]],
-  gegner: [
-    { pfad: [[200, 840], [3000, 840]], tempo: 165, art: 'wolfsreiter' },
-    { pfad: [[980, 1450], [2280, 1450]], tempo: 150, art: 'wolfsreiter' },
-    { pfad: [[300, 1250], [300, 1850], [800, 1850], [800, 1250]] },
-    { pfad: [[2600, 1200], [3050, 1200], [3050, 1850], [2600, 1850]] },
-  ],
+  id: 'hrossmark', name: 'Hrossmark', bild: null,
+  ...dorf({
+    seed: 23, gasse: 210, wackel: 25, knick: 120, randArt: 'baum', orks: 8, start: [2, 6],
+    plan: ['TM=SPK=T', 'KSPLLKTS', 'LTK=SPLY', 'SPLSKTLK', 'KLTPLSK=', 'TSLK=PST'],
+    arten: { M: 'halle', L: 'langhaus', S: 'stall', K: 'koppel', T: 'baum', Y: 'heu' },
+    fluss: { achse: 'y', linie: 5, bruecken: [1, 3, 5], art: 'wasser' },
+    wegFarbe: '#d9c08a', wegRand: 'rgba(120,90,50,.3)',
+    orkArt: (pfad, strecke) => (strecke ? { art: 'wolfsreiter' } : {}),
+    block(l, art, x, y, w, h, z) {
+      if (art === 'langhaus') l.push(w > h ? [x, y + h * 0.15, w, h * 0.7, art] : [x + w * 0.15, y, w * 0.7, h, art]);
+      else if (art === 'heu') { l.push([x, y, w * 0.45, h * 0.45, 'heu']); l.push([x + w * 0.55, y + h * 0.5, w * 0.45, h * 0.5, 'heu']); }
+      else if (art === 'baum') teile(l, x, y, w, h, 'baum', 2, z);
+      else l.push([x, y, w, h, art]);
+    },
+  }),
 };
-hrossmark.male = maler('#9ab04e', [['#a9bd5c', 300, 34, 25], ['#879e40', 220, 28, 29]]);
+hrossmark.male = maler('#9ab04e', [['#a9bd5c', 600, 34, 25], ['#879e40', 440, 28, 29]]);
 
-// ---------- Zwergenmine: Hallen mit Säulen, Grube und Bach ----------
-const SAEULEN = [];
-for (const x of [500, 1050, 2050, 2600]) for (const y of [420, 1450]) SAEULEN.push([x, y, 130, 130, 'saeule']);
+// ---------- Zwergenmine: verlassene Hallen mit Säulenwäldern, Felsen, Trümmern und einer Schlucht ----------
 const zwergenmine = {
-  id: 'zwergenmine', name: 'Zwergenmine', b: B, h: H, bild: null, dunkel: true,
-  start: { x: 1600, y: 1700 },
-  hindernisse: [
-    ...rand(B, H, 'wand'),
-    ...SAEULEN,
-    [1250, 820, 700, 330, 'grube'],
-    [2350, 90, 100, 700, 'wasser'], [2350, 1000, 100, 910, 'wasser'],
-    [300, 1580, 280, 220, 'esse'], [2720, 1520, 220, 170, 'kristall'], [700, 180, 180, 140, 'kristall'], [2800, 260, 200, 150, 'fels'],
-  ],
-  deko: [
-    { art: 'schienen', pkt: [[150, 1000], [1150, 1000], [1250, 1300], [2200, 1300], [3050, 1300]] },
-    { art: 'schienen', pkt: [[1600, 150], [1600, 700]] },
-    { art: 'bruecke', x: 2310, y: 790, b: 180, h: 210 },
-  ],
-  stellen: [[1100, 1320], [2100, 1340], [1600, 700], [650, 900], [2800, 800]],
-  runen: [[300, 300], [1000, 250], [1400, 450], [2000, 300], [2950, 600], [3000, 1100], [2900, 1800], [2200, 1750], [900, 1750],
-    [250, 1200], [600, 650], [1900, 600], [1300, 1400], [2650, 1100], [1000, 1150], [150, 1850]],
-  gegner: [
-    { pfad: [[300, 1000], [1150, 1000]], art: 'hoehlenork' },
-    { pfad: [[1200, 1300], [2200, 1300]], art: 'hoehlenork' },
-    { pfad: [[2600, 700], [3000, 700], [3000, 1300], [2600, 1300]], art: 'hoehlenork' },
-    { pfad: [[800, 600], [2100, 600]], art: 'hoehlenork' },
-  ],
+  id: 'zwergenmine', name: 'Zwergenmine', bild: null, dunkel: true,
+  ...dorf({
+    seed: 37, gasse: 230, wackel: 0, knick: 55, randArt: 'wand', orks: 8, start: [4, 6],
+    plan: ['WWPWPWTWW', 'PTWPWGWTP', 'WWPWEWPWT', 'TPWWPWWPW', 'WGPTWPTWP', 'PWWPWWEPW'],
+    arten: { W: 'wand', T: 'truemmer', G: 'grube', E: 'esse' },
+    fluss: { achse: 'x', linie: 3, bruecken: [2, 5, 8], art: 'grube' },
+    wegFarbe: '#6a5a4c', wegRand: 'rgba(0,0,0,.25)',
+    block(l, art, x, y, w, h) { l.push([x, y, w, h, art]); },
+    // Säulenhalle: vier Säulen in den Ecken, dazwischen frei
+    platz(l, x, y, w, h) { for (const [dx, dy] of [[0.1, 0.1], [0.9, 0.1], [0.1, 0.9], [0.9, 0.9]]) l.push([x + w * dx - 35, y + h * dy - 35, 70, 70, 'saeule']); },
+  }),
 };
-zwergenmine.male = maler('#5a4c40', [['#665648', 260, 40, 31], ['#4c4036', 220, 30, 37]], (g) => {
-  // Fackeln an den Säulen
-  for (const [x, y] of SAEULEN) {
-    const gl = g.createRadialGradient(x + 65, y - 10, 5, x + 65, y - 10, 160);
-    gl.addColorStop(0, 'rgba(255,180,80,.55)'); gl.addColorStop(1, 'rgba(255,140,40,0)');
-    g.fillStyle = gl; g.fillRect(x - 100, y - 170, 330, 330);
+zwergenmine.male = maler('#4a3f36', [['#55493e', 520, 40, 31], ['#3e342c', 440, 30, 37]], (g) => {
+  // Fackeln an den Säulen; sonst ist es düster
+  for (const [x, y, w, , art] of zwergenmine.hindernisse) if (art === 'saeule') {
+    const gl = g.createRadialGradient(x + w / 2, y, 5, x + w / 2, y, 180);
+    gl.addColorStop(0, 'rgba(255,170,70,.5)'); gl.addColorStop(1, 'rgba(255,140,40,0)');
+    g.fillStyle = gl; g.fillRect(x - 140, y - 180, w + 280, 360);
   }
 });
 

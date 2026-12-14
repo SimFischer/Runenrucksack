@@ -17,11 +17,14 @@ Arme läuft, muss kämpfen.
 
 - **Steuerung:** Antippen, die Figur läuft hin und weicht Hindernissen aus (Wegsuche auf einem Raster wie in `walk.js`).
   Am PC zusätzlich Pfeiltasten und WASD.
-- **Große Welt mit Kamera:** Die Karte ist deutlich größer als der Bildschirm (etwa doppelt so breit und hoch). Die Kamera folgt
+- **Große Welt mit Kamera:** Die Karte ist etwa vier Bildschirme breit und drei hoch. Die Kamera folgt
   der Figur weich und hält am Kartenrand an. Wer nach rechts läuft, sieht neue Teile der Karte.
+- **Verwobene Dörfer statt Platz mit vier Wegen:** Häuserblöcke mit krummen Gassen dazwischen, um jeden Block führt ein
+  Rundweg – wer einem Ork begegnet, kann immer ausweichen. Der Grundriss entsteht im Code (js/laufkarten.js), daraus die
+  Skizze, nach der die Bild-App die Karte ausmalt (tools/kartenvorlage.mjs).
 - **Laufbilder:** Bogen mit 3 × 4 Feldern (Blickrichtung unten, links, rechts, oben; Stand, linker Fuß, rechter Fuß) – derselbe
   Bogen wie für die Reisekarte.
-- **Kleine Karte oben rechts:** zeigt, wo noch Steine liegen und wo die Stationen sind, damit niemand sucht und sucht.
+- **Kleine Karte unten rechts:** zeigt, wo noch Steine liegen und wo die Stationen sind, damit niemand sucht und sucht.
 
 ## Grammatik
 

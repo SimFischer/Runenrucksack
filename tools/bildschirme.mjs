@@ -189,6 +189,13 @@ const BILDSCHIRME = [
       window.__rs = __m.starteRunen(() => {}, { ort: 'zwergenmine', stufe: 3 }); await __s(1500); const __st = window.__rs.steine[0]; window.__rs.welt.setze(__st.x, __st.y + 20); await __s(800);` },
   { name: 'runen-kampf', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);
       window.__rs = __m.starteRunen(() => {}, { ort: 'kleinwurzel', stufe: 1 }); await __s(1500); __G.ohneUebergang = false; const __o = window.__rs.welt.gegner[0]; window.__rs.welt.setze(__o.x + 40, __o.y); await __s(1100);` },
+  { name: 'lehrkraft-minispiel', profil: PROFIL, ohneScroll: true, schritte: `await __klick('#btn-lehrkraft', 300);
+      document.querySelector('#lk-layer .code-input').value = __G.LEHRKRAFT.code; await __klick('#lk-layer [data-ok]', 300);
+      await __klick('#lk-layer [data-minispiel]', 300); await __klick('#lk-layer [data-wert="hrossmark"]', 100); await __klick('#lk-layer [data-wert="3"]', 200);` },
+  { name: 'lehrkraft-minispiel-los', profil: PROFIL, ohneScroll: true, schritte: `await __klick('#btn-lehrkraft', 300);
+      document.querySelector('#lk-layer .code-input').value = __G.LEHRKRAFT.code; await __klick('#lk-layer [data-ok]', 300);
+      await __klick('#lk-layer [data-minispiel]', 300); await __klick('#lk-layer [data-wert="zwergenmine"]', 100); await __klick('#lk-layer [data-wert="2"]', 100);
+      await __klick('#lk-layer [data-los]', 1500);` },
   { name: 'karten-kampf', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}${KARTEN} await __klick('#btn-fight', 1200);` },
   { name: 'wuerfeln-teuer', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}
       __G.run.gold = 30; for (let k = 0; k < 3; k++) await __klick('#btn-reroll', 250); await __s(300);` },

@@ -204,17 +204,21 @@ export function erstelleWelt(o) {
   }
 
   // ---------- Zeichnen ----------
-  const hintergrund = document.createElement('canvas');
+  let hintergrund = null;
   let hgFertig = false;
   function maleHintergrund() {
-    // Gemalte Karte, sobald es sie gibt – sonst der Platzhalter (einmal vorgezeichnet, halbe Auflösung)
+    // Gemalte Karte in voller Auflösung, sobald es sie gibt – sonst der Platzhalter (einmal vorgezeichnet, halbe Auflösung)
     const im = bildLaden(k.bild);
     if (k.bild && im === null) return; // lädt noch
-    hintergrund.width = k.b / 2;
-    hintergrund.height = k.h / 2;
-    const hg = hintergrund.getContext('2d');
-    if (im) hg.drawImage(im, 0, 0, hintergrund.width, hintergrund.height);
-    else { hg.scale(0.5, 0.5); k.male(hg); }
+    if (im) hintergrund = im;
+    else {
+      hintergrund = document.createElement('canvas');
+      hintergrund.width = k.b / 2;
+      hintergrund.height = k.h / 2;
+      const hg = hintergrund.getContext('2d');
+      hg.scale(0.5, 0.5);
+      k.male(hg);
+    }
     hgFertig = true;
   }
   function male() {

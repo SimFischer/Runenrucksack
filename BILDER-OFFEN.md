@@ -6,9 +6,7 @@ Es fehlen:
 
 | Bild | Wofür | Ersatz bis dahin | Ablage |
 | --- | --- | --- | --- |
-| Minispiel: drei Karten in Draufsicht | „Die verstreuten Runen“ (siehe MINISPIEL.md): Marktplatz Kleinwurzel, Hrossmark, Zwergenmine | gezeichnete Platzhalter | `assets/roh/welt-<ort>.png` |
-| Minispiel: Laufbögen der Gegner | Ork-Späher, Wolfsreiter, Höhlen-Ork mit Fackel | gezeichnete Platzhalter | `assets/roh/laufen-<gegner>.png` |
-| Minispiel: Runenstein und Stationen | Steine zum Einsammeln, Truhe, Schmiede, Farbenstand | gezeichnete Platzhalter | `assets/roh/runen-stationen.png` |
+| Minispiel: drei Karten nach Vorlage | „Die verstreuten Runen“: Kleinwurzel, Hrossmark, Zwergenmine – nach den Skizzen `assets/roh/vorlage-welt-<ort>.png` | gezeichnete Platzhalter (der Grundriss) | `assets/roh/welt-<ort>.png` |
 
 ### Laufbögen der Helden (erledigt, als Vorlage für weitere Figuren)
 
@@ -31,25 +29,31 @@ ich schneide die Felder aus und richte die Füße auf eine Linie.
 **`assets/roh/laufen-ysolde.png`** – 768 × 1024, transparent, 3 Spalten × 4 Reihen (je 256 × 256)
 > Top-down game character sprite sheet, seen from above at a slight 3/4 angle so the face is visible. Use the attached character as exact reference. Ysolde, a knight in shining silver armour with a blue tabard, a blue banner on a spear and a shield with a white heron. Hand-painted storybook fantasy style, warm earthy palette, thick dark ink outline, small slightly chibi proportions (big head, short body). 4 rows = facing down, left, right, up. 3 columns = standing, left foot forward, right foot forward. Same size, centred, feet on the same line in every cell, no ground shadow, no background, no text, transparent background.
 
-### Minispiel: Karten in Draufsicht
+### Minispiel: Karten nach Vorlage (neu – die erste Runde war zu einfach)
 
-Die Karten sind größer als der Bildschirm: Das Spiel zeigt etwa die Hälfte und scrollt mit, wenn die Figur läuft. Deshalb so groß wie
-möglich erzeugen. Ich messe danach die Hindernisse an der gemalten Karte aus (Wege, Häuser, Wasser).
+Die Karten sind jetzt **verwobene Dörfer**: Häuserblöcke mit krummen Gassen dazwischen, kein zentraler Platz, um jeden Block
+führt ein Rundweg. So kann man einem Ork immer ausweichen. Den Grundriss gibt das Spiel vor: Für jede Karte gibt es eine
+**Skizze** (`assets/roh/vorlage-welt-<ort>.png`), die man der Bild-App **als Vorlage mitgibt**. Die App soll genau diesen
+Grundriss schön ausmalen – Gassen, Häuser, Wasser und Brücken an denselben Stellen. Nur dann passen Bild und Spiel zusammen
+(die Figur läuft nicht durch Häuser). Neu erzeugen: `node tools/kartenvorlage.mjs`.
 
-Gemeinsamer Stil für die Karten (vor jeden Karten-Prompt setzen):
+Wichtig: **so groß wie möglich** erzeugen (am besten 4096 × 2731, mindestens 3000 × 2000), Seitenverhältnis 3:2 wie die
+Skizze. Die Karte ist etwa vier Bildschirme breit und drei hoch; das Spiel zeigt immer nur einen Ausschnitt.
 
-> Top-down game map for a 2D adventure game, seen from directly above with a slight 3/4 tilt so that buildings, trees and rocks show a little of their front side (like a classic top-down RPG). Hand-painted storybook fantasy illustration, warm earthy palette, fine dark ink outlines, textured gouache look, same world as a cozy Tolkien-like fantasy setting for children. Very clear difference between walkable ground (paths, plazas, grass) and obstacles (buildings, walls, fences, water, rocks). Wide open paths, at least as wide as two people. No characters, no people, no animals walking, no text, no letters, no signs with writing. Landscape 3:2, the highest resolution possible (at least 2400 × 1600 pixels), every part of the image equally detailed, because the game shows only a part of the map at a time and scrolls.
+Gemeinsamer Anfang für alle drei Karten:
 
-**`assets/roh/welt-kleinwurzel.png`**
-> A village market square of round hobbit-hole houses built into green grassy hills, with round green and yellow doors and small round windows. In the middle a cobblestone market square with an old stone well and a big oak tree. Market stalls with striped awnings around the square, flower boxes, barrels, crates, vegetable gardens with low wooden fences. Winding dirt paths lead from the square in all four directions to the edges of the map: to a small wooden bridge over a creek in the lower left, into an orchard on the right, up a hill with a windmill at the top. Three clearly visible free spots on the square for later objects (one near the well, one at the left edge of the square, one at the right edge). Sunny morning light.
+> Repaint the attached layout sketch as a beautiful hand-painted top-down game map. Keep the layout EXACTLY: every path, building, fence, field, tree group, water and bridge must stay at the same position, with the same size and shape as in the sketch. All light sandy areas in the sketch are walkable paths and must stay open and clearly walkable; the green areas inside the blocks are walkable grass; everything drawn as a building, fence, garden bed, tree, rock, water or pit stays an obstacle. Seen from directly above with a slight 3/4 tilt, so that buildings and trees show a little of their front side (like a classic top-down RPG). Hand-painted storybook fantasy illustration, fine dark ink outlines, textured gouache look, rich small details everywhere (stones in the paths, flowers, barrels, crates, carts, lanterns, small props along the paths), but no props blocking the paths. No characters, no people, no animals walking on the paths, no text, no letters. Landscape 3:2, the highest resolution possible (4096 × 2731 if possible), the same level of detail in every part of the image.
 
-**`assets/roh/welt-hrossmark.png`**
-> Wide horse plains of a proud horse-riding people: a great wooden longhall with a thatched roof and carved horse heads on the gables, standing on a low hill in the upper middle. Around it wooden paddocks with fences, stables, hay stacks, a training ground with sand, a stone-lined river with two wooden bridges crossing the map, tall grass, a few birch trees and boulders. Dirt roads connect the hall, the stables, the bridges and the map edges. Three clearly visible free spots for later objects (in front of the hall, near the stables, near the lower bridge). Bright windy afternoon light.
+**`assets/roh/welt-kleinwurzel.png`** – Vorlage: `assets/roh/vorlage-welt-kleinwurzel.png`
+> A cozy hobbit village like the Shire: every green hill block is a round hobbit hole built into a grassy hill, with a round green or yellow door, round windows, a little chimney and a small garden; brown dotted blocks are vegetable gardens with low wooden fences; dark green circles are big old trees; small blue squares are ponds with reeds. The big brown building at the top is a wooden windmill. The winding sandy lanes between the blocks are cobbled or dirt lanes with flower borders, wooden benches and mailboxes at the edges. A creek crosses the village from left to right with three wooden bridges exactly where the sketch shows them. Sunny warm morning light.
 
-**`assets/roh/welt-zwergenmine.png`**
-> Inside a great dwarven mine hall carved into the rock: wide stone floors with geometric dwarven patterns, massive square pillars, mine-cart rails crossing the hall, wooden scaffolding, piles of ore and crystals, a narrow underground stream with stone bridges, iron braziers and wall torches giving warm orange light, darker rocky walls and pits as obstacles. Corridors lead away to the map edges. Three clearly visible free spots for later objects (near a big forge, near the crystal piles, near the entrance stairs). Warm torchlight, friendly and not scary.
+**`assets/roh/welt-hrossmark.png`** – Vorlage: `assets/roh/vorlage-welt-hrossmark.png`
+> A proud village of horse-riding people, inspired by early medieval Northern Europe: brown roofed blocks are wooden houses and stables with thatched roofs and carved horse heads on the gables, golden long blocks are long halls with thatched roofs, the large building at the top left is the great golden hall of the king with banners. Green fenced rectangles are paddocks with horses grazing inside the fences (horses stay inside the fences). Small golden round shapes are hay stacks. Dark green circles are birch trees. The winding sandy lanes between the blocks are dirt roads with hoof prints, water troughs, wooden carts and hitching posts at the edges. A river flows from top to bottom with three wooden bridges exactly where the sketch shows them. Bright windy afternoon light, tall grass between the buildings.
 
-### Minispiel: Laufbögen der Gegner
+**`assets/roh/welt-zwergenmine.png`** – Vorlage: `assets/roh/vorlage-welt-zwergenmine.png`
+> An abandoned dwarven mine deep under a mountain, like an ancient forgotten dwarf kingdom: dark blocks are massive carved rock walls and solid stone masses with geometric dwarven patterns; the orange glowing squares are great pillar halls with four mighty carved pillars and old iron braziers that still glow; grey rubble blocks are collapsed stone, broken statues and fallen pillars; small black holes are deep shafts; the two small buildings with a roof are cold old forges with a faint glow. The winding corridors between the blocks have worn stone floors, broken mine-cart rails, old crates, cobwebs and scattered tools. A deep dark chasm crosses the whole mine from left to right with three narrow stone bridges exactly where the sketch shows them. Dark and gloomy, mostly lit by the warm glow of the braziers, cold blue shadows, mysterious but not scary for children.
+
+### Minispiel: Laufbögen der Gegner (erledigt)
 
 Gleiches Format wie die Helden: Draufsicht, 3 × 4 Felder (Blickrichtung unten, links, rechts, oben; Stand, linker Fuß, rechter Fuß).
 Das passende Gegnerbild aus `assets/gegner/` als Vorlage mitgeben.
@@ -63,7 +67,7 @@ Das passende Gegnerbild aus `assets/gegner/` als Vorlage mitgeben.
 **`assets/roh/laufen-hoehlenork.png`** – 768 × 1024, transparent
 > Top-down game character sprite sheet, seen from above at a slight 3/4 angle. A stocky grey-green cave orc with a dented iron helmet and a burning torch held up in one hand. Hand-painted storybook fantasy style, thick dark ink outline, slightly chibi proportions, grumpy and a bit funny, not scary. 4 rows = facing down, left, right, up. 3 columns = standing, left foot forward, right foot forward. The torch is always in the hand that points in the walking direction. Same size, centred, feet on the same line in every cell, no ground shadow, no background, no text, transparent background.
 
-### Minispiel: Runenstein und Stationen (ein Bogen)
+### Minispiel: Runenstein und Stationen (erledigt)
 
 **`assets/roh/runen-stationen.png`** – transparent, 4 Spalten × 2 Reihen, gleich große Felder
 > Game object sprite sheet, seen from above at a slight 3/4 angle like objects on a top-down RPG map. Hand-painted storybook fantasy style, warm earthy palette, thick dark ink outline. 4 columns × 2 rows, each object centred in its cell, all objects standing on the same ground line, wide transparent gaps, no background, no text, no letters, no runes that look like letters. Row 1: 1. a flat grey rune stone lying on the ground with a soft blue glowing rim (no symbol on it, the top surface is empty and smooth). 2. the same stone glowing brighter with small sparkles (picked-up highlight). 3. a big wooden treasure chest with iron bands, lid open, warm light inside (station for nouns). 4. a dwarven blacksmith anvil next to a small glowing forge with tongs and a hammer (station for verbs). Row 2: 5. a colourful market stand with pots of paint, dyed cloth and a brush (station for adjectives). 6. a stone pedestal with a small golden article seal on top (station for articles). 7. a wooden signpost with three empty arrow boards (no writing). 8. a stone well with a wooden roof (start point and checkpoint).

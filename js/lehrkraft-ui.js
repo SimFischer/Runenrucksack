@@ -7,6 +7,9 @@ import { STANDARD_MAX } from './aufgaben/wahl.js';
 import { toast } from './ui.js';
 import { sym } from './symbole.js';
 import { zeigeSiegelPruefung } from './wochenrune-ui.js';
+import { starteRunen } from './minispiel.js';
+import { KARTEN } from './laufkarten.js';
+import { newRun, RUNEN_MORGEN } from './logic.js';
 
 const reg = () => registryAus(G.REGISTRY);
 
@@ -53,6 +56,7 @@ function einstellungen() {
       <button class="btn" data-standard>Standard</button>
       <button class="btn" data-ohne>Ohne Klasse</button>
       <button class="btn" data-woche>Rune der Woche prüfen</button>
+      <button class="btn" data-minispiel>Minispiel ausprobieren</button>
       <button class="btn" data-zu>Schließen</button>
     </div>`);
   const liste = box.querySelector('.lk-liste');
@@ -76,6 +80,7 @@ function einstellungen() {
   zeichne();
   box.querySelector('[data-standard]').onclick = () => { Object.assign(themen, standard()); zeichne(); };
   box.querySelector('[data-woche]').onclick = () => zeigeSiegelPruefung(einstellungen);
+  box.querySelector('[data-minispiel]').onclick = () => minispielWahl();
   box.querySelector('[data-uebernehmen]').onclick = () => {
     G.PROFIL.klasse = { themen: { ...themen } };
     saveProfil();
@@ -89,4 +94,33 @@ function einstellungen() {
     box.remove();
   };
   box.querySelector('[data-zu]').onclick = () => box.remove();
+}
+
+// Minispiel „Die verstreuten Runen“ ausprobieren: jede Karte mit jeder Stufe. Läuft in einem Probe-Lauf
+// (erste Heldenfigur, Start-Rucksack); der echte Lauf bleibt unberührt, es wird nichts gespeichert und kein Gold verbucht.
+const STUFEN_NAMEN = [[1, 'Stufe 1: Nomen, Verben, Adjektive'], [2, 'Stufe 2: dazu Artikel und Pronomen'], [3, 'Stufe 3: die vier Fälle']];
+function minispielWahl() {
+  let ort = 'kleinwurzel', stufe = 1;
+  const box = ebene(`
+    <h2>${sym('stern')} Minispiel ausprobieren</h2>
+    <p class="lk-text">„Die verstreuten Runen“ kommt im Spiel am Morgen von Tag 4 und Tag 8. Hier können Sie jede Karte mit jeder Stufe ausprobieren. Es wird nichts gespeichert.</p>
+    <div class="lk-zeile"><span class="lk-name"><b>Karte</b></span><span class="lk-wahl" data-gruppe="ort">${Object.values(KARTEN).map((k) => `<button class="btn small" data-wert="${k.id}">${k.name}</button>`).join('')}</span></div>
+    <div class="lk-zeile"><span class="lk-name"><b>Stufe</b></span><span class="lk-wahl lk-stufen" data-gruppe="stufe">${STUFEN_NAMEN.map(([s, t]) => `<button class="btn small" data-wert="${s}">${t}</button>`).join('')}</span></div>
+    <div class="row"><button class="btn primary big" data-los>Los!</button><button class="btn" data-zurueck>Zurück</button></div>`);
+  const markiere = () => {
+    box.querySelectorAll('[data-gruppe="ort"] [data-wert]').forEach((b) => b.classList.toggle('primary', b.dataset.wert === ort));
+    box.querySelectorAll('[data-gruppe="stufe"] [data-wert]').forEach((b) => b.classList.toggle('primary', +b.dataset.wert === stufe));
+  };
+  box.querySelectorAll('[data-gruppe] [data-wert]').forEach((b) => {
+    b.onclick = () => { if (b.closest('[data-gruppe]').dataset.gruppe === 'ort') ort = b.dataset.wert; else stufe = +b.dataset.wert; markiere(); };
+  });
+  markiere();
+  box.querySelector('[data-zurueck]').onclick = () => einstellungen();
+  box.querySelector('[data-los]').onclick = () => {
+    box.remove();
+    const echt = G.run;
+    G.run = newRun(G.ITEMS, G.REGIONS, { hero: G.HEROES[0], fates: G.FATES, freieItems: [] });
+    G.run.day = stufe === 1 ? RUNEN_MORGEN[0] : RUNEN_MORGEN[1];
+    starteRunen(() => { G.run = echt; minispielWahl(); }, { ort, stufe, probe: true });
+  };
 }

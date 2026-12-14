@@ -81,6 +81,9 @@ const UI_RASTER = [
   // Händler hinter seinem Stand: sieben Posen, an der Hüfte abgeschnitten
   { datei: '../haendler-posen.png', gruppe: 'haendler', start: [8, 0], schritt: [443, 445], zelle: [430, 425], breite: 430,
     reihen: [['ruhig', 'blinzeln', 'gruss', 'freude'], ['kramen', 'lupe', 'schulterzucken']] },
+  // Minispiel „Die verstreuten Runen“: Runenstein (liegend, leuchtend) und Stationen, alle auf derselben Bodenlinie
+  { datei: '../runen-stationen.png', gruppe: 'runen', start: [0, 0], schritt: [443.5, 443.5], zelle: [443, 443], breite: 360,
+    reihen: [['stein', 'stein-hell', 'truhe', 'schmiede'], ['farben', 'siegel', 'wegweiser', 'brunnen']] },
 ];
 const UI_EINZELN = [
   { datei: 'tafel-rahmen.png', id: 'tafel-rahmen', breite: 724, qualitaet: 0.9, zuschneiden: true }, // für border-image
@@ -94,6 +97,10 @@ const UI_EINZELN = [
   { datei: 'laufen-faelith.png', id: 'laufen/faelith', breite: 768, qualitaet: 0.85 },
   { datei: 'laufen-theron.png', id: 'laufen/theron', breite: 768, qualitaet: 0.85 },
   { datei: 'laufen-ysolde.png', id: 'laufen/ysolde', breite: 768, qualitaet: 0.85 },
+  // Laufbögen der Orks im Minispiel
+  { datei: 'laufen-spaeher.png', id: 'laufen/spaeher', breite: 768, qualitaet: 0.85 },
+  { datei: 'laufen-wolfsreiter.png', id: 'laufen/wolfsreiter', breite: 768, qualitaet: 0.85 },
+  { datei: 'laufen-hoehlenork.png', id: 'laufen/hoehlenork', breite: 768, qualitaet: 0.85 },
 ];
 
 // Schriftrollen ohne passendes Verb im Spiel – für neue Verben vorgemerkt.
