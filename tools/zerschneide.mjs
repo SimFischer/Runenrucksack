@@ -84,6 +84,9 @@ const UI_RASTER = [
   // Minispiel „Die verstreuten Runen“: Runenstein (liegend, leuchtend) und Stationen, alle auf derselben Bodenlinie
   { datei: '../runen-stationen.png', gruppe: 'runen', start: [0, 0], schritt: [443.5, 443.5], zelle: [443, 443], breite: 360,
     reihen: [['stein', 'stein-hell', 'truhe', 'schmiede'], ['farben', 'siegel', 'wegweiser', 'brunnen']] },
+  // Minispiel: je Welt ein Bogen 3 × 3 (1536 × 1536) – Stationen, Stein, leuchtender Stein, Schatz zu und offen
+  ...['kleinwurzel', 'hrossmark', 'zwergenmine'].map((ort) => ({ datei: `runen-${ort}.png`, gruppe: `runen-${ort}`, start: [0, 0], schritt: [512, 512], zelle: [512, 512], breite: 360,
+    reihen: [['truhe', 'schmiede', 'farben'], ['siegel', 'wegweiser', 'stein'], ['stein-hell', 'schatz-zu', 'schatz-offen']] })),
 ];
 const UI_EINZELN = [
   { datei: 'tafel-rahmen.png', id: 'tafel-rahmen', breite: 724, qualitaet: 0.9, zuschneiden: true }, // für border-image
@@ -98,6 +101,8 @@ const UI_EINZELN = [
   { datei: 'laufen-theron.png', id: 'laufen/theron', breite: 768, qualitaet: 0.85 },
   { datei: 'laufen-ysolde.png', id: 'laufen/ysolde', breite: 768, qualitaet: 0.85 },
   // Gemalte Karten des Minispiels (nach den Skizzen aus tools/kartenvorlage.mjs), volle Auflösung
+  { datei: 'welt-kleinwurzel.png', id: 'welt/kleinwurzel', breite: 4096, qualitaet: 0.8 },
+  { datei: 'welt-hrossmark.png', id: 'welt/hrossmark', breite: 4096, qualitaet: 0.8 },
   { datei: 'welt-zwergenmine.png', id: 'welt/zwergenmine', breite: 4096, qualitaet: 0.8 },
   // Laufbögen der Orks im Minispiel
   { datei: 'laufen-spaeher.png', id: 'laufen/spaeher', breite: 768, qualitaet: 0.85 },
@@ -240,6 +245,7 @@ async function zerschneideUi() {
     console.log(`${sheet.datei}: ${ids.length} Teile`);
   }
   for (const e of UI_RASTER) {
+    if (!existsSync(ROH + 'ui/' + e.datei)) { console.log(`${e.datei}: fehlt noch`); continue; }
     const b64 = readFileSync(ROH + 'ui/' + e.datei).toString('base64');
     mkdirSync(`assets/ui/${e.gruppe}`, { recursive: true });
     z.ui[e.gruppe] ||= {};

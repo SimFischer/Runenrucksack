@@ -5,7 +5,7 @@
 // Der Grundriss entsteht hier im Code (fester Zufall); daraus wird die Vorlagen-Skizze für die gemalte Karte
 // (tools/kartenvorlage.mjs, BILDER-OFFEN.md). So passen Bild und Hindernisse zusammen.
 // hindernisse: [x, y, b, h, art] – blockieren. deko: nur gemalt. stellen: Plätze für Stationen, runen: Fundorte,
-// gegner: Runden der Orks, schaetze: Schatzkisten mit Ausrüstung. bild: gemalte Karte (sobald vorhanden) – sonst zeichnet male() den Platzhalter.
+// gegner: Runden der Orks, schaetze: Fundorte der Schätze (schatz: Fass, Waffenkiste oder Truhe – passend zum Ort). bild: gemalte Karte (sobald vorhanden) – sonst zeichnet male() den Platzhalter.
 
 const B = 4800, H = 3200;
 const rand = (b, h, art) => [[0, 0, b, 90, art], [0, h - 90, b, 90, art], [0, 0, 90, h, art], [b - 90, 0, 90, h, art]];
@@ -478,7 +478,7 @@ function landschaft(o) {
 // Der Bühl mit Höhlen in Terrassen und dem großen Haus oben, die Festwiese mit dem alten Baum, der Bach mit Mühle und drei
 // Brücken, ein Weiher, Obstgarten und Felder. Wege schlängeln sich zwischen den runden Türen hindurch.
 const kleinwurzel = {
-  id: 'kleinwurzel', name: 'Kleinwurzel', bild: null,
+  id: 'kleinwurzel', name: 'Kleinwurzel', bild: 'assets/ui/welt/kleinwurzel.webp', schatz: 'fass',
   ...landschaft({
     seed: 11, randArt: 'baum', orks: 7, start: [420, 1560],
     wegFarbe: '#d6bd86', wegRand: 'rgba(120,90,50,.35)',
@@ -538,7 +538,7 @@ kleinwurzel.male = maler('#7fa84a', [['#8cb455', 520, 30, 5], ['#6e9a3e', 400, 2
 // führt hinauf, Langhäuser und Ställe säumen ihn. Draußen: Koppeln mit Pferden, Kornfelder, Hügelgräber mit weißen Blumen
 // am Südweg, im Westen ein Fluss mit zwei Brücken und einer Furt.
 const hrossmark = {
-  id: 'hrossmark', name: 'Hrossmark', bild: null,
+  id: 'hrossmark', name: 'Hrossmark', bild: 'assets/ui/welt/hrossmark.webp', schatz: 'waffen',
   ...landschaft({
     seed: 23, randArt: 'baum', orks: 8, start: [260, 1450],
     wegFarbe: '#d9c08a', wegRand: 'rgba(120,90,50,.3)',
@@ -591,9 +591,10 @@ const hrossmark = {
         if (a.setze(C[0] + Math.cos(w) * d * RX, C[1] + Math.sin(w) * d * RY, quer ? h : b, quer ? b : h, art, true)) n++;
       }
       // Grasland: einzelne Bäume, Heu, Felsen
-      a.streue('baum', 30, [110, 170]);
-      a.streue('heu', 10, [90, 120]);
-      a.streue('fels', 10, [60, 100]);
+      // Grasland: Birken, Felsen und Heu stehen dort, wo die gemalte Karte sie zeigt (welt-hrossmark.png)
+      for (const [x, y] of [[541, 398], [622, 806], [551, 1193], [2468, 224], [3815, 490], [2264, 1683], [4417, 1642], [3947, 1601], [1234, 2224], [255, 2060], [306, 2417], [3743, 2581], [2417, 2897], [4141, 2285], [3774, 2836], [428, 2774]]) a.setze(x, y, 110, 120, 'baum');
+      for (const [x, y] of [[2958, 204], [2207, 612], [465, 1887], [1244, 2030], [4406, 1408], [2872, 2122]]) a.setze(x, y, 70, 60, 'fels');
+      for (const [x, y] of [[279, 241], [1744, 1948], [541, 2132], [4417, 2407], [204, 2805], [1520, 2866]]) a.setze(x, y, 90, 90, 'heu');
     },
   }),
 };
@@ -601,7 +602,7 @@ hrossmark.male = maler('#a3b14f', [['#b5bd5e', 600, 34, 25], ['#8d9d42', 440, 28
 
 // ---------- Zwergenmine: verlassene Hallen mit Säulenwäldern, Felsen, Trümmern und einer Schlucht ----------
 const zwergenmine = {
-  id: 'zwergenmine', name: 'Zwergenmine', bild: 'assets/ui/welt/zwergenmine.webp', dunkel: true,
+  id: 'zwergenmine', name: 'Zwergenmine', bild: 'assets/ui/welt/zwergenmine.webp', dunkel: true, schatz: 'truhe',
   ...dorf({
     seed: 37, gasse: 230, wackel: 0, knick: 55, randArt: 'wand', orks: 8, start: [4, 6],
     plan: ['WWPWPWTWW', 'PTWPWGWTP', 'WWPWEWPWT', 'TPWWPWWPW', 'WGPTWPTWP', 'PWWPWWEPW'],

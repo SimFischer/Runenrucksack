@@ -7,7 +7,7 @@ Es fehlen:
 | Bild | Wofür | Ersatz bis dahin | Ablage |
 | --- | --- | --- | --- |
 | Minispiel: Kleinwurzel und Hrossmark nach Vorlage | „Die verstreuten Runen“ – nach den Skizzen `assets/roh/vorlage-welt-<ort>.png` (die Zwergenmine ist fertig) | gezeichnete Platzhalter (der Grundriss) | `assets/roh/welt-<ort>.png` |
-| Minispiel: Schatzkiste (freiwillig) | zu und offen | gezeichnete Kiste | `assets/roh/ui/schatzkiste.png` |
+| Minispiel: Steine, Stationen und Schätze je Welt | drei Bögen 3 × 3 – Kleinwurzel, Hrossmark, Zwergenmine | allgemeiner Bogen, gezeichneter Schatz | `assets/roh/ui/runen-<ort>.png` |
 
 ### Laufbögen der Helden (erledigt, als Vorlage für weitere Figuren)
 
@@ -50,12 +50,28 @@ Gemeinsamer Anfang für beide Karten:
 **`assets/roh/welt-hrossmark.png`** – Vorlage: `assets/roh/vorlage-welt-hrossmark.png`
 > The proud hill town of a horse-riding people, inspired by early medieval Northern Europe, NOT a town grid: in the middle a broad green hill, ringed by a tall wooden palisade of sharpened logs with four wooden gate towers exactly at the gaps in the sketch. On top of the hill stands the great golden hall of the king: a long hall with a golden thatched roof, carved horse heads crossing on the gables, green and white banners and wide stone steps; next to it a stone well. Inside the palisade, wooden long houses with golden thatched roofs and carved gables, and wooden stables, stand loosely on the grassy slopes along a winding road that zigzags up from the south gate to the hall. Outside the wall: wide golden-green grassland. Fenced rectangles are horse paddocks with horses grazing inside the fences (horses stay inside). Along the road south of the gate, the green mounds are ancient burial mounds covered with small white flowers. Golden rectangles are wheat fields, golden circles are hay stacks, dark green circles are lone birch trees, grey shapes are boulders. In the west a river flows from top to bottom with two sturdy wooden bridges and a shallow stony ford exactly where the sketch shows the gaps. Bright windy afternoon light, long grass moving in the wind, wide open sky feeling.
 
-### Minispiel: Schatzkiste (freiwillig)
+### Minispiel: Steine, Stationen und Schätze passend zur Welt
 
-Auf jeder Karte liegen drei Schatzkisten mit Ausrüstung. Bis es ein Bild gibt, zeichnet das Spiel eine einfache Kiste.
+Jede Welt bekommt ihren eigenen Bogen, damit alles in die Welt passt: Hobbit-Sachen in Kleinwurzel, geschnitztes Holz der
+Reiter in Hrossmark, Stein, Eisen und Edelsteine in der Zwergenmine. Bis ein Bogen da ist, nimmt das Spiel den allgemeinen
+Bogen (`runen-stationen.png`) und zeichnet den Schatz selbst.
 
-**`assets/roh/ui/schatzkiste.png`** – 1024 × 512, transparent, zwei Felder nebeneinander (je 512 × 512)
-> Two game sprites side by side on a transparent background, same size and position: left a closed wooden treasure chest with golden metal bands and a golden lock, glowing softly; right the same chest open and empty, lid tilted back. Seen from above at a slight 3/4 angle like a classic top-down RPG. Hand-painted storybook fantasy style, thick dark ink outline, warm colours. No ground shadow, no background, no text.
+Alle drei Bögen: **1536 × 1536, transparent, 3 × 3 Felder je 512 × 512**, immer in dieser Reihenfolge (Zeile für Zeile):
+1. Station für Nomen · 2. Station für Verben · 3. Station für Adjektive · 4. Station für Artikel · 5. Station für Pronomen ·
+6. Runenstein · 7. derselbe Stein, heller leuchtend · 8. Schatz zu · 9. Schatz offen
+
+Gemeinsamer Anfang:
+
+> Game object sprite sheet, 1536 × 1536, transparent background, exactly 3 columns × 3 rows of equal 512 × 512 cells. Seen from above at a slight 3/4 angle like objects on a top-down RPG map. Hand-painted storybook fantasy style, thick dark ink outline. Each object centred in its cell, all objects standing on the same ground line near the bottom of their cell, about the same size, wide transparent gaps, no ground shadow, no background, no text, no letters, no runes that look like letters. Order, row by row:
+
+**`assets/roh/ui/runen-kleinwurzel.png`** – Hobbitdorf
+> Style: a cozy hobbit village – round shapes, warm wood, green paint, flowers, brass. 1. an open wooden pantry chest and a wicker picnic basket full of jars, bread and cheese. 2. a small garden workbench with a saw, a hammer, a rake and a watering can. 3. a little flower-and-paint stall with pots of paint, flower baskets and colourful ribbons. 4. a mossy round garden stone with a small round brass seal on top. 5. a crooked wooden signpost with three round empty boards and flowers at its foot. 6. a smooth round river pebble with a bit of moss, lying flat, soft blue glowing rim, the top surface smooth and empty. 7. the same pebble glowing brighter with small sparkles. 8. a closed wooden pantry barrel with iron hoops and a round lid. 9. the same barrel open, filled to the top with red apples, bread loaves and a wheel of cheese.
+
+**`assets/roh/ui/runen-hrossmark.png`** – Reiterstadt
+> Style: a proud horse-riding people of early medieval Northern Europe – carved wood, horse heads, knotwork, green and gold. 1. an open carved wooden chest with horse-head carvings, full of bundles and pouches. 2. a farrier's anvil with horseshoes, tongs and a small glowing forge. 3. a weaver's stand with dyed cloth in green, gold and red, small paint pots and a brush. 4. a carved wooden post with a golden horse seal on top. 5. a tall wooden signpost with carved horse heads and three empty boards. 6. a flat weathered grey stone slab with a carved knotwork border, lying on the ground, soft blue glowing rim, the centre smooth and empty. 7. the same slab glowing brighter with small sparkles. 8. a long closed wooden weapon crate with iron corners and a rope. 9. the same crate open, with spears, a sword and a round wooden shield with a white horse inside.
+
+**`assets/roh/ui/runen-zwergenmine.png`** – Zwergenmine
+> Style: an ancient abandoned dwarf kingdom – carved stone, dark iron, gold, geometric patterns, glowing gems; dark but warm. 1. an open heavy stone-and-iron chest with geometric dwarven patterns, full of tools and ore. 2. a massive dwarven anvil next to a forge with glowing embers. 3. a gem-cutter's table with coloured crystals, small dye bowls and a brush. 4. a carved stone pedestal with a golden seal on top and geometric patterns. 5. an iron mine signpost with three empty metal plates and a small lantern. 6. a dark hexagonal stone tablet lying on the ground, its edge glowing soft blue with geometric lines, the centre smooth and empty. 7. the same tablet glowing brighter with small sparkles. 8. an ornate closed dwarven treasure chest with gold bands, a few gems glinting at the lid. 9. the same chest open, overflowing with glittering gems and gold coins.
 
 ### Minispiel: Laufbögen der Gegner (erledigt)
 

@@ -187,6 +187,12 @@ const BILDSCHIRME = [
       window.__rs = __m.starteRunen(() => {}, { ort: 'hrossmark', stufe: 2 }); await __s(1500); const __st = window.__rs.steine[0]; window.__rs.welt.setze(__st.x, __st.y + 20); await __s(800);` },
   { name: 'runen-mine', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);
       window.__rs = __m.starteRunen(() => {}, { ort: 'zwergenmine', stufe: 3 }); await __s(1500); const __st = window.__rs.steine[0]; window.__rs.welt.setze(__st.x, __st.y + 20); await __s(800);` },
+  { name: 'runen-schatz-kleinwurzel', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);
+      window.__rs = __m.starteRunen(() => {}, { ort: 'kleinwurzel', stufe: 1, probe: true }); await __s(1500); const __t = window.__rs.truhen[0]; window.__rs.welt.setze(__t.x + 60, __t.y + 30); await __s(900);` },
+  { name: 'runen-schatz-hrossmark', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);
+      window.__rs = __m.starteRunen(() => {}, { ort: 'hrossmark', stufe: 1, probe: true }); await __s(1500); const __t = window.__rs.truhen[0]; window.__rs.welt.setze(__t.x + 60, __t.y + 30); await __s(900);` },
+  { name: 'runen-schatz-zwergenmine', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);
+      window.__rs = __m.starteRunen(() => {}, { ort: 'zwergenmine', stufe: 1, probe: true }); await __s(1500); const __t = window.__rs.truhen[0]; window.__rs.welt.setze(__t.x + 60, __t.y + 30); await __s(900);` },
   { name: 'runen-kampf', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);
       window.__rs = __m.starteRunen(() => {}, { ort: 'kleinwurzel', stufe: 1 }); await __s(1500); __G.ohneUebergang = false; const __o = window.__rs.welt.gegner[0]; window.__rs.welt.setze(__o.x + 40, __o.y); await __s(1100);` },
   { name: 'lehrkraft-minispiel', profil: PROFIL, ohneScroll: true, schritte: `await __klick('#btn-lehrkraft', 300);

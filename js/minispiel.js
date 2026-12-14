@@ -8,6 +8,7 @@ import { STATIONEN, stationenFuer, runenWoerter, falschText, runenLohn, RUNEN_AN
 import { kurzerKampf } from './battle-ui.js';
 import { shopPool, rarityWeights, randomShopItem, addItem } from './logic.js';
 import { sym } from './symbole.js';
+import { fullName, nameAkk } from './ui.js';
 
 const SCHRIFT = 'Andika, "Andika New Basic", sans-serif';
 const mische = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -20,6 +21,9 @@ const ORKS = {
   zwergenmine: () => ({ id: 'schildork', bogen: 'hoehlenork', tempo: 115, hoehe: 170 }),
 };
 const uiBild = (gruppe, id) => (G.BILDER.ui?.[gruppe]?.[id] ? 'assets/' + G.BILDER.ui[gruppe][id] : null);
+// Steine, Stationen und Schatz passen zur Welt (Bogen assets/roh/ui/runen-<ort>.png); fehlt er, gilt der allgemeine Bogen
+let weltOrt = 'kleinwurzel';
+const runenBild = (id) => uiBild('runen-' + weltOrt, id) || uiBild('runen', id);
 const bogenVon = (id) => (G.BILDER.ui?.flaechen?.['laufen/' + id] ? 'assets/' + G.BILDER.ui.flaechen['laufen/' + id] : null);
 
 // Ein Schild mit Text (Pergament, Andika). Zeilen: [text, groesse, farbe]
@@ -40,7 +44,7 @@ function schild(g, x, y, zeilen, opts = {}) {
 
 function maleStein(g, x, y, t, hell) {
   const puls = 0.5 + Math.sin(t * 3 + x) * 0.5;
-  const im = bildLaden(uiBild('runen', hell ? 'stein-hell' : 'stein'));
+  const im = bildLaden(runenBild(hell ? 'stein-hell' : 'stein'));
   if (im) { // Feld 443 × 443: die Platte liegt etwa zwischen 30 % und 80 % der Höhe
     const b = 130, h = (b * im.height) / im.width;
     g.save();
@@ -59,28 +63,50 @@ function maleStein(g, x, y, t, hell) {
   g.fillStyle = '#a9acb3'; g.beginPath(); g.ellipse(x - 6, y - 14, 18, 9, 0, 0, Math.PI * 2); g.fill();
 }
 
-// Schatzkiste: Holz mit Goldbeschlägen; offen ist der Deckel hochgeklappt und sie ist leer
-function maleTruhe(g, x, y, offen, t) {
+// Schätze passend zum Ort: Vorratsfass der Hobbits, Waffenkiste der Reiter, Truhe der Zwerge mit Edelsteinen
+const SCHAETZE = {
+  fass: { text: (ding) => `Ein Vorratsfass der Hobbits! Zwischen Äpfeln und Brot liegt: <b>${ding}</b>.` },
+  waffen: { text: (ding) => `Eine Waffenkiste der Reiter! Darin liegt: <b>${ding}</b>.` },
+  truhe: { text: (ding) => `Eine Truhe der Zwerge, voller Edelsteine! Ganz unten liegt: <b>${ding}</b>.` },
+};
+// gemaltes Bild aus dem Bogen der Welt, sonst eine Zeichnung
+function maleSchatz(g, art, x, y, offen, t) {
   g.fillStyle = 'rgba(0,0,0,.3)'; g.beginPath(); g.ellipse(x + 4, y + 4, 62, 16, 0, 0, Math.PI * 2); g.fill();
-  if (!offen) { // Glitzern, damit man sie von Weitem sieht
+  if (!offen) { // Glitzern, damit man den Schatz von Weitem sieht
     const p = 0.5 + Math.sin(t * 2.5 + x) * 0.5;
     const gl = g.createRadialGradient(x, y - 40, 6, x, y - 40, 110);
     gl.addColorStop(0, `rgba(255,220,110,${0.35 + p * 0.3})`); gl.addColorStop(1, 'rgba(255,220,110,0)');
     g.fillStyle = gl; g.fillRect(x - 120, y - 150, 240, 220);
   }
+  const im = bildLaden(uiBild('runen-' + weltOrt, `schatz-${offen ? 'offen' : 'zu'}`));
+  if (im) { const b = 160, h = (b * im.height) / im.width; g.drawImage(im, x - b / 2, y - h * 0.9, b, h); return; }
   g.lineWidth = 4; g.strokeStyle = '#2a1a0c';
-  g.fillStyle = '#7a4a24'; g.beginPath(); g.roundRect(x - 55, y - 60, 110, 60, 6); g.fill(); g.stroke();
-  if (offen) { g.fillStyle = '#3a2412'; g.beginPath(); g.roundRect(x - 50, y - 62, 100, 18, 4); g.fill();
-    g.fillStyle = '#8b5a2e'; g.beginPath(); g.roundRect(x - 55, y - 112, 110, 48, 10); g.fill(); g.stroke(); }
-  else { g.fillStyle = '#8b5a2e'; g.beginPath(); g.roundRect(x - 57, y - 92, 114, 40, [18, 18, 4, 4]); g.fill(); g.stroke(); }
-  g.fillStyle = '#e2b23c';
-  for (const dx of [-38, 30]) g.fillRect(x + dx, offen ? y - 60 : y - 92, 9, offen ? 60 : 92);
-  if (!offen) { g.beginPath(); g.roundRect(x - 11, y - 62, 22, 22, 4); g.fill(); g.strokeStyle = '#6b4a10'; g.lineWidth = 3; g.stroke(); }
+  const kugeln = (farben, y0) => farben.forEach((f, i) => { g.fillStyle = f; g.beginPath(); g.arc(x - 30 + i * 15, y0 + (i % 2) * 6, 9, 0, Math.PI * 2); g.fill(); });
+  if (art === 'fass') { // Fass von schräg oben: Bauch mit Reifen, oben der Deckel – offen voller Äpfel und Brot
+    g.fillStyle = '#8b5a2e'; g.beginPath(); g.roundRect(x - 42, y - 92, 84, 92, 26); g.fill(); g.stroke();
+    g.strokeStyle = '#4a3020'; g.lineWidth = 6; for (const dy of [-74, -22]) { g.beginPath(); g.moveTo(x - 41, y + dy); g.lineTo(x + 41, y + dy); g.stroke(); }
+    g.lineWidth = 4; g.strokeStyle = '#2a1a0c';
+    g.fillStyle = offen ? '#3a2412' : '#a7713e'; g.beginPath(); g.ellipse(x, y - 92, 40, 14, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+    if (offen) kugeln(['#c0392b', '#e0b54a', '#c0392b', '#d98b3a', '#8fb33a'], y - 96);
+  } else if (art === 'waffen') { // lange Holzkiste mit Seil – offen ragen Speer und Schwert heraus
+    if (offen) { g.strokeStyle = '#b9c0c8'; g.lineWidth = 7; for (const [a, b] of [[-40, -130], [10, -120]]) { g.beginPath(); g.moveTo(x + a, y - 40); g.lineTo(x + a + 30, y + b); g.stroke(); } g.lineWidth = 4; g.strokeStyle = '#2a1a0c'; }
+    g.fillStyle = '#7a5230'; g.beginPath(); g.roundRect(x - 68, y - 56, 136, 56, 4); g.fill(); g.stroke();
+    g.strokeStyle = 'rgba(40,20,10,.6)'; g.lineWidth = 3; for (const dy of [-38, -19]) { g.beginPath(); g.moveTo(x - 66, y + dy); g.lineTo(x + 66, y + dy); g.stroke(); }
+    g.lineWidth = 4; g.strokeStyle = '#2a1a0c';
+    if (!offen) { g.fillStyle = '#946437'; g.beginPath(); g.roundRect(x - 72, y - 76, 144, 22, 4); g.fill(); g.stroke(); g.fillStyle = '#d9c08a'; g.fillRect(x - 6, y - 78, 12, 78); }
+  } else { // Zwergentruhe mit Goldbeschlägen – offen voller Edelsteine
+    g.fillStyle = '#5a3a26'; g.beginPath(); g.roundRect(x - 55, y - 60, 110, 60, 6); g.fill(); g.stroke();
+    if (offen) { g.fillStyle = '#6a4a30'; g.beginPath(); g.roundRect(x - 55, y - 112, 110, 48, 10); g.fill(); g.stroke(); kugeln(['#3fb8e0', '#e04a6a', '#5ad07a', '#f0d040', '#a060e0'], y - 64); }
+    else { g.fillStyle = '#6a4a30'; g.beginPath(); g.roundRect(x - 57, y - 92, 114, 40, [18, 18, 4, 4]); g.fill(); g.stroke(); }
+    g.fillStyle = '#e2b23c';
+    for (const dx of [-38, 30]) g.fillRect(x + dx, offen ? y - 60 : y - 92, 9, offen ? 60 : 92);
+    if (!offen) { g.beginPath(); g.roundRect(x - 11, y - 62, 22, 22, 4); g.fill(); g.strokeStyle = '#6b4a10'; g.lineWidth = 3; g.stroke(); }
+  }
 }
 
 // Platzhalter für die Stationen, bis runen-stationen.png da ist
 function maleStation(g, x, y, figur) {
-  const im = bildLaden(uiBild('runen', figur));
+  const im = bildLaden(runenBild(figur));
   if (im) { // Feld 443 × 443, Boden bei etwa 93 %
     const b = 250, h = (b * im.height) / im.width;
     g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(x + 6, y + 6, 100, 26, 0, 0, Math.PI * 2); g.fill();
@@ -119,6 +145,7 @@ function maleStation(g, x, y, figur) {
 // fertig(lohn) – nach dem Abschlussfenster. opts: { ort, stufe, probe: true → kein Gold, nichts speichern (Lehrkraft) }
 export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = false } = {}) {
   const karte = KARTEN[ort];
+  weltOrt = ort;
   const h = hero();
   const bogen = h && G.BILDER.ui?.flaechen?.['laufen/' + h.id];
   const held = { bogen: bogen ? 'assets/' + bogen : null, bild: h && figurBild(h.id), hoehe: 150 };
@@ -177,7 +204,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
         maleStation(g, s.x + w, s.y, s.figur);
         schild(g, s.x, s.y - 215, [[s.art, 34, s.key.length === 1 ? '#7a2e1e' : '#3a2410'], [s.frage, 24, '#6b4423']]);
       } })),
-      ...truhen.map((t) => ({ y: t.y, male: (g) => maleTruhe(g, t.x, t.y, t.offen, zeit) })),
+      ...truhen.map((t) => ({ y: t.y, male: (g) => maleSchatz(g, karte.schatz || 'truhe', t.x, t.y, t.offen, zeit) })),
       ...steine.filter((s) => s.zustand === 'liegt').map((s) => ({ y: s.y, male: (g) => {
         maleStein(g, s.x, s.y, zeit, false);
         schild(g, s.x, s.y - 62, [[s.rune.wort, 30]], { hell: '#eaf6ff', rand: '#4a7fa8' });
@@ -220,17 +247,18 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   });
   el.prepend(welt.el);
 
-  // Schatzkiste: ein Gegenstand wie aus dem Laden, nur etwas besser – er kommt gleich in den Rucksack (oder ins Lager)
+  // Schatz: ein Gegenstand wie aus dem Laden, nur etwas besser – er kommt gleich in den Rucksack (oder ins Lager)
   // und hilft schon im nächsten Kampf gegen einen Ork
   function oeffne(t) {
     t.offen = true;
     const pool = G.run && G.ITEMS ? shopPool(G.run, G.ITEMS, G.REGIONS).filter((d) => d.art !== 'tasche') : [];
     const def = pool.length ? randomShopItem(pool, rarityWeights((G.run.day || 1) + 2), Math.random) : null;
     const p = def && addItem(G.run, G.DEFS, def.id);
-    if (!p) { nachricht('Die Kiste ist leer – oder dein Rucksack und dein Lager sind schon voll.', '', 3500); return; }
+    if (!p) { nachricht('Hier ist nichts mehr drin – oder dein Rucksack und dein Lager sind schon voll.', '', 3500); return; }
     if (!probe) save();
-    const wo = p.area === 'bag' ? 'in deinem Rucksack' : 'in deinem Lager';
-    nachricht(`${sym('truhe')} Schatz! Du findest <b>${def.artikel ? def.artikel + ' ' : ''}${def.name}</b>. Es liegt jetzt ${wo} – damit bist du stärker gegen die Orks.`, 'gut', 5200);
+    const ding = ['verb', 'siegel', 'rune'].includes(def.art) ? nameAkk(def) : fullName(def); // Schriftrolle, Siegel, Rune: gleiche Form
+    const wo = p.area === 'bag' ? 'in deinen Rucksack' : 'in dein Lager';
+    nachricht(`${sym('truhe')} ${(SCHAETZE[karte.schatz] || SCHAETZE.truhe).text(ding)} Das kommt sofort ${wo} – damit bist du stärker gegen die Orks.`, 'gut', 5600);
   }
 
   function abgeben(st) {
@@ -369,5 +397,5 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
     ? `Die Runensteine tragen Satzglieder. Bring jedes zu seinem Fall: ${liste}. Tippe dorthin, wo du hinlaufen willst, und weiche den Orks aus!`
     : `Die Runensteine tragen Wörter. Bring jedes zu seiner Station: ${liste}. Tippe dorthin, wo du hinlaufen willst, und weiche den Orks aus!`, '', 9000);
   bildLaden(held.bogen);
-  return { welt, steine, stationen, ende };
+  return { welt, steine, stationen, truhen, ende };
 }
