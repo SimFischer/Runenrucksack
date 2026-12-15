@@ -81,14 +81,14 @@ export function runduebers(pfad, b) {
 
 // Das Fenster. stand: { planken, fertig, fehler (Fehlversuche an dieser Planke), hilfeFrei } bleibt erhalten, wenn man zwischendurch weggeht.
 // zurueck(): Fenster ist zu (stand.fertig sagt, wie weit die Brücke ist). gold(): eine Planke gleich beim ersten Mal
-export function zeigeBruecke(el, stand, { bild = null, goldSym = '', gold, zurueck }) {
+export function zeigeBruecke(el, stand, { bild = null, planke = null, gold, zurueck }) {
   const box = document.createElement('div');
   box.className = 'rs-kampf rs-bruecke';
   el.appendChild(box);
   let wahl = {}, hilfen = [], hilfeAn = false;
   const zeichne = () => {
     const p = stand.planken[stand.fertig];
-    const schiene = stand.planken.map((q, i) => `<span class="rs-planke${i < stand.fertig ? ' da' : i === stand.fertig ? ' dran' : ''}">${i < stand.fertig ? q.gruppe : i === stand.fertig ? '?' : ''}</span>`).join('');
+    const schiene = stand.planken.map((q, i) => `<span ${planke && i < stand.fertig ? `style="background: url(${planke}) center / 100% 100%; border-color: transparent" ` : ''}class="rs-planke${i < stand.fertig ? ' da' : i === stand.fertig ? ' dran' : ''}">${i < stand.fertig ? q.gruppe : i === stand.fertig ? '?' : ''}</span>`).join('');
     if (!p) {
       box.innerHTML = `<div class="rs-kampf-karte"><h2>Die Brücke ist wieder ganz!</h2><div class="rs-planken">${schiene}</div>
         <p>„Danke!“, ruft der Müller. „Jetzt kommen alle wieder trocken über den Bach.“</p><button class="btn primary" data-zu>Weiter</button></div>`;

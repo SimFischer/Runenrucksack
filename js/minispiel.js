@@ -237,18 +237,19 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
       maleStein(g, P.x, y + 20, zeit, true);
     },
     ueberAllem: (g, { kamera, sichtB, sichtH }) => {
+      if (karte.dunkel) { // Mine: nur um die Figur, an Fackeln und Feuern ist es hell
+        const P = welt.held;
+        const gl = g.createRadialGradient(P.x, P.y - 60, 120, P.x, P.y - 60, 620);
+        gl.addColorStop(0, 'rgba(10,6,4,0)'); gl.addColorStop(1, 'rgba(10,6,4,.62)');
+        g.fillStyle = gl; g.fillRect(kamera.x - sichtB, kamera.y - sichtH, sichtB * 2, sichtH * 2);
+        karte.baukasten?.lichter(g, { x0: kamera.x - sichtB / 2, x1: kamera.x + sichtB / 2, y0: kamera.y - sichtH / 2, y1: kamera.y + sichtH / 2 }, zeit);
+      }
       // Schilder liegen über Bäumen und Häusern: Die Wörter müssen immer lesbar sein
       const blau = { hell: '#eaf6ff', rand: '#4a7fa8' };
       for (const s of stationen) schild(g, s.x, s.y - 215, [[s.art, 34, s.key.length === 1 ? '#7a2e1e' : '#3a2410'], [s.frage, 24, '#6b4423']]);
       for (const s of steine) if (s.zustand === 'liegt') schild(g, s.x, s.y - 62, [[s.rune.wort, 30]], blau);
       if (brueckeOffen()) schild(g, bruecke.x, bruecke.y - 105, [['Kaputte Brücke', 30, '#7a2e1e'], ['Hilf dem Müller!', 24, '#6b4423']], { hell: '#ffe9b0', rand: '#b8432f' });
       if (getragen) schild(g, welt.held.x, welt.held.y - 225 - Math.abs(Math.sin(zeit * 4)) * 4, [[getragen.rune.wort, 32]], blau);
-      if (karte.dunkel) { // Mine: nur um die Figur und an den Fackeln ist es hell
-        const P = welt.held;
-        const gl = g.createRadialGradient(P.x, P.y - 60, 120, P.x, P.y - 60, 620);
-        gl.addColorStop(0, 'rgba(10,6,4,0)'); gl.addColorStop(1, 'rgba(10,6,4,.62)');
-        g.fillStyle = gl; g.fillRect(kamera.x - sichtB, kamera.y - sichtH, sichtB * 2, sichtH * 2);
-      }
       mini(kamera, sichtB, sichtH);
     },
     beiSchritt: (P, dt) => {
@@ -266,7 +267,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
         const s = steine.find((x) => x.zustand === 'liegt' && Math.hypot(x.x - P.x, x.y - P.y) < 70);
         if (s) {
           getragen = s; s.zustand = 'getragen';
-          nachricht(s.rune.satz ? `Bring „<b>${s.rune.wort}</b>“ zum passenden Fall. Frag im Satz nach diesem Satzglied.` : `Wohin gehört „<b>${s.rune.wort}</b>“? Bring den Stein zur passenden Station.`, '', 3800);
+          nachricht(s.rune.satz ? `Bring „<b>${s.rune.wort}</b>“ zum passenden Fall. Frag im Satz danach.` : `Wohin gehört „<b>${s.rune.wort}</b>“? Bring den Stein zur passenden Station.`, '', 3800);
           zaehler();
         }
       } else if (sperre <= 0) {
@@ -321,6 +322,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
     $q('.rs-nachricht').hidden = true;
     zeigeBruecke(el, bruecke, {
       bild: teile.mueller ? 'assets/' + teile.mueller : null,
+      planke: teile.planke ? 'assets/' + teile.planke : null,
       gold: () => { bruecke.gold++; },
       zurueck: () => {
         zaehler();
@@ -460,7 +462,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   zaehler();
   const liste = stationen.map((s) => `<b>${s.art}</b>`).join(', ').replace(/, ([^,]*)$/, ' und $1');
   nachricht(stufe === 3
-    ? `Die Runensteine tragen Satzglieder. Bring jedes zu seinem Fall: ${liste}. Tippe dorthin, wo du hinlaufen willst, und weiche den Orks aus!`
+    ? `Auf den Runensteinen stehen Nomen. Bring jedes zu seinem Fall: ${liste}. Tippe dorthin, wo du hinlaufen willst, und weiche den Orks aus!`
     : `Die Runensteine tragen Wörter. Bring jedes zu seiner Station: ${liste}. Tippe dorthin, wo du hinlaufen willst, und weiche den Orks aus!${bruecke ? `<br>Reparierst du auch die Brücke bei der Mühle, bekommst du am Ende den <b>${fund.name}</b>.` : ''}`, '', 11000);
   bildLaden(held.bogen);
   return { welt, steine, stationen, truhen, ende, bruecke };

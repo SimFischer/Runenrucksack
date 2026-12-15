@@ -7,7 +7,7 @@ import { KARTEN } from '../js/laufkarten.js';
 
 for (const [ort, b] of Object.entries(BAUKASTEN)) {
   test(`${ort}: die Bildbögen liefern genau die Teile, die das Spiel braucht`, () => {
-    assert.deepEqual(BOEGEN[ort].boegen.filter((s) => !s.zusatz).flatMap((s) => s.reihen.flat()).sort(), [...b.teile].sort());
+    assert.deepEqual(BOEGEN[ort].boegen.filter((s) => !s.zusatz).flatMap((s) => s.reihen.flat()).filter(Boolean).sort(), [...b.teile].sort());
     assert.deepEqual([...BOEGEN[ort].muster, ...Object.keys(BOEGEN[ort].leihen || {})].sort(), [...b.muster].sort());
   });
   test(`${ort}: jedes Hindernis bekommt ein Bild, und jedes Bild gibt es`, () => {
@@ -15,7 +15,7 @@ for (const [ort, b] of Object.entries(BAUKASTEN)) {
     const teile = stehendeTeile(k), ids = new Set(teile.flatMap((t) => [t.id, ...(t.inhalt || []).map((i) => i.id)]));
     for (const id of ids) assert.ok(b.teile.includes(id), id);
     for (const [x, y, w, h, art] of k.hindernisse) {
-      if (art === 'unsichtbar' || art === 'wasser') continue; // Wasser ist Teil des Bodens
+      if (art === 'unsichtbar' || art === 'wasser' || art === 'grube') continue; // Wasser ist Teil des Bodens
       assert.ok(teile.some((t) => t.x >= x - 20 && t.x <= x + w + 20 && t.y >= y && t.y <= y + h + 1), `${art} bei ${x}/${y} ohne Bild`);
     }
   });

@@ -24,11 +24,20 @@ export const BOEGEN = {
       { datei: 'bau-kleinwurzel-natur.png', max: 400, reihen: [['apfelbaum', 'laubbaum', 'laubbaum-2', 'busch'], ['fels', 'fels-2', 'heu', 'heu-2'], ['hecke', 'briefkasten', 'bienenkorb', 'vogelscheuche'], ['blumen', 'blumen-2', 'gras', 'schilf']] },
       { datei: 'bau-kleinwurzel-leben.png', max: 512, reihen: [['festbaum', 'bruecke', 'ente'], ['huhn', 'schaf', 'bank']] },
       // zusätzlich, das Spiel läuft auch ohne: die Aufgaben auf der Karte (js/bruecke.js)
-      { datei: 'bau-kleinwurzel-aufgaben.png', zusatz: true, max: 512, reihen: [['bruecke-kaputt', 'planke', 'gartentor'], ['mueller', 'gaertnerin', 'buergermeister']] },
+      { datei: 'bau-kleinwurzel-aufgaben.png', zusatz: true, max: 512, reihen: [['bruecke-kaputt', 'planke', null], ['mueller', null, null]] }, // null: liegt bereit, wird noch nicht gebraucht
     ],
     muster: ['wiese', 'wiese-hoch', 'weg'],
     leihen: { wasser: 'hrossmark', korn: 'hrossmark' },
   },
+  zwergenmine: {
+    boegen: [
+      { datei: 'bau-zwergenmine-gebaeude.png', max: 640, reihen: [['felswand', 'felswand-2'], ['truemmer', 'truemmer-2'], ['esse', null]] },
+      { datei: 'bau-zwergenmine-natur.png', max: 400, reihen: [['saeule', 'saeule-2', 'fackelsaeule', 'statue'], ['stalagmit', 'stalagmit-2', 'fels', 'fels-2'], ['kristall', 'erz', 'lore', 'feuerschale'], ['pilze', 'geroell', 'schild-axt', 'kohle']] },
+    ],
+    muster: ['boden', 'weg', 'abgrund'],
+  },
+  // Gegenstände, die es nur im Minispiel gibt (js/fundstuecke.js)
+  fundstuecke: { gruppe: 'fundstuecke', boegen: [{ datei: 'fundstuecke.png', max: 360, reihen: [['festschmaus', 'reiterschwert', 'zwergenruestung']] }], muster: [] },
 };
 
 const bild = (datei) => `const img = new Image(); img.src = 'data:image/png;base64,${readFileSync(ROH + datei).toString('base64')}'; await img.decode();`;
@@ -91,7 +100,7 @@ async function schneideMuster(chrome, datei) {
 export async function schneideBaukaesten(chrome, z) {
   const liste = [];
   for (const [ort, o] of Object.entries(BOEGEN)) {
-    const gruppe = `bau-${ort}`;
+    const gruppe = o.gruppe || `bau-${ort}`;
     delete z.ui[gruppe];
     for (const p of Object.keys(z.quelle)) if (p.startsWith(`ui/${gruppe}/`)) delete z.quelle[p];
     const dateien = [...o.boegen.map((b) => b.datei), ...o.muster.map((m) => `bau-${ort}-muster-${m}.png`)];
@@ -109,6 +118,7 @@ export async function schneideBaukaesten(chrome, z) {
     for (const b of o.boegen) {
       if (fehlt.includes(b.datei)) continue;
       for (const [r, ids] of b.reihen.entries()) for (const [s, id] of ids.entries()) {
+        if (!id) continue;
         const t = await schneideTeil(chrome, b, r, s, ids.length);
         if (t.fehler) { console.log(`  ${b.datei}, ${id}: ${t.fehler}`); continue; }
         if (t.angeschnitten) console.log(`  ${b.datei}, ${id}: ragt über sein Feld hinaus – bitte ansehen`);

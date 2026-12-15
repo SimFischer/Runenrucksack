@@ -263,6 +263,7 @@ function dorf(o) {
   if (o.fluss) {
     const f = o.fluss, dicke = o.gasse + 20, quer = f.achse === 'x';
     const pkt = quer ? P.map((sp) => sp[f.linie]) : P[f.linie];
+    deko.push({ art: 'schlucht', pkt, dicke }); // für den Baukasten
     const brueckeBei = (k) => f.bruecken.includes(k);
     const lang = (p) => (quer ? p[0] : p[1]), lage = (p) => (quer ? p[1] : p[0]);
     const stueck = (von, bis, a, b2) => {

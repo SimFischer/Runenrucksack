@@ -1770,6 +1770,15 @@
     "ui/bau-kleinwurzel/bank.webp": {
       "sheet": "ui/bau-kleinwurzel-leben.png"
     },
+    "ui/bau-kleinwurzel/bruecke-kaputt.webp": {
+      "sheet": "ui/bau-kleinwurzel-aufgaben.png"
+    },
+    "ui/bau-kleinwurzel/planke.webp": {
+      "sheet": "ui/bau-kleinwurzel-aufgaben.png"
+    },
+    "ui/bau-kleinwurzel/mueller.webp": {
+      "sheet": "ui/bau-kleinwurzel-aufgaben.png"
+    },
     "ui/bau-kleinwurzel/wiese.webp": {
       "sheet": "ui/bau-kleinwurzel-muster-wiese.png"
     },
@@ -1778,6 +1787,87 @@
     },
     "ui/bau-kleinwurzel/weg.webp": {
       "sheet": "ui/bau-kleinwurzel-muster-weg.png"
+    },
+    "ui/bau-zwergenmine/felswand.webp": {
+      "sheet": "ui/bau-zwergenmine-gebaeude.png"
+    },
+    "ui/bau-zwergenmine/felswand-2.webp": {
+      "sheet": "ui/bau-zwergenmine-gebaeude.png"
+    },
+    "ui/bau-zwergenmine/truemmer.webp": {
+      "sheet": "ui/bau-zwergenmine-gebaeude.png"
+    },
+    "ui/bau-zwergenmine/truemmer-2.webp": {
+      "sheet": "ui/bau-zwergenmine-gebaeude.png"
+    },
+    "ui/bau-zwergenmine/esse.webp": {
+      "sheet": "ui/bau-zwergenmine-gebaeude.png"
+    },
+    "ui/bau-zwergenmine/saeule.webp": {
+      "sheet": "ui/bau-zwergenmine-natur.png"
+    },
+    "ui/bau-zwergenmine/saeule-2.webp": {
+      "sheet": "ui/bau-zwergenmine-natur.png"
+    },
+    "ui/bau-zwergenmine/fackelsaeule.webp": {
+      "sheet": "ui/bau-zwergenmine-natur.png"
+    },
+    "ui/bau-zwergenmine/statue.webp": {
+      "sheet": "ui/bau-zwergenmine-natur.png"
+    },
+    "ui/bau-zwergenmine/stalagmit.webp": {
+      "sheet": "ui/bau-zwergenmine-natur.png"
+    },
+    "ui/bau-zwergenmine/stalagmit-2.webp": {
+      "sheet": "ui/bau-zwergenmine-natur.png"
+    },
+    "ui/bau-zwergenmine/fels.webp": {
+      "sheet": "ui/bau-zwergenmine-natur.png"
+    },
+    "ui/bau-zwergenmine/fels-2.webp": {
+      "sheet": "ui/bau-zwergenmine-natur.png"
+    },
+    "ui/bau-zwergenmine/kristall.webp": {
+      "sheet": "ui/bau-zwergenmine-natur.png"
+    },
+    "ui/bau-zwergenmine/erz.webp": {
+      "sheet": "ui/bau-zwergenmine-natur.png"
+    },
+    "ui/bau-zwergenmine/lore.webp": {
+      "sheet": "ui/bau-zwergenmine-natur.png"
+    },
+    "ui/bau-zwergenmine/feuerschale.webp": {
+      "sheet": "ui/bau-zwergenmine-natur.png"
+    },
+    "ui/bau-zwergenmine/pilze.webp": {
+      "sheet": "ui/bau-zwergenmine-natur.png"
+    },
+    "ui/bau-zwergenmine/geroell.webp": {
+      "sheet": "ui/bau-zwergenmine-natur.png"
+    },
+    "ui/bau-zwergenmine/schild-axt.webp": {
+      "sheet": "ui/bau-zwergenmine-natur.png"
+    },
+    "ui/bau-zwergenmine/kohle.webp": {
+      "sheet": "ui/bau-zwergenmine-natur.png"
+    },
+    "ui/bau-zwergenmine/boden.webp": {
+      "sheet": "ui/bau-zwergenmine-muster-boden.png"
+    },
+    "ui/bau-zwergenmine/weg.webp": {
+      "sheet": "ui/bau-zwergenmine-muster-weg.png"
+    },
+    "ui/bau-zwergenmine/abgrund.webp": {
+      "sheet": "ui/bau-zwergenmine-muster-abgrund.png"
+    },
+    "ui/fundstuecke/festschmaus.webp": {
+      "sheet": "ui/fundstuecke.png"
+    },
+    "ui/fundstuecke/reiterschwert.webp": {
+      "sheet": "ui/fundstuecke.png"
+    },
+    "ui/fundstuecke/zwergenruestung.webp": {
+      "sheet": "ui/fundstuecke.png"
     }
   },
   "figuren": {
@@ -2037,11 +2127,45 @@
       "huhn": "ui/bau-kleinwurzel/huhn.webp",
       "schaf": "ui/bau-kleinwurzel/schaf.webp",
       "bank": "ui/bau-kleinwurzel/bank.webp",
+      "bruecke-kaputt": "ui/bau-kleinwurzel/bruecke-kaputt.webp",
+      "planke": "ui/bau-kleinwurzel/planke.webp",
+      "mueller": "ui/bau-kleinwurzel/mueller.webp",
       "wiese": "ui/bau-kleinwurzel/wiese.webp",
       "wiese-hoch": "ui/bau-kleinwurzel/wiese-hoch.webp",
       "weg": "ui/bau-kleinwurzel/weg.webp",
       "wasser": "ui/bau-hrossmark/wasser.webp",
       "korn": "ui/bau-hrossmark/korn.webp"
+    },
+    "bau-zwergenmine": {
+      "felswand": "ui/bau-zwergenmine/felswand.webp",
+      "felswand-2": "ui/bau-zwergenmine/felswand-2.webp",
+      "truemmer": "ui/bau-zwergenmine/truemmer.webp",
+      "truemmer-2": "ui/bau-zwergenmine/truemmer-2.webp",
+      "esse": "ui/bau-zwergenmine/esse.webp",
+      "saeule": "ui/bau-zwergenmine/saeule.webp",
+      "saeule-2": "ui/bau-zwergenmine/saeule-2.webp",
+      "fackelsaeule": "ui/bau-zwergenmine/fackelsaeule.webp",
+      "statue": "ui/bau-zwergenmine/statue.webp",
+      "stalagmit": "ui/bau-zwergenmine/stalagmit.webp",
+      "stalagmit-2": "ui/bau-zwergenmine/stalagmit-2.webp",
+      "fels": "ui/bau-zwergenmine/fels.webp",
+      "fels-2": "ui/bau-zwergenmine/fels-2.webp",
+      "kristall": "ui/bau-zwergenmine/kristall.webp",
+      "erz": "ui/bau-zwergenmine/erz.webp",
+      "lore": "ui/bau-zwergenmine/lore.webp",
+      "feuerschale": "ui/bau-zwergenmine/feuerschale.webp",
+      "pilze": "ui/bau-zwergenmine/pilze.webp",
+      "geroell": "ui/bau-zwergenmine/geroell.webp",
+      "schild-axt": "ui/bau-zwergenmine/schild-axt.webp",
+      "kohle": "ui/bau-zwergenmine/kohle.webp",
+      "boden": "ui/bau-zwergenmine/boden.webp",
+      "weg": "ui/bau-zwergenmine/weg.webp",
+      "abgrund": "ui/bau-zwergenmine/abgrund.webp"
+    },
+    "fundstuecke": {
+      "festschmaus": "ui/fundstuecke/festschmaus.webp",
+      "reiterschwert": "ui/fundstuecke/reiterschwert.webp",
+      "zwergenruestung": "ui/fundstuecke/zwergenruestung.webp"
     }
   }
 }

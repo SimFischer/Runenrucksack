@@ -28,7 +28,26 @@ export const BAUKASTEN = {
       'blumen', 'blumen-2', 'gras', 'schilf', 'pferd-braun', 'pferd-weiss', 'pferd-schwarz', 'fohlen', 'trog', 'bruecke'],
     baeume: ['birke', 'birke-2', 'birke', 'eiche'], wald: ['eiche', 'birke', 'eiche', 'birke-2', 'busch'],
   },
+  zwergenmine: {
+    muster: ['boden', 'weg', 'abgrund'],
+    teile: ['felswand', 'felswand-2', 'truemmer', 'truemmer-2', 'esse', 'saeule', 'saeule-2', 'fackelsaeule', 'statue', 'stalagmit', 'stalagmit-2', 'fels', 'fels-2',
+      'kristall', 'erz', 'lore', 'feuerschale', 'pilze', 'geroell', 'schild-axt', 'kohle'],
+  },
 };
+
+const LICHT = {
+  fackelsaeule: { r: 230, hoch: 80, a: 0.5, farbe: '255,140,50' }, feuerschale: { r: 230, hoch: 55, a: 0.5, farbe: '255,140,50' },
+  esse: { r: 330, hoch: 60, a: 0.6, farbe: '255,120,40' }, kristall: { r: 150, hoch: 40, a: 0.32, farbe: '70,150,255', ruhig: true },
+};
+const SCHEIN = {};
+function schein(farbe) {
+  if (SCHEIN[farbe]) return SCHEIN[farbe];
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d'), v = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  for (const [t, a] of [[0, 0.9], [0.25, 0.5], [0.6, 0.14], [1, 0]]) v.addColorStop(t, `rgba(${farbe},${a})`);
+  g.fillStyle = v; g.fillRect(0, 0, 256, 256);
+  return (SCHEIN[farbe] = c);
+}
 
 export function baukastenVollstaendig(ort, bilder) {
   const b = BAUKASTEN[ort];
@@ -76,6 +95,24 @@ export function stehendeTeile(k) {
       const quer = b > h, dick = quer ? h : b, n = Math.max(2, Math.round((quer ? b : h) / (dick * 0.8)));
       for (let i = 0; i < n; i++) aus.push({ id: 'hecke', x: quer ? x + ((i + 0.5) * b) / n : mx, y: quer ? fuss : y + dick * 0.7 + ((h - dick * 0.7) * i) / (n - 1), b: dick * 1.4, spiegel: z() < 0.5, tiefe: 26, fest: true });
     }
+    else if (art === 'wand' && (b > 400 || h > 400)) { // Rand der Mine: Fels an Fels
+      const quer = b > h, n = Math.round(quer ? b / 190 : h / 85);
+      for (let i = 0; i < n; i++) {
+        const t = (i + 0.5) / n;
+        aus.push({ id: 'felswand-2', x: quer ? x + t * b : x + (x < k.b / 2 ? -14 : b + 14), y: quer ? fuss : y + t * h + 40, b: quer ? 250 : 200, spiegel: z() < 0.5, tiefe: 30, rand: true, fest: true });
+      }
+    } else if (art === 'wand') { // Felsblock aus zwei Reihen, davor manchmal ein Fund
+      aus.push({ id: 'felswand-2', x: mx, y: fuss - h * 0.45, b: b * 1.16, spiegel, tiefe: h * 0.5, fest: true });
+      teil(z() < 0.5 ? 'felswand' : 'felswand-2', b * 1.2, { spiegel: !spiegel, fest: true });
+      const w = z(), seite = z() < 0.5 ? -1 : 1;
+      if (w < 0.2) aus.push({ id: 'statue', x: mx, y: fuss + 10, b: 92, tiefe: 24, fest: true });
+      else if (w < 0.9) {
+        const [id, breite] = wahl(z, [['kristall', 84], ['erz', 84], ['lore', 100], ['stalagmit', 78], ['stalagmit-2', 62], ['kohle', 74], ['schild-axt', 62], ['fels', 70], ['feuerschale', 62], ['feuerschale', 62]]);
+        aus.push({ id, x: mx + seite * b * 0.4, y: fuss + 12, b: breite, spiegel, tiefe: 22, fest: true });
+      }
+    } else if (art === 'saeule') { const w = z(); teil(w < 0.5 ? 'fackelsaeule' : w < 0.8 ? 'saeule' : 'saeule-2', 92, { spiegel: false }); }
+    else if (art === 'truemmer') teil(wahl(z, ['truemmer', 'truemmer-2']), b * 1.2, { fest: true });
+    else if (art === 'esse') teil('esse', b * 1.25, { spiegel: false, fest: true });
     else if (art === 'halle') teil('halle', b * 1.16, { spiegel: false });
     else if (art === 'langhaus') (b >= h ? teil(wahl(z, ['langhaus', 'langhaus-2']), b * 1.12) : teil('giebelhaus', b * 1.35));
     else if (art === 'stall') teil('stall', b * 1.15);
@@ -117,6 +154,15 @@ export function stehendeTeile(k) {
 // Kleinkram am Boden: Blumen und Gras auf der Wiese, Schilf und Steine am Ufer
 function bodenschmuck(k) {
   const z = zufall(4711), aus = [];
+  if (k.dunkel) { // Mine: Geröll und leuchtende Pilze, aber nicht über der Schlucht
+    const tief = k.hindernisse.filter((h) => h[4] === 'grube');
+    for (let i = 0; i < 420; i++) {
+      const x = z() * k.b, y = z() * k.h, w = z();
+      if (tief.some(([hx, hy, hb, hh]) => x > hx - 60 && x < hx + hb + 60 && y > hy - 40 && y < hy + hh + 70) || k.deko.some((d) => d.art === 'bruecke' && Math.abs(d.x + d.b / 2 - x) < 220 && Math.abs(d.y + d.h / 2 - y) < 240)) continue;
+      aus.push({ id: w < 0.7 ? 'geroell' : w < 0.85 ? 'fels-2' : 'pilze', x, y, b: w < 0.7 ? 46 + z() * 40 : 30 + z() * 18, spiegel: z() < 0.5 });
+    }
+    return aus.sort((p, q) => p.y - q.y);
+  }
   const fluss = k.deko.filter((d) => d.art === 'fluss'), wege = k.deko.filter((d) => d.art === 'weg'), felder = k.deko.filter((d) => d.art === 'feld'), weiher = k.hindernisse.filter((h) => h[4] === 'wasser');
   const frei = (x, y) => !weiher.some(([hx, hy, hb, hh]) => x > hx - 50 && x < hx + hb + 50 && y > hy - 30 && y < hy + hh + 60) && !wege.some((w) => w.pkt.some((p) => Math.hypot(p[0] - x, p[1] - y) < w.breite / 2 + 22))
     && !fluss.some((w) => w.pkt.some((p) => Math.hypot(p[0] - x, p[1] - y) < w.dicke / 2 + 40))
@@ -169,6 +215,9 @@ export function erstelleBaukasten(k, pfade) {
   };
   const wegLinien = wege.map((w) => ({ p: linie(w.pkt, 7), pkt: w.pkt, b: w.breite }));
   const flussLinien = fluss.map((w) => ({ p: linie(w.pkt, 5), pkt: w.pkt, b: w.dicke }));
+  const schlucht = nach('schlucht').map((w) => ({ p: linie([[w.pkt[0][0] - 400, w.pkt[0][1]], ...w.pkt, [w.pkt.at(-1)[0] + 400, w.pkt.at(-1)[1]]]), pkt: w.pkt, b: w.dicke }));
+  // einzelne Gruben (die Hindernisse der Schlucht liegen auf ihrer Linie)
+  const gruben = k.hindernisse.filter((h) => h[4] === 'grube' && !schlucht.some((s) => Math.abs(h[1] + h[3] / 2 - s.pkt[4][1]) < 120));
   // Furten: Lücken im Fluss, an denen keine Brücke steht
   const furten = fluss.flatMap((f) => f.luecken.filter((l) => !bruecken.some((b) => Math.hypot(b.x + b.b / 2 - l[0], b.y + b.h / 2 - l[1]) < 200)));
 
@@ -214,13 +263,43 @@ export function erstelleBaukasten(k, pfade) {
         for (const l of linien) { q.lineWidth = l.b + mehr + rand * (1 - i / 1.5); q.stroke(l.p); }
       }
     };
-    const fleck = (q, x, y, rx, ry, a) => {
+    // Zwergenmine: Höhlenboden, gepflasterte Gänge, Schlucht und Gruben, steinerne Brücken
+    const maleMine = () => {
+      flaeche(muster('boden', 760));
+      schicht('#120b06', (q) => weich(q, wegLinien, 4, 60), 0.4);
+      schicht(muster('weg', 560), (q) => weich(q, wegLinien, -14, 44));
+      const rechtecke = (mehr, oben = 0) => (q) => { q.fillStyle = '#000'; for (const [x, y, b, h] of gruben) { q.beginPath(); q.roundRect(x - mehr, y - mehr + oben, b + mehr * 2, h + mehr * 2 - oben, 26); q.fill(); } };
+      const tief = (mehr, oben = 0) => (q) => { rechtecke(mehr, oben)(q); q.save(); if (oben) q.translate(0, oben); q.strokeStyle = '#000'; for (const l of schlucht) { q.lineWidth = l.b + mehr * 2 - oben; q.stroke(l.p); } q.restore(); };
+      if (gruben.some(([x, y, b, h]) => nah(x + b / 2, y + h / 2, Math.max(b, h) / 2 + 60)) || schlucht.some((l) => l.pkt.some(([, y]) => nah(x0, y, l.b / 2 + 140)))) {
+        schicht('#0c0704', tief(30), 0.45);
+        schicht(muster('weg', 330), tief(20)); // behauene Kante
+        schicht('#0c0704', tief(4));
+        schicht(muster('boden', 420), tief(0)); // die Felswand unter der Kante …
+        schicht('#0c0704', tief(0), 0.5);
+        schicht(muster('abgrund', 900), tief(0, 46)); // … und die Tiefe
+      }
+      for (const b of bruecken) if (nah(b.x + b.b / 2, b.y + b.h / 2, 260)) {
+        const x = b.x + 14, w = b.b - 28, y = b.y - 22, h = b.h + 44;
+        g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(x + 12, y + 30, w + 14, h - 50);
+        g.fillStyle = muster('weg', 420); g.fillRect(x, y, w, h);
+        for (const [mx, licht] of [[x, true], [x + w - 26, false]]) { // Brüstungen mit Goldband
+          g.fillStyle = muster('weg', 300); g.fillRect(mx, y, 26, h);
+          g.fillStyle = licht ? 'rgba(255,220,170,.16)' : 'rgba(0,0,0,.28)'; g.fillRect(mx, y, 26, h);
+          g.strokeStyle = '#1c1008'; g.lineWidth = 4; g.strokeRect(mx, y, 26, h);
+          g.strokeStyle = '#c08a2e'; g.lineWidth = 5; g.beginPath(); g.moveTo(mx + 13, y + 10); g.lineTo(mx + 13, y + h - 10); g.stroke();
+        }
+      }
+      for (const s of schmuck) if (nah(s.x, s.y - 30, 130)) maleTeil(g, s);
+      for (const t of teile) if (nah(t.x, t.y, t.b)) fleck(g, t.x + t.b * 0.04, t.y - Math.min(t.tiefe, 120) * 0.2, t.b * 0.62, Math.max(16, Math.min(t.tiefe, 120) * 0.45), 0.55);
+    };
+    function fleck(q, x, y, rx, ry, a) {
       q.save(); q.translate(x, y); q.scale(1, ry / rx);
       const v = q.createRadialGradient(0, 0, 0, 0, 0, rx);
       v.addColorStop(0, `rgba(0,0,0,${a})`); v.addColorStop(0.55, `rgba(0,0,0,${a * 0.75})`); v.addColorStop(1, 'rgba(0,0,0,0)');
       q.fillStyle = v; q.fillRect(-rx, -rx, rx * 2, rx * 2); q.restore();
-    };
+    }
 
+    if (k.dunkel) { maleMine(); return c; }
     flaeche(muster('wiese', 820));
     schicht(muster('wiese-hoch', 930), (q) => { for (const i of inseln) if (nah(i.x, i.y, i.r)) fleck(q, i.x, i.y, i.r, i.r * 0.7, 0.95); });
     // der Hügel: oben Licht, unten ein Schattensaum
@@ -281,6 +360,17 @@ export function erstelleBaukasten(k, pfade) {
   return {
     teile,
     bereit: () => alle.every(bild),
+    // Feuerschein (nur in der Mine): ein vorgemalter Lichtfleck, additiv über die Dunkelheit gelegt
+    lichter(g, s, zeit) {
+      g.save(); g.globalCompositeOperation = 'lighter';
+      for (const t of teile) {
+        const l = LICHT[t.id];
+        if (!l || t.x + l.r < s.x0 || t.x - l.r > s.x1 || t.y + l.r < s.y0 || t.y - l.r * 1.5 > s.y1) continue;
+        g.globalAlpha = l.a * (l.ruhig ? 1 : 0.9 + Math.sin(zeit * 7 + t.x) * 0.06 + Math.sin(zeit * 11.3 + t.y) * 0.04);
+        g.drawImage(schein(l.farbe), t.x - l.r, t.y - l.hoch - l.r, l.r * 2, l.r * 2);
+      }
+      g.restore();
+    },
     neuMalen: () => merk.clear(), // der Boden hat sich geändert (Brücke repariert)
     boden(g, s, mass, ruhig) { // ruhig: die Figur steht, es ist Zeit zum Vormalen
       if (mass !== letztesMass) { merk.clear(); letztesMass = mass; }

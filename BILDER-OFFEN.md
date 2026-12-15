@@ -242,6 +242,11 @@ Fehlt später wieder ein Bild, hier eintragen: Bild, wofür, Ersatz bis dahin.
 
 ### Minispiel: Gesamtpaket – Fundstücke, Aufgaben in allen drei Orten, Baukasten Zwergenmine (9 Bilder)
 
+Stand 15.12.2026: Alle neun Bilder sind da. Eingebaut sind Festschmaus, kaputte Brücke, Planke, Müller und die ganze
+Zwergenmine. Die Bögen `bau-hrossmark-aufgaben.png` und `bau-zwergenmine-aufgaben.png` sowie Gartentor, Gärtnerin und
+Bürgermeister liegen in `assets/roh/ui/` bereit und kommen mit den Aufgaben dazu. In den Goldfassungen der drei Edelsteine
+ist das Flechtmuster übermalt, weil es an ein Hakenkreuz erinnerte. Bei neuen Bildern Ornamente immer vergrößert prüfen.
+
 Plan der Aufgaben:
 - Kleinwurzel (fertig): drei Planken für die Brücke, Lohn Festschmaus.
 - Hrossmark: drei Schwertteile auf der Karte suchen, jedes mit einer Aufgabe; der Schmied setzt sie zusammen, Lohn Reiterschwert.
