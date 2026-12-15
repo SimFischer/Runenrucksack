@@ -2070,7 +2070,19 @@
       "laufen/tier-pony": "ui/laufen/tier-pony.webp",
       "laufen/tier-fuchs": "ui/laufen/tier-fuchs.webp",
       "laufen/tier-rabe": "ui/laufen/tier-rabe.webp",
-      "laufen/tier-falke": "ui/laufen/tier-falke.webp"
+      "laufen/tier-falke": "ui/laufen/tier-falke.webp",
+      "helfer/fuchs": "ui/helfer/fuchs.webp",
+      "helfer/igel": "ui/helfer/igel.webp",
+      "helfer/zauberer": "ui/helfer/zauberer.webp",
+      "helfer/zwerg": "ui/helfer/zwerg.webp",
+      "helfer/rabe": "ui/helfer/rabe.webp",
+      "helfer/falke": "ui/helfer/falke.webp",
+      "helfer/eule": "ui/helfer/eule.webp",
+      "helfer/pony": "ui/helfer/pony.webp",
+      "helfer/adler": "ui/helfer/adler.webp",
+      "helfer/baer": "ui/helfer/baer.webp",
+      "helfer/elfe": "ui/helfer/elfe.webp",
+      "helfer/baumriese": "ui/helfer/baumriese.webp"
     },
     "symbole": {
       "gold": "ui/symbole/gold.webp",

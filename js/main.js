@@ -346,10 +346,13 @@ function continueFlow() {
 // Hat die Lehrkraft Wortarten und Fälle ausgeschaltet, fällt es aus.
 function zeigeRunenspiel(weiter, ort = null) {
   const run = G.run;
-  const stufe = runenStufe(run.day, (t) => themaAn(einstellungen(), t), (t) => lernstandVon(G.PROFIL, t).stufe);
+  const stand = run.runenStand?.tag === run.day ? run.runenStand : null; // mittendrin gespeichert (Anhalten, App geschlossen)
+  const fertig = () => { delete run.runenStand; render(); weiter(); };
+  if (stand?.fertig) { fertig(); return; } // der Lohn ist schon gezahlt
+  const stufe = stand?.stufe || runenStufe(run.day, (t) => themaAn(einstellungen(), t), (t) => lernstandVon(G.PROFIL, t).stufe);
   if (run.tutorial || !stufe || !G.WORTSCHATZ) { weiter(); return; }
-  ort ||= run.day < 6 ? 'kleinwurzel' : laufRng(run, 'runen')() < 0.5 ? 'hrossmark' : 'zwergenmine';
-  starteRunen(() => { render(); weiter(); }, { ort, stufe, bruecke: themaAn(einstellungen(), 'faelle') });
+  ort ||= stand?.ort || (run.day < 6 ? 'kleinwurzel' : laufRng(run, 'runen')() < 0.5 ? 'hrossmark' : 'zwergenmine');
+  starteRunen(fertig, { ort, stufe, stand, bruecke: themaAn(einstellungen(), 'faelle'), hauptmenue: zumHauptmenue });
 }
 
 function applyTheme() {

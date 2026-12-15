@@ -1,4 +1,4 @@
-// Vollbild: ein Knopf auf dem Startbildschirm (Ecke oben rechts) und einer im Menü. Es gibt ihn nur, wenn der Browser
+// Vollbild: ein Knopf auf dem Startbildschirm, in jeder Kopfleiste (Laden, Kampf, Reisekarte, Minispiel) und im Menü. Es gibt ihn nur, wenn der Browser
 // Vollbild kann und das Spiel nicht schon als App vom Home-Bildschirm läuft (dort ist ohnehin keine Browserleiste).
 // Safari kennt auf älteren iPads nur die Namen mit „webkit“.
 const wurzel = () => document.documentElement;
@@ -12,6 +12,9 @@ const text = () => (vollbildAn() ? 'Vollbild beenden' : 'Vollbild');
 
 // data-echt: Vollbild erlaubt der Browser nur bei einem echten Klick, nicht beim vorgezogenen aus fastTap (js/main.js)
 export const vollbildMenueKnopf = () => (vollbildMoeglich() ? `<button class="btn menue-symbol" data-vollbild data-echt>${symbol()}<span>${text()}</span></button>` : '');
+
+// Nur das Zeichen, für Kopfleisten, die erst im Spiel entstehen
+export const vollbildSymbolKnopf = () => (vollbildMoeglich() ? `<button class="btn icon vollbild-knopf" data-vollbild data-echt aria-label="${text()}">${symbol()}</button>` : '');
 
 async function umschalten() {
   try {
@@ -33,9 +36,10 @@ function auffrischen() {
 }
 
 export function initVollbild() {
-  const ecke = document.getElementById('btn-vollbild');
-  ecke.innerHTML = symbol();
-  ecke.hidden = !vollbildMoeglich();
+  for (const b of document.querySelectorAll('button.icon[data-vollbild]')) {
+    b.innerHTML = symbol();
+    b.hidden = !vollbildMoeglich();
+  }
   document.addEventListener('click', (e) => { if (e.target.closest?.('[data-vollbild]')) umschalten(); });
   for (const art of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(art, auffrischen);
 }

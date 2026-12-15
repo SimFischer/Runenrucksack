@@ -299,13 +299,19 @@ const BILDSCHIRME = [
   { name: 'kampf-stark', profil: PROFIL, ohneScroll: true, schritte: `${WEGE} run.day = 3; run.queue = []; run.elite = { tag: 3, falle: true }; (await import(new URL('js/battle-ui.js', location.href).href)).startNight(() => {}); await __s(900);` },
   { name: 'zauber-legen', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} __G.ohneUebergang = true; await __zaubere(1);` },
   { name: 'zauber-schwer', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} await __zaubere(3); __lege([/^den .* Ork/, /^schaden/]); await __s(200);` },
-  { name: 'zauber-treffer', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} await __zaubere(1); __lege([/^den Ork/, /^schaden/, /^der (Fuchs|Igel|Zauberer)/]); __G.ohneUebergang = false; document.querySelector('#zauber [data-los]').click(); await __s(1950);` },
-  { name: 'zauber-falscher', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} await __zaubere(1); __lege([/^den (Fuchs|Igel|Zauberer)/, /^schaden/, /^der Ork/]); __G.ohneUebergang = false; document.querySelector('#zauber [data-los]').click(); await __s(1850);` },
-  { name: 'zauber-plural', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} for (let i = 0; i < 12; i++) { await __zaubere(2); if (/die (Füchse|Igel|Zauberer|Raben|Falken|Eulen|Ponys)/.test(document.querySelector('#zauber').textContent)) break; document.querySelector('#zauber').remove(); }
+  { name: 'zauber-treffer', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} await __zaubere(1); __lege([/^den Ork/, /^schaden/, /^der (Fuchs|Igel|Zauberer|Zwerg|Adler)/]); __G.ohneUebergang = false; document.querySelector('#zauber [data-los]').click(); await __s(1950);` },
+  { name: 'helfer-adler', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} const { HELFER } = await import(new URL('js/satzzauber.js', location.href).href); HELFER.splice(0, 99, { ...HELFER.find((h) => h.id === 'adler'), ab: 1 }); await __zaubere(1); __lege([/^den Ork/, /^schaden/, /^(der|die) (?!Ork)/]); __G.ohneUebergang = false; document.querySelector('#zauber [data-los]').click(); await __s(1480); document.getAnimations().forEach((x) => x.pause());` },
+  { name: 'helfer-zwerg', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} const { HELFER } = await import(new URL('js/satzzauber.js', location.href).href); HELFER.splice(0, 99, { ...HELFER.find((h) => h.id === 'zwerg'), ab: 1 }); await __zaubere(1); __lege([/^den Ork/, /^schaden/, /^(der|die) (?!Ork)/]); __G.ohneUebergang = false; document.querySelector('#zauber [data-los]').click(); await __s(1480); document.getAnimations().forEach((x) => x.pause());` },
+  { name: 'helfer-baer', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} const { HELFER } = await import(new URL('js/satzzauber.js', location.href).href); HELFER.splice(0, 99, { ...HELFER.find((h) => h.id === 'baer'), ab: 1 }); await __zaubere(1); __lege([/^den Ork/, /^schaden/, /^(der|die) (?!Ork)/]); __G.ohneUebergang = false; document.querySelector('#zauber [data-los]').click(); await __s(1480); document.getAnimations().forEach((x) => x.pause());` },
+  { name: 'helfer-elfe', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} const { HELFER } = await import(new URL('js/satzzauber.js', location.href).href); HELFER.splice(0, 99, { ...HELFER.find((h) => h.id === 'elfe'), ab: 1 }); await __zaubere(1); __lege([/^den Ork/, /^schaden/, /^(der|die) (?!Ork)/]); __G.ohneUebergang = false; document.querySelector('#zauber [data-los]').click(); await __s(1500); document.getAnimations().forEach((x) => x.pause());` },
+  { name: 'helfer-baumriese', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} const { HELFER } = await import(new URL('js/satzzauber.js', location.href).href); HELFER.splice(0, 99, { ...HELFER.find((h) => h.id === 'baumriese'), ab: 1 }); await __zaubere(1); __lege([/^den Ork/, /^schaden/, /^(der|die) (?!Ork)/]); __G.ohneUebergang = false; document.querySelector('#zauber [data-los]').click(); await __s(1480); document.getAnimations().forEach((x) => x.pause());` },
+  { name: 'helfer-zauberer', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} const { HELFER } = await import(new URL('js/satzzauber.js', location.href).href); HELFER.splice(0, 99, { ...HELFER.find((h) => h.id === 'zauberer'), ab: 1 }); await __zaubere(1); __lege([/^den Ork/, /^schaden/, /^(der|die) (?!Ork)/]); __G.ohneUebergang = false; document.querySelector('#zauber [data-los]').click(); await __s(1500); document.getAnimations().forEach((x) => x.pause());` },
+  { name: 'zauber-falscher', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} await __zaubere(1); __lege([/^den (Fuchs|Igel|Zauberer|Zwerg|Adler)/, /^schaden/, /^der Ork/]); __G.ohneUebergang = false; document.querySelector('#zauber [data-los]').click(); await __s(1850);` },
+  { name: 'zauber-plural', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} for (let i = 0; i < 12; i++) { await __zaubere(2); if (/die (Füchse|Igel|Zauberer|Zwerge|Adler|Raben|Falken|Bären|Baumriesen|Eulen|Elfen|Ponys)/.test(document.querySelector('#zauber').textContent)) break; document.querySelector('#zauber').remove(); }
       const viele = [...document.querySelectorAll('#zauber [data-v^=schaden]')].find((x) => x.dataset.v.endsWith('mz')); __lege([/^den Ork/, /^die /]); viele.click(); __G.ohneUebergang = false; document.querySelector('#zauber [data-los]').click(); await __s(2050);` },
   { name: 'zauber-schutz', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} for (let i = 0; i < 12; i++) { await __zaubere(1); if (document.querySelector('#zauber [data-v^=block]')) break; document.querySelector('#zauber').remove(); }
-      __lege([/^mich/, /^block/, /^der (Fuchs|Igel|Zauberer)/]); __G.ohneUebergang = false; document.querySelector('#zauber [data-los]').click(); await __s(2000);` },
-  { name: 'zauber-hinweis', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} await __zaubere(1); __lege([/^der Ork/, /^schaden/, /^der (Fuchs|Igel|Zauberer)/]); document.querySelector('#zauber [data-los]').click(); await __s(900);` },
+      __lege([/^mich/, /^block/, /^der (Fuchs|Igel|Zauberer|Zwerg|Adler)/]); __G.ohneUebergang = false; document.querySelector('#zauber [data-los]').click(); await __s(2000);` },
+  { name: 'zauber-hinweis', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} await __zaubere(1); __lege([/^der Ork/, /^schaden/, /^der (Fuchs|Igel|Zauberer|Zwerg|Adler)/]); document.querySelector('#zauber [data-los]').click(); await __s(900);` },
   { name: 'zauber-verpufft', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} await __zaubere(2); for (const _ of [1, 2]) { __lege([/^der Ork/, /^schaden/, /^den Ork/]); document.querySelector('#zauber [data-los]').click(); await __s(1000); } if (!document.querySelector('#zauber [data-weiter]')) throw new Error('keine Auflösung'); ` },
   { name: 'runen-kampf', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);
       window.__rs = __m.starteRunen(() => {}, { ort: 'kleinwurzel', stufe: 1 }); await __s(1500); __G.ohneUebergang = false; const __o = window.__rs.welt.gegner[0]; window.__rs.welt.setze(__o.x + 40, __o.y); await __s(1100);` },
@@ -473,6 +479,47 @@ const BILDSCHIRME = [
   { name: 'aufgabe-luecke', profil: PROFIL, ohneScroll: false, schritte: `${LAUF}
       const { frageImSpiel } = await import(new URL('js/aufgaben/spiel.js', location.href).href);
       frageImSpiel({ format: 'luecke', nein: 'Aufgeben' }); await __s(700);` },
+  // Die volle Tastatur muss ganz ins Fenster passen (früher fehlten auf dem iPad Q, A, Ü und Ä)
+  { name: 'tastatur', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}
+      const { stelleAufgabe } = await import(new URL('js/aufgaben/host.js', location.href).href);
+      const items = [...document.querySelectorAll('#grid-bag .item')];
+      stelleAufgabe({ format: 'eintippen', stufe: 3, frage: 'Schreib den Superlativ von „scharf“ mit „am“:', loesung: 'am schärfsten', merke: 'Positiv scharf, Komparativ schärfer, Superlativ am schärfsten.' }, { anker: items[0], beteiligt: items.slice(0, 2), nein: 'Nicht verbinden', gold: () => 14, zahle: () => true });
+      await __s(500); const tasten = [...document.querySelectorAll('#aufgabe .af-taste')];
+      for (const t of 'schär') tasten.find((b) => b.textContent === t).click(); tasten.find((b) => /Fertig/.test(b.textContent)).click(); await __s(400);
+      for (const b of document.querySelectorAll('#aufgabe .af-taste, #aufgabe [data-nein]')) { const r = b.getBoundingClientRect(), f = b.closest('.af-fenster').getBoundingClientRect();
+        if (r.left < f.left + 4 || r.right > f.right - 4 || r.top < 0 || r.bottom > innerHeight || document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest('button') !== b) throw new Error('Taste nicht erreichbar: ' + b.textContent); }` },
+  // Alle Aufgabenformate neben dem Rucksack: Kein Knopf ragt seitlich aus dem Fenster
+  { name: 'formate-breite', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}
+      const { FORMATE } = await import(new URL('js/aufgaben/formate/index.js', location.href).href), { frageImSpiel } = await import(new URL('js/aufgaben/spiel.js', location.href).href);
+      for (const st of Object.values(__G.PROFIL.lernstand || {})) st.stufe = 3;
+      const schlecht = [], gesehen = new Set();
+      for (const id of Object.keys(FORMATE)) for (let n = 0; n < 4; n++) {
+        const items = [...document.querySelectorAll('#grid-bag .item')];
+        Promise.resolve(frageImSpiel({ format: id, anker: items[0], beteiligt: items.slice(0, 2), nein: 'Nicht verbinden' })).catch(() => {}); await __s(80);
+        const f = document.querySelector('#aufgabe .af-fenster'); if (!f) continue;
+        gesehen.add(id); const r = f.getBoundingClientRect();
+        for (const b of f.querySelectorAll('button, .af-karte, .af-wort, .af-text, .af-satz')) { const q = b.getBoundingClientRect(); if (q.left < r.left - 1 || q.right > r.right + 1) schlecht.push(id + ': ' + b.textContent.slice(0, 20)); }
+        if (r.right > innerWidth + 1 || r.bottom > innerHeight + 1) schlecht.push(id + ': Fenster');
+      }
+      if (schlecht.length) throw new Error([...new Set(schlecht)].join(' | ')); if (gesehen.size < 4) throw new Error('nur ' + [...gesehen]);` },
+  // Vollbild-Knopf in jeder Kopfleiste
+  { name: 'vollbild-kampf', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} await __klick('#btn-fight', 900);
+      for (const id of ['game', 'battle']) if (!document.querySelector('#' + id + ' .vollbild-knopf svg')) throw new Error('Vollbild fehlt: ' + id);
+      for (const b of document.querySelectorAll('#battle .topbar > *')) if (b.getBoundingClientRect().right > innerWidth) throw new Error('Kopfleiste zu breit');` },
+  // Minispiel anhalten, ins Hauptmenü, weiterspielen: derselbe Stand
+  { name: 'runen-angehalten', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.run.day = 5; __G.run.queue = ['runen']; (await import(new URL('js/state.js', location.href).href)).save();
+      document.querySelector('#btn-menu').click(); await __s(200); await __knopf('Zum Hauptmenü', 400); await __klick('#btn-continue', 1500);
+      const R = () => __G.run.runenStand; if (!document.querySelector('#runenspiel') || !R()) throw new Error('kein Minispiel');
+      R().steine[0].zustand = 'fertig'; R().steine[1].zustand = 'fertig'; R().ersterVersuch = 2; R().held = { x: 2700, y: 1790 }; const worte = R().steine.map((x) => x.rune.wort).join();
+      const alt = JSON.stringify(R()); window.dispatchEvent(new Event('x')); await __klick('.rs-pause', 300); __G.run.runenStand = JSON.parse(alt); await __knopf('Zum Hauptmenü', 400);
+      if (document.querySelector('#runenspiel') || document.querySelector('#start').hidden) throw new Error('nicht im Hauptmenü');
+      await __klick('#btn-continue', 1500);
+      if (R().steine.map((x) => x.rune.wort).join() !== worte || !/2 von/.test(document.querySelector('.rs-zaehler').textContent)) throw new Error('Stand verloren: ' + document.querySelector('.rs-zaehler').textContent);
+      await __klick('.rs-pause', 400);` },
+  { name: 'runen-beendet', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.run.day = 5; __G.run.queue = ['runen']; __G.run.gold = 10;
+      document.querySelector('#btn-menu').click(); await __s(200); await __knopf('Zum Hauptmenü', 400); await __klick('#btn-continue', 1500);
+      await __klick('.rs-pause', 300); await __knopf('Suche beenden', 300); if (!__G.run.runenStand.fertig) throw new Error('Lohn nicht gemerkt');
+      await __klick('.rs-weiter', 500); if (__G.run.runenStand || __G.run.queue.length || document.querySelector('#runenspiel')) throw new Error('nicht weiter');` },
   { name: 'aufgabe-auswahl', profil: PROFIL, ohneScroll: false, schritte: `${LAUF}
       const { frageImSpiel } = await import(new URL('js/aufgaben/spiel.js', location.href).href);
       frageImSpiel({ format: 'auswahl', nein: 'Aufgeben' }); await __s(700);` },

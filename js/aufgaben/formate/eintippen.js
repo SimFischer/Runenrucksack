@@ -7,6 +7,7 @@ export const normal = (s) => String(s).trim().toLowerCase();
 export default {
   id: 'eintippen',
   gross: () => true,
+  breit: true, // die ganze Tastatur braucht Platz: Fenster in der Mitte statt schmal neben dem Rucksack
   erzeuge: (inhalt) => ({ ...inhalt }),
   darstelle(el, a, melde) {
     let text = '';

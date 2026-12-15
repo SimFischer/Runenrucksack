@@ -1,4 +1,4 @@
-# Satzzauber (gebaut, Version 46)
+# Satzzauber (gebaut, Version 46; gemalte Helfer seit Version 47)
 
 Einmal pro Kampf (ab Tag 2) hält die Zeit an. Das Kind legt aus Karten einen Satz mit Verb an zweiter Stelle, und genau das passiert auf der Bühne.
 
@@ -10,5 +10,5 @@ Einmal pro Kampf (ab Tag 2) hält die Zeit an. Das Kind legt aus Karten einen Sa
 - Die Stufe folgt dem Thema „Die vier Fälle“. Schaltet die Lehrkraft das Thema aus, gibt es keinen Satzzauber.
 - **Balance:** Gegner tragen 5 % mehr im Rucksack. Geprüft in `tests/satzzauber.test.mjs`.
 
-Regeln: `js/satzzauber.js`, Bühne: `js/satzzauber-ui.js`. Posen der Helfer (`assets/ui/helfer/<id>-steht|angriff|zauber|verwirrt.webp`) nutzt die Bühne,
-sobald sie in `zuordnung.json` stehen. Prompts: `PROMPTS-ANIMATION.md`.
+Regeln: `js/satzzauber.js`, Bühne: `js/satzzauber-ui.js`. Zwölf Helfer mit je vier Posen (steht, greift an, hilft, wird getroffen) liegen als Streifen in `assets/ui/helfer/<id>.webp`,
+zugeschnitten aus `assets/roh/ui/helfer-1.png` bis `-3.png`. Elfe und Zauberer schießen aus der Ferne, Vögel kommen im Bogen von oben.

@@ -18,11 +18,9 @@ export function stelleAufgabe(a, opts = {}) {
   const ersetzt = []; // Aufgaben, die nach einem Fehlversuch durch eine neue ersetzt wurden
   return new Promise((fertig) => {
     let versuche = 0, vorher = null, pleite = false, euleText = '';
-    const gross = format.gross(a) || !opts.anker; // ohne Item als Anker: in der Mitte
     offen?.(); // ein noch offenes Fenster nicht hängen lassen: gilt als abgebrochen
     const ebene = document.createElement('div');
     ebene.id = 'aufgabe';
-    ebene.className = gross ? 'af-gross' : 'af-klein';
     const karte = document.createElement('div');
     karte.className = 'af-fenster';
     karte.dataset.tut = 'fenster';
@@ -34,7 +32,10 @@ export function stelleAufgabe(a, opts = {}) {
     const abbrechen = () => schliessen({ abgebrochen: true, versuche });
     offen = abbrechen;
 
+    let gross = true;
     const zeichne = () => {
+      gross = format.gross(a) || !opts.anker; // ohne Item als Anker: in der Mitte (nach einem Fehler kann das Format wechseln)
+      ebene.className = gross ? 'af-gross' : 'af-klein';
       const extra = versuche > 0 && !opts.tutorial;
       const kosten = opts.einVersuch ? 'Nur ein Versuch!' : opts.tutorial ? (versuche ? 'Probier es noch einmal!' : '') : extra ? `Nächster Versuch: 1 ${sym('gold')} (du hast ${opts.gold?.() ?? 0})` : 'Erster Versuch frei';
       karte.innerHTML = `
@@ -59,9 +60,10 @@ export function stelleAufgabe(a, opts = {}) {
 
     const platziere = () => {
       ebene.classList.add('af-neben');
-      if (opts.anker && nebenRucksack(ebene, karte, opts.beteiligt || [opts.anker])) return;
+      if (opts.anker && !format.breit && nebenRucksack(ebene, karte, opts.beteiligt || [opts.anker])) return;
       ebene.classList.remove('af-neben');
       karte.classList.remove('neben');
+      ebene.querySelector('.af-linien')?.remove();
       karte.style.maxWidth = karte.style.maxHeight = '';
       if (gross || !ankerRect) { karte.style.left = ''; karte.style.top = ''; karte.classList.remove('unten'); return; }
       const m = 8, cw = karte.offsetWidth, ch = karte.offsetHeight;

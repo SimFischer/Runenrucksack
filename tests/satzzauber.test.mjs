@@ -57,7 +57,7 @@ test('Karten: auf jeder Stufe immer lösbar, für jede Wirkung gibt es einen ric
   }
 });
 test('Für jeden Helfer ist das Bild da', () => {
-  for (const h of HELFER) assert.ok(existsSync(new URL(`../assets/${h.bild[0] === 'figur' ? `figur-${h.bild[1]}` : `ui/${h.bild[0]}/${h.bild[1]}`}.webp`, import.meta.url)), h.id);
+  for (const h of HELFER) assert.ok(existsSync(new URL(`../assets/ui/helfer/${h.id}.webp`, import.meta.url)), h.id);
 });
 test('Wirkung: Schaden kann den Kampf beenden, Heilung und Block haben Grenzen', () => {
   const kampf = () => ({ result: null, sides: { player: { hp: 50, maxHp: 100, block: 45 }, enemy: { hp: 10, maxHp: 100, betaeubt: 1 } }, checkEnd() { if (this.sides.enemy.hp <= 0) this.result = 'win'; } });

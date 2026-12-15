@@ -1,4 +1,5 @@
 // Die Reisekarte mit Wegen: zeigt alle Halte des Laufs und lässt am Morgen den nächsten auswählen (Regeln: js/wege.js).
+import { vollbildSymbolKnopf } from './vollbild.js';
 import { G, region } from './state.js';
 import { CFG, RUNEN_MORGEN } from './logic.js';
 import { HALTE, PLAETZE, KARTE, wahlAn, erreichbar, geheWeg } from './wege.js';
@@ -69,7 +70,7 @@ export function zeigeWegkarte(weiter, opts = {}) {
       ${runen}${knoten.join('')}
       <span class="reise-figur weg-figur">${opts.avatar || ''}</span>
     </div>
-    <div class="reise-unten"><img class="weg-bild" src="${bild('halte', 'wegweiser')}" alt=""><p></p><button class="btn primary" data-act="weiter"></button></div>`;
+    <div class="reise-unten"><img class="weg-bild" src="${bild('halte', 'wegweiser')}" alt=""><p></p>${vollbildSymbolKnopf()}<button class="btn primary" data-act="weiter"></button></div>`;
   document.body.append(el);
   const figur = el.querySelector('.weg-figur'), text = el.querySelector('.reise-unten p'), knopf = el.querySelector('[data-act]');
   const stelle = ([x, y]) => { figur.style.left = `${(x / KARTE[0]) * 100}%`; figur.style.top = `${(y / KARTE[1]) * 100}%`; };

@@ -13,7 +13,7 @@ nächste beginnen, wenn das vorige gut aussieht.
 **Idee für die Gefährten:** Die vier Helden, die das Kind nicht gewählt hat, schließen sich unterwegs an und stehen am letzten Tag neben ihm.
 Dafür braucht es keine neuen Figuren, nur die Posen aus Paket 2.
 
-## Paket 1: Helfer für den Satzzauber
+## Paket 1: Helfer für den Satzzauber (geliefert und eingebaut am 15.12.2026)
 
 ```text
 Create 3 separate PNG pose sheets for a fantasy RPG for children aged 10 to 12. The game swaps the poses quickly, so each figure must look like the SAME individual in all of its poses: same face, colours, clothes, proportions and size.

@@ -912,7 +912,9 @@ h2 .amboss { width: 40px; height: 26px; margin-right: 6px; }
 .rs-titel { font-family: var(--font-titel, inherit) }
 .rs-zaehler { margin-left: auto; font-family: Andika, "Andika New Basic", sans-serif }
 .rs-oben .sym, .rs-zaehler .sym, .rs-nachricht .sym, .rs-kampf .sym { width: 1.2em; height: 1.2em; vertical-align: -.2em }
-.rs-aufhoeren { white-space: nowrap }
+.rs-pause { white-space: nowrap }
+.modal-card:has(.rs-pause-hinweis) .menue-haupt { grid-template-columns: 1fr; display: grid; gap: 10px }
+.rs-oben .btn.icon { flex: none }
 .rs-nachricht { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); max-width: min(720px, calc(100% - 300px)); background: #f6e8c6; color: #3a2410;
   border: 3px solid #6b4423; border-radius: 14px; padding: 10px 18px; font: 600 19px/1.4 Andika, "Andika New Basic", sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,.4); text-align: center }
 .rs-nachricht.gut { border-color: #3f8f3a; background: #eaf6dc }
@@ -970,7 +972,7 @@ h2 .amboss { width: 40px; height: 26px; margin-right: 6px; }
 .vollbild-zeichen { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 .menue-symbol .vollbild-zeichen { width: 2.2em; height: 2.2em; }
 #btn-vollbild { position: absolute; z-index: 3; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); }
-#btn-vollbild[hidden] { display: none; }
+#btn-vollbild[hidden], .vollbild-knopf[hidden] { display: none; }
 /* Das zerbrochene Schwert in Hrossmark (js/schwert.js) */
 .rs-schwert .rs-teil { height: 74px; width: 90px; object-fit: contain }
 .rs-schwert .rs-br-kopf p { font-size: 17px; text-align: left; max-width: 560px }
@@ -1104,9 +1106,15 @@ h2 .amboss { width: 40px; height: 26px; margin-right: 6px; }
 @keyframes zb-wort { from { opacity: 0; scale: .3; } }
 .zb-szene { position: absolute; inset: 0; pointer-events: none; }
 .zb-figur { position: absolute; transform: translate(-50%, -100%); }
-.zb-figur img { position: relative; height: 100%; width: auto; display: block; filter: drop-shadow(0 8px 7px rgba(0, 0, 0, .55)); }
-.zb-figur img.um { transform: scaleX(-1); }
-.zb-kreis { position: absolute; left: 50%; bottom: -16px; width: 130%; height: 46px; translate: -50% 0; border-radius: 50%; background: radial-gradient(ellipse, rgba(190, 235, 255, .95), rgba(90, 170, 255, .4) 50%, transparent 72%); animation: zb-kreis .9s ease-out both; }
+/* vier Posen nebeneinander; die Füße stehen im Bild 8 % über dem unteren Rand */
+.zb-pose { position: relative; top: 7%; display: block; width: 100%; height: 100%; background: 0 100% / 400% 100% no-repeat; filter: drop-shadow(0 8px 7px rgba(0, 0, 0, .55)); }
+.zb-pose.um { transform: scaleX(-1); }
+.zb-geschoss { position: absolute; z-index: 6; }
+.zb-geschoss.pfeil { width: 96px; height: 12px; background: linear-gradient(#f2d9a0, #7a4a22) 0 50% / 100% 4px no-repeat; clip-path: none; filter: drop-shadow(0 0 7px #fff3c4); }
+.zb-geschoss.pfeil::before { content: ''; position: absolute; right: -8px; top: -1px; border: 7px solid transparent; border-left: 16px solid #dfe6ee; border-right: 0; }
+.zb-geschoss.pfeil::after { content: ''; position: absolute; left: 0; top: 1px; width: 18px; height: 10px; background: #4f8a3c; clip-path: polygon(0 0, 70% 0, 100% 50%, 70% 100%, 0 100%, 30% 50%); }
+.zb-geschoss.blitz { width: 74px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 70% 50%, #fff 12%, #8fdcff 38%, rgba(60, 130, 255, .55) 62%, transparent 74%); box-shadow: 0 0 30px 10px rgba(110, 190, 255, .75); }
+.zb-kreis { position: absolute; left: 50%; bottom: -16px; width: 100%; height: 46px; translate: -50% 0; border-radius: 50%; background: radial-gradient(ellipse, rgba(190, 235, 255, .95), rgba(90, 170, 255, .4) 50%, transparent 72%); animation: zb-kreis .9s ease-out both; }
 @keyframes zb-kreis { from { scale: 0; opacity: 0; } 50% { opacity: 1; } to { scale: 1; opacity: .25; } }
 .zb-effekt { position: absolute; width: min(210px, 18vw); margin: 0; translate: -50% -50%; z-index: 6; filter: drop-shadow(0 0 16px rgba(255, 220, 140, .9)); }
 .zb-splitter { position: absolute; width: 13px; height: 13px; border-radius: 3px; background: #ffd65a; box-shadow: 0 0 10px #ff9b2e; z-index: 6; }

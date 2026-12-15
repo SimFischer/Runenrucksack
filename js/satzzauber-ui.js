@@ -11,11 +11,7 @@ import { sym, bild, FENWICK } from './symbole.js';
 
 const WIRKUNG = { schaden: ['kampf', 'Angriff'], betaeubung: ['betaeubung', 'Betäubung'], block: ['block', 'Schutz'], heilung: ['heilung', 'Heilung'] };
 const EFFEKT = { schaden: 'treffer', betaeubung: 'blitz', block: 'schildblitz', heilung: 'heilung' };
-const helferBild = (h, pose) => {
-  const posen = G.BILDER.ui?.helfer || {}; // eigene Posen (assets/ui/helfer/<id>-<pose>.webp), sobald es sie gibt
-  if (posen[`${h.id}-${pose}`]) return 'assets/' + posen[`${h.id}-${pose}`];
-  return h.bild[0] === 'figur' ? `assets/figur-${h.bild[1]}.webp` : bild(h.bild[0], h.bild[1]);
-};
+const posen = (h) => 'assets/' + (G.BILDER.ui?.flaechen?.['helfer/' + h.id] || `ui/helfer/${h.id}.webp`);
 const warte = (ms) => new Promise((r) => { setTimeout(r, G.ohneUebergang ? Math.min(ms, 30) : ms); });
 const ruhig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -124,6 +120,7 @@ const lauf = async (el, bilder, ms, opts = {}) => {
 async function spiele(box, k, satz, d, beimTreffer) {
   const worte = [gross(satz.erst.text), satz.verb.text, satz.zweit.text + '!'];
   box.className = 'buehne';
+  await new Promise((r) => { const im = new Image(); im.onload = im.onerror = r; im.src = posen(k.helfer); setTimeout(r, 1500); }); // erst zeigen, wenn die Posen da sind
   box.innerHTML = `<div class="zb-band">${worte.map((w, i) => `<span class="${i === 1 ? 'verb' : ''}" style="animation-delay:${i * 0.16}s">${w}</span>`).join(' ')}</div><div class="zb-szene"></div>`;
   const szene = box.querySelector('.zb-szene');
   const held = $('fighter-player').querySelector('.f-figur'), ork = $('fighter-enemy').querySelector('.f-figur');
@@ -136,18 +133,18 @@ async function spiele(box, k, satz, d, beimTreffer) {
   const braucht = [satz.erst, satz.zweit].some((n) => n.wer === 'helfer');
   for (let i = 0; braucht && i < anzahl; i++) {
     const el = document.createElement('div');
-    const g = hoch * (k.helfer.gross ? 1 : 0.64) * (anzahl > 1 ? 0.78 : 1);
+    const g = hoch * k.helfer.masse * (anzahl > 1 ? 0.74 : 1);
     el.className = 'zb-figur';
-    el.style.cssText = `left:${start + (i - (anzahl - 1) / 2) * g * 0.62}px;top:${boden - (i % 2) * 26}px;height:${g}px;z-index:${3 - (i % 2)}`;
-    el.innerHTML = `<i class="zb-kreis"></i><img src="${helferBild(k.helfer, 'steht')}" alt="" class="${k.helfer.blick === 'links' ? 'um' : ''}">`;
+    el.style.cssText = `left:${start + (i - (anzahl - 1) / 2) * g * 0.56}px;top:${boden - (i % 2) * 26}px;height:${g}px;width:${g}px;z-index:${3 - (i % 2)}`;
+    el.innerHTML = `<i class="zb-kreis"></i><b class="zb-pose" style="background-image:url('${posen(k.helfer)}')"></b>`;
     szene.append(el);
     helfer.push(el);
-    lauf(el.querySelector('img'), [{ opacity: 0, translate: '0 -60px', filter: 'brightness(4)' }, { opacity: 1, translate: '0 0', filter: 'brightness(1)' }], 520, { delay: i * 120, fill: 'both' });
+    lauf(el.querySelector('.zb-pose'), [{ opacity: 0, translate: '0 -60px', filter: 'brightness(4)' }, { opacity: 1, translate: '0 0', filter: 'brightness(1)' }], 520, { delay: i * 120, fill: 'both' });
   }
   await warte(braucht ? 900 : 650);
 
   if (!d.gueltig) { // Der Satz ergibt keinen Sinn: Der Zauber verraucht
-    for (const el of helfer) { pose(el, k.helfer, 'verwirrt'); lauf(el, [{ rotate: '0deg' }, { rotate: '-7deg' }, { rotate: '7deg' }, { rotate: '0deg' }], 700); }
+    for (const el of helfer) { pose(el, 'getroffen'); lauf(el, [{ rotate: '0deg' }, { rotate: '-7deg' }, { rotate: '7deg' }, { rotate: '0deg' }], 700); }
     box.querySelector('.zb-band').classList.add('falsch');
     wolke(szene, innerWidth / 2, boden - hoch * 0.5);
     await warte(1100);
@@ -162,18 +159,26 @@ async function spiele(box, k, satz, d, beimTreffer) {
   await Promise.all(taeter.map(async (el, i) => {
     const A = mitte(el), seite = Z.x >= A.x ? -1 : 1;
     const selbst = el === zielEl;
+    const fern = !taeterOrk && !beiMir && k.helfer.fern;
     const ab = selbst ? 0 : (Z.b + A.b) * (beiMir ? 0.4 : 0.36) + i * 46;
     const dx = selbst ? 0 : Z.x + seite * ab - A.x;
-    if (!taeterOrk) { pose(el, k.helfer, beiMir ? 'zauber' : 'angriff'); el.querySelector('img').classList.toggle('um', (k.helfer.blick === 'links') !== (dx < 0)); }
-    el.dataset.dx = dx;
+    if (!taeterOrk) { pose(el, beiMir ? 'zauber' : 'steht'); dreh(el, Z.x < A.x); }
+    el.dataset.dx = fern ? 0 : dx;
     await warte(i * 170);
-    if (beiMir) await lauf(el, [{ translate: '0 0' }, { translate: `${dx / 2}px -34px` }, { translate: `${dx}px 0` }], 620);
-    else {
+    if (beiMir) await lauf(el, [{ translate: '0 0' }, { translate: `${dx / 2}px ${k.helfer.fliegt ? -130 : -34}px` }, { translate: `${dx}px 0` }], 620);
+    else if (fern) { // zielen, schießen, Rückstoß
+      pose(el, 'angriff');
+      await warte(420);
+      lauf(el, [{ translate: '0 0' }, { translate: `${seite * 16}px 0`, offset: 0.3 }, { translate: '0 0' }], 300);
+      await geschoss(szene, fern, A.x - seite * A.b * 0.42, A.y - A.h * (fern === 'pfeil' ? 0.48 : 0.46), Z.x, Z.y - Z.h * 0.5);
+    } else {
       await lauf(el, [{ translate: '0 0', rotate: '0deg' }, { translate: `${Math.sign(dx || 1) * -34}px 0`, rotate: `${Math.sign(dx || 1) * -7}deg` }], 260);
-      await lauf(el, [{ translate: `${Math.sign(dx || 1) * -34}px 0`, rotate: `${Math.sign(dx || 1) * -7}deg` }, { translate: `${dx * 0.6}px -90px`, rotate: '0deg', offset: 0.55 }, { translate: `${dx}px 0`, rotate: `${Math.sign(dx || 1) * 9}deg` }], 380, { easing: 'ease-in' });
+      if (!taeterOrk) pose(el, 'angriff');
+      await lauf(el, [{ translate: `${Math.sign(dx || 1) * -34}px 0`, rotate: `${Math.sign(dx || 1) * -7}deg` }, { translate: `${dx * 0.6}px ${!taeterOrk && k.helfer.fliegt ? -190 : -90}px`, rotate: '0deg', offset: 0.55 }, { translate: `${dx}px 0`, rotate: `${Math.sign(dx || 1) * 9}deg` }], 380, { easing: 'ease-in' });
     }
     effekt(szene, EFFEKT[w], Z.x + (i - (taeter.length - 1) / 2) * 46, Z.y - Z.h * 0.5, beiMir);
     if (w === 'schaden') splitter(szene, Z.x, Z.y - Z.h * 0.5);
+    if (zielEl !== held && zielEl !== ork && !beiMir) pose(zielEl, 'getroffen');
     if (w === 'schaden' || w === 'betaeubung') stoss(zielEl, Math.sign(dx || 1));
   }));
   if (w === 'schaden') beben();
@@ -189,7 +194,9 @@ async function spiele(box, k, satz, d, beimTreffer) {
   ork.getAnimations().forEach((a) => a.cancel());
 }
 
-const pose = (el, h, name) => { const img = el.querySelector('img'), neu = helferBild(h, name); if (!img.src.endsWith(neu)) img.src = neu; };
+const POSEN = ['steht', 'angriff', 'zauber', 'getroffen'];
+const pose = (el, name) => { el.querySelector('.zb-pose').style.backgroundPositionX = `${(POSEN.indexOf(name) / 3) * 100}%`; };
+const dreh = (el, um) => el.querySelector('.zb-pose').classList.toggle('um', um);
 
 function effekt(szene, name, x, y, ruhigDa) {
   const e = document.createElement('img');
@@ -199,6 +206,16 @@ function effekt(szene, name, x, y, ruhigDa) {
   szene.append(e);
   lauf(e, ruhigDa ? [{ scale: 0.3, opacity: 0 }, { scale: 1.25, opacity: 1, offset: 0.35 }, { scale: 1.1, opacity: 1, offset: 0.75 }, { scale: 1.5, opacity: 0 }]
     : [{ scale: 0.2, opacity: 0, rotate: '-20deg' }, { scale: 1.5, opacity: 1, rotate: '0deg', offset: 0.25 }, { scale: 1.2, opacity: 1, offset: 0.6 }, { scale: 1.9, opacity: 0 }], ruhigDa ? 1100 : 700);
+}
+
+// Pfeil der Elfe oder Lichtkugel des Zauberers
+async function geschoss(szene, art, x, y, zx, zy) {
+  const e = document.createElement('i');
+  e.className = 'zb-geschoss ' + art;
+  e.style.cssText = `left:${x}px;top:${y}px;rotate:${Math.atan2(zy - y, zx - x)}rad`;
+  szene.append(e);
+  await lauf(e, [{ translate: '-50% -50%' }, { translate: `calc(-50% + ${zx - x}px) calc(-50% + ${zy - y}px)` }], art === 'pfeil' ? 240 : 340, { easing: 'ease-in' });
+  e.remove();
 }
 
 function splitter(szene, x, y) {

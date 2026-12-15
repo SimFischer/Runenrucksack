@@ -1350,7 +1350,14 @@ body[data-design] #grid-bag { background: rgba(0, 0, 0, .12); }
 .af-tastatur { display: grid; gap: 8px; justify-content: center; }
 .af-tastenreihe { display: flex; gap: 8px; justify-content: center; }
 .af-taste { min-width: 64px; min-height: 64px; font-size: 28px; font-weight: 900; padding: 4px; }
-.af-tastatur.voll .af-taste { min-width: 54px; min-height: 58px; font-size: 24px; }
+/* Die volle Tastatur hat 11 Tasten je Reihe: Sie teilen sich die Breite des Fensters, nie ragt eine hinaus */
+.af-tastatur.voll { width: 100%; max-width: 780px; margin: 0 auto; justify-content: stretch; }
+.af-tastatur.voll .af-tastenreihe { gap: clamp(3px, .7vw, 8px); }
+.af-tastatur.voll .af-taste { flex: 1 1 0; min-width: 0; max-width: 66px; min-height: 58px; padding: 2px 0; font-size: 26px; }
+.af-tastatur.voll .af-taste.af-loeschen { flex: 0 1 110px; max-width: none; }
+.af-tastatur.voll .af-taste.af-fertig { flex: 0 1 220px; max-width: none; font-size: 22px; }
+.af-tastatur:not(.voll) .af-tastenreihe { flex-wrap: wrap; }
+@media (max-height: 700px) { .af-tastatur.voll { gap: 5px; } .af-tastatur.voll .af-taste { min-height: 46px; font-size: 23px; } }
 .af-loeschen { min-width: 90px; }
 .af-fertig { min-width: 160px; font-size: 22px; }
 /* Baukasten */

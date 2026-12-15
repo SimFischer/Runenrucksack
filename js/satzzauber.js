@@ -16,15 +16,21 @@ export const ZAUBER = {
 };
 export const zauberAn = (run, einst) => !run.tutorial && run.day >= ZAUBER.abTag && themaAn(einst, THEMA_ZAUBER);
 
-// nom/akk: Einzahl; mz: Mehrzahl (ohne Artikel). bild: Gruppe und Datei; blick: wohin die Figur auf dem Bild schaut
+// nom/akk: Einzahl; mz: Mehrzahl (ohne Artikel). Bilder: assets/ui/helfer/<id>.webp (vier Posen, Blick nach rechts).
+// masse: Größe auf der Bühne; fern: schießt, statt hinzulaufen; fliegt: kommt im Bogen von oben; ab: Stufe
 export const HELFER = [
-  { id: 'fuchs', nom: 'der Fuchs', akk: 'den Fuchs', mz: 'Füchse', bild: ['begleiter', 'fuchs'], blick: 'links' },
-  { id: 'igel', nom: 'der Igel', akk: 'den Igel', mz: 'Igel', bild: ['begleiter', 'igel'], blick: 'rechts' },
-  { id: 'zauberer', nom: 'der Zauberer', akk: 'den Zauberer', mz: 'Zauberer', bild: ['figur', 'fenwick'], blick: 'rechts', gross: true },
-  { id: 'rabe', nom: 'der Rabe', akk: 'den Raben', mz: 'Raben', bild: ['begleiter', 'rabe'], blick: 'rechts', ab: 2 },
-  { id: 'falke', nom: 'der Falke', akk: 'den Falken', mz: 'Falken', bild: ['begleiter', 'falke'], blick: 'rechts', ab: 2 },
-  { id: 'eule', nom: 'die Eule', akk: 'die Eule', mz: 'Eulen', bild: ['begleiter', 'eule'], blick: 'rechts', ab: 2 },
-  { id: 'pony', nom: 'das Pony', akk: 'das Pony', mz: 'Ponys', bild: ['begleiter', 'pony'], blick: 'rechts', ab: 2 },
+  { id: 'fuchs', nom: 'der Fuchs', akk: 'den Fuchs', mz: 'Füchse', masse: 1 },
+  { id: 'igel', nom: 'der Igel', akk: 'den Igel', mz: 'Igel', masse: 0.85 },
+  { id: 'zauberer', nom: 'der Zauberer', akk: 'den Zauberer', mz: 'Zauberer', masse: 1.35, fern: 'blitz' },
+  { id: 'zwerg', nom: 'der Zwerg', akk: 'den Zwerg', mz: 'Zwerge', masse: 1.05 },
+  { id: 'adler', nom: 'der Adler', akk: 'den Adler', mz: 'Adler', masse: 1.25, fliegt: true },
+  { id: 'rabe', nom: 'der Rabe', akk: 'den Raben', mz: 'Raben', masse: 0.85, fliegt: true, ab: 2 },
+  { id: 'falke', nom: 'der Falke', akk: 'den Falken', mz: 'Falken', masse: 0.9, fliegt: true, ab: 2 },
+  { id: 'baer', nom: 'der Bär', akk: 'den Bären', mz: 'Bären', masse: 1.45, ab: 2 },
+  { id: 'baumriese', nom: 'der Baumriese', akk: 'den Baumriesen', mz: 'Baumriesen', masse: 1.45, ab: 2 },
+  { id: 'eule', nom: 'die Eule', akk: 'die Eule', mz: 'Eulen', masse: 0.85, fliegt: true, ab: 2 },
+  { id: 'elfe', nom: 'die Elfe', akk: 'die Elfe', mz: 'Elfen', masse: 1.15, fern: 'pfeil', ab: 2 },
+  { id: 'pony', nom: 'das Pony', akk: 'das Pony', mz: 'Ponys', masse: 1.2, ab: 2 },
 ];
 // [Einzahl, Mehrzahl, Grundform]
 const VERBEN = {
@@ -35,6 +41,11 @@ const VERBEN = {
   falke: { schaden: ['packt', 'packen', 'packen'], betaeubung: ['verwirrt', 'verwirren', 'verwirren'], block: ['verteidigt', 'verteidigen', 'verteidigen'], heilung: ['versorgt', 'versorgen', 'versorgen'] },
   eule: { schaden: ['kratzt', 'kratzen', 'kratzen'], betaeubung: ['verwirrt', 'verwirren', 'verwirren'], block: ['warnt', 'warnen', 'warnen'], heilung: ['heilt', 'heilen', 'heilen'] },
   pony: { schaden: ['tritt', 'treten', 'treten'], betaeubung: ['erschreckt', 'erschrecken', 'erschrecken'], block: ['beschützt', 'beschützen', 'beschützen'], heilung: ['tröstet', 'trösten', 'trösten'] },
+  zwerg: { schaden: ['schlägt', 'schlagen', 'schlagen'], betaeubung: ['erschreckt', 'erschrecken', 'erschrecken'], block: ['beschützt', 'beschützen', 'beschützen'], heilung: ['versorgt', 'versorgen', 'versorgen'] },
+  adler: { schaden: ['packt', 'packen', 'packen'], betaeubung: ['verwirrt', 'verwirren', 'verwirren'], block: ['rettet', 'retten', 'retten'], heilung: ['stärkt', 'stärken', 'stärken'] },
+  baer: { schaden: ['kratzt', 'kratzen', 'kratzen'], betaeubung: ['erschreckt', 'erschrecken', 'erschrecken'], block: ['beschützt', 'beschützen', 'beschützen'], heilung: ['wärmt', 'wärmen', 'wärmen'] },
+  baumriese: { schaden: ['schlägt', 'schlagen', 'schlagen'], betaeubung: ['erschreckt', 'erschrecken', 'erschrecken'], block: ['beschützt', 'beschützen', 'beschützen'], heilung: ['stärkt', 'stärken', 'stärken'] },
+  elfe: { schaden: ['trifft', 'treffen', 'treffen'], betaeubung: ['verzaubert', 'verzaubern', 'verzaubern'], block: ['verteidigt', 'verteidigen', 'verteidigen'], heilung: ['heilt', 'heilen', 'heilen'] },
 };
 const HELFEN = ['hilft', 'helfen', 'helfen'];
 const ADJEKTIVE = ['wütend', 'riesig', 'gemein', 'hungrig', 'grimmig'];

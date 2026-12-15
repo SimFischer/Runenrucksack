@@ -12,7 +12,8 @@ import { fundstueckVon } from './fundstuecke.js';
 import { kurzerKampf } from './battle-ui.js';
 import { shopPool, rarityWeights, randomShopItem, addItem } from './logic.js';
 import { sym } from './symbole.js';
-import { fullName, nameAkk } from './ui.js';
+import { fullName, nameAkk, modal } from './ui.js';
+import { vollbildMenueKnopf, vollbildSymbolKnopf } from './vollbild.js';
 
 const SCHRIFT = 'Andika, "Andika New Basic", sans-serif';
 const mische = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -147,8 +148,9 @@ function maleStation(g, x, y, figur) {
 }
 
 // bruecke: false → die Brücke ist ganz (Lehrkraft hat die Fälle ausgeschaltet)
+// stand: zwischengespeicherter Stand (G.run.runenStand), hauptmenue(): verlässt das Spiel über „Anhalten“
 // fertig(lohn) – nach dem Abschlussfenster. opts: { ort, stufe, probe: true → kein Gold, nichts speichern (Lehrkraft) }
-export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = false, bruecke: mitBruecke = true } = {}) {
+export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = false, bruecke: mitBruecke = true, stand = null, hauptmenue = null } = {}) {
   // die gemalte Karte in Kacheln (assets/zuordnung.json → ui.welt); fehlt sie, zeichnet die Welt den Platzhalter
   const kw = G.BILDER.ui?.welt?.[ort];
   const karte = { ...KARTEN[ort], bild: null, kacheln: kw ? { ...kw, pfad: 'assets/' + kw.pfad } : null };
@@ -161,11 +163,16 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
     if (bruecke) {
       const kaputt = { ...bruecke.deko, kaputt: true };
       karte.deko = karte.deko.map((d) => (d === bruecke.deko ? kaputt : d));
-      karte.hindernisse.push(bruecke.luecke);
       karte.gegner = karte.gegner.filter((q) => !runduebers(q.pfad, bruecke)); // sonst liefe ein Ork über das Wasser
-      Object.assign(bruecke, { deko: kaputt, planken: waehlePlanken(), fertig: 0, fehler: 0, hilfeFrei: false, gold: 0, gefragt: false });
+      Object.assign(bruecke, { deko: kaputt, planken: waehlePlanken(), fertig: 0, fehler: 0, hilfeFrei: false, gold: 0, gefragt: false }, stand?.bruecke);
+      if (bruecke.fertig < PLANKEN) karte.hindernisse.push(bruecke.luecke); else kaputt.kaputt = false;
     }
     schwert = mitBruecke ? schwertVon(karte) : null;
+    if (schwert && stand?.schwert) {
+      const { teile: alteTeile, ...rest } = stand.schwert;
+      Object.assign(schwert, rest);
+      schwert.teile.forEach((t, i) => Object.assign(t, alteTeile[i]));
+    }
     // App mitten im Minispiel geschlossen und neu geöffnet: Das Schwert gibt es nur einmal pro Lauf
     if (schwert && !probe && G.run?.reiterschwert) schwert.fertig = true;
     if (schwert) karte.hindernisse = [...karte.hindernisse, ...SCHWERT_HINDERNISSE];
@@ -178,25 +185,25 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   // Das gewählte Begleiter-Tier kommt mit (beim Ausprobieren durch die Lehrkraft der Igel)
   const tierId = G.run?.begleiter || (probe ? 'igel' : null), tierBogen = tierId && G.BILDER.ui?.flaechen?.['laufen/tier-' + tierId];
   const kann = (id) => tierId === id; // was das Tier im Minispiel kann (Texte: begleiter.json, Feld „minispiel“)
-  let eulenTipps = kann('eule') ? 2 : 0, igelBereit = kann('igel');
+  let eulenTipps = stand?.eulenTipps ?? (kann('eule') ? 2 : 0), igelBereit = stand?.igelBereit ?? kann('igel');
   const tier = tierBogen ? { id: tierId, bogen: 'assets/' + tierBogen } : null;
 
   const arten = stationenFuer(stufe);
   const stationen = arten.map((key, i) => ({ key, x: karte.stellen[i][0], y: karte.stellen[i][1], ...STATIONEN[key], wackel: 0 }));
-  const woerter = runenWoerter(stufe, G.WORTSCHATZ ? { ...G.WORTSCHATZ } : null, Math.random, RUNEN_ANZAHL);
-  const steine = mische(karte.runen).slice(0, woerter.length).map(([x, y], i) => ({ x, y, ox: x, oy: y, rune: woerter[i], zustand: 'liegt', fehler: 0 }));
-  const truhen = (karte.schaetze || []).map(([x, y]) => ({ x, y, offen: false }));
+  const woerter = stand ? [] : runenWoerter(stufe, G.WORTSCHATZ ? { ...G.WORTSCHATZ } : null, Math.random, RUNEN_ANZAHL);
+  const steine = stand?.steine || mische(karte.runen).slice(0, woerter.length).map(([x, y], i) => ({ x, y, ox: x, oy: y, rune: woerter[i], zustand: 'liegt', fehler: 0 }));
+  const truhen = stand?.truhen || (karte.schaetze || []).map(([x, y]) => ({ x, y, offen: false }));
   // Fundorte, an denen kein Stein liegt: Dort gräbt der Fuchs einen Schatz aus, und der Rabe entdeckt Münzen
   const freiePlaetze = mische(karte.runen).filter(([x, y]) => !steine.some((s) => s.ox === x && s.oy === y));
-  if (kann('fuchs') && freiePlaetze.length) { const [x, y] = freiePlaetze.pop(); truhen.push({ x, y, offen: false, fuchs: true }); }
-  const muenzen = kann('rabe') ? freiePlaetze.slice(0, 5).map(([x, y]) => ({ x, y, da: true })) : [];
+  if (!stand && kann('fuchs') && freiePlaetze.length) { const [x, y] = freiePlaetze.pop(); truhen.push({ x, y, offen: false, fuchs: true }); }
+  const muenzen = stand?.muenzen || (kann('rabe') ? freiePlaetze.slice(0, 5).map(([x, y]) => ({ x, y, da: true })) : []);
   const fund = fundstueckVon(ort), brueckeOffen = () => !!bruecke && bruecke.fertig < PLANKEN, schwertOffen = () => !!schwert && !schwert.fertig;
   const aufgabeOffen = () => brueckeOffen() || schwertOffen();
   const schwertTeile = () => schwert.teile.filter((t) => t.da).length;
   const bauBild = (id) => (teile?.[id] ? 'assets/' + teile[id] : uiBild('begegnung', id));
   const runenFertig = () => steine.every((x) => x.zustand === 'fertig');
   const goldJetzt = () => runenLohn(ersterVersuch, orksBesiegt) + (bruecke?.gold || 0) + (schwert?.gold || 0) + muenzen.filter((m) => !m.da).length;
-  let getragen = null, ersterVersuch = 0, orksBesiegt = 0, zeit = 0, vorbei = false, sperre = 0;
+  let getragen = steine[stand?.getragen] || null, ersterVersuch = stand?.ersterVersuch || 0, orksBesiegt = stand?.orksBesiegt || 0, zeit = 0, vorbei = false, sperre = 0;
 
   const el = document.createElement('div');
   el.id = 'runenspiel';
@@ -205,7 +212,8 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
     <div class="rs-oben">
       <div class="rs-titel">${sym('stern')} Die verstreuten Runen · ${karte.name}</div>
       <div class="rs-zaehler"></div>
-      <button class="btn rs-aufhoeren">Aufhören</button>
+      ${vollbildSymbolKnopf()}
+      <button class="btn rs-pause">Anhalten</button>
     </div>
     <div class="rs-nachricht" hidden></div>
     <div class="rs-trage" hidden></div>
@@ -222,7 +230,32 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
     clearTimeout(nachrichtTimer);
     if (ms) nachrichtTimer = setTimeout(() => { n.hidden = true; }, ms);
   }
+  // Alles, was sich ändert, steht im Lauf: Nach „Zum Hauptmenü“ oder geschlossener App geht es genau hier weiter
+  function merke() {
+    if (probe || vorbei || !G.run) return;
+    const { planken, fertig: ganz, fehler, hilfeFrei, gold } = bruecke || {};
+    G.run.runenStand = {
+      tag: G.run.day, ort, stufe, steine, getragen: steine.indexOf(getragen), truhen, muenzen, ersterVersuch, orksBesiegt, eulenTipps, igelBereit,
+      held: { x: Math.round(welt.held.x), y: Math.round(welt.held.y) }, gegnerWeg: welt.gegner.map((q) => !!q.weg),
+      bruecke: bruecke && { planken, fertig: ganz, fehler, hilfeFrei, gold },
+      schwert: schwert && { fertig: schwert.fertig, gold: schwert.gold, teile: schwert.teile.map((t) => ({ aufgaben: t.aufgaben, runde: t.runde, fehler: t.fehler, hilfeFrei: t.hilfeFrei, da: t.da })) },
+    };
+    save();
+  }
+  const beimVerlassen = () => { if (document.hidden) merke(); };
+  document.addEventListener('visibilitychange', beimVerlassen);
+  window.addEventListener('pagehide', merke);
+  function abbauen() {
+    vorbei = true;
+    document.removeEventListener('visibilitychange', beimVerlassen);
+    window.removeEventListener('pagehide', merke);
+    clearTimeout(nachrichtTimer);
+    welt.zerstoere();
+    el.remove();
+  }
+
   function zaehler() {
+    merke();
     const fertigZahl = steine.filter((s) => s.zustand === 'fertig').length;
     $q('.rs-zaehler').innerHTML = `Runen: <b>${fertigZahl} von ${steine.length}</b>${bruecke ? ` · Brücke: <b>${bruecke.fertig} von ${PLANKEN}</b>` : ''}${schwert ? ` · Schwert: <b>${schwert.fertig ? 'fertig' : `${schwertTeile()} von 3`}</b>` : ''} · ${sym('gold')} ${goldJetzt()}`;
     const t = $q('.rs-trage');
@@ -320,7 +353,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
     const def = pool.length ? randomShopItem(pool, rarityWeights((G.run.day || 1) + 2), Math.random) : null;
     const p = def && addItem(G.run, G.DEFS, def.id);
     if (!p) { nachricht('Hier ist nichts mehr drin – oder dein Rucksack und dein Lager sind schon voll.', '', 3500); return; }
-    if (!probe) save();
+    merke();
     const ding = ['verb', 'siegel', 'rune'].includes(def.art) ? nameAkk(def) : fullName(def); // Schriftrolle, Siegel, Rune: gleiche Form
     const wo = p.area === 'bag' ? 'in deinen Rucksack' : 'in dein Lager';
     nachricht(`${sym('truhe')} ${(SCHAETZE[karte.schatz] || SCHAETZE.truhe).text(ding)} Das kommt sofort ${wo} – damit bist du stärker gegen die Orks.`, 'gut', 5600);
@@ -588,7 +621,8 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
     const geschafft = alle && bruecke && !brueckeOffen() && fund && G.run; // das Schwert gibt der Schmied selbst aus
     const platz = geschafft && addItem(G.run, G.DEFS, fund.id);
     if (geschafft && !platz) lohn += fund.preis;
-    if (platz && !probe) save();
+    // Der Lohn ist sofort gespeichert, auch wenn die App auf diesem Fenster geschlossen wird
+    if (G.run && !probe) { G.run.gold += lohn; G.run.runenStand = { tag: G.run.day, ort, fertig: true }; save(); }
     const fertigZahl = steine.filter((s) => s.zustand === 'fertig').length;
     const box = document.createElement('div');
     box.className = 'rs-kampf rs-ende';
@@ -603,15 +637,39 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
       </div>`;
     el.appendChild(box);
     box.querySelector('.rs-weiter').onclick = () => {
-      if (G.run && !probe) { G.run.gold += lohn; save(); }
-      welt.zerstoere();
-      el.remove();
+      abbauen();
       fertig(lohn);
     };
   }
-  $q('.rs-aufhoeren').onclick = () => ende(false);
+  // Anhalten: Die Orks bleiben stehen. Von hier geht es weiter, ins Hauptmenü (mit gespeichertem Stand) oder ans Ende
+  $q('.rs-pause').onclick = () => {
+    if (vorbei) return;
+    welt.pause();
+    merke();
+    const fertigZahl = steine.filter((s) => s.zustand === 'fertig').length;
+    modal(`
+      <h2>Angehalten</h2>
+      <p>Du hast <b>${fertigZahl} von ${steine.length}</b> Runen zurückgebracht.${hauptmenue ? ' Dein Stand ist gespeichert.' : ''}</p>
+      <div class="menue-haupt">
+        <button class="btn primary big" data-act="weiter">Weiterspielen</button>
+        ${hauptmenue ? '<button class="btn big" data-act="haupt">Zum Hauptmenü</button>' : ''}
+        <button class="btn big" data-act="ende">Suche beenden</button>
+      </div>
+      <p class="rs-pause-hinweis">Beendest du die Suche, bekommst du ${goldJetzt()} Gold und reist weiter.</p>
+      <div class="menue-symbole">${vollbildMenueKnopf()}</div>`, {
+      weiter: () => welt.weiter(),
+      haupt: () => { abbauen(); hauptmenue(); },
+      ende: () => ende(),
+    }, 'menue-karte');
+  };
 
+  if (stand) {
+    welt.setze(stand.held.x, stand.held.y);
+    welt.gegner.forEach((q, i) => { q.weg = !!stand.gegnerWeg[i]; });
+    welt.schutz(3);
+  }
   zaehler();
+  if (runenFertig() && !aufgabeOffen()) setTimeout(() => ende(), 900);
   const extra = `${bruecke ? `<br>Reparierst du auch die Brücke bei der Mühle, bekommst du am Ende den <b>${fund.name}</b>.` : schwert ? '<br>Das Schwert der Reiter ist zerbrochen. Finde die drei Teile und bring sie zum <b>Schmied</b>!' : ''}`;
   const tierText = tier && G.BEGLEITER?.find((b) => b.id === tierId)?.minispiel;
   const liste = stationen.map((s) => `<b>${s.art}</b>`).join(', ').replace(/, ([^,]*)$/, ' und $1');
@@ -622,5 +680,5 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   const start = $q('.rs-nachricht').innerHTML;
   if (tierText) setTimeout(() => { const n = $q('.rs-nachricht'); if (n && !vorbei && n.innerHTML === start) nachricht(tierText, 'gut', 6000); }, 10500);
   bildLaden(held.bogen);
-  return { welt, steine, stationen, truhen, ende, bruecke, schwert, muenzen };
+  return { welt, steine, stationen, truhen, ende, bruecke, schwert, muenzen, merke };
 }

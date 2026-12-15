@@ -117,6 +117,8 @@ const UI_EINZELN = [
   { datei: 'laufen-tier-fuchs.png', id: 'laufen/tier-fuchs', breite: 768, qualitaet: 0.85 },
   { datei: 'laufen-tier-rabe.png', id: 'laufen/tier-rabe', breite: 768, qualitaet: 0.85 },
   { datei: 'laufen-tier-falke.png', id: 'laufen/tier-falke', breite: 768, qualitaet: 0.85 },
+  // Helfer im Satzzauber: je Figur ein Streifen mit vier Posen (steht, greift an, hilft, wird getroffen)
+  ...[['fuchs', 'igel', 'zauberer', 'zwerg'], ['rabe', 'falke', 'eule', 'pony'], ['adler', 'baer', 'elfe', 'baumriese']].flatMap((r, b) => r.map((id, i) => ({ datei: `helfer-${b + 1}.png`, id: 'helfer/' + id, breite: 1600, qualitaet: 0.82, zeile: [i * 512, 512] }))),
 ];
 
 // Schriftrollen ohne passendes Verb im Spiel – für neue Verben vorgemerkt.
@@ -283,6 +285,7 @@ async function zerschneideUi() {
         for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) if (a[(y * sw + x) * 4 + 3] > 20) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
         sx = x0; sy = y0; sw = x1 - x0 + 1; sh = y1 - y0 + 1;
       }
+      if (${!!e.zeile}) { sy = ${e.zeile?.[0] || 0}; sh = ${e.zeile?.[1] || 0}; }
       const f = Math.min(1, ${e.breite} / img.width), o = document.createElement('canvas');
       o.width = Math.round(sw * f); o.height = Math.round(sh * f);
       const g = o.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, sx, sy, sw, sh, 0, 0, o.width, o.height);
