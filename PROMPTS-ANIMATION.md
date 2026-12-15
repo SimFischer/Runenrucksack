@@ -1,6 +1,6 @@
 # Prompts für Animationen (Stand 15.12.2026)
 
-Vier Pakete, nach Wichtigkeit geordnet. Jedes Paket ist ein eigener Prompt zum Kopieren. Am besten einzeln bestellen und erst das
+Sieben Pakete; 1 bis 4 sind eingebaut, 5 bis 7 sind offen und nach Wichtigkeit geordnet. Jedes Paket ist ein eigener Prompt zum Kopieren. Am besten einzeln bestellen und erst das
 nächste beginnen, wenn das vorige gut aussieht.
 
 | Paket | Wofür | Bilder |
@@ -9,6 +9,9 @@ nächste beginnen, wenn das vorige gut aussieht.
 | 2. Kämpfer | Wuchtige Kämpfe: Helden und Orks holen aus, schlagen zu, zucken zurück. Die Helden sind zugleich die **Gefährten** | 3 |
 | 3. Effekte | Hiebe, Einschläge, Schutzkuppel, Heilung als kleine Bildfolgen | 1 |
 | 4. Rätseltor | Tor der Zwergenmine, zu und offen | 2 |
+| **5. Effekte 2 (offen)** | Feuer, Eis, Gift, Tempo und Verschmelzen: Man sieht, was ein Gegenstand bewirkt | 1 |
+| **6. Kämpfer 2 (offen)** | Schützen, Kraft einsetzen, jubeln, erschöpft sein: passend zum Kampfverlauf | 3 |
+| **7. Begegnungen (offen)** | Rätselzwerg, Eule, Wirtin und andere reagieren auf die Antwort des Kindes | 2 |
 
 **Idee für die Gefährten:** Die vier Helden, die das Kind nicht gewählt hat, schließen sich unterwegs an und stehen am letzten Tag neben ihm.
 Dafür braucht es keine neuen Figuren, nur die Posen aus Paket 2.
@@ -102,4 +105,78 @@ IMAGE 2: raetseltor-offen.png: both door wings are open inwards, behind them a h
 NOT ALLOWED: no letters, numbers or runes anywhere, no ornaments that resemble real-world or political symbols, no people, no monsters, nothing taken from existing films.
 
 BEFORE YOU FINISH: place both pictures on top of each other. Are trees, pond, guardians, arch and tablet in exactly the same position? Is the tablet empty? If not, repaint it. Deliver both PNG files in one zip, in the folder assets/roh/ui/, with exactly these names.
+```
+
+## Paket 5: Effekte 2 – Feuer, Eis, Gift, Tempo, Verschmelzen (offen)
+
+Bisher sind Feuer, Eis und Gift nur kleine Standbilder, die zum Gegner fliegen. Mit diesem Paket sieht man den Einschlag.
+
+```text
+Create ONE PNG image: effekte-folgen-2.png, 3072 x 3072 pixels, 6 columns x 6 rows, each cell exactly 512 x 512 pixels, fully TRANSPARENT background, no lines between the cells. Every row is a short animation of 6 frames from left to right: it appears, grows, reaches full strength in frames 3 and 4 and dissolves completely by frame 6. The centre of the effect is always exactly in the middle of the cell, nothing touches the edge (at least 20 pixels of empty space).
+
+STYLE: exactly like assets/roh/ui/effekte-folgen.png of the repository SimFischer/Runenrucksack (please open it first): hand-painted storybook magic for children aged 10 to 12, rich gouache colours, fine ink details, bright core, soft glow. The six effects must be easy to tell apart by SHAPE, not only by colour.
+
+Row 1: FIRE: flames flare up from below, sway, and end as a few glowing sparks and a little smoke.
+Row 2: ICE: pointed ice crystals grow outwards in a star shape, glitter, then shatter into small splinters and snowflakes.
+Row 3: POISON: a green cloud with thick round bubbles swells up, bubbles burst, small drops remain.
+Row 4: SPEED: golden-white swirls of wind with a few small feathers spin around an EMPTY centre.
+Row 5: MERGING: many small golden light points fly from the edge to the centre, unite in a bright golden flash, then a ring of small stars spreads out.
+Row 6: LUCKY HIT: one large golden four-leaf clover flashes up, with a burst of golden rays and sparks.
+
+NOT ALLOWED: no letters, numbers, runes or symbols inside the effects, no figures, no background, no hard rectangular edges.
+
+BEFORE YOU FINISH: look at every cell at 100 %. Do the 6 frames of each row look like one fluent movement? Is every effect centred and not cut off? Is the background really transparent, without a dark or white halo? Deliver the PNG as assets/roh/ui/effekte-folgen-2.png.
+```
+
+## Paket 6: Kampfposen 2 – schützen, Kraft einsetzen, jubeln, erschöpft (offen)
+
+```text
+Create 3 separate PNG pose sheets for the battles of a fantasy RPG for children aged 10 to 12. They CONTINUE three existing sheets. The game swaps quickly between old and new poses, so each figure must be the SAME individual as before: same face, colours, clothes, weapon, proportions and size.
+
+STYLE AND FIGURES: please open these files of the repository SimFischer/Runenrucksack first and copy every figure precisely: assets/roh/ui/kampf-helden.png, kampf-orks.png, kampf-anfuehrer.png. Keep the same order of rows, the same scale and the same ground line as in these sheets.
+
+EVERY SHEET: 4 columns, each cell exactly 640 x 640 pixels, fully TRANSPARENT background, no lines between the cells. One figure per row, one pose per column, full body, ALWAYS FACING RIGHT (the orcs too, the game mirrors them). All feet on the same ground line, 40 pixels above the bottom edge. At least 25 pixels of empty space on every side, also around weapons. No cast shadow, no text, no speed lines, no effects.
+
+COLUMNS FOR THE HEROES:
+1. PROTECTS: firm stance, shield or weapon held protectively in front of the body, determined look.
+2. USES POWER: one free hand stretched out to the right, concentrated, as if sending a spell. Do not paint the spell.
+3. CHEERS: weapon raised high, big happy laugh.
+4. EXHAUSTED: down on one knee, leaning on the weapon, tired but brave, not injured, no blood.
+
+COLUMNS FOR THE ORCS AND LEADERS:
+1. PROTECTS: as above.
+2. USES POWER: as above.
+3. CHEERS: belly laugh, fist in the air, funny, not cruel.
+4. CONFUSED: stumbles, looks puzzled down at its own armour, very funny.
+
+SHEET 1: kampf-helden-2.png, 2560 x 3200 pixels, 5 rows: Borga, Eadrun, Faelith, Theron, Ysolde.
+SHEET 2: kampf-orks-2.png, 2560 x 2560 pixels, 4 rows as in kampf-orks.png.
+SHEET 3: kampf-anfuehrer-2.png, 2560 x 2560 pixels, 4 rows as in kampf-anfuehrer.png. Smooth EMPTY metal plates stay empty.
+
+NOT ALLOWED: no letters, numbers or runes, no ornaments that resemble real-world or political symbols, no skull close-ups, no blood.
+
+BEFORE YOU FINISH: put every new figure next to the old one. Is it clearly the same individual, at the same size? Is every figure complete, also its weapon? Two arms, two legs, five fingers per hand? Does every figure face right? Is the background really transparent? Repaint every faulty cell. Deliver the three PNG files in one zip, in the folder assets/roh/ui/, with exactly these names.
+```
+
+## Paket 7: Begegnungen reagieren auf die Antwort (offen)
+
+```text
+Create 2 separate PNG pose sheets for a fantasy RPG for children aged 10 to 12. The figures give the child a language task and react to the answer. Each figure must look like the SAME individual in all of its poses: same face, colours, clothes, proportions and size.
+
+STYLE AND FIGURES: please open these files of the repository SimFischer/Runenrucksack first and copy every figure precisely: assets/ui/begegnung/ (eule.webp, zwerg.webp, wirtin.webp, haendler.webp, hirtin.webp, fundbuero.webp, kobold.webp). Hand-painted storybook gouache, fine dark ink outlines, rich warm colours, light from the upper left.
+
+EVERY SHEET: 2560 pixels wide, 4 columns, each cell exactly 640 x 640 pixels, fully TRANSPARENT background, no lines between the cells. One figure per row, one pose per column, in the same view and framing as the original picture, with the same scale and the same bottom line in every cell. At least 25 pixels of empty space on every side. No cast shadow, no text.
+
+COLUMNS:
+1. GREETS: friendly, inviting gesture towards the viewer.
+2. WAITS: curious, head tilted, hand, wing or paw at the chin.
+3. IS DELIGHTED: beaming, arms or wings raised, the answer was right.
+4. ENCOURAGES: kind, understanding smile, calming gesture, "try again". Never angry, sad or mocking.
+
+SHEET 1: begegnung-posen-1.png, 2560 x 2560 pixels, rows: eule, zwerg, wirtin, haendler.
+SHEET 2: begegnung-posen-2.png, 2560 x 1920 pixels, rows: hirtin, fundbuero, kobold (a cheeky goblin, in column 4 he scratches his head and grins sheepishly).
+
+NOT ALLOWED: no letters, numbers or runes, also not on books, signs or scrolls, no ornaments that resemble real-world or political symbols, no figures from existing films.
+
+BEFORE YOU FINISH: look at every cell at 100 %. Is every figure complete and clearly the same individual in its row? Correct number of arms, hands and fingers? Can you tell the four feelings apart even when the picture is very small? Is the background really transparent? Repaint every faulty cell. Deliver both PNG files in one zip, in the folder assets/roh/ui/, with exactly these names.
 ```
