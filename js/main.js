@@ -335,7 +335,7 @@ function continueFlow() {
   else next(); // z. B. „verschmelzen“ aus älteren Spielständen – Komposita entstehen jetzt sofort
 }
 
-// Minispiel „Die verstreuten Runen“: Tag 2 auf dem Marktplatz von Kleinwurzel, Tag 8 in der Hrossmark oder der Zwergenmine.
+// Minispiel „Die verstreuten Runen“: Tag 5 auf dem Marktplatz von Kleinwurzel, Tag 8 in der Hrossmark oder der Zwergenmine.
 // Hat die Lehrkraft Wortarten und Fälle ausgeschaltet, fällt es aus.
 function zeigeRunenspiel(weiter, ort = null) {
   const run = G.run;

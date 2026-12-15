@@ -3,7 +3,7 @@
 import { fallSatz } from './aufgaben/themen.js';
 
 import { RUNEN_MORGEN } from './logic.js';
-export const RUNEN_TAGE = RUNEN_MORGEN; // am Morgen von Tag 2 und Tag 8
+export const RUNEN_TAGE = RUNEN_MORGEN; // am Morgen von Tag 5 und Tag 8
 export const RUNEN_ANZAHL = 8;
 
 // Stationen je Art. figur: Platzhalter-Zeichnung (später Bild aus runen-stationen.png)

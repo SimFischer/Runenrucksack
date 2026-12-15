@@ -8,8 +8,8 @@ In der Nacht haben Orks Runensteine verstreut. Auf jedem Stein steht ein Wort. D
 eine große Karte, sammelt die Steine ein und bringt jeden zur richtigen Station. Ork-Späher streifen umher: Wer einem in die
 Arme läuft, muss kämpfen.
 
-- **Wann:** nach dem 3. und nach dem 7. Tag (statt einer Begegnung), etwa drei Minuten.
-- **Wo:** passend zum Gebiet. Nach Tag 3 der Marktplatz von Kleinwurzel, nach Tag 7 Hrossmark. Die Zwergenmine kommt als
+- **Wann:** nach dem 4. und nach dem 7. Tag (statt einer Begegnung), etwa drei Minuten.
+- **Wo:** passend zum Gebiet. Nach Tag 4 der Marktplatz von Kleinwurzel, nach Tag 7 Hrossmark. Die Zwergenmine kommt als
   dritte Karte dazu (zum Beispiel in der Rune der Woche oder als Bonus, wenn die Lehrkraft sie freigibt).
 - **Belohnung:** Gold für jeden richtig abgegebenen Stein, für eine fehlerfreie Runde eine Rune für den Rucksack.
 
@@ -78,7 +78,8 @@ gemalten Karte aus.
 
 ## Aufgaben auf der Karte und Fundstücke (zuerst Kleinwurzel)
 
-- Das Minispiel kommt am Morgen von Tag 2 (Kleinwurzel) und Tag 8.
+- Das Minispiel kommt nach Tag 4 (Kleinwurzel, vor dem ersten Anführer) und nach Tag 7. Auf der Reisekarte
+  zeigt ein leuchtender Runenstein zwischen den Tagen, wo es kommt.
 - **Die kaputte Brücke** (`js/bruecke.js`): drei Planken, je Planke Kasus, Numerus und Genus einer Wortgruppe bestimmen.
   Zuerst stehen nur die Fachbegriffe da; nach zwei Fehlversuchen kann man sich Hilfe holen. Die Aufgabe ist freiwillig,
   die anderen Brücken sind offen. Hat die Lehrkraft die Fälle ausgeschaltet, ist die Brücke ganz.

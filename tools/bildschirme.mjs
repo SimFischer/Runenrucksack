@@ -179,6 +179,7 @@ const BILDSCHIRME = [
       __stimmung.zeigeUebergang('morgen', __stimmung.morgenText('Kleinwurzel', true, 2, 10, 10), 'assets/hintergrund-kleinwurzel.webp', () => {}); await __s(1300);` },
   { name: 'haendler-spricht', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __stimmung.haendlerSagt('morgen'); await __s(600);` },
   { name: 'reisekarte', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.run.day = 7; await __klick('#stat-day', 900);` },
+  { name: 'reisekarte-anfang', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} await __klick('#stat-day', 900);` },
   { name: 'reisekarte-wandert', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.ohneUebergang = false; __G.run.day = 5;
       (await import(new URL('js/reisekarte.js', location.href).href)).zeigeReisekarte(() => {}, { held: __G.HEROES?.[0], wandern: true, auto: 9000 }); await __s(700);` },
   { name: 'runen-markt', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);

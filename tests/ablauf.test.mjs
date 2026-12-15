@@ -158,3 +158,13 @@ test('Wortfeld-Taschen: +2 Felder, passende Items darin +20 %', async () => {
   assert.equal(info.get(2).tasche.ok, false);
   assert.equal(info.get(3).def.heilung, DEFS.apfel.heilung);
 });
+
+test('Das Minispiel bleibt besonders: genau einmal nach Tag 4 und einmal nach Tag 7', () => {
+  const run = newRun(ITEMS, REGIONS);
+  const tage = [];
+  while (!run.over) {
+    if (run.queue?.includes('runen')) tage.push(run.day);
+    finishBattle(run, ITEMS, REGIONS, true, 'Ork');
+  }
+  assert.deepEqual(tage, [5, 8]);
+});

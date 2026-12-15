@@ -1,7 +1,10 @@
 // Reisekarte: der gemalte Weg von Kleinwurzel bis vor den Dunkelturm. Jeden Morgen wandert die Heldenfigur
 // ein Stück weiter; über das Kartensymbol oben lässt sie sich jederzeit ansehen.
 import { G, region, figurBild } from './state.js';
-import { CFG } from './logic.js';
+import { CFG, RUNEN_MORGEN } from './logic.js';
+import { runenStufe } from './runen.js';
+import { einstellungen } from './aufgaben/spiel.js';
+import { themaAn } from './aufgaben/wahl.js';
 import { sym, bild } from './symbole.js';
 
 // Wegpunkte auf assets/ui/reisekarte.webp in % (x, y) – Tag 1 bis 10, ausgemessen am gemalten Pfad.
@@ -11,6 +14,9 @@ const ORTE = [
   { name: 'Kleinwurzel', x: 35, y: 91 },
   { name: 'Hrossmark', x: 58, y: 25 },
 ];
+
+// Das Minispiel liegt zwischen zwei Tagen auf dem Weg (nach Tag 4 und nach Tag 7)
+const RUNEN_ORTE = [[31, 41.5], [65, 54]];
 
 const punkt = (tag) => WEG[Math.max(0, Math.min(WEG.length, tag) - 1)];
 
@@ -32,6 +38,11 @@ export function zeigeReisekarte(weiter, opts = {}) {
     const art = t < tag ? 'war' : t === tag ? 'heute' : 'kommt';
     return `<span class="reise-marke ${art}${boss ? ' boss' : ''}" style="left:${x}%;top:${y}%">${boss ? sym('kampf') : `<b>${t}</b>`}</span>`;
   }).join('');
+  // Besonderes auf dem Weg: ein leuchtender Runenstein. Fällt das Minispiel aus (Themen ausgeschaltet), fehlt er auch.
+  const mitRunen = runenStufe(run.day, (t) => themaAn(einstellungen(), t), () => 1) > 0;
+  const runen = !mitRunen ? '' : RUNEN_MORGEN.map((t, i) => `<span class="reise-rune ${t < tag ? 'war' : t === tag ? 'heute' : 'kommt'}" style="left:${RUNEN_ORTE[i][0]}%;top:${RUNEN_ORTE[i][1]}%"><img src="${bild('satzschmiede', 'wochenrune')}" alt=""></span>`).join('');
+  const naechste = mitRunen && RUNEN_MORGEN.find((t) => t >= tag);
+  const hinweis = !naechste ? '' : naechste === tag ? 'Unterwegs findest du verstreute Runen!' : `Nach Tag ${naechste - 1} wartet etwas Besonderes auf dich.`;
   const von = opts.wandern && tag > 1 ? punkt(tag - 1) : punkt(tag), nach = punkt(tag);
   const el = document.createElement('div');
   el.className = 'reise';
@@ -39,11 +50,11 @@ export function zeigeReisekarte(weiter, opts = {}) {
     <div class="reise-karte">
       <img class="reise-bild" src="assets/ui/reisekarte.webp" alt="">
       ${ORTE.map((o) => `<span class="reise-ort" style="left:${o.x}%;top:${o.y}%">${o.name}</span>`).join('')}
-      ${marken}
+      ${marken}${runen}
       <span class="reise-figur" style="left:${von[0]}%;top:${von[1]}%">${avatar(opts.held)}</span>
     </div>
     <div class="reise-unten">
-      <p><b>Tag ${run.day} von ${CFG.lastDay}</b> · ${region().name}${bosse.find((b) => b.tag === run.day) ? ` · Heute Nacht: ${bosse.find((b) => b.tag === run.day).name}!` : ''}</p>
+      <p><b>Tag ${run.day} von ${CFG.lastDay}</b> · ${region().name}${bosse.find((b) => b.tag === run.day) ? ` · Heute Nacht: ${bosse.find((b) => b.tag === run.day).name}!` : ''}${hinweis ? `<span class="reise-hinweis">${hinweis}</span>` : ''}</p>
       <button class="btn primary" data-act="weiter">${opts.auto ? 'Weiter' : 'Schließen'}</button>
     </div>`;
   document.body.appendChild(el);
