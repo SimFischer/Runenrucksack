@@ -45,6 +45,7 @@ import { zeigeBuch, meldeNeu, meldeErfolg } from './buch-ui.js';
 import { zeigeLaufende } from './ende-ui.js';
 import { zeigeCode, zeigeEingabe, uebernehmen, neuBeginnen } from './code-ui.js';
 import { zeigeLehrkraft } from './lehrkraft-ui.js';
+import { initVollbild, vollbildMenueKnopf } from './vollbild.js';
 
 let selected = null;   // { src: 'bag'|'store'|'shop', uid?, slot? }
 let drag = null;
@@ -95,6 +96,7 @@ async function boot() {
   window.addEventListener('pointercancel', onCancel);
   document.addEventListener('contextmenu', (e) => e.preventDefault());
   fastTap();
+  initVollbild();
 
   layout();
   window.addEventListener('resize', layout);
@@ -110,7 +112,7 @@ async function boot() {
 // Erkannt wird er an der Finger-Nummer (pointerId); ohne sie nur in einem kurzen Zeitfenster.
 function fastTap() {
   let down = null, done = { id: null, t: -1e9 };
-  document.addEventListener('pointerdown', (e) => { down = e.pointerType === 'touch' ? e.target.closest('button') : null; }, true);
+  document.addEventListener('pointerdown', (e) => { down = e.pointerType === 'touch' ? e.target.closest('button:not([data-echt])') : null; }, true);
   document.addEventListener('pointerup', (e) => {
     const b = e.target.closest?.('button');
     const ok = down && b === down && !b.disabled;
@@ -1219,7 +1221,7 @@ function openMenu(imKampf = false) {
     </div>
     <div class="menue-symbole">
       ${knopf('buch', 'buch', 'Buch der Wörter')}${knopf('sammlung', 'pokal', 'Sammlung')}${knopf('code', 'schloss', 'Heldencode')}
-      ${knopf('help', 'menue', 'So geht’s')}${imKampf ? '' : knopf('tutorial', 'stern', 'Tutorial')}
+      ${knopf('help', 'menue', 'So geht’s')}${imKampf ? '' : knopf('tutorial', 'stern', 'Tutorial')}${vollbildMenueKnopf()}
     </div>
     <div class="menue-schalter">Erste-Mal-Tipps
       <button class="schalter${tipsOn() ? ' an' : ''}" data-act="tips" role="switch" aria-checked="${tipsOn()}"><i></i><span>${tipsOn() ? 'an' : 'aus'}</span></button></div>
