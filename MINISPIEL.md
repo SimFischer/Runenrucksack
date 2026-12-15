@@ -79,7 +79,18 @@ gemalten Karte aus.
 ## Begleiter-Tiere laufen mit
 
 Das gewählte Tier folgt der Spur der Figur (`js/mitlaufen.js`): Igel, Pony und Fuchs laufen, Eule, Rabe und Falke fliegen.
-Es ist nur Schmuck, stößt nirgends an und wird von Orks nicht beachtet.
+Es stößt nirgends an und wird von Orks nicht beachtet.
+
+Jedes Tier kann etwas (Texte: `begleiter.json`, Feld `minispiel`; Regeln: `js/minispiel.js`):
+
+| Tier | Fähigkeit |
+|---|---|
+| Igel | verjagt einmal einen Ork, ohne Kampf |
+| Eule | gibt zweimal einen Tipp zur getragenen Rune; bei den Fällen bleiben zwei Fragen zur Wahl |
+| Pony | man läuft gut 20 % schneller |
+| Fuchs | Pfotenspuren zeigen zum nächsten Schatz, dazu gibt es einen zusätzlichen |
+| Rabe | fünf Goldmünzen liegen auf der Karte |
+| Falke | zeigt die Wege der Orks am Boden und auf der kleinen Karte |
 
 ## Aufgaben auf der Karte und Fundstücke (zuerst Kleinwurzel)
 
@@ -88,5 +99,8 @@ Es ist nur Schmuck, stößt nirgends an und wird von Orks nicht beachtet.
 - **Die kaputte Brücke** (`js/bruecke.js`): drei Planken, je Planke Kasus, Numerus und Genus einer Wortgruppe bestimmen.
   Zuerst stehen nur die Fachbegriffe da; nach zwei Fehlversuchen kann man sich Hilfe holen. Die Aufgabe ist freiwillig,
   die anderen Brücken sind offen. Hat die Lehrkraft die Fälle ausgeschaltet, ist die Brücke ganz.
+- **Das zerbrochene Schwert** (`js/schwert.js`, Hrossmark): Klinge (welche Wortgruppe steht in einem anderen Kasus?), Parierstange
+  (eine Wortgruppe in den verlangten Kasus setzen) und Griff (falschen Artikel finden und verbessern), je zwei Aufgaben, Hilfe nach zwei
+  Fehlversuchen. Der Schmied macht daraus gleich das Reiterschwert, nur einmal pro Lauf. Ohne das Thema Fälle entfällt es.
 - **Fundstücke** (`js/fundstuecke.js`): Gegenstände, die es nur im Minispiel gibt. Man bekommt sie für alle Runen und die gelöste
-  Aufgabe des Ortes. Kleinwurzel: Festschmaus (Heilung). Geplant: Hrossmark ein Schwert der Reiter, Zwergenmine eine Rüstung aus Zwergenstahl.
+  Aufgabe des Ortes. Kleinwurzel: Festschmaus (Heilung). Hrossmark: Reiterschwert (gibt der Schmied). Geplant: Zwergenmine eine Rüstung aus Zwergenstahl.

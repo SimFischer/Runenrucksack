@@ -13,9 +13,10 @@ export const PLANKEN = 3;
 export const HILFE_AB = 2;
 
 // satz mit {Wortgruppe}; kasus, numerus; grund: Nominativ Singular (daran erkennt man das Genus); frage: so findet man den Kasus
-const S = (satz, kasus, numerus, grund, frage) => ({
+export const satzMitGruppe = (satz, kasus, numerus, grund, frage) => ({
   satz, kasus, numerus, grund, frage, gruppe: satz.match(/\{(.+)\}/)[1].replace(/^./, (c) => c.toLowerCase()), genus: { der: 'm', die: 'f', das: 'n' }[grund.split(' ')[0]],
 });
+const S = satzMitGruppe;
 export const BRUECKEN_SAETZE = [
   S('{Der Müller} mahlt das Korn.', 'N', 'sg', 'der Müller', 'Wer mahlt das Korn?'),
   S('{Die Ente} schwimmt auf dem Weiher.', 'N', 'sg', 'die Ente', 'Wer schwimmt auf dem Weiher?'),

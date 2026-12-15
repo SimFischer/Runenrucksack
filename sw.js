@@ -1,6 +1,6 @@
 // Offline-Unterstützung: zuerst aus dem Netz laden (damit Änderungen an items.json sofort ankommen),
 // ohne Netz aus dem Zwischenspeicher. Bei neuen Dateien die Versionsnummer erhöhen.
-const CACHE = 'runenrucksack-v43';
+const CACHE = 'runenrucksack-v44';
 const FILES = [
   './',
   'index.html',
@@ -97,6 +97,7 @@ const FILES = [
   'js/reisekarte.js',
   'js/laufwelt.js',
   'js/mitlaufen.js',
+  'js/schwert.js',
   'js/laufkarten.js',
   'js/bruecke.js',
   'js/fundstuecke.js',
@@ -204,6 +205,12 @@ const FILES = [
   'assets/ui/bau-hrossmark/fohlen.webp',
   'assets/ui/bau-hrossmark/trog.webp',
   'assets/ui/bau-hrossmark/bruecke.webp',
+  'assets/ui/bau-hrossmark/klinge.webp',
+  'assets/ui/bau-hrossmark/parierstange.webp',
+  'assets/ui/bau-hrossmark/griff.webp',
+  'assets/ui/bau-hrossmark/schmiede.webp',
+  'assets/ui/bau-hrossmark/schmied.webp',
+  'assets/ui/bau-hrossmark/schildmaid.webp',
   'assets/ui/bau-hrossmark/wiese.webp',
   'assets/ui/bau-hrossmark/wiese-hoch.webp',
   'assets/ui/bau-hrossmark/weg.webp',

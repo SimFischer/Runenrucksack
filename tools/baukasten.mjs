@@ -15,6 +15,7 @@ export const BOEGEN = {
       { datei: 'bau-hrossmark-haeuser.png', max: 720, reihen: [['halle', 'langhaus'], ['langhaus-2', 'stall'], ['giebelhaus', 'koppel']] },
       { datei: 'bau-hrossmark-natur.png', max: 400, reihen: [['birke', 'birke-2', 'eiche', 'busch'], ['fels', 'fels-2', 'heu', 'heu-2'], ['huegelgrab', 'brunnen', 'pfahl', 'torpfosten'], ['blumen', 'blumen-2', 'gras', 'schilf']] },
       { datei: 'bau-hrossmark-tiere.png', max: 480, reihen: [['pferd-braun', 'pferd-weiss', 'pferd-schwarz'], ['fohlen', 'trog', 'bruecke']] },
+      { datei: 'bau-hrossmark-aufgaben.png', zusatz: true, max: 512, reihen: [['klinge', 'parierstange', 'griff'], ['schmiede', 'schmied', 'schildmaid']] }, // das zerbrochene Schwert
     ],
     muster: ['wiese', 'wiese-hoch', 'weg', 'wasser', 'korn'], // bau-<ort>-muster-<id>.png
   },

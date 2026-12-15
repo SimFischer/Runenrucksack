@@ -1671,6 +1671,24 @@
     "ui/bau-hrossmark/bruecke.webp": {
       "sheet": "ui/bau-hrossmark-tiere.png"
     },
+    "ui/bau-hrossmark/klinge.webp": {
+      "sheet": "ui/bau-hrossmark-aufgaben.png"
+    },
+    "ui/bau-hrossmark/parierstange.webp": {
+      "sheet": "ui/bau-hrossmark-aufgaben.png"
+    },
+    "ui/bau-hrossmark/griff.webp": {
+      "sheet": "ui/bau-hrossmark-aufgaben.png"
+    },
+    "ui/bau-hrossmark/schmiede.webp": {
+      "sheet": "ui/bau-hrossmark-aufgaben.png"
+    },
+    "ui/bau-hrossmark/schmied.webp": {
+      "sheet": "ui/bau-hrossmark-aufgaben.png"
+    },
+    "ui/bau-hrossmark/schildmaid.webp": {
+      "sheet": "ui/bau-hrossmark-aufgaben.png"
+    },
     "ui/bau-hrossmark/wiese.webp": {
       "sheet": "ui/bau-hrossmark-muster-wiese.png"
     },
@@ -2098,6 +2116,12 @@
       "fohlen": "ui/bau-hrossmark/fohlen.webp",
       "trog": "ui/bau-hrossmark/trog.webp",
       "bruecke": "ui/bau-hrossmark/bruecke.webp",
+      "klinge": "ui/bau-hrossmark/klinge.webp",
+      "parierstange": "ui/bau-hrossmark/parierstange.webp",
+      "griff": "ui/bau-hrossmark/griff.webp",
+      "schmiede": "ui/bau-hrossmark/schmiede.webp",
+      "schmied": "ui/bau-hrossmark/schmied.webp",
+      "schildmaid": "ui/bau-hrossmark/schildmaid.webp",
       "wiese": "ui/bau-hrossmark/wiese.webp",
       "wiese-hoch": "ui/bau-hrossmark/wiese-hoch.webp",
       "weg": "ui/bau-hrossmark/weg.webp",

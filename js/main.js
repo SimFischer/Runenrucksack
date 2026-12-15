@@ -262,7 +262,7 @@ function zeigeBegleiter(h, b, frei) {
     <div class="figur-detail-text">
       <h2 class="titel">${fullName(b)}</h2>
       <p class="figur-herkunft">${b.rolle} · liegt im Rucksack (1 Feld)</p>
-      <p class="figur-faehigkeit">${b.text}</p>
+      <p class="figur-faehigkeit">${b.text}${b.minispiel ? `<br><b>Bei den verstreuten Runen:</b> ${b.minispiel}` : ''}</p>
       <div class="row"><button class="btn big primary" data-los>Mit ${b.artikel === 'das' ? 'dem' : b.artikel === 'die' ? 'der' : 'dem'} ${b.name} aufbrechen</button><button class="btn" data-zurueck>Andere Figur</button></div>
     </div>` : `
     <div class="figur-detail-bild gesperrt"><img src="${begleiterBild(b.id)}" alt=""></div>

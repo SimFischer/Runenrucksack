@@ -7,6 +7,7 @@ import { KARTEN } from './laufkarten.js';
 import { baukastenVollstaendig, baukastenHindernisse, erstelleBaukasten } from './baukasten.js';
 import { STATIONEN, stationenFuer, runenWoerter, falschText, runenLohn, RUNEN_ANZAHL } from './runen.js';
 import { brueckeVon, runduebers, waehlePlanken, zeigeBruecke, PLANKEN } from './bruecke.js';
+import { schwertVon, zeigeSchwertaufgabe, zeigeSchmieden, SCHMIED, SCHWERT_HINDERNISSE } from './schwert.js';
 import { fundstueckVon } from './fundstuecke.js';
 import { kurzerKampf } from './battle-ui.js';
 import { shopPool, rarityWeights, randomShopItem, addItem } from './logic.js';
@@ -151,7 +152,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   // die gemalte Karte in Kacheln (assets/zuordnung.json → ui.welt); fehlt sie, zeichnet die Welt den Platzhalter
   const kw = G.BILDER.ui?.welt?.[ort];
   const karte = { ...KARTEN[ort], bild: null, kacheln: kw ? { ...kw, pfad: 'assets/' + kw.pfad } : null };
-  let bruecke = null;
+  let bruecke = null, schwert = null; // die Aufgabe des Ortes
   // Liegen alle Teile des Baukastens vor, setzt das Spiel die Karte daraus zusammen
   const teile = G.BILDER.ui?.['bau-' + ort];
   if (baukastenVollstaendig(ort, teile)) {
@@ -164,6 +165,10 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
       karte.gegner = karte.gegner.filter((q) => !runduebers(q.pfad, bruecke)); // sonst liefe ein Ork über das Wasser
       Object.assign(bruecke, { deko: kaputt, planken: waehlePlanken(), fertig: 0, fehler: 0, hilfeFrei: false, gold: 0, gefragt: false });
     }
+    schwert = mitBruecke ? schwertVon(karte) : null;
+    // App mitten im Minispiel geschlossen und neu geöffnet: Das Schwert gibt es nur einmal pro Lauf
+    if (schwert && !probe && G.run?.reiterschwert) schwert.fertig = true;
+    if (schwert) karte.hindernisse = [...karte.hindernisse, ...SCHWERT_HINDERNISSE];
     karte.baukasten = erstelleBaukasten(karte, Object.fromEntries(Object.entries(teile).map(([id, p]) => [id, 'assets/' + p])));
   }
   weltOrt = ort;
@@ -172,6 +177,8 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   const held = { bogen: bogen ? 'assets/' + bogen : null, bild: h && figurBild(h.id), hoehe: 150 };
   // Das gewählte Begleiter-Tier kommt mit (beim Ausprobieren durch die Lehrkraft der Igel)
   const tierId = G.run?.begleiter || (probe ? 'igel' : null), tierBogen = tierId && G.BILDER.ui?.flaechen?.['laufen/tier-' + tierId];
+  const kann = (id) => tierId === id; // was das Tier im Minispiel kann (Texte: begleiter.json, Feld „minispiel“)
+  let eulenTipps = kann('eule') ? 2 : 0, igelBereit = kann('igel');
   const tier = tierBogen ? { id: tierId, bogen: 'assets/' + tierBogen } : null;
 
   const arten = stationenFuer(stufe);
@@ -179,9 +186,16 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   const woerter = runenWoerter(stufe, G.WORTSCHATZ ? { ...G.WORTSCHATZ } : null, Math.random, RUNEN_ANZAHL);
   const steine = mische(karte.runen).slice(0, woerter.length).map(([x, y], i) => ({ x, y, ox: x, oy: y, rune: woerter[i], zustand: 'liegt', fehler: 0 }));
   const truhen = (karte.schaetze || []).map(([x, y]) => ({ x, y, offen: false }));
-  const fund = fundstueckVon(ort), brueckeOffen = () => !!bruecke && bruecke.fertig < PLANKEN;
+  // Fundorte, an denen kein Stein liegt: Dort gräbt der Fuchs einen Schatz aus, und der Rabe entdeckt Münzen
+  const freiePlaetze = mische(karte.runen).filter(([x, y]) => !steine.some((s) => s.ox === x && s.oy === y));
+  if (kann('fuchs') && freiePlaetze.length) { const [x, y] = freiePlaetze.pop(); truhen.push({ x, y, offen: false, fuchs: true }); }
+  const muenzen = kann('rabe') ? freiePlaetze.slice(0, 5).map(([x, y]) => ({ x, y, da: true })) : [];
+  const fund = fundstueckVon(ort), brueckeOffen = () => !!bruecke && bruecke.fertig < PLANKEN, schwertOffen = () => !!schwert && !schwert.fertig;
+  const aufgabeOffen = () => brueckeOffen() || schwertOffen();
+  const schwertTeile = () => schwert.teile.filter((t) => t.da).length;
+  const bauBild = (id) => (teile?.[id] ? 'assets/' + teile[id] : uiBild('begegnung', id));
   const runenFertig = () => steine.every((x) => x.zustand === 'fertig');
-  const goldJetzt = () => runenLohn(ersterVersuch, orksBesiegt) + (bruecke?.gold || 0);
+  const goldJetzt = () => runenLohn(ersterVersuch, orksBesiegt) + (bruecke?.gold || 0) + (schwert?.gold || 0) + muenzen.filter((m) => !m.da).length;
   let getragen = null, ersterVersuch = 0, orksBesiegt = 0, zeit = 0, vorbei = false, sperre = 0;
 
   const el = document.createElement('div');
@@ -210,11 +224,16 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   }
   function zaehler() {
     const fertigZahl = steine.filter((s) => s.zustand === 'fertig').length;
-    $q('.rs-zaehler').innerHTML = `Runen: <b>${fertigZahl} von ${steine.length}</b>${bruecke ? ` · Brücke: <b>${bruecke.fertig} von ${PLANKEN}</b>` : ''} · ${sym('gold')} ${goldJetzt()}`;
+    $q('.rs-zaehler').innerHTML = `Runen: <b>${fertigZahl} von ${steine.length}</b>${bruecke ? ` · Brücke: <b>${bruecke.fertig} von ${PLANKEN}</b>` : ''}${schwert ? ` · Schwert: <b>${schwert.fertig ? 'fertig' : `${schwertTeile()} von 3`}</b>` : ''} · ${sym('gold')} ${goldJetzt()}`;
     const t = $q('.rs-trage');
     if (getragen) {
       t.hidden = false;
       t.innerHTML = getragen.rune.satz ? `Du trägst: „<b>${getragen.rune.wort}</b>“<span>${getragen.rune.satz.replace(getragen.rune.wort, `<u>${getragen.rune.wort}</u>`)}</span>` : `Du trägst: „<b>${getragen.rune.wort}</b>“`;
+      if (eulenTipps || getragen.tipp) {
+        t.insertAdjacentHTML('beforeend', getragen.tipp ? `<span class="rs-eule">Die Eule sagt: ${getragen.tipp}</span>` : `<button class="btn small rs-eule-frage">Eule fragen (noch ${eulenTipps})</button>`);
+        const b = t.querySelector('.rs-eule-frage');
+        if (b) b.onclick = () => { eulenTipps--; getragen.tipp = eulenTipp(getragen.rune); zaehler(); };
+      }
     } else t.hidden = true;
   }
 
@@ -224,8 +243,11 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   });
 
   const welt = erstelleWelt({
-    karte, held, gegner, tier,
+    karte, held, gegner, tier, tempo: kann('pony') ? 400 : 330,
     objekte: () => [
+      ...(kann('falke') ? [{ y: -1e6, male: maleOrkWege }] : []),
+      ...muenzen.filter((m) => m.da).map((m) => ({ y: m.y, male: (g) => maleMuenze(g, m.x, m.y, zeit) })),
+      ...(schwert ? schwertObjekte() : []),
       ...stationen.map((s) => ({ y: s.y, male: (g) => {
         const w = s.wackel > 0 ? Math.sin(s.wackel * 40) * 6 : 0;
         maleStation(g, s.x + w, s.y, s.figur);
@@ -252,6 +274,11 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
       for (const s of stationen) schild(g, s.x, s.y - 215, [[s.art, 34, s.key.length === 1 ? '#7a2e1e' : '#3a2410'], [s.frage, 24, '#6b4423']]);
       for (const s of steine) if (s.zustand === 'liegt') schild(g, s.x, s.y - 62, [[s.rune.wort, 30]], blau);
       if (brueckeOffen()) schild(g, bruecke.x, bruecke.y - 105, [['Kaputte Brücke', 30, '#7a2e1e'], ['Hilf dem Müller!', 24, '#6b4423']], { hell: '#ffe9b0', rand: '#b8432f' });
+      if (schwertOffen()) {
+        for (const t of schwert.teile) if (!t.da) schild(g, t.x + (t.figur ? t.figur.dx / 2 : 0), t.y - 160, [[`${t.name} des Schwertes`, 30, '#7a2e1e'], [t.schild, 24, '#6b4423']], { hell: '#ffe9b0', rand: '#b8432f' });
+        schild(g, SCHMIED.x, SCHMIED.y - 250, [['Der Schmied', 30, '#7a2e1e'], [schwertTeile() === 3 ? 'Lass das Schwert schmieden!' : 'Bring mir die drei Schwertteile!', 24, '#6b4423']], { hell: '#ffe9b0', rand: '#b8432f' });
+      }
+      if (kann('fuchs') && welt.tier) witterung(g);
       if (getragen) schild(g, welt.held.x, welt.held.y - 225 - Math.abs(Math.sin(zeit * 4)) * 4, [[getragen.rune.wort, 32]], blau);
       mini(kamera, sichtB, sichtH);
     },
@@ -266,6 +293,9 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
         if (d > 260) bruecke.gefragt = false;
         else if (d < 150 && !bruecke.gefragt) { repariere(); return; }
       }
+      const muenze = muenzen.find((m) => m.da && Math.hypot(m.x - P.x, m.y - P.y) < 70);
+      if (muenze) { muenze.da = false; nachricht(`${sym('gold')} Der Rabe hat eine Goldmünze entdeckt! Gold +1`, 'gut', 2400); zaehler(); }
+      if (schwertOffen() && beimSchwert(P)) return;
       if (!getragen) {
         const s = steine.find((x) => x.zustand === 'liegt' && Math.hypot(x.x - P.x, x.y - P.y) < 70);
         if (s) {
@@ -305,7 +335,8 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
       nachricht(`Richtig! „<b>${s.rune.wort}</b>“ ist ${STATIONEN[s.rune.ziel].eins}.${s.fehler ? '' : ` ${sym('gold')} +1`}`, 'gut', 2600);
       zaehler();
       if (runenFertig()) {
-        if (!brueckeOffen()) setTimeout(() => ende(true), 900);
+        if (!aufgabeOffen()) setTimeout(() => ende(true), 900);
+        else if (schwert) nachricht(schwertTeile() === 3 ? 'Alle Runen sind zurück! Bring jetzt die drei Schwertteile zum Schmied.' : `Alle Runen sind zurück! Jetzt ${3 - schwertTeile() === 1 ? 'fehlt noch ein Schwertteil' : `fehlen noch ${3 - schwertTeile()} Schwertteile`}. Auf der kleinen Karte zeigt dir ein rotes Ausrufezeichen den Weg.`, 'gut', 0);
         else nachricht(`Alle Runen sind zurück! Jetzt wartet noch der Müller an der kaputten Brücke. Hilf ihm, dann bekommst du ${fund.artikel === 'der' ? 'den' : fund.artikel} <b>${fund.name}</b>.`, 'gut', 0);
       }
     } else {
@@ -342,6 +373,114 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
     });
   }
 
+  // ---------- Das zerbrochene Schwert (js/schwert.js) ----------
+  function maleBild(g, id, x, y, hoehe, schatten = true) {
+    const im = bildLaden(bauBild(id));
+    if (!im) return;
+    const b = (hoehe * im.width) / im.height;
+    if (schatten) { g.fillStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.ellipse(x, y, b * 0.4, hoehe * 0.07, 0, 0, Math.PI * 2); g.fill(); }
+    g.drawImage(im, x - b / 2, y - hoehe, b, hoehe);
+  }
+  function schwertObjekte() {
+    const aus = [
+      { y: SCHMIED.y, male: (g) => maleBild(g, 'schmiede', SCHMIED.x, SCHMIED.y, 250) },
+      { y: SCHMIED.y + 15, male: (g) => maleBild(g, 'schmied', SCHMIED.x + SCHMIED.figur, SCHMIED.y + 15, 150) },
+    ];
+    for (const t of schwert.teile) {
+      if (t.figur) aus.push({ y: t.y, male: (g) => maleBild(g, t.figur.bild, t.x + t.figur.dx, t.y, t.figur.hoehe) });
+      if (!t.da) aus.push({ y: t.y, male: (g) => { // schwebt und leuchtet
+        const p = 0.5 + Math.sin(zeit * 2.5 + t.x) * 0.5, gl = g.createRadialGradient(t.x, t.y - 60, 6, t.x, t.y - 60, 95);
+        gl.addColorStop(0, `rgba(255,225,120,${0.5 + p * 0.3})`); gl.addColorStop(1, 'rgba(255,225,120,0)');
+        g.fillStyle = gl; g.fillRect(t.x - 100, t.y - 160, 200, 200);
+        g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(t.x, t.y, 30, 8, 0, 0, Math.PI * 2); g.fill();
+        maleBild(g, t.id, t.x, t.y - 18 - p * 8, 84, false);
+      } });
+    }
+    return aus;
+  }
+  // Steht die Figur an einem Schwertteil oder beim Schmied? Dann geht das Fenster auf (erst wieder, wenn man weggegangen ist)
+  function beimSchwert(P) {
+    for (const t of schwert.teile) {
+      const d = Math.hypot(t.x - P.x, t.y - P.y);
+      if (d > 230) t.gefragt = false;
+      else if (d < 95 && !t.gefragt && !t.da) { schwertaufgabe(t); return true; }
+    }
+    const d = Math.hypot(SCHMIED.x - P.x, SCHMIED.y + 40 - P.y);
+    if (d > 300) schwert.gefragt = false;
+    else if (d < 140 && !schwert.gefragt) {
+      schwert.gefragt = true;
+      const n = schwertTeile();
+      if (n === 3) { schmieden(); return true; }
+      nachricht(`Der Schmied sagt: „Das Schwert der Reiter ist zerbrochen! Klinge, Parierstange und Griff liegen irgendwo in Hrossmark.${n ? ` ${n === 1 ? 'Ein Teil hast' : 'Zwei Teile hast'} du schon.` : ''}“`, '', 6500);
+    }
+    return false;
+  }
+  function schwertaufgabe(t) {
+    t.gefragt = true;
+    welt.pause();
+    $q('.rs-nachricht').hidden = true;
+    zeigeSchwertaufgabe(el, t, {
+      bild: t.figur ? bauBild(t.figur.bild) : null, teilBild: bauBild(t.id),
+      gold: () => { schwert.gold++; },
+      zurueck: () => {
+        zaehler();
+        if (t.da) nachricht(schwertTeile() === 3 ? 'Du hast alle drei Teile! Lauf jetzt zum Schmied hinter dem Palisadenzaun.' : `Du hast ${schwertTeile()} von 3 Schwertteilen. Die anderen findest du auf der kleinen Karte.`, 'gut', 6000);
+        welt.schutz(2);
+        welt.weiter();
+      },
+    });
+  }
+  function schmieden() {
+    welt.pause();
+    $q('.rs-nachricht').hidden = true;
+    const p = G.run && addItem(G.run, G.DEFS, fund.id);
+    if (!p) schwert.gold += fund.preis; // kein Platz mehr: sein Wert in Gold
+    if (G.run) G.run.reiterschwert = true;
+    if (p && !probe) save();
+    schwert.fertig = true;
+    zaehler();
+    zeigeSchmieden(el, {
+      schmied: bauBild('schmied'), teile: schwert.teile.map((t) => bauBild(t.id)), schwert: 'assets/' + fund.bild,
+      text: p ? `„Nimm es, du hast es verdient!“, sagt der Schmied. Das <b>Reiterschwert</b> gibt es nur in Hrossmark. Es liegt jetzt ${p.area === 'bag' ? 'in deinem Rucksack' : 'in deinem Lager'}.` : `Dein Rucksack und dein Lager sind voll. Der Schmied behält das Schwert und gibt dir dafür ${fund.preis} Gold.`,
+      zurueck: () => { if (runenFertig()) { ende(); return; } welt.schutz(2); welt.weiter(); },
+    });
+  }
+
+  // ---------- Was die Begleiter können ----------
+  // Die Eule verrät die Frage, mit der man die Station findet
+  function eulenTipp(r) {
+    return r.satz ? `Such im Satz die Antwort auf eine dieser Fragen: ${mische([r.ziel, mische(['N', 'G', 'D', 'A'].filter((x) => x !== r.ziel))[0]]).map((x) => `„${STATIONEN[x].frage}“`).join(' oder ')}` : r.hilfe;
+  }
+  // Der Falke hat die Runden der Orks gesehen: gestrichelte Linien auf dem Boden und auf der kleinen Karte
+  function wegLinie(c, pfad, f) { c.beginPath(); pfad.forEach(([x, y], i) => (i ? c.lineTo(x * f, y * f) : c.moveTo(x * f, y * f))); c.closePath(); c.stroke(); }
+  function maleOrkWege(g) {
+    g.save();
+    g.strokeStyle = 'rgba(196,48,32,.6)'; g.lineWidth = 9; g.lineCap = 'round'; g.setLineDash([4, 30]); g.lineDashOffset = -zeit * 40;
+    for (const q of welt.gegner) if (!q.weg) wegLinie(g, q.pfad, 1);
+    g.restore();
+  }
+  function maleMuenze(g, x, y, t) {
+    const b = 22 * Math.abs(Math.cos(t * 2.2 + x)) + 5;
+    g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(x, y, 18, 6, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#f4c542'; g.strokeStyle = '#8a5a10'; g.lineWidth = 4;
+    g.beginPath(); g.ellipse(x, y - 34, b, 26, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.strokeStyle = 'rgba(255,245,200,.9)'; g.lineWidth = 3; g.beginPath(); g.ellipse(x, y - 34, b * 0.6, 16, 0, 0, Math.PI * 2); g.stroke();
+  }
+  // Der Fuchs wittert den nächsten Schatz: goldene Pfotenspuren zeigen die Richtung
+  function witterung(g) {
+    const T = welt.tier, z = truhen.filter((t) => !t.offen).map((t) => ({ t, d: Math.hypot(t.x - T.x, t.y - T.y) })).sort((a, b) => a.d - b.d)[0];
+    if (!z || z.d < 130) return;
+    const w = Math.atan2(z.t.y - T.y, z.t.x - T.x);
+    for (let i = 0; i < 3; i++) {
+      g.save();
+      g.translate(T.x + Math.cos(w) * (90 + i * 52), T.y - 12 + Math.sin(w) * (90 + i * 52)); g.rotate(w + Math.PI / 2); g.translate(i % 2 ? 10 : -10, 0); g.scale(1.6, 1.6);
+      g.globalAlpha = 0.65 + 0.35 * Math.max(0, Math.sin(zeit * 4 - i * 0.9));
+      g.fillStyle = '#ff9d2e'; g.strokeStyle = '#4a2408'; g.lineWidth = 2.4;
+      for (const [px, py, r] of [[0, 4, 8], [-10, -7, 4.2], [-3.5, -12, 4.2], [3.5, -12, 4.2], [10, -7, 4.2]]) { g.beginPath(); g.arc(px, py, r, 0, Math.PI * 2); g.fill(); g.stroke(); }
+      g.restore();
+    }
+  }
+
   // ---------- Übersichtskarte ----------
   const mc = $q('.rs-mini'), mg = mc.getContext('2d');
   function mini(kamera, sichtB, sichtH) {
@@ -360,13 +499,23 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
     for (const s of stationen) { mg.fillStyle = '#ffd77a'; mg.fillRect(s.x * f - 6, s.y * f - 6, 12, 12); }
     for (const s of steine) if (s.zustand === 'liegt') punkt(s.x, s.y, 5, '#8fdcff');
     for (const t of truhen) if (!t.offen) { mg.fillStyle = '#f0b93a'; mg.save(); mg.translate(t.x * f, t.y * f); mg.rotate(Math.PI / 4); mg.fillRect(-5, -5, 10, 10); mg.restore(); }
-    if (brueckeOffen()) { punkt(bruecke.x, bruecke.y, 11, '#b8432f'); mg.fillStyle = '#fff'; mg.font = 'bold 18px Andika, sans-serif'; mg.textAlign = 'center'; mg.textBaseline = 'middle'; mg.fillText('!', bruecke.x * f, bruecke.y * f); }
+    for (const m of muenzen) if (m.da) punkt(m.x, m.y, 5, '#ffe14d');
+    if (kann('falke')) { mg.save(); mg.strokeStyle = 'rgba(255,90,70,.9)'; mg.lineWidth = 3; mg.setLineDash([5, 5]); for (const q of welt.gegner) if (!q.weg) wegLinie(mg, q.pfad, f); mg.restore(); }
+    const ruf = (x, y) => { punkt(x, y, 11, '#b8432f'); mg.fillStyle = '#fff'; mg.font = 'bold 18px Andika, sans-serif'; mg.textAlign = 'center'; mg.textBaseline = 'middle'; mg.fillText('!', x * f, y * f); };
+    if (brueckeOffen()) ruf(bruecke.x, bruecke.y);
+    if (schwertOffen()) { for (const t of schwert.teile) if (!t.da) ruf(t.x, t.y); if (schwertTeile() === 3) ruf(SCHMIED.x, SCHMIED.y); }
     for (const q of welt.gegner) if (!q.weg) punkt(q.x, q.y, 5, '#e74c3c');
     punkt(welt.held.x, welt.held.y, 7, '#fff');
   }
 
   // ---------- Kurzer Kampf ----------
   function kampf(q) {
+    if (igelBereit) { // der Igel rollt sich zusammen, der Ork sticht sich und läuft weg
+      igelBereit = false; q.weg = true;
+      welt.schutz(1.5);
+      nachricht('Autsch! Dein Igel hat sich zusammengerollt, und der Ork hat sich gestochen. Er rennt davon!', 'gut', 4200);
+      return;
+    }
     welt.pause();
     const k = kurzerKampf(q.foeId);
     const box = document.createElement('div');
@@ -436,7 +585,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
     $q('.rs-nachricht').hidden = true;
     let lohn = goldJetzt();
     // Fundstück des Ortes: nur wenn alles geschafft ist. Ist kein Platz mehr, gibt es seinen Wert in Gold.
-    const geschafft = alle && !brueckeOffen() && fund && G.run;
+    const geschafft = alle && bruecke && !brueckeOffen() && fund && G.run; // das Schwert gibt der Schmied selbst aus
     const platz = geschafft && addItem(G.run, G.DEFS, fund.id);
     if (geschafft && !platz) lohn += fund.preis;
     if (platz && !probe) save();
@@ -448,7 +597,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
         <h2>${alle ? 'Alle Runen sind zurück!' : 'Für heute genug gesucht'}</h2>
         <p>Du hast <b>${fertigZahl} von ${steine.length}</b> Runen an die richtige Station gebracht, <b>${ersterVersuch}</b> davon gleich beim ersten Versuch.</p>
         ${orksBesiegt ? `<p>Du hast ${orksBesiegt === 1 ? 'einen Ork' : `${orksBesiegt} Orks`} in die Flucht geschlagen.</p>` : ''}
-        ${geschafft ? `<div class="rs-fund"><img src="assets/${fund.bild}" alt=""><p>${platz ? `Die Hobbits schenken dir ${fund.artikel === 'der' ? 'den' : fund.artikel} <b>${fund.name}</b>! Ihn gibt es nur in ${karte.name}. Er heilt dich im Kampf und liegt jetzt ${platz.area === 'bag' ? 'in deinem Rucksack' : 'in deinem Lager'}.` : `Dein Rucksack und dein Lager sind voll. Statt des Geschenks bekommst du ${fund.preis} Gold mehr.`}</p></div>` : alle && fund ? `<p>Hilf beim nächsten Mal auch dem Müller an der Brücke, dann wartet ein besonderes Geschenk auf dich.</p>` : ''}
+        ${geschafft ? `<div class="rs-fund"><img src="assets/${fund.bild}" alt=""><p>${platz ? `Die Hobbits schenken dir ${fund.artikel === 'der' ? 'den' : fund.artikel} <b>${fund.name}</b>! Ihn gibt es nur in ${karte.name}. Er heilt dich im Kampf und liegt jetzt ${platz.area === 'bag' ? 'in deinem Rucksack' : 'in deinem Lager'}.` : `Dein Rucksack und dein Lager sind voll. Statt des Geschenks bekommst du ${fund.preis} Gold mehr.`}</p></div>` : schwert?.fertig ? '<p>Der Schmied hat dir das <b>Reiterschwert</b> geschmiedet.</p>' : alle && schwertOffen() ? '<p>Das zerbrochene Schwert liegt noch in Hrossmark. Bring dem Schmied beim nächsten Mal alle drei Teile!</p>' : alle && brueckeOffen() ? `<p>Hilf beim nächsten Mal auch dem Müller an der Brücke, dann wartet ein besonderes Geschenk auf dich.</p>` : ''}
         <p class="rs-lohn">${sym('gold')} ${lohn} Gold</p>
         <button class="btn primary rs-weiter">Weiter</button>
       </div>`;
@@ -463,10 +612,15 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   $q('.rs-aufhoeren').onclick = () => ende(false);
 
   zaehler();
+  const extra = `${bruecke ? `<br>Reparierst du auch die Brücke bei der Mühle, bekommst du am Ende den <b>${fund.name}</b>.` : schwert ? '<br>Das Schwert der Reiter ist zerbrochen. Finde die drei Teile und bring sie zum <b>Schmied</b>!' : ''}`;
+  const tierText = tier && G.BEGLEITER?.find((b) => b.id === tierId)?.minispiel;
   const liste = stationen.map((s) => `<b>${s.art}</b>`).join(', ').replace(/, ([^,]*)$/, ' und $1');
   nachricht(stufe === 3
-    ? `Auf den Runensteinen stehen Nomen. Bring jedes zu seinem Fall: ${liste}. Tippe dorthin, wo du hinlaufen willst, und weiche den Orks aus!`
-    : `Die Runensteine tragen Wörter. Bring jedes zu seiner Station: ${liste}. Tippe dorthin, wo du hinlaufen willst, und weiche den Orks aus!${bruecke ? `<br>Reparierst du auch die Brücke bei der Mühle, bekommst du am Ende den <b>${fund.name}</b>.` : ''}`, '', 11000);
+    ? `Auf den Runensteinen stehen Nomen. Bring jedes zu seinem Fall: ${liste}. Tippe dorthin, wo du hinlaufen willst, und weiche den Orks aus!${extra}`
+    : `Die Runensteine tragen Wörter. Bring jedes zu seiner Station: ${liste}. Tippe dorthin, wo du hinlaufen willst, und weiche den Orks aus!${extra}`, '', 11000);
+  // Was das Tier kann, steht danach – außer es ist inzwischen etwas anderes zu lesen
+  const start = $q('.rs-nachricht').innerHTML;
+  if (tierText) setTimeout(() => { const n = $q('.rs-nachricht'); if (n && !vorbei && n.innerHTML === start) nachricht(tierText, 'gut', 6000); }, 10500);
   bildLaden(held.bogen);
-  return { welt, steine, stationen, truhen, ende, bruecke };
+  return { welt, steine, stationen, truhen, ende, bruecke, schwert, muenzen };
 }

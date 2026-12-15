@@ -971,3 +971,30 @@ h2 .amboss { width: 40px; height: 26px; margin-right: 6px; }
 .menue-symbol .vollbild-zeichen { width: 2.2em; height: 2.2em; }
 #btn-vollbild { position: absolute; z-index: 3; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); }
 #btn-vollbild[hidden] { display: none; }
+/* Das zerbrochene Schwert in Hrossmark (js/schwert.js) */
+.rs-schwert .rs-teil { height: 74px; width: 90px; object-fit: contain }
+.rs-schwert .rs-br-kopf p { font-size: 17px; text-align: left; max-width: 560px }
+.rs-kampf-karte .rs-runde { font-size: 15px; font-weight: 700; color: #7a5a34; margin: 4px 0 }
+.rs-saetze { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 }
+.rs-saetze .btn { min-height: 66px; flex-direction: column; gap: 2px; font-family: Andika, "Andika New Basic", sans-serif; font-size: 18px; font-weight: 400; line-height: 1.25; text-transform: none; letter-spacing: 0; white-space: normal; padding: 8px 10px; display: block }
+.rs-saetze .btn b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px }
+.rs-saetze .btn small { display: block; font-size: 15px; opacity: .9; margin-top: 3px }
+.rs-inschrift { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 6px; margin: 10px auto; padding: 14px 16px; background: linear-gradient(#a7a49b, #858279); border: 4px solid #5d5a52; border-radius: 16px; box-shadow: inset 0 3px 10px rgba(0, 0, 0, .35) }
+.rs-inschrift button { font: 700 24px Andika, "Andika New Basic", sans-serif; color: #26231d; background: rgba(255, 255, 255, .22); border: 2px solid transparent; border-radius: 10px; min-height: 52px; padding: 4px 10px; cursor: pointer }
+.rs-inschrift button.an { background: #ffe08a; border-color: #b8432f }
+.rs-inschrift span { font-size: 24px; font-weight: 700 }
+.rs-teil-gross { height: min(190px, 30vh); object-fit: contain; margin: 6px auto; display: block; filter: drop-shadow(0 0 14px rgba(255, 205, 80, .9)) }
+.rs-amboss { display: flex; align-items: center; justify-content: center; gap: 18px; height: min(260px, 40vh) }
+.rs-schmied { height: 88%; }
+.rs-esse { position: relative; width: 250px; height: 100% }
+.rs-esse img { position: absolute; left: 50%; top: 50%; object-fit: contain }
+.rs-stueck { width: 110px; height: 110px; margin: -55px; animation: rs-fuegen 1.5s ease-in forwards }
+.rs-stueck.s0 { --weg: translate(-80px, 70px) } .rs-stueck.s1 { --weg: translate(0, -10px) } .rs-stueck.s2 { --weg: translate(80px, -80px) }
+.rs-esse i { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, #fff6cf, rgba(255, 190, 70, .8) 35%, transparent 70%); opacity: 0; animation: rs-blitz 1.1s ease-out 1.35s forwards }
+.rs-fertig { height: 100%; width: 100%; transform: translate(-50%, -50%); opacity: 0; animation: rs-da .5s ease-out 1.6s forwards; filter: drop-shadow(0 0 12px rgba(255, 205, 80, .9)) }
+@keyframes rs-fuegen { 0%, 25% { transform: var(--weg); opacity: 1 } 90% { transform: none; opacity: 1 } 100% { transform: none; opacity: 0 } }
+@keyframes rs-blitz { 0% { opacity: 0; transform: scale(.3) } 30% { opacity: 1; transform: scale(1.2) } 100% { opacity: .25; transform: scale(1) } }
+@keyframes rs-da { from { opacity: 0 } to { opacity: 1 } }
+@media (prefers-reduced-motion: reduce) { .rs-stueck, .rs-esse i { display: none } .rs-fertig { animation: none; opacity: 1 } }
+.rs-trage .rs-eule { display: block; margin-top: 6px; padding-top: 6px; border-top: 2px dotted #4a7fa8 }
+.rs-eule-frage { display: block; margin-top: 8px; min-height: 44px }
