@@ -139,21 +139,33 @@ EVERY SHEET: 4 columns, each cell exactly 640 x 640 pixels, fully TRANSPARENT ba
 
 COLUMNS FOR THE HEROES:
 1. PROTECTS: firm stance, shield or weapon held protectively in front of the body, determined look.
-2. USES POWER: one free hand stretched out to the right, concentrated, as if sending a spell. Do not paint the spell.
+2. USES POWER: concentrated, as if sending a spell to the right. If one hand is free, it is stretched out to the right. If both hands are full (for example weapon and shield), the figure points its WEAPON to the right instead, the shield stays on its arm. Do not paint the spell.
 3. CHEERS: weapon raised high, big happy laugh.
 4. EXHAUSTED: down on one knee, leaning on the weapon, tired but brave, not injured, no blood.
 
 COLUMNS FOR THE ORCS AND LEADERS:
 1. PROTECTS: as above.
 2. USES POWER: as above.
-3. CHEERS: belly laugh, fist in the air, funny, not cruel.
-4. CONFUSED: stumbles, looks puzzled down at its own armour, very funny.
+3. CHEERS: belly laugh, weapon raised high, the shield (if any) stays on its arm, funny, not cruel.
+4. CONFUSED: stumbles, looks puzzled down at its own armour, very funny. It still holds its weapon and its shield (if any).
 
 SHEET 1: kampf-helden-2.png, 2560 x 3200 pixels, 5 rows: Borga, Eadrun, Faelith, Theron, Ysolde.
 SHEET 2: kampf-orks-2.png, 2560 x 2560 pixels, 4 rows as in kampf-orks.png.
 SHEET 3: kampf-anfuehrer-2.png, 2560 x 2560 pixels, 4 rows as in kampf-anfuehrer.png. Smooth EMPTY metal plates stay empty.
 
 NOT ALLOWED: no letters, numbers or runes, no ornaments that resemble real-world or political symbols, no skull close-ups, no blood.
+
+LOGIC AND ANATOMY CHECK (do this for EVERY single cell, not only for the ones that look wrong):
+Before painting, decide for each cell: What does the left hand do? What does the right hand do? What is in front, what is behind? Paint only poses that a real body could take with this equipment.
+After painting, zoom in to 100 % and answer these questions for each cell:
+1. ARMS: Follow each arm from shoulder to elbow to wrist to hand. Is it connected without a gap, the right length, with natural joints? Exactly two arms and two legs, five fingers per hand (animals: their natural number of limbs)?
+2. HANDS: Does each hand do only ONE thing? A hand that holds something cannot gesture at the same time. Do the fingers really close around the handle?
+3. OBJECTS: Is every object held, worn or standing on the ground? Nothing floats. A shield is strapped to the forearm and held by the hand BEHIND it, so this hand is hidden and this arm is not free.
+4. SOLID THINGS: Nothing passes through anything else. No arm, hand, weapon, hair or cloth goes through a shield, armour or the body.
+5. FRONT AND BEHIND: Do all overlaps fit the perspective? What is behind is covered, what is in front is complete.
+6. BALANCE: Could the figure stand like this? Is the weight above the feet, do the feet touch the ground line?
+7. SAMENESS: Does the figure have exactly the same equipment in every cell, on the same side of the body, in the same size? Nothing disappears, appears or changes sides.
+If one answer is "no", repaint the WHOLE figure in this cell in a simpler, clear pose, do not just retouch the spot. Then check again. Deliver only when every cell passes all seven points, and list for each cell in one line what each hand does.
 
 BEFORE YOU FINISH: put every new figure next to the old one. Is it clearly the same individual, at the same size? Is every figure complete, also its weapon? Two arms, two legs, five fingers per hand? Does every figure face right? Is the background really transparent? Repaint every faulty cell. Deliver the three PNG files in one zip, in the folder assets/roh/ui/, with exactly these names.
 ```
@@ -178,5 +190,41 @@ SHEET 2: begegnung-posen-2.png, 2560 x 1920 pixels, rows: hirtin, fundbuero, kob
 
 NOT ALLOWED: no letters, numbers or runes, also not on books, signs or scrolls, no ornaments that resemble real-world or political symbols, no figures from existing films.
 
+LOGIC AND ANATOMY CHECK (do this for EVERY single cell, not only for the ones that look wrong):
+Before painting, decide for each cell: What does the left hand do? What does the right hand do? What is in front, what is behind? Paint only poses that a real body could take with this equipment.
+After painting, zoom in to 100 % and answer these questions for each cell:
+1. ARMS: Follow each arm from shoulder to elbow to wrist to hand. Is it connected without a gap, the right length, with natural joints? Exactly two arms and two legs, five fingers per hand (animals: their natural number of limbs)?
+2. HANDS: Does each hand do only ONE thing? A hand that holds something cannot gesture at the same time. Do the fingers really close around the handle?
+3. OBJECTS: Is every object held, worn or standing on the ground? Nothing floats. A shield is strapped to the forearm and held by the hand BEHIND it, so this hand is hidden and this arm is not free.
+4. SOLID THINGS: Nothing passes through anything else. No arm, hand, weapon, hair or cloth goes through a shield, armour or the body.
+5. FRONT AND BEHIND: Do all overlaps fit the perspective? What is behind is covered, what is in front is complete.
+6. BALANCE: Could the figure stand like this? Is the weight above the feet, do the feet touch the ground line?
+7. SAMENESS: Does the figure have exactly the same equipment in every cell, on the same side of the body, in the same size? Nothing disappears, appears or changes sides.
+If one answer is "no", repaint the WHOLE figure in this cell in a simpler, clear pose, do not just retouch the spot. Then check again. Deliver only when every cell passes all seven points, and list for each cell in one line what each hand does.
+
 BEFORE YOU FINISH: look at every cell at 100 %. Is every figure complete and clearly the same individual in its row? Correct number of arms, hands and fingers? Can you tell the four feelings apart even when the picture is very small? Is the background really transparent? Repaint every faulty cell. Deliver both PNG files in one zip, in the folder assets/roh/ui/, with exactly these names.
+```
+
+## Korrektur: fertige Bilder auf Logik und Anatomie prüfen lassen
+
+Für schon gelieferte Bilder im selben Chat. Der Block „LOGIC AND ANATOMY CHECK“ passt auch an jeden anderen Figuren-Prompt.
+
+```text
+The delivered pose sheets still contain logic errors. Example, the shield orc: in "protects" and "uses power" an arm goes through or past the shield although nobody holds the shield, in "cheers" the shield floats in front of the body while both hands are in the air, and in "confused" the shield is missing. These are only examples. Check ALL figures in ALL cells of ALL sheets, find every similar error yourself and repaint the faulty cells.
+
+For figures with weapon AND shield in all four poses: one hand holds the weapon, the other arm is behind the shield and holds it, its hand is not visible. There is no free hand. "Uses power": the figure points its weapon to the right. "Cheers": only the weapon is raised, the shield stays on the arm. "Confused": weapon and shield are still held.
+
+LOGIC AND ANATOMY CHECK (do this for EVERY single cell, not only for the ones that look wrong):
+Before painting, decide for each cell: What does the left hand do? What does the right hand do? What is in front, what is behind? Paint only poses that a real body could take with this equipment.
+After painting, zoom in to 100 % and answer these questions for each cell:
+1. ARMS: Follow each arm from shoulder to elbow to wrist to hand. Is it connected without a gap, the right length, with natural joints? Exactly two arms and two legs, five fingers per hand (animals: their natural number of limbs)?
+2. HANDS: Does each hand do only ONE thing? A hand that holds something cannot gesture at the same time. Do the fingers really close around the handle?
+3. OBJECTS: Is every object held, worn or standing on the ground? Nothing floats. A shield is strapped to the forearm and held by the hand BEHIND it, so this hand is hidden and this arm is not free.
+4. SOLID THINGS: Nothing passes through anything else. No arm, hand, weapon, hair or cloth goes through a shield, armour or the body.
+5. FRONT AND BEHIND: Do all overlaps fit the perspective? What is behind is covered, what is in front is complete.
+6. BALANCE: Could the figure stand like this? Is the weight above the feet, do the feet touch the ground line?
+7. SAMENESS: Does the figure have exactly the same equipment in every cell, on the same side of the body, in the same size? Nothing disappears, appears or changes sides.
+If one answer is "no", repaint the WHOLE figure in this cell in a simpler, clear pose, do not just retouch the spot. Then check again. Deliver only when every cell passes all seven points, and list for each cell in one line what each hand does.
+
+Keep everything else unchanged: style, colours, clothes, scale, ground line, cell size, order of rows and columns, transparent background, file names. Deliver the complete corrected sheets again in one zip.
 ```
