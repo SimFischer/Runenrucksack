@@ -675,10 +675,10 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   const liste = stationen.map((s) => `<b>${s.art}</b>`).join(', ').replace(/, ([^,]*)$/, ' und $1');
   nachricht(stufe === 3
     ? `Auf den Runensteinen stehen Nomen. Bring jedes zu seinem Fall: ${liste}. Tippe dorthin, wo du hinlaufen willst, und weiche den Orks aus!${extra}`
-    : `Die Runensteine tragen Wörter. Bring jedes zu seiner Station: ${liste}. Tippe dorthin, wo du hinlaufen willst, und weiche den Orks aus!${extra}`, '', 11000);
+    : `Die Runensteine tragen Wörter. Bring jedes zu seiner Station: ${liste}. Tippe dorthin, wo du hinlaufen willst, und weiche den Orks aus!${extra}`, getragen ? '' : 'oben', 14000);
   // Was das Tier kann, steht danach – außer es ist inzwischen etwas anderes zu lesen
   const start = $q('.rs-nachricht').innerHTML;
-  if (tierText) setTimeout(() => { const n = $q('.rs-nachricht'); if (n && !vorbei && n.innerHTML === start) nachricht(tierText, 'gut', 6000); }, 10500);
+  if (tierText) setTimeout(() => { const n = $q('.rs-nachricht'); if (n && !vorbei && n.innerHTML === start) nachricht(tierText, 'gut', 6000); }, 13500);
   bildLaden(held.bogen);
   return { welt, steine, stationen, truhen, ende, bruecke, schwert, muenzen, merke };
 }

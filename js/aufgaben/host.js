@@ -60,7 +60,11 @@ export function stelleAufgabe(a, opts = {}) {
 
     const platziere = () => {
       ebene.classList.add('af-neben');
-      if (opts.anker && !format.breit && nebenRucksack(ebene, karte, opts.beteiligt || [opts.anker])) return;
+      if (opts.anker && !format.breit && nebenRucksack(ebene, karte, opts.beteiligt || [opts.anker])) {
+        if (karte.scrollHeight <= karte.clientHeight + 2) return;
+        gross = true; // passt neben dem Rucksack nicht ohne Scrollen: lieber groß in der Mitte
+        ebene.className = 'af-gross';
+      }
       ebene.classList.remove('af-neben');
       karte.classList.remove('neben');
       ebene.querySelector('.af-linien')?.remove();

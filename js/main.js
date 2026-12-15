@@ -19,6 +19,7 @@ import { istSockelTeil, kannEinsetzen, einsetzen, herausnehmen, sockelVon, socke
 import { sym, symbolPfad } from './symbole.js';
 import { zeigeReisekarte } from './reisekarte.js';
 import { erzeugeWege } from './wege.js';
+import { griffZiel } from './griff.js';
 import { zeigeRaetseltor } from './raetseltor.js';
 import { zeigeHalt, zeigeBeute } from './halte.js';
 import { zeigeUebergang, nachtText, morgenText, schwebelicht, haendlerAufstellen, haendlerSagt } from './stimmung.js';
@@ -432,7 +433,7 @@ function layout() {
 function computeCell() {
   const w = window.innerWidth, h = window.innerHeight;
   const bag = G.run ? gridOf('bag') : { cols: 4, rows: 3 };
-  const byW = (w - 380) / (bag.cols + CFG.storeCols);
+  const byW = (w - 416) / (bag.cols + CFG.storeCols); // rechts bleiben 230 px für die Info-Tafel
   const byH = (h - 280) / (Math.max(bag.rows, CFG.storeRows) + 1.1);
   cell = Math.max(52, Math.min(130, Math.floor(Math.min(byW, byH))));
   document.documentElement.style.setProperty('--cell', cell + 'px');
@@ -530,7 +531,9 @@ function renderShop() {
     slot.style.flex = `${def.w} 1 0`;
     const holder = document.createElement('div');
     holder.className = 'holder';
-    const it = itemEl(def, 0, mini);
+    // Kleine Gegenstände (ein Feld) größer zeichnen, damit man sie mit dem Finger gut trifft
+    const gr = def.w === 1 && def.h === 1 ? Math.max(mini, Math.floor(Math.min(mini * 1.35, proFeld))) : mini;
+    const it = itemEl(def, 0, gr);
     it.dataset.src = 'shop';
     it.dataset.slot = i;
     it.dataset.tut = 'laden-' + def.id;
@@ -539,8 +542,8 @@ function renderShop() {
     if (run.gold < preis) it.classList.add('cant');
     holder.append(it);
     // Abzeichen sitzen an der Ecke des Items (Größe für CSS)
-    holder.style.setProperty('--iw', `${def.w * mini}px`);
-    holder.style.setProperty('--ih', `${def.h * mini}px`);
+    holder.style.setProperty('--iw', `${def.w * gr}px`);
+    holder.style.setProperty('--ih', `${def.h * gr}px`);
     // Sammeln: Besitzt du schon ein gleiches, wird es beim Kaufen sofort ★★ – das Item leuchtet.
     const n = canMerge(def) ? ownedCount(run, def.id) : 0;
     if (n > 0) {
@@ -868,7 +871,7 @@ function renderSummary(box) {
 
 // Eine Laterne pro Stufe: angezündet bis zur jetzigen Stufe (Bilder aus assets/ui/symbole/)
 const laternen = (stufe) => Array.from({ length: HAENDLER.max }, (_, i) => `<img class="laterne${i < stufe ? ' an' : ''}" src="${symbolPfad(i < stufe ? 'laterneAn' : 'laterneAus')}" alt="" draggable="false">`).join('');
-const SPERRE_TEXT = { max: 'Höchste Stufe', heute: 'Morgen wieder' };
+const SPERRE_TEXT = { max: 'Höchste Stufe', heute: 'morgen' };
 
 // Laternen am Stand (eine pro Stufe) und der Knopf mit Preis
 function renderHaendler() {
@@ -1509,7 +1512,7 @@ function onDown(e) {
     return;
   }
   if ($('game').hidden || !$('modal').hidden || $('quick') || $('aufgabe')) return;
-  const el = e.target.closest('.item[data-src]');
+  const el = griffZiel(e);
   if (!el) {
     if (selected && e.target.closest('.board') && !e.target.closest('.info-panel, .btn, .lock')) {
       selected = null;
@@ -1526,7 +1529,9 @@ function onDown(e) {
     def: defOf(ref),
     rot: ref.uid ? placedOf(ref.uid).rot || 0 : 0,
     sx: e.clientX, sy: e.clientY, px: e.clientX, py: e.clientY,
-    fx: (e.clientX - r.left) / r.width, fy: (e.clientY - r.top) / r.height,
+    // neben der Karte gegriffen: so, als wäre es an ihrem Rand gewesen
+    fx: Math.max(0.1, Math.min(0.9, (e.clientX - r.left) / r.width)), fy: Math.max(0.1, Math.min(0.9, (e.clientY - r.top) / r.height)),
+    hoch: e.pointerType === 'touch' ? cell * 0.45 : 0, // mit dem Finger schwebt der Gegenstand etwas darüber, sonst sieht man ihn nicht
     started: false, target: null, ghost: null, preview: null,
   };
 }
@@ -1585,7 +1590,7 @@ function rotateDrag() {
 function ghostBox() {
   const s = sizeOf(drag.def, drag.rot);
   const gw = s.w * cell - 6, gh = s.h * cell - 6;
-  return { s, left: drag.px - drag.fx * gw, top: drag.py - drag.fy * gh };
+  return { s, left: drag.px - drag.fx * gw, top: drag.py - drag.fy * gh - drag.hoch };
 }
 
 function positionGhost() {
@@ -1610,9 +1615,16 @@ function updateTarget() {
     const cx = left - 3 + (s.w * cell) / 2, cy = top - 3 + (s.h * cell) / 2;
     if (cx < r.left - cell / 2 || cx > r.right + cell / 2 || cy < r.top - cell / 2 || cy > r.bottom + cell / 2) continue;
     const grid = gridOf(area);
-    const x = Math.max(0, Math.min(grid.cols - s.w, Math.round((left - 3 - ox) / cell)));
-    const y = Math.max(0, Math.min(grid.rows - s.h, Math.round((top - 3 - oy) / cell)));
+    let x = Math.max(0, Math.min(grid.cols - s.w, Math.round((left - 3 - ox) / cell)));
+    let y = Math.max(0, Math.min(grid.rows - s.h, Math.round((top - 3 - oy) / cell)));
     drag.target = { area, x, y, ...evaluate(area, x, y, s) };
+    // Der Finger selbst liegt auf einem passenden Ziel (Kristall auf Schwert, Siegel auf Nomen, gleicher Gegenstand): das zählt auch
+    const verbindet = ['merge', 'kompositum', 'sockel'];
+    if (drag.hoch && !verbindet.includes(drag.target.status) && drag.px >= r.left && drag.px <= r.right && drag.py >= r.top && drag.py <= r.bottom) {
+      const fx = Math.max(0, Math.min(grid.cols - s.w, Math.floor((drag.px - ox) / cell))), fy = Math.max(0, Math.min(grid.rows - s.h, Math.floor((drag.py - oy) / cell)));
+      const beim = evaluate(area, fx, fy, s);
+      if (verbindet.includes(beim.status)) { x = fx; y = fy; drag.target = { area, x, y, ...beim }; }
+    }
 
     const pv = document.createElement('div');
     pv.className = 'preview ' + drag.target.status;

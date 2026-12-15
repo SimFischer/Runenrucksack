@@ -2,6 +2,7 @@
 // Für jede Größe (iPad quer) werden die wichtigsten Bildschirme aufgerufen, fotografiert und geprüft:
 // - kein seitliches Scrollen (scrollWidth = innerWidth), auf Start, Figurenwahl, Spielfeld und Kampf auch kein senkrechtes;
 // - keine Emojis im sichtbaren Text (Ausnahme: Ersatz für fehlende Item-Bilder, Klasse .emoji-ersatz);
+// - nichts Bedienbares ist abgeschnitten (abgeschnitten); Kästen zum Scrollen werden nur genannt;
 // - wo angegeben (frei): Diese Elemente überlappen sich nicht (getBoundingClientRect);
 // - Lerninhalte (Aufgaben, Quiz, Item-Infos, Buch, Regelkarten, Heldencode) stehen nie in der Titelschrift,
 //   in Großbuchstaben (text-transform) oder in Kapitälchen.
@@ -559,6 +560,31 @@ const PRUEFEN = (ohneScroll, frei = []) => `
       }
       return [...new Set(out)].slice(0, 10);
     })(),
+    // Bedienelemente und Lerntexte, die aus dem Bildschirm ragen oder von einem Kasten abgeschnitten werden, in dem man nicht scrollen kann
+    abgeschnitten: (() => {
+      const out = [];
+      for (const e of document.querySelectorAll('button, input, select, textarea, [role=button], [data-act], h2, h3, p, .karte, .af-option, .satz-karte, .zb-karte')) {
+        const c = getComputedStyle(e);
+        if (!e.getClientRects().length || c.visibility === 'hidden' || +c.opacity === 0 || c.position === 'absolute' && e.offsetWidth < 4) continue;
+        const b = e.getBoundingClientRect(); if (b.width < 4 || b.height < 4) continue;
+        let x0 = 0, y0 = 0, x1 = innerWidth, y1 = innerHeight, rollt = false;
+        if (c.position !== 'fixed') for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) {
+          const d = getComputedStyle(p), q = p.getBoundingClientRect();
+          const rx = /auto|scroll/.test(d.overflowX) && p.scrollWidth > p.clientWidth + 1, ry = /auto|scroll/.test(d.overflowY) && p.scrollHeight > p.clientHeight + 1;
+          if (rx || ry) { rollt = true; break; }
+          if (d.overflowX !== 'visible') { x0 = Math.max(x0, q.left); x1 = Math.min(x1, q.right); }
+          if (d.overflowY !== 'visible') { y0 = Math.max(y0, q.top); y1 = Math.min(y1, q.bottom); }
+          if (d.position === 'fixed') break;
+        }
+        if (rollt) continue;
+        const weg = Math.round(Math.max(x0 - b.left, b.right - x1, y0 - b.top, b.bottom - y1));
+        const name = (e.id ? '#' + e.id : e.tagName.toLowerCase() + '.' + String(e.className.baseVal ?? e.className).split(' ').slice(0, 2).join('.')) + ' „' + (e.textContent || '').trim().slice(0, 24) + '“';
+        if (weg > 3) out.push(name + ' ' + weg + 'px');
+        else if (e.tagName === 'BUTTON' && (e.scrollWidth > e.clientWidth + 4 && c.overflowX !== 'visible')) out.push(name + ' Text zu breit');
+      }
+      return [...new Set(out)].slice(0, 6);
+    })(),
+    rollt: (() => [...document.querySelectorAll('body *')].filter((p) => p.clientHeight > 60 && p.scrollHeight > p.clientHeight + 6 && /auto|scroll/.test(getComputedStyle(p).overflowY) && p.getClientRects().length).map((p) => (p.id ? '#' + p.id : '.' + String(p.className).split(' ')[0]) + ' ' + (p.scrollHeight - p.clientHeight) + 'px').slice(0, 4))(),
     ueberlappt: (() => {
       const teile = ${JSON.stringify(frei)}.flatMap((sel) => [...document.querySelectorAll(sel)].filter((e) => e.offsetParent || e.getClientRects().length).map((e, k) => ({ name: sel + (k ? '#' + k : ''), r: e.getBoundingClientRect() })));
       const out = [];
@@ -586,10 +612,10 @@ for (const [w, h] of GROESSEN) {
       await sleep(500);
       r = await ev(PRUEFEN(b.ohneScroll, b.frei));
     } catch (e) { r = { fehler: String(e.message).slice(0, 200) }; }
-    const ok = !r.fehler && r.breit <= 0 && r.hoch <= 0 && !r.emojis.length && !r.ueberlappt?.length && !r.titelschrift?.length;
+    const ok = !r.fehler && r.breit <= 0 && r.hoch <= 0 && !r.emojis.length && !r.ueberlappt?.length && !r.titelschrift?.length && !r.abgeschnitten?.length;
     if (!ok) fehler++;
     ergebnisse.push({ groesse: `${w}x${h}`, bildschirm: b.name, ...r, ok });
-    console.log(`${ok ? '✓' : '✗'} ${w}x${h} ${b.name}${r.fehler ? ' – ' + r.fehler : ''}${r.breit > 0 ? ` – ${r.breit}px zu breit` : ''}${r.hoch > 0 ? ` – ${r.hoch}px zu hoch` : ''}${r.emojis?.length ? ' – Emojis: ' + r.emojis.join(' | ') : ''}${r.ueberlappt?.length ? ' – überlappt: ' + r.ueberlappt.join(', ') : ''}${r.titelschrift?.length ? ' – Titelschrift/Großbuchstaben: ' + r.titelschrift.join(' | ') : ''}`);
+    console.log(`${ok ? '✓' : '✗'} ${w}x${h} ${b.name}${r.fehler ? ' – ' + r.fehler : ''}${r.breit > 0 ? ` – ${r.breit}px zu breit` : ''}${r.hoch > 0 ? ` – ${r.hoch}px zu hoch` : ''}${r.emojis?.length ? ' – Emojis: ' + r.emojis.join(' | ') : ''}${r.ueberlappt?.length ? ' – überlappt: ' + r.ueberlappt.join(', ') : ''}${r.abgeschnitten?.length ? ' – abgeschnitten: ' + r.abgeschnitten.join(', ') : ''}${r.rollt?.length ? ' – (lässt sich scrollen: ' + r.rollt.join(', ') + ')' : ''}${r.titelschrift?.length ? ' – Titelschrift/Großbuchstaben: ' + r.titelschrift.join(' | ') : ''}`);
     if (ORDNER) {
       const shot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 72 });
       writeFileSync(join(ORDNER, `${b.name}-${w}x${h}.jpg`), Buffer.from(shot.result.data, 'base64'));

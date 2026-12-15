@@ -22,6 +22,6 @@ export default {
       fertig: () => { if (text) melde(text); },
     });
   },
-  pruefe: (a, antwort) => ({ richtig: normal(antwort) === normal(a.loesung) }),
+  pruefe: (a, antwort) => ({ richtig: [a.loesung, ...(a.auch || [])].some((x) => normal(antwort) === normal(x)) }),
   loesung: (a) => a.loesung,
 };

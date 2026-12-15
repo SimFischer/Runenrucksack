@@ -1175,3 +1175,32 @@ body:has(#zauber.buehne) #battle .f-rucksack { opacity: .12; }
 .rt-oben { position: absolute; top: 10px; left: 12px; right: 12px; display: flex; justify-content: space-between; pointer-events: none; }
 .rt-oben > * { pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) { .auf .rt-fluegel { transition: opacity .6s; transform: none !important; } .auf .rt-lohn, .auf .rt-tuer .btn, .bebt { animation: none; } }
+
+/* ---------- Kleine iPads (1024 Punkte breit) und niedrige Fenster (Safari mit Leisten): alles bleibt im Bild ---------- */
+#battle-title { min-width: 0; flex: 0 1 auto; line-height: 1.1; }
+@media (max-width: 1060px) {
+  #game #stat-hero { font-size: 0; padding: 2px; gap: 0; }
+  #battle .topbar .btn { padding-left: 9px; padding-right: 9px; }
+  #battle .topbar .btn.icon { padding: 0; }
+  #battle-title { font-size: 17px; white-space: normal; }
+}
+@media (max-height: 760px) {
+  #game .info-panel { border-width: 16px; }
+  #game .info-panel .stats { gap: 1px; font-size: 15px; }
+  #game .info-panel .stats li { padding: 1px 0; }
+  #game .info-panel .stats .sym { height: 21px; }
+}
+
+/* Ziehen mit dem Finger: Auf dem Spielfeld scrollt nichts, nur die Info-Tafel */
+.board { touch-action: none; }
+.board .slot, .board .holder, .board .grid { touch-action: none; }
+.board .info-panel { touch-action: pan-y; }
+.item, .item img, .slot img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+@media (max-width: 1200px) { .shop-head { gap: 6px; } .shop-head .btn { font-size: 15px; padding: 6px 10px 8px; } .shop-head .shop-gold { margin-right: 0; } }
+/* Band „→ Feuerschild“ am ersten Platz und lange Namen auf den Begegnungskarten: nichts ragt heraus */
+.slot:first-child > .komp-band { left: 0; transform: none; }
+@media (max-width: 1060px) { .enc-choice b { font-size: 16px; } }
+/* Einführung der Runensuche steht oben: Die Figur startet unten und darf nicht verdeckt sein. Hinweise lassen Finger-Tipps durch. */
+.rs-nachricht { pointer-events: none; }
+.rs-nachricht button { pointer-events: auto; }
+.rs-nachricht.oben { top: 72px; bottom: auto; }

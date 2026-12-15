@@ -1,6 +1,6 @@
 // Offline-Unterstützung: zuerst aus dem Netz laden (damit Änderungen an items.json sofort ankommen),
 // ohne Netz aus dem Zwischenspeicher. Bei neuen Dateien die Versionsnummer erhöhen.
-const CACHE = 'runenrucksack-v48';
+const CACHE = 'runenrucksack-v49';
 const FILES = [
   './',
   'index.html',
@@ -154,6 +154,7 @@ const FILES = [
   'js/wege.js',
   'js/satzzauber.js',
   'js/satzzauber-ui.js',
+  'js/griff.js',
   'js/halte.js',
   'js/wegkarte.js',
   'js/laufkarten.js',

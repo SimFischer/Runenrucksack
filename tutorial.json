@@ -612,8 +612,8 @@
     {
       "id": "heldencode",
       "voraussetzung": "heldencode",
-      "text": "Mit deinem Heldencode nimmst du deinen Rang mit. Tipp auf ☰ und dann auf „Heldencode“.",
-      "tipp": "Das Menü ☰ ist oben rechts.",
+      "text": "Mit deinem Heldencode nimmst du deinen Rang mit. Tipp auf „Menü“ und dann auf „Heldencode“.",
+      "tipp": "Der Knopf „Menü“ ist oben rechts.",
       "ziel": [
         "menue",
         "fenster"

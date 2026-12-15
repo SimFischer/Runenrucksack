@@ -34,7 +34,7 @@ function waehle(liste, schluessel, ctx) {
 }
 
 // ---------- Hilfen ----------
-const PRON = { ich: 'ich', du: 'du', er: 'er/sie/es', wir: 'wir', ihr: 'ihr', sie: 'sie' };
+const PRON = { ich: 'ich', du: 'du', er: 'er/sie/es', wir: 'wir', ihr: 'ihr', sie: 'sie (viele)' }; // „sie“ allein wäre auch eine: sie hat / sie haben
 const ART_GROSS = { der: 'Der', die: 'Die', das: 'Das' };
 const optionen = (richtig, falsch, rng, n = 4) => mische([richtig, ...nimm(falsch.filter((f) => f !== richtig), n - 1, rng)], rng);
 const satzText = (s) => s.glieder.map((g) => g.woerter.map((w) => w.wort).join(' ')).join(' ') + '.';
@@ -70,6 +70,17 @@ function schwerer(liste, stufe) {
   const schwer = liste.filter((n) => n.schwierigkeit === 3 || (n.schwierigkeit === 2 && n.wort.length >= 8));
   return schwer.length >= 8 ? schwer : liste.filter((n) => n.schwierigkeit >= 2);
 }
+// Groß oder klein bei einzelnen Wörtern ohne Satz: nur Wörter, die es eindeutig nur groß oder nur klein gibt.
+// Keine Grundformen (fragen – das Fragen, die Fragen), keine Nomen, die auch eine Verbform sind (Reise – ich reise,
+// Griff – er griff), keine Adjektive, die auch ein Nomen sind (laut – der Laut, tief – das Tief). Verben stehen in der er-Form.
+const KLAR_GROSS = new Set(('Garten Haus Fenster Tisch Stuhl Bett Lampe Schrank Küche Dach Treppe Keller Topf Kanne Löffel Messer Teller Tasse Eimer Besen Blume Zaun Gras Uhr Zimmer Kiste Korb '
+  + 'Schlüssel Katze Maus Sofa Kerze Hütte Pferd Stall Wiese Brücke Esel Ziege Schaf Kuh Karotte Hügel Schwert Axt Dolch Helm Rüstung Hemd Gürtel Stiefel Schuh Münze Stein Speer Wald Baum '
+  + 'Pilz Fuchs Wolf Bär Hirsch Reh Hase Eule Vogel Nest Käfer Biene Frosch Igel Berg Beere Tanne Pfote Mücke Schnecke Wolke Mond Stern Himmel Winter Pfütze Wasser Insel Strand Muschel Schiff '
+  + 'Burg Turm Ritter König Königin Prinz Drache Zwerg Becher Krug Glocke Mantel Kleid Hexe Buch Laterne Märchen Brot Apfel Birne Kirsche Kartoffel Kürbis Zwiebel Bohne Erbse Nuss Kuchen Torte '
+  + 'Suppe Wurst Schüssel Brezel Gurke Tomate Salat Zitrone Banane Huhn Hahn Schule Lehrerin Kind Freundin Vater Schwester Auto Kino Stadt Dorf Straße Kirche Tasche Fuß Kopf Auge Ohr Nase Zahn '
+  + 'Herz Bauch Jacke Hose Mütze Socke Stunde Schüler Hund Gesicht Tier').split(' '));
+const NICHT_KLAR_KLEIN = new Set('laut reich wild tief hoch gut spitz rund fest arm alt stumpf dunkel edel viel wenig gern nah harmlos macht'.split(' '));
+
 // Wortfelder auf Stufe 1: eindeutige Kernwörter und Paare [Wortfeld, Feld des fremden Worts]
 const FELD_KERN = {
   schmiede: ['Schmied', 'Hammer', 'Amboss', 'Zange', 'Säge', 'Nagel', 'Schraube', 'Feile', 'Werkzeug', 'Schwert', 'Axt'],
@@ -219,8 +230,8 @@ const THEMEN = {
   grossklein(stufe, format, ctx) {
     const { ws, rng } = ctx;
     if (stufe === 1) {
-      const ns = einfach(ws).filter((n) => n.schwierigkeit === 1);
-      const klein = [...ws.verben.filter((v) => v.schwierigkeit === 1).map((v) => v.infinitiv), ...ws.adjektive.filter((a) => a.schwierigkeit === 1).map((a) => a.positiv)];
+      const ns = einfach(ws).filter((n) => KLAR_GROSS.has(n.wort));
+      const klein = [...ws.verben.filter((v) => v.schwierigkeit === 1).map((v) => v.praesens.er), ...ws.adjektive.filter((a) => a.schwierigkeit === 1).map((a) => a.positiv)].filter((w) => !NICHT_KLAR_KLEIN.has(w));
       if (format === 'sortieren') {
         const g = nimm(ns, 3, rng).map((n) => ({ text: n.wort.toLowerCase(), kiste: 'gross' }));
         const k = nimm(klein, 3, rng).map((t) => ({ text: t, kiste: 'klein' }));
@@ -354,7 +365,7 @@ const THEMEN = {
     const merke = `${ws.regelText(regel)} Hier: ${a.positiv} – ${a.komparativ} – ${a.superlativ}.`;
     const basis = { wort: 'a:' + a.positiv, regel, merke };
     if (format === 'buchstaben') return { ...basis, format, frage: `${art === 'komparativ' ? 'Komparativ' : 'Superlativ'} von „${a.positiv}“: Ergänze.`, ...luecken(richtig.replace('am ', ''), a.positiv, rng), vorsatz: art === 'superlativ' ? 'am' : '' };
-    if (format === 'eintippen') return { ...basis, format, frage: `Schreibe den ${art === 'komparativ' ? 'Komparativ' : 'Superlativ'}: ${a.positiv} → ${art === 'superlativ' ? 'am …' : '…'}`, loesung: richtig.replace('am ', '') };
+    if (format === 'eintippen') return { ...basis, format, frage: `Schreibe den ${art === 'komparativ' ? 'Komparativ' : 'Superlativ'}: ${a.positiv} → ${art === 'superlativ' ? 'am …' : '…'}`, loesung: richtig.replace('am ', ''), auch: (a.zweifel || []).filter((x) => x.startsWith('am ') === (art === 'superlativ')).map((x) => x.replace('am ', '')) }; // glätter und glatter sind beide richtig
     return { ...basis, format: 'luecke', frage: `Steigere „${a.positiv}“.`, satz: a.saetze[art].replace(richtig, '___'), optionen: optionen(richtig, falscheSteigerung(a, art), rng), richtig };
   },
 
@@ -386,7 +397,7 @@ const THEMEN = {
         richtig: k.wort, wort: 'k:' + k.wort, regel: 'kompositum-bauen', merke: `${ws.regelText('kompositum-bauen')} Das zweite Wort schreibt man dann klein: ${k.wort}.` };
     }
     const falle = zufall(ws.nomen.filter((n) => n.wort !== k.bestimmungswort && n.wort !== k.grundwort && n.schwierigkeit === 1), rng).wort;
-    return { format: 'baukasten', modus: 'reihe', frage: 'Baue das Kompositum: zuerst das Bestimmungswort, dann das Grundwort.', teile: mische([k.bestimmungswort, k.grundwort.toLowerCase(), falle.toLowerCase()], rng),
+    return { format: 'baukasten', modus: 'reihe', frage: `Baue ein Kompositum aus ${mische([k.bestimmungswort, k.grundwort], rng).map((x) => `„${x}“`).join(' und ')}. Das Grundwort steht hinten, ein Wort bleibt übrig.`, teile: mische([k.bestimmungswort, k.grundwort.toLowerCase(), falle.toLowerCase()], rng),
       loesung: [k.bestimmungswort, k.grundwort.toLowerCase()], wort: 'k:' + k.wort, regel: 'kompositum-bauen', loesungWort: k.wort,
       merke: `${k.bestimmungswort} + ${k.grundwort} = ${k.wort}: Das Grundwort steht hinten und bestimmt, was es ist.` };
   },
@@ -663,7 +674,7 @@ export function satzOrdnenInhalt(ctx) {
   const drei = ws.saetze.filter((s) => s.glieder.length === 3 && s.glieder[1].rolle === 'praedikat');
   const s = waehle(drei, (x) => 's:' + satzText(x), ctx);
   const karten = s.glieder.map((g) => g.woerter.map((w) => w.wort).join(' '));
-  return { format: 'ordnen', modus: 'reihenfolge', frage: 'Bringe die Satzglieder in die richtige Reihenfolge.', karten, fest: 0, loesung: karten,
+  return { format: 'ordnen', modus: 'reihenfolge', frage: 'Bringe die Satzglieder in die richtige Reihenfolge. Das erste Satzglied beginnt mit einem Großbuchstaben.', karten, fest: 0, loesung: karten,
     wort: 's:' + satzText(s), regel: 'satz-praedikat', thema: 'satzglieder', stufe: 2, merke: `${ws.regelText('satz-praedikat')} Richtig: ${satzText(s)}` };
 }
 

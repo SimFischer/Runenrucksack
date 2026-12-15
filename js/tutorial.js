@@ -1,5 +1,6 @@
 // Tutorial „Der erste Tag“: Meister Fenwick führt mit Spotlight, Sprechblase und Hand durch einen
 // festgelegten, echten Lauf. Die Schritte stehen in tutorial.json, die Prüf-Logik in tutorial-logic.js.
+import { griffZiel } from './griff.js';
 import { themaAn } from './aufgaben/wahl.js';
 import { G, onEvent, getPref, setPref, loadRun, emit, saveProfil } from './state.js';
 import { sym } from './symbole.js';
@@ -377,7 +378,8 @@ function blocker(e) {
   // Frage- und Aufgabenfenster sind immer bedienbar: antworten oder abbrechen darf man immer
   if (e.target.closest?.('#quick, #aufgabe')) return;
   if (!shown) return; // während Fenwick wartet (z. B. im Kampf), ist alles bedienbar
-  if (targetsOf(step()).some((t) => t.contains(e.target))) return;
+  const griff = griffZiel(e); // knapp daneben gegriffen zählt auch
+  if (targetsOf(step()).some((t) => t.contains(e.target) || (griff && t.contains(griff)))) return;
   e.preventDefault();
   e.stopPropagation();
   if (e.type === 'pointerdown') {
