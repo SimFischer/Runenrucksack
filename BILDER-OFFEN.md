@@ -240,16 +240,53 @@ Erledigt:
 
 Fehlt später wieder ein Bild, hier eintragen: Bild, wofür, Ersatz bis dahin.
 
-### Minispiel: Fundstücke (1 Bogen)
+### Minispiel: Gesamtpaket – Fundstücke, Aufgaben in allen drei Orten, Baukasten Zwergenmine (9 Bilder)
 
-Datei `assets/roh/ui/fundstuecke.png`, 1536 × 512, drei Felder 512 × 512, durchsichtig: Festschmaus (Kleinwurzel), Reiterschwert
-(Hrossmark), Zwergenrüstung (Zwergenmine). Bis dahin zeigt der Festschmaus die Vorratstruhe aus runen-kleinwurzel.png.
+Plan der Aufgaben:
+- Kleinwurzel (fertig): drei Planken für die Brücke, Lohn Festschmaus.
+- Hrossmark: drei Schwertteile auf der Karte suchen, jedes mit einer Aufgabe; der Schmied setzt sie zusammen, Lohn Reiterschwert.
+- Zwergenmine: drei Edelsteine suchen, jeder mit einer Aufgabe; sie öffnen das Zwergentor, Lohn Rüstung aus Zwergenstahl.
 
 ```text
-Create ONE PNG sprite sheet with three item icons for a fantasy RPG: fundstuecke.png, 1536 x 512 pixels, 3 cells side by side, each cell 512 x 512, fully TRANSPARENT background.
-STYLE REFERENCE (attached or in the repository SimFischer/Runenrucksack): assets/roh/ui/bau-kleinwurzel-leben.png. Same hand-painted storybook look, fine dark ink outlines, textured gouache, warm rich colours, light from the upper left. Crisp, highly detailed, a clear silhouette that can still be recognised at 60 pixels. No ground, no cast shadow, no glow, no frame, no text, no people. Exactly one object per cell, centred, filling most of its cell, with at least 25 pixels of empty space on every side.
+Create 9 separate PNG images for a top-down fantasy RPG for children. Make them one after another and keep exactly the same style in all of them. If you cannot finish all of them in one go, deliver them in the given order.
+
+STYLE REFERENCES (attached or in the repository SimFischer/Runenrucksack, folder assets/roh/ui/, use for style only): bau-kleinwurzel-leben.png and bau-kleinwurzel-haeuser.png (hobbit village), bau-hrossmark-haeuser.png (horse riders' town), runen-zwergenmine.png and welt-zwergenmine.png (dwarf mine).
+
+RULES FOR THE SPRITE SHEETS (images 1 to 6): Hand-painted storybook look, fine dark ink outlines, textured gouache, rich colours. Crisp and highly detailed. Light comes from the upper left. Fully TRANSPARENT background: no ground, no grass, no water, no cast shadow, no glow around the object, no frame, no grid lines, no text, no letters. All cells of a sheet are equally large. Exactly one object per cell, horizontally centred, standing on the same baseline near the bottom of its cell, completely inside its cell with at least 25 pixels of empty space on every side. In images 2 to 6 every object is seen from above at the same slight 3/4 angle (we see the front and the top).
+RULES FOR ALL CHARACTERS: full body, standing, facing the viewer, friendly, natural proportions for their people, exactly two arms, two legs and five fingers per hand.
+
+IMAGE 1: fundstuecke.png, 1536 x 512 pixels, 3 columns x 1 row, each cell 512 x 512. Three precious item icons with a clear silhouette that can still be recognised at 60 pixels, each filling most of its cell.
 Cell 1: a cosy village feast on ONE round wooden board: a golden pie, a loaf of bread, a wedge of cheese, a few mushrooms and red apples.
-Cell 2: ONE noble early medieval rider's sword, standing upright with the point down: broad straight steel blade with a fuller, golden guard and pommel shaped like two horse heads, green leather grip, fine knotwork engraving.
+Cell 2: ONE noble early medieval rider's sword, upright with the point down: broad straight steel blade with a fuller, golden cross-guard shaped like two horse heads looking outwards, green leather grip, round golden pommel, fine knotwork engraving.
 Cell 3: ONE dwarven breastplate with shoulder plates, seen from the front, heavy blue-grey steel with golden borders and angular geometric patterns, a red gem in the middle.
-BEFORE YOU FINISH: look at every cell at 100 %. Is every object complete, not cut off, not doubled? Is the background really transparent? Deliver the PNG with exactly this file name.
+
+IMAGE 2: bau-kleinwurzel-aufgaben.png, 1536 x 1024 pixels, 3 columns x 2 rows, each cell 512 x 512.
+Row 1: the SAME arched wooden footbridge with flower garlands as in bau-kleinwurzel-leben.png, same size, same angle, same position in the cell, but BROKEN: the planks in the middle third are missing, so there is a clear empty gap, the railings are broken at the gap, a few splintered ends; ONE single wooden plank lying horizontally, about 4 times as wide as high, smooth and light; ONE closed wooden garden gate between two posts, seen from the front, with a small flower arch and an iron lock.
+Row 2: a hobbit miller, curly hair, flour on his apron, bare hairy feet, holding a wooden hammer; a hobbit gardener woman, straw hat, green dress with apron, basket of vegetables, bare feet; a round hobbit mayor, red waistcoat with golden buttons, small hat, rolled paper in one hand, bare feet. All three have the same height.
+
+IMAGE 3: bau-hrossmark-aufgaben.png, 1536 x 1024 pixels, 3 columns x 2 rows, each cell 512 x 512.
+Row 1, the three parts of the sword from image 1, each lying diagonally: ONLY the bare steel blade with fuller and knotwork engraving, with a short narrow tang at its upper end; ONLY the golden cross-guard shaped like two horse heads; ONLY the green leather grip with the round golden pommel.
+Row 2: an open-air blacksmith's forge of the horse riders: anvil, glowing stone hearth, water trough and a small wooden roof with carved horse heads; a strong blacksmith with a blond braided beard, leather apron, hammer in one hand; a noble shield-maiden of the horse riders, long blond hair, green cloak, mail shirt, a round shield with a white horse in one hand. Both characters have the same height.
+
+IMAGE 4: bau-zwergenmine-aufgaben.png, 1536 x 1024 pixels, 3 columns x 2 rows, each cell 512 x 512.
+Row 1: a mighty CLOSED dwarven stone gate, seen from the front, golden angular patterns, with exactly three empty round sockets in a row above the middle; the SAME gate with the same size, angle and position, but OPEN: both stone wings opened inwards, the three sockets filled with a red, a blue and a green gem, behind it a small treasure chamber with the breastplate from image 1 on a stand; a sturdy dwarven smith, long red braided beard with golden rings, leather apron, big hammer.
+Row 2: ONE round red gem in a golden setting; ONE round blue gem in the same golden setting; ONE round green gem in the same golden setting.
+
+IMAGE 5: bau-zwergenmine-gebaeude.png, 1536 x 1536 pixels, 2 columns x 3 rows, each cell 768 x 512.
+Row 1: a large solid block of dark rock, about 1.3 times as wide as high, flat rough top and a steep front wall, partly worked with dwarven stonework and a golden angular band; a second rock block of the same size, completely natural, with cracks, small ledges and a few small blue crystals.
+Row 2: a heap of ruins made of a fallen broken stone column, carved blocks and rubble; a second heap of ruins made of a collapsed wooden mine support, beams, rocks and a broken cart wheel.
+Row 3: a big dwarven smelting furnace of dark stone with golden fittings and glowing orange embers in its opening; a straight stone bridge seen from above, running horizontally from the left to the right side of its cell, massive slabs, low walls with golden patterns along the upper and the lower side, about 1.8 times as wide as high.
+
+IMAGE 6: bau-zwergenmine-natur.png, 1536 x 1536 pixels, 4 columns x 4 rows, each cell 384 x 384.
+Row 1: a tall square dwarven column with golden angular bands; the same column, cracked and with a broken top; the same column with ONE burning torch in an iron holder on its front; a stone statue of a standing dwarf king with an axe.
+Row 2: a group of pointed stalagmites; a single large stalagmite; a dark grey boulder; a group of three smaller rocks.
+Row 3: a cluster of blue crystals; a cluster of golden ore crystals in rock; a wooden mine cart with iron wheels, full of ore; an iron brazier on three legs with a small fire.
+Row 4, small low things: a little group of pale blue glowing cave mushrooms; a flat patch of gravel and stone chips; a broken round shield with an old axe; a small heap of coal with a pickaxe.
+
+RULES FOR THE THREE GROUND TEXTURES (images 7 to 9): 1024 x 1024 pixels, NOT transparent, filling the whole image from edge to edge, seen straight from above. Seamless and tileable: the left edge continues exactly at the right edge, the top edge at the bottom edge. Same hand-painted gouache style, crisp. Completely even lighting: no large light or dark areas, no single eye-catching object, no border, no text.
+IMAGE 7: bau-zwergenmine-muster-boden.png: rough natural cave floor, dark warm grey-brown rock with fine cracks and a little gravel.
+IMAGE 8: bau-zwergenmine-muster-weg.png: old dwarven stone paving, large worn rectangular slabs, clearly lighter than the cave floor, narrow dark joints, a few fine scratches.
+IMAGE 9: bau-zwergenmine-muster-abgrund.png: a deep dark chasm, almost black blue-violet depth with very faint rock ledges and thin mist.
+
+BEFORE YOU FINISH: look at every image at 100 % and check it. Does each file really show what its name says? Is every object complete, not cut off, not doubled, not melted? Is the background of images 1 to 6 really transparent? Does the broken bridge match the original bridge, and does the open gate match the closed gate in size and angle? Count arms, legs, fingers and gems. Repaint every faulty cell. Deliver all nine PNG files in one zip with exactly these file names, in the folder assets/roh/ui/.
 ```
