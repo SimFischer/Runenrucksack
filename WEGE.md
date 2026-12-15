@@ -28,6 +28,40 @@ auch mal einen schwierigeren mit größerem Lohn.
 - In den ersten beiden Läufen eines Kindes kommt höchstens eine Gabelung pro Gebiet, damit es nicht zu viel auf einmal ist.
 - Die Lehrkraft kann die Wege ausschalten; dann läuft alles wie bisher. Der Heldencode ändert sich nicht.
 
+## Neue Karte: durchgehende Landschaft mit festem Wegenetz (bestellt am 15.12.2026)
+
+Die erste Karte wirkte wie aufgeklebt: leeres Pergament, Bilder unter den Halten. Die neue ist ganz gemalt, Wege und Plätze gehören
+zum Bild. Das Wegenetz ist dadurch immer gleich; nur was an den Plätzen wartet, wechselt von Lauf zu Lauf. Die Skizze
+`assets/roh/vorlage-reisekarte.png` (aus `tools/wegvorlage.mjs`) wird beim Erzeugen mitgegeben.
+
+```text
+Paint ONE image: reisekarte-wege.png, 1920 x 1080 pixels, landscape format, not transparent.
+
+I attach a layout sketch (vorlage-reisekarte.png). It is only a plan with flat colours. Turn it into a magnificent, fully painted fantasy travel map for a children's RPG (age 10 to 12), as in a lovingly illustrated storybook. Keep the POSITIONS of the sketch exactly, but do not copy its flat look.
+
+WHAT IT SHOULD FEEL LIKE: one single continuous living landscape, seen from above at an angle, like a bird flying over it. You travel from left to right, from a sunny, safe home to a dark, dangerous fortress. Every part of the picture is painted land: grass, woods, fields, rocks, water. There is NO empty parchment, NO blank background and NO isolated picture that looks glued on. The regions flow softly into each other. Only the outermost 15 pixels may show a narrow burnt parchment edge.
+
+THE ROADS (most important): paint the light lines of the sketch as real, well-trodden sandy footpaths winding through the land, about 22 pixels wide, with grass edges, small stones, a few wheel tracks. Keep every connection of the sketch, add none, leave none out, and never let two roads cross. The roads must stay clearly visible everywhere, also in the dark forest and in the dark land (there they are paler and stony).
+
+THE RESTING PLACES: at each of the 24 circles of the sketch, paint a round, EMPTY, level clearing that belongs to its region, at exactly the same position and size (22 small ones about 92 pixels wide, 2 large ones about 116 pixels wide). The game places its own symbol there, so nothing at all may stand in a clearing. Also keep a calm strip about 35 pixels high directly below each clearing free of houses, animals and details: the game writes the name there.
+
+THE REGIONS, FROM LEFT TO RIGHT:
+1. x 0 to 400, the green hills: bright morning light, round grassy hills with cosy burrow homes with round coloured doors, little gardens, flowers, hedges, vegetable fields, a small mill with a red roof at the bottom. Clearings: trampled grass with a ring of flowers.
+2. x 400 to 870, the old dark forest: the light becomes dim and greenish, huge twisted old trees, thick roots, mushrooms, mist, some spider webs between the branches, a few warm glowing lanterns. Along the top edge there are grey mountains with a torch-lit dwarf gate. Clearings: mossy forest floor with a ring of roots and stones.
+3. x 870 to 1030, the river: it flows from the top edge to the bottom edge of the picture. In the middle there is one broad old stone bridge; all roads of both sides meet on it, and the large round clearing is a stone plaza on this bridge. There is no other bridge.
+4. x 1030 to 1400, the land of the horse riders: wide golden grassland in the wind under warm afternoon light, at the top a great wooden hall with a golden roof on a hill with a small village and a palisade, at the bottom a small herd of horses. Clearings: flattened golden grass with a ring of low wooden posts.
+5. x 1400 to 1650, the barren heath: the grass becomes grey-brown, boulders, purple heather, bare crooked trees, ruined watchtowers, the light fades. Clearings: grey gravel with a ring of stones.
+6. x 1650 to 1920, the dark land: almost night, black jagged rocks, dark storm clouds over the top right corner, thin glowing orange cracks in the ground, a mighty black fortress with a few red lit windows at the upper right. The last large clearing lies in front of its gate. Clearings: dark stone slabs, with a paler surface so that they remain visible. Eerie and exciting, but suitable for children: no skulls, no bones, no blood, no monsters.
+
+SIZES: between the roads only small scenery (bushes, trees, rocks, tiny huts). The large landmarks stand in the top strip (y 0 to 230) and in the bottom strip (y 920 to 1080), as in the sketch, and never cover a road or a clearing. Trees of the forest may stand close to the roads but not on them.
+
+STYLE: hand-painted gouache with fine dark ink outlines, rich colours, crisp and highly detailed, light from the upper left. If you can open the repository SimFischer/Runenrucksack, use assets/roh/ui/reisekarte.png as the style reference.
+
+NOT ALLOWED: no text, letters, numbers or runes, no flags or ornaments that resemble real-world or political symbols, no compass, no people, no dotted lines, no icons or markers in the clearings.
+
+BEFORE YOU FINISH: put the sketch on top of your picture and compare. Are there exactly 24 empty clearings, each within 15 pixels of its circle? 3 roads leave the first clearing, 3 enter and 3 leave the bridge, 3 enter the last one? Is every connection there and none added? Is there any blank area left? If something is wrong, repaint it. Deliver the PNG with exactly the file name reisekarte-wege.png.
+```
+
 ## Bilder (geliefert am 15.12.2026): Prompt für ChatGPT
 
 Ohne neue Bilder ginge es auch, aber auf der heutigen Karte ist der eine Weg fest eingemalt.
