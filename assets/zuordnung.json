@@ -1686,8 +1686,98 @@
     "ui/bau-hrossmark/korn.webp": {
       "sheet": "ui/bau-hrossmark-muster-korn.png"
     },
+    "ui/bau-kleinwurzel/hoehle.webp": {
+      "sheet": "ui/bau-kleinwurzel-haeuser.png"
+    },
+    "ui/bau-kleinwurzel/hoehle-2.webp": {
+      "sheet": "ui/bau-kleinwurzel-haeuser.png"
+    },
+    "ui/bau-kleinwurzel/hoehle-3.webp": {
+      "sheet": "ui/bau-kleinwurzel-haeuser.png"
+    },
+    "ui/bau-kleinwurzel/buehlhaus.webp": {
+      "sheet": "ui/bau-kleinwurzel-haeuser.png"
+    },
+    "ui/bau-kleinwurzel/muehle.webp": {
+      "sheet": "ui/bau-kleinwurzel-haeuser.png"
+    },
+    "ui/bau-kleinwurzel/garten.webp": {
+      "sheet": "ui/bau-kleinwurzel-haeuser.png"
+    },
+    "ui/bau-kleinwurzel/apfelbaum.webp": {
+      "sheet": "ui/bau-kleinwurzel-natur.png"
+    },
+    "ui/bau-kleinwurzel/laubbaum.webp": {
+      "sheet": "ui/bau-kleinwurzel-natur.png"
+    },
+    "ui/bau-kleinwurzel/laubbaum-2.webp": {
+      "sheet": "ui/bau-kleinwurzel-natur.png"
+    },
+    "ui/bau-kleinwurzel/busch.webp": {
+      "sheet": "ui/bau-kleinwurzel-natur.png"
+    },
+    "ui/bau-kleinwurzel/fels.webp": {
+      "sheet": "ui/bau-kleinwurzel-natur.png"
+    },
+    "ui/bau-kleinwurzel/fels-2.webp": {
+      "sheet": "ui/bau-kleinwurzel-natur.png"
+    },
+    "ui/bau-kleinwurzel/heu.webp": {
+      "sheet": "ui/bau-kleinwurzel-natur.png"
+    },
+    "ui/bau-kleinwurzel/heu-2.webp": {
+      "sheet": "ui/bau-kleinwurzel-natur.png"
+    },
+    "ui/bau-kleinwurzel/hecke.webp": {
+      "sheet": "ui/bau-kleinwurzel-natur.png"
+    },
+    "ui/bau-kleinwurzel/briefkasten.webp": {
+      "sheet": "ui/bau-kleinwurzel-natur.png"
+    },
+    "ui/bau-kleinwurzel/bienenkorb.webp": {
+      "sheet": "ui/bau-kleinwurzel-natur.png"
+    },
+    "ui/bau-kleinwurzel/vogelscheuche.webp": {
+      "sheet": "ui/bau-kleinwurzel-natur.png"
+    },
+    "ui/bau-kleinwurzel/blumen.webp": {
+      "sheet": "ui/bau-kleinwurzel-natur.png"
+    },
+    "ui/bau-kleinwurzel/blumen-2.webp": {
+      "sheet": "ui/bau-kleinwurzel-natur.png"
+    },
+    "ui/bau-kleinwurzel/gras.webp": {
+      "sheet": "ui/bau-kleinwurzel-natur.png"
+    },
+    "ui/bau-kleinwurzel/schilf.webp": {
+      "sheet": "ui/bau-kleinwurzel-natur.png"
+    },
+    "ui/bau-kleinwurzel/festbaum.webp": {
+      "sheet": "ui/bau-kleinwurzel-leben.png"
+    },
+    "ui/bau-kleinwurzel/bruecke.webp": {
+      "sheet": "ui/bau-kleinwurzel-leben.png"
+    },
+    "ui/bau-kleinwurzel/ente.webp": {
+      "sheet": "ui/bau-kleinwurzel-leben.png"
+    },
+    "ui/bau-kleinwurzel/huhn.webp": {
+      "sheet": "ui/bau-kleinwurzel-leben.png"
+    },
+    "ui/bau-kleinwurzel/schaf.webp": {
+      "sheet": "ui/bau-kleinwurzel-leben.png"
+    },
+    "ui/bau-kleinwurzel/bank.webp": {
+      "sheet": "ui/bau-kleinwurzel-leben.png"
+    },
+    "ui/bau-kleinwurzel/wiese.webp": {
+      "sheet": "ui/bau-kleinwurzel-muster-wiese.png"
+    },
     "ui/bau-kleinwurzel/wiese-hoch.webp": {
       "sheet": "ui/bau-kleinwurzel-muster-wiese-hoch.png"
+    },
+    "ui/bau-kleinwurzel/weg.webp": {
+      "sheet": "ui/bau-kleinwurzel-muster-weg.png"
     }
   },
   "figuren": {
@@ -1919,7 +2009,37 @@
       "korn": "ui/bau-hrossmark/korn.webp"
     },
     "bau-kleinwurzel": {
+      "hoehle": "ui/bau-kleinwurzel/hoehle.webp",
+      "hoehle-2": "ui/bau-kleinwurzel/hoehle-2.webp",
+      "hoehle-3": "ui/bau-kleinwurzel/hoehle-3.webp",
+      "buehlhaus": "ui/bau-kleinwurzel/buehlhaus.webp",
+      "muehle": "ui/bau-kleinwurzel/muehle.webp",
+      "garten": "ui/bau-kleinwurzel/garten.webp",
+      "apfelbaum": "ui/bau-kleinwurzel/apfelbaum.webp",
+      "laubbaum": "ui/bau-kleinwurzel/laubbaum.webp",
+      "laubbaum-2": "ui/bau-kleinwurzel/laubbaum-2.webp",
+      "busch": "ui/bau-kleinwurzel/busch.webp",
+      "fels": "ui/bau-kleinwurzel/fels.webp",
+      "fels-2": "ui/bau-kleinwurzel/fels-2.webp",
+      "heu": "ui/bau-kleinwurzel/heu.webp",
+      "heu-2": "ui/bau-kleinwurzel/heu-2.webp",
+      "hecke": "ui/bau-kleinwurzel/hecke.webp",
+      "briefkasten": "ui/bau-kleinwurzel/briefkasten.webp",
+      "bienenkorb": "ui/bau-kleinwurzel/bienenkorb.webp",
+      "vogelscheuche": "ui/bau-kleinwurzel/vogelscheuche.webp",
+      "blumen": "ui/bau-kleinwurzel/blumen.webp",
+      "blumen-2": "ui/bau-kleinwurzel/blumen-2.webp",
+      "gras": "ui/bau-kleinwurzel/gras.webp",
+      "schilf": "ui/bau-kleinwurzel/schilf.webp",
+      "festbaum": "ui/bau-kleinwurzel/festbaum.webp",
+      "bruecke": "ui/bau-kleinwurzel/bruecke.webp",
+      "ente": "ui/bau-kleinwurzel/ente.webp",
+      "huhn": "ui/bau-kleinwurzel/huhn.webp",
+      "schaf": "ui/bau-kleinwurzel/schaf.webp",
+      "bank": "ui/bau-kleinwurzel/bank.webp",
+      "wiese": "ui/bau-kleinwurzel/wiese.webp",
       "wiese-hoch": "ui/bau-kleinwurzel/wiese-hoch.webp",
+      "weg": "ui/bau-kleinwurzel/weg.webp",
       "wasser": "ui/bau-hrossmark/wasser.webp",
       "korn": "ui/bau-hrossmark/korn.webp"
     }

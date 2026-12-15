@@ -6,7 +6,6 @@ Es fehlen:
 
 | Bild | Wofür | Ersatz bis dahin | Ablage |
 | --- | --- | --- | --- |
-| Minispiel: Baukasten Kleinwurzel | Höhlen, Natur, Tiere und zwei Bodenmuster | die gemalte Karte (weich) | `assets/roh/ui/bau-kleinwurzel-*.png` |
 | Minispiel: Wasser für Hrossmark (freiwillig) | Bodenmuster Fluss – geliefert wurde versehentlich eine Blumenwiese | per Code gemaltes Wasser | `assets/roh/ui/bau-hrossmark-muster-wasser.png` |
 
 ### Laufbögen der Helden (erledigt, als Vorlage für weitere Figuren)
@@ -30,7 +29,7 @@ ich schneide die Felder aus und richte die Füße auf eine Linie.
 **`assets/roh/laufen-ysolde.png`** – 768 × 1024, transparent, 3 Spalten × 4 Reihen (je 256 × 256)
 > Top-down game character sprite sheet, seen from above at a slight 3/4 angle so the face is visible. Use the attached character as exact reference. Ysolde, a knight in shining silver armour with a blue tabard, a blue banner on a spear and a shield with a white heron. Hand-painted storybook fantasy style, warm earthy palette, thick dark ink outline, small slightly chibi proportions (big head, short body). 4 rows = facing down, left, right, up. 3 columns = standing, left foot forward, right foot forward. Same size, centred, feet on the same line in every cell, no ground shadow, no background, no text, transparent background.
 
-### Minispiel: Baukasten für Kleinwurzel (3 Bögen und 2 Bodenmuster)
+### Minispiel: Baukasten für Kleinwurzel (erledigt)
 
 Wie bei Hrossmark. Wasser und Korn kommen von dort, die Blumenwiese (`bau-kleinwurzel-muster-wiese-hoch.png`) ist schon da.
 Solange ein Bild fehlt, bleibt die gemalte Karte. Ablage: `assets/roh/ui/`, dann `node tools/baukasten.mjs`. Alles in einem Prompt:

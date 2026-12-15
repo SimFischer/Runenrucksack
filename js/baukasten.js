@@ -49,6 +49,7 @@ export function baukastenHindernisse(hindernisse) {
 // Aus den Hindernissen wird die Liste der stehenden Teile: { id, x, y (Fußlinie), b (Breite), spiegel, tiefe }
 export function stehendeTeile(k) {
   const aus = [], stil = BAUKASTEN[k.id];
+  let hoehlen = 0;
   const wahl = (z, liste) => liste[Math.floor(z() * liste.length)];
   for (const [x, y, b, h, art] of k.hindernisse) {
     const z = zufall(x * 7 + y * 13 + 1), mx = x + b / 2, fuss = y + h, spiegel = z() < 0.5;
@@ -63,7 +64,7 @@ export function stehendeTeile(k) {
     else if (art === 'baum') teil(wahl(z, stil.baeume), 190 + z() * 40, { tiefe: 40 });
     else if (art === 'haus' && b > 300) teil('buehlhaus', b * 1.18, { spiegel: false });
     else if (art === 'haus') {
-      teil(wahl(z, ['hoehle', 'hoehle-2', 'hoehle-3']), b * 1.16);
+      teil(['hoehle', 'hoehle-2', 'hoehle-3'][hoehlen++ % 3], b * 1.16); // der Reihe nach, damit Nachbarn verschiedene Türen haben
       // vor und neben der Tür: Briefkasten, Bank oder ein Huhn (nur gemalt, nichts davon blockiert)
       const w = z(), seite = z() < 0.5 ? -1 : 1;
       if (w < 0.8) aus.push({ id: w < 0.35 ? 'briefkasten' : w < 0.58 ? 'bank' : 'huhn', x: mx + seite * (b * 0.5 + 26), y: fuss + 12, b: w < 0.35 ? 36 : w < 0.58 ? 78 : 40, spiegel, tiefe: 16, fest: true });
