@@ -81,6 +81,21 @@ test('Pferdehirtin nur in Hrossmark, keine doppelten Begegnungen', () => {
   }
 });
 
+test('Satzglieder aus: keine Pferdehirtin, trotzdem drei Begegnungen; die Fall-Aufgaben kommen ohne den Begriff aus', () => {
+  const rng = seededRng(5);
+  for (let i = 0; i < 300; i++) {
+    const ids = pickEncounters({ day: 1 + (i % 10), history: [] }, ENC, REGIONS, rng, (t) => t !== 'satzglieder');
+    assert.equal(ids.length, 3);
+    assert.ok(!ids.includes('hirtin'));
+  }
+  const faelle = JSON.parse(readFileSync(new URL('../themen.json', import.meta.url), 'utf8')).themen.find((t) => t.id === 'faelle');
+  assert.doesNotMatch(JSON.stringify(faelle), /Satzglied|Subjekt|Prädikat/);
+  const code = readFileSync(new URL('../js/aufgaben/themen.js', import.meta.url), 'utf8');
+  const teil = code.slice(code.indexOf('  faelle(stufe'), code.indexOf('  wortfelder(stufe')).replace(/\/\/.*/g, '');
+  assert.ok(teil.length > 500);
+  assert.doesNotMatch(teil, /Satzglied|Subjekt|Prädikat/);
+});
+
 test('Eulenbibliothekarin: Rucksack wächst Feld für Feld bis 5×4', () => {
   const run = newRun(ITEMS, REGIONS);
   assert.equal(run.bagCells.length, 12);

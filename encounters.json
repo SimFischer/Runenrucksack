@@ -39,6 +39,7 @@
       "name": "Pferdehirtin",
       "emoji": "🐴",
       "gebiete": ["hrossmark"],
+      "thema": "satzglieder",
       "text": "„Meine Pferde verstehen nur ordentliche Sätze. Bring meine Wortkarten in die richtige Reihenfolge, dann zeige ich dir, wie man schneller liest!“",
       "aufgabe": { "typ": "satzordnen", "anzahl": 2 },
       "belohnung": {

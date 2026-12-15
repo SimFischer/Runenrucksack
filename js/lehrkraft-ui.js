@@ -48,7 +48,7 @@ function einstellungen() {
   const themen = { ...standard(), ...(G.PROFIL.klasse?.themen || {}) };
   const box = ebene(`
     <h2>${sym('eule')} Themen für die Klasse</h2>
-    <p class="lk-text">Schalten Sie Themen aus oder begrenzen Sie die höchste Stufe. Ohne Klassen-Code gelten alle Themen mit Stufe 1–2.</p>
+    <p class="lk-text">Schalten Sie Themen aus oder begrenzen Sie die höchste Stufe. Ohne Klassen-Code gelten alle Themen mit Stufe 1–3.</p>
     <div class="lk-liste"></div>
     <div class="lk-code"></div>
     <div class="row">
@@ -90,7 +90,7 @@ function einstellungen() {
   box.querySelector('[data-ohne]').onclick = () => {
     G.PROFIL.klasse = null;
     saveProfil();
-    toast('Ohne Klasse: alle Themen, Stufe 1–2.');
+    toast('Ohne Klasse: alle Themen, Stufe 1–3.');
     box.remove();
   };
   box.querySelector('[data-zu]').onclick = () => box.remove();

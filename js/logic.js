@@ -545,7 +545,7 @@ export function addItem(run, defs, id, extra = {}) {
 }
 
 // Wählt die Begegnungen für den Morgen (passend zum Gebiet, nicht dieselbe wie gestern zuerst).
-// themaAn: Begegnungen mit eigenem Thema (Fundbüro: Fälle) nur, wenn die Lehrkraft das Thema nicht ausgeschaltet hat
+// themaAn: Begegnungen mit eigenem Thema (Fundbüro: Fälle, Pferdehirtin: Satzglieder) nur, wenn die Lehrkraft das Thema nicht ausgeschaltet hat
 export function pickEncounters(run, data, regions, rng = Math.random, themaAn = () => true) {
   const reg = regionOf(run.day, regions).id;
   const ok = data.begegnungen.filter((b) => (!b.gebiete || b.gebiete.includes(reg)) && (!b.thema || themaAn(b.thema)));

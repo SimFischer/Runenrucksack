@@ -707,6 +707,7 @@
     {
       "nach": "sammeln",
       "titel": "Satzschmiede",
+      "thema": "satzglieder",
       "animation": "pulsieren",
       "text": "Manchmal steht die Satzschmiede bei den Begegnungen zur Wahl (3 Gold). Die Schmiedin hat eine Bestellung: Bau aus Satzglied-Karten einen passenden Satz – das Prädikat steht an zweiter Stelle. Daraus wird eine Spruchrolle.",
       "symbol": "css:hilfe-bild spruchrolle"

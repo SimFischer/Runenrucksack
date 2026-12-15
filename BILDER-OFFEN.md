@@ -29,6 +29,35 @@ ich schneide die Felder aus und richte die Füße auf eine Linie.
 **`assets/roh/laufen-ysolde.png`** – 768 × 1024, transparent, 3 Spalten × 4 Reihen (je 256 × 256)
 > Top-down game character sprite sheet, seen from above at a slight 3/4 angle so the face is visible. Use the attached character as exact reference. Ysolde, a knight in shining silver armour with a blue tabard, a blue banner on a spear and a shield with a white heron. Hand-painted storybook fantasy style, warm earthy palette, thick dark ink outline, small slightly chibi proportions (big head, short body). 4 rows = facing down, left, right, up. 3 columns = standing, left foot forward, right foot forward. Same size, centred, feet on the same line in every cell, no ground shadow, no background, no text, transparent background.
 
+### Minispiel: Begleiter laufen mit (6 Bilder, offen)
+
+Das gewählte Begleiter-Tier läuft oder fliegt im Minispiel hinter der Figur her (nur Schmuck, kein Vorteil). Gleiches Format wie
+die Laufbögen der Helden. Als Vorlage `assets/roh/begleiter.webp` mitgeben. Ablage: `assets/roh/`.
+
+```text
+Create SIX separate images, one per animal. The attached picture (begleiter.webp) shows all six animals: use it as the exact reference for colours, fur or feathers, clothing and accessories. Do not mix the animals.
+
+Same rules for every image:
+- PNG, 768 x 1024 px, transparent background
+- Sprite sheet with 3 columns x 4 rows, every cell exactly 256 x 256 px
+- Top-down game view, seen from above at a slight 3/4 angle so the face is visible
+- Row 1 = facing down (towards the viewer), row 2 = facing left, row 3 = facing right, row 4 = facing up (seen from behind)
+- Exactly one animal per cell, centred, complete, with at least 16 px empty space to every cell edge
+- Same size of the animal in all 12 cells, standing on the same line in every cell
+- Hand-painted storybook fantasy style, warm earthy palette, thick dark ink outline, cute, big head, short body, readable when very small
+- No ground, no shadow, no text, no letters, no grid lines, no frames, no ornaments with crosses or hooked shapes
+
+Columns for walking animals: 1 = standing, 2 = step with one side forward, 3 = step with the other side forward.
+Columns for flying animals: 1 = wings level, gliding, 2 = wings raised high, 3 = wings pushed down. Flying animals never touch the ground and have their feet tucked in. Wings must stay inside the cell.
+
+1. laufen-tier-eule.png - FLYING. Round brown and white owl with small golden glasses, leather satchel and a rolled scroll with a green seal.
+2. laufen-tier-igel.png - WALKING. Small round hedgehog with an acorn cap as a helmet, oak leaf and leather strap.
+3. laufen-tier-pony.png - WALKING. Small chestnut pony with a long cream mane braided with white flowers, green saddle cloth, white hooves.
+4. laufen-tier-fuchs.png - WALKING. Orange fox with a green scarf, a little golden bell and a big bushy tail with a white tip.
+5. laufen-tier-rabe.png - FLYING. Blue-black raven with a small leather bag and a golden medallion, a golden coin in its beak.
+6. laufen-tier-falke.png - FLYING. Brown and cream falcon with a leather cap with a green feather and a leather harness.
+```
+
 ### Minispiel: Baukasten für Kleinwurzel (erledigt)
 
 Wie bei Hrossmark. Wasser und Korn kommen von dort, die Blumenwiese (`bau-kleinwurzel-muster-wiese-hoch.png`) ist schon da.

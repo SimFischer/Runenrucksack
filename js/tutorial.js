@@ -1,5 +1,6 @@
 // Tutorial „Der erste Tag“: Meister Fenwick führt mit Spotlight, Sprechblase und Hand durch einen
 // festgelegten, echten Lauf. Die Schritte stehen in tutorial.json, die Prüf-Logik in tutorial-logic.js.
+import { themaAn } from './aufgaben/wahl.js';
 import { G, onEvent, getPref, setPref, loadRun, emit, saveProfil } from './state.js';
 import { sym } from './symbole.js';
 import {
@@ -427,7 +428,7 @@ const symbolOderCss = (s) => (s?.startsWith('css:') ? `<span class="${s.slice(4)
 
 export function helpCards() {
   const extra = G.TUTORIAL.zusatzHilfe || [];
-  return activeSteps(G.TUTORIAL).filter((s) => s.hilfe).flatMap((s) => [s.hilfe, ...extra.filter((h) => h.nach === s.id)]);
+  return activeSteps(G.TUTORIAL).filter((s) => s.hilfe).flatMap((s) => [s.hilfe, ...extra.filter((h) => h.nach === s.id && (!h.thema || themaAn(G.PROFIL?.klasse, h.thema)))]);
 }
 
 export function showHelp(onClose = null) {

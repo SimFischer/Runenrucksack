@@ -441,7 +441,7 @@ const THEMEN = {
           woerter, ziele: [i], korrektur: { [i]: artikel }, optionen: mische([artikel, form(falsch), form(dritter)], rng), satzEnde: '.' };
       }
       const optionen = mische([...new Set([artikel, FALL_FEHLER[teil.fall]?.[artikel], ...artikelReihe(artikel)].filter(Boolean))].slice(0, 4), rng);
-      return { ...basis, format: 'luecke', frage: 'Welcher Artikel passt? Tipp: Frag nach dem Satzglied.',
+      return { ...basis, format: 'luecke', frage: 'Welcher Artikel passt? Tipp: Stell die Fall-Frage.',
         satz: satz.text.replace(teil.text, ['___', ...rest].join(' ')), optionen, richtig: artikel };
     }
     // Stufe 1 und 2: ein Satzglied, dessen Fall im Satz nur einmal vorkommt
@@ -455,7 +455,7 @@ const THEMEN = {
     const basis = { wort: 'f:' + satz.text, merke };
     if (format === 'ordnen') {
       return { ...basis, format, modus: 'antippen', regel: stufe === 1 ? 'fall-fragen' : 'fall-bestimmen',
-        frage: stufe === 1 ? `Tippe auf das Satzglied, das auf die Frage „${fall.frage}“ antwortet.` : `Tippe auf das Satzglied im ${fall.name}.`,
+        frage: stufe === 1 ? `Tippe auf die Karte, die auf die Frage „${fall.frage}“ antwortet.` : `Tippe auf die Karte, die im ${fall.name} steht.`,
         karten: satz.karten, richtig: satz.karten.indexOf(satz.karte(teil)) };
     }
     const text = satz.text.replace(teil.text, `<b>${teil.text}</b>`);

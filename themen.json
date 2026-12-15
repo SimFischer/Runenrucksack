@@ -117,9 +117,9 @@
         { "text": "Den Artikel im richtigen Fall einsetzen", "formate": ["luecke", "fehler"] } ],
       "regeln": [
         { "id": "fall-fragen", "text": "Den Fall findest du mit einer Frage: Wer oder was? – Nominativ. Wessen? – Genitiv. Wem? – Dativ. Wen oder was? – Akkusativ." },
-        { "id": "fall-bestimmen", "text": "Frag nach dem Satzglied. Die Frage verrät dir den Fall: Wem hilft die Ritterin? – dem Schmied. Das ist der Dativ." },
+        { "id": "fall-bestimmen", "text": "Stell die Fall-Frage. Sie verrät dir den Fall: Wem hilft die Ritterin? – dem Schmied. Das ist der Dativ." },
         { "id": "fall-artikel", "text": "Der Artikel zeigt den Fall: der – des – dem – den, die – der – der – die, das – des – dem – das." },
-        { "id": "fall-nominativ", "text": "Nominativ, der 1. Fall: Wer oder was? Das Subjekt steht im Nominativ: Der Zwerg schmiedet." },
+        { "id": "fall-nominativ", "text": "Nominativ, der 1. Fall: Wer oder was? Er zeigt, wer etwas tut: Der Zwerg schmiedet." },
         { "id": "fall-genitiv", "text": "Genitiv, der 2. Fall: Wessen? Er zeigt oft, wem etwas gehört: der Helm des Ritters." },
         { "id": "fall-dativ", "text": "Dativ, der 3. Fall: Wem? Wem hilft man, wem gibt man etwas? Ich helfe dem Zwerg." },
         { "id": "fall-akkusativ", "text": "Akkusativ, der 4. Fall: Wen oder was? Wir besiegen den Ork." } ] },
