@@ -12,12 +12,21 @@ const FELD = 700; // Kantenlänge eines Bodenfelds in Welt-Einheiten
 const MERKEN = 40; // so viele Felder bleiben im Speicher
 
 // Welche Teile ein Ort braucht. Fehlt eines, bleibt das Spiel bei der gemalten Karte.
+// baeume: einzeln stehende Bäume, wald: der Rand der Karte (doppelt genannt = häufiger).
 export const BAUKASTEN = {
+  kleinwurzel: {
+    muster: ['wiese', 'wiese-hoch', 'weg', 'wasser', 'korn'],
+    teile: ['hoehle', 'hoehle-2', 'hoehle-3', 'buehlhaus', 'muehle', 'garten',
+      'apfelbaum', 'laubbaum', 'laubbaum-2', 'busch', 'fels', 'fels-2', 'heu', 'heu-2', 'hecke', 'briefkasten', 'bienenkorb', 'vogelscheuche',
+      'blumen', 'blumen-2', 'gras', 'schilf', 'festbaum', 'bruecke', 'ente', 'huhn', 'schaf', 'bank'],
+    baeume: ['apfelbaum', 'laubbaum', 'laubbaum-2', 'laubbaum', 'busch'], wald: ['laubbaum', 'laubbaum-2', 'busch', 'laubbaum'],
+  },
   hrossmark: {
     muster: ['wiese', 'wiese-hoch', 'weg', 'wasser', 'korn'],
     teile: ['halle', 'langhaus', 'langhaus-2', 'giebelhaus', 'stall', 'koppel',
       'birke', 'birke-2', 'eiche', 'busch', 'fels', 'fels-2', 'heu', 'heu-2', 'huegelgrab', 'brunnen', 'pfahl', 'torpfosten',
       'blumen', 'blumen-2', 'gras', 'schilf', 'pferd-braun', 'pferd-weiss', 'pferd-schwarz', 'fohlen', 'trog', 'bruecke'],
+    baeume: ['birke', 'birke-2', 'birke', 'eiche'], wald: ['eiche', 'birke', 'eiche', 'birke-2', 'busch'],
   },
 };
 
@@ -30,12 +39,16 @@ function zufall(seed) { let s = (Math.abs(Math.round(seed)) % 2147483646) + 1; r
 
 // Bäume stehen auf einem Stamm: Blockiert wird nur der Fuß, unter der Krone kann man hindurch
 export function baukastenHindernisse(hindernisse) {
-  return hindernisse.map((h) => (h[4] === 'baum' && h[2] < 300 && h[3] < 300 ? [h[0] + h[2] / 2 - 30, h[1] + h[3] - 50, 60, 50, 'baum'] : h));
+  return hindernisse.map((h) => {
+    if (h[4] !== 'baum' || h[2] >= 300 || h[3] >= 300) return h;
+    const fest = h[2] > 200, b = fest ? 130 : 60, t = fest ? 80 : 50; // der alte Festbaum: dicker Stamm, etwas nach links gerückt (rechts steht eine Station)
+    return [h[0] + h[2] / 2 - b / 2 - (fest ? 60 : 0), h[1] + h[3] - t, b, t, 'baum'];
+  });
 }
 
 // Aus den Hindernissen wird die Liste der stehenden Teile: { id, x, y (Fußlinie), b (Breite), spiegel, tiefe }
 export function stehendeTeile(k) {
-  const aus = [];
+  const aus = [], stil = BAUKASTEN[k.id];
   const wahl = (z, liste) => liste[Math.floor(z() * liste.length)];
   for (const [x, y, b, h, art] of k.hindernisse) {
     const z = zufall(x * 7 + y * 13 + 1), mx = x + b / 2, fuss = y + h, spiegel = z() < 0.5;
@@ -44,9 +57,24 @@ export function stehendeTeile(k) {
       const n = Math.round(Math.max(b, h) / 95);
       for (let i = 0; i < n; i++) {
         const t = (i + 0.5) / n, quer = b > h;
-        aus.push({ id: wahl(z, ['eiche', 'birke', 'eiche', 'birke-2', 'busch']), x: quer ? x + t * b : mx + (z() - 0.5) * 30, y: quer ? fuss - z() * 24 : y + t * h, b: 170 + z() * 50, spiegel: z() < 0.5, tiefe: 40, rand: true });
+        aus.push({ id: wahl(z, stil.wald), x: quer ? x + t * b : mx + (z() - 0.5) * 30, y: quer ? fuss - z() * 24 : y + t * h, b: 170 + z() * 50, spiegel: z() < 0.5, tiefe: 40, rand: true });
       }
-    } else if (art === 'baum') teil(wahl(z, ['birke', 'birke-2', 'birke', 'eiche']), 190 + z() * 40, { tiefe: 40 });
+    } else if (art === 'baum' && b > 100) teil('festbaum', 370, { tiefe: 90 });
+    else if (art === 'baum') teil(wahl(z, stil.baeume), 190 + z() * 40, { tiefe: 40 });
+    else if (art === 'haus' && b > 300) teil('buehlhaus', b * 1.18, { spiegel: false });
+    else if (art === 'haus') {
+      teil(wahl(z, ['hoehle', 'hoehle-2', 'hoehle-3']), b * 1.16);
+      // vor und neben der Tür: Briefkasten, Bank oder ein Huhn (nur gemalt, nichts davon blockiert)
+      const w = z(), seite = z() < 0.5 ? -1 : 1;
+      if (w < 0.8) aus.push({ id: w < 0.35 ? 'briefkasten' : w < 0.58 ? 'bank' : 'huhn', x: mx + seite * (b * 0.5 + 26), y: fuss + 12, b: w < 0.35 ? 36 : w < 0.58 ? 78 : 40, spiegel, tiefe: 16, fest: true });
+    } else if (art === 'muehle') teil('muehle', b * 1.25, { spiegel: false });
+    else if (art === 'garten') {
+      teil('garten', b * 1.08, { ohneSchatten: true });
+      if (z() < 0.6) aus.push({ id: 'bienenkorb', x: mx + b * 0.5 + 34, y: fuss + 4, b: 52, spiegel, tiefe: 24, fest: true });
+    } else if (art === 'hecke') { // Busch an Busch, längs oder quer
+      const quer = b > h, dick = quer ? h : b, n = Math.max(2, Math.round((quer ? b : h) / (dick * 0.8)));
+      for (let i = 0; i < n; i++) aus.push({ id: 'hecke', x: quer ? x + ((i + 0.5) * b) / n : mx, y: quer ? fuss : y + dick * 0.7 + ((h - dick * 0.7) * i) / (n - 1), b: dick * 1.4, spiegel: z() < 0.5, tiefe: 26, fest: true });
+    }
     else if (art === 'halle') teil('halle', b * 1.16, { spiegel: false });
     else if (art === 'langhaus') (b >= h ? teil(wahl(z, ['langhaus', 'langhaus-2']), b * 1.12) : teil('giebelhaus', b * 1.35));
     else if (art === 'stall') teil('stall', b * 1.15);
@@ -74,14 +102,22 @@ export function stehendeTeile(k) {
       aus.push({ id: 'pfahl', x: p[0], y: p[1] + 20, b: 46, spiegel: i % 2 === 0, tiefe: 24, fest: true });
     });
   }
+  // Kleinwurzel: Enten auf dem Weiher, Vogelscheuchen im Feld, Schafe daneben
+  if (k.id === 'kleinwurzel') {
+    for (const [x, y, b, h, art] of k.hindernisse) if (art === 'wasser') for (const [fx, fy, sp] of [[0.3, 0.45, false], [0.42, 0.62, false], [0.7, 0.5, true]]) aus.push({ id: 'ente', x: x + b * fx, y: y + h * fy, b: 46, spiegel: sp, tiefe: 10, fest: true });
+    for (const f of k.deko) if (f.art === 'feld') {
+      aus.push({ id: 'vogelscheuche', x: f.x + f.b * 0.55, y: f.y + f.h * 0.6, b: 92, tiefe: 20 });
+      for (const [dx, dy, sp] of [[-70, 0.35, false], [-110, 0.75, true]]) aus.push({ id: 'schaf', x: f.x + dx, y: f.y + f.h * dy, b: 78, spiegel: sp, tiefe: 26, fest: true });
+    }
+  }
   return aus.sort((p, q) => p.y - q.y);
 }
 
 // Kleinkram am Boden: Blumen und Gras auf der Wiese, Schilf und Steine am Ufer
 function bodenschmuck(k) {
   const z = zufall(4711), aus = [];
-  const fluss = k.deko.filter((d) => d.art === 'fluss'), wege = k.deko.filter((d) => d.art === 'weg'), felder = k.deko.filter((d) => d.art === 'feld');
-  const frei = (x, y) => !wege.some((w) => w.pkt.some((p) => Math.hypot(p[0] - x, p[1] - y) < w.breite / 2 + 22))
+  const fluss = k.deko.filter((d) => d.art === 'fluss'), wege = k.deko.filter((d) => d.art === 'weg'), felder = k.deko.filter((d) => d.art === 'feld'), weiher = k.hindernisse.filter((h) => h[4] === 'wasser');
+  const frei = (x, y) => !weiher.some(([hx, hy, hb, hh]) => x > hx - 50 && x < hx + hb + 50 && y > hy - 30 && y < hy + hh + 60) && !wege.some((w) => w.pkt.some((p) => Math.hypot(p[0] - x, p[1] - y) < w.breite / 2 + 22))
     && !fluss.some((w) => w.pkt.some((p) => Math.hypot(p[0] - x, p[1] - y) < w.dicke / 2 + 40))
     && !felder.some((f) => x > f.x - 20 && x < f.x + f.b + 20 && y > f.y - 20 && y < f.y + f.h + 40);
   for (let i = 0; i < 900; i++) {
@@ -104,6 +140,10 @@ function bodenschmuck(k) {
     if (w < 0.45) aus.push({ id: 'schilf', x, y: y + 16, b: 62 + z() * 30, spiegel: z() < 0.5 });
     else if (w < 0.75) aus.push({ id: z() < 0.5 ? 'fels' : 'fels-2', x, y: y + 12, b: 34 + z() * 26, spiegel: z() < 0.5 });
   });
+  for (const [x, y, b, h] of weiher) for (let i = 0; i < 16; i++) { // Schilf und Steine rund um den Weiher
+    const w = (i / 16) * Math.PI * 2 + z() * 0.2;
+    aus.push({ id: z() < 0.65 ? 'schilf' : 'fels', x: x + b / 2 + Math.cos(w) * b * 0.5, y: y + h / 2 + Math.sin(w) * h * 0.5 + 14, b: 44 + z() * 30, spiegel: z() < 0.5 });
+  }
   return aus.sort((p, q) => p.y - q.y);
 }
 
@@ -114,7 +154,7 @@ export function erstelleBaukasten(k, pfade) {
   alle.forEach(bild);
   const teile = stehendeTeile(k), schmuck = bodenschmuck(k);
   const nach = (art) => k.deko.filter((d) => d.art === art);
-  const wege = nach('weg'), fluss = nach('fluss'), bruecken = nach('bruecke'), felder = nach('feld'), huegel = nach('huegel');
+  const wege = nach('weg'), fluss = nach('fluss'), bruecken = nach('bruecke'), felder = nach('feld'), huegel = nach('huegel'), weiher = k.hindernisse.filter((h) => h[4] === 'wasser');
 
   const z = zufall(99);
   const inseln = Array.from({ length: 90 }, () => ({ x: z() * k.b, y: z() * k.h, r: 130 + z() * 260 })); // hohes Gras
@@ -205,6 +245,12 @@ export function erstelleBaukasten(k, pfade) {
       schicht(muster('wasser', 620), (q) => weich(q, flussLinien, -6, 8));
       // Furt: flaches Wasser, durch das der Weg hindurchscheint
       schicht(muster('weg', 640), (q) => { for (const [x, y] of furten) if (nah(x, y, 190)) fleck(q, x, y, 180, 105, 1); }, 0.62);
+    }
+    for (const [x, y, b, h] of weiher) if (nah(x + b / 2, y + h / 2, b / 2 + 40)) {
+      const form = (mehr) => (q) => { for (const [i, a] of [0.35, 0.6, 1].entries()) { const e = mehr - i * 6; q.fillStyle = `rgba(0,0,0,${a})`; q.beginPath(); q.roundRect(x - e, y - e, b + e * 2, h + e * 2, Math.min(b, h) * 0.48); q.fill(); } };
+      schicht(muster('weg', 420), form(30));
+      schicht('#3a2c18', form(16), 0.55);
+      schicht(muster('wasser', 620), form(8));
     }
     for (const s of schmuck) if (nah(s.x, s.y - 30, 130)) maleTeil(g, s);
     for (const t of teile) {

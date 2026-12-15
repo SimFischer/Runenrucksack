@@ -445,7 +445,7 @@ function landschaft(o) {
   // Fundorte: überall, wo frei ist – auf Wegen und Wiesen, weit verteilt
   // Im Baukasten ragen Häuser und Kronen nach oben über ihren Grundriss: Dahinter liegt nichts, was man finden soll
   const zaeune = deko.filter((d) => d.art === 'palisade').flatMap((d) => d.pkt);
-  const verdeckt = ([x, y]) => o.hoch && (zaeune.some(([px, py]) => Math.abs(px - x) < 70 && y > py - 170 && y < py + 20) || hindernisse.some(([hx, hy, hb, hh, art]) => art !== 'unsichtbar' && hb < 1000 && hh < 1000 && x > hx - 60 && x < hx + hb + 60 && y > hy - 150 && y <= hy + hh));
+  const verdeckt = ([x, y]) => o.hoch && (zaeune.some(([px, py]) => Math.abs(px - x) < 70 && y > py - 170 && y < py + 20) || hindernisse.some(([hx, hy, hb, hh, art]) => art === 'baum' && hb > 200 && hb < 300 && x > hx - 130 && x < hx + hb + 70 && y > hy - 230 && y <= hy + hh) || hindernisse.some(([hx, hy, hb, hh, art]) => art !== 'unsichtbar' && hb < 1000 && hh < 1000 && x > hx - 60 && x < hx + hb + 60 && y > hy - 150 && y <= hy + hh));
   const kandidaten = [];
   for (let x = 200; x < B - 150; x += 110) for (let y = 200; y < H - 150; y += 110) kandidaten.push([x + (z() - 0.5) * 40, y + (z() - 0.5) * 40]);
   const runen = verteilt(kandidaten.filter((p) => frei(...p, 45) && !verdeckt(p) && stellen.every((q) => weit(p, q, 300))), 18, 600);
@@ -483,7 +483,7 @@ function landschaft(o) {
 const kleinwurzel = {
   id: 'kleinwurzel', name: 'Kleinwurzel', bild: 'welt/kleinwurzel', schatz: 'fass',
   ...landschaft({
-    seed: 11, randArt: 'baum', orks: 7, start: [420, 1560],
+    seed: 11, hoch: true, randArt: 'baum', orks: 7, start: [420, 1560],
     wegFarbe: '#d6bd86', wegRand: 'rgba(120,90,50,.35)',
     runden: [ellipse(2250, 2650, 360, 250, 10), ellipse(950, 2060, 250, 230, 9), ellipse(4320, 1420, 330, 260, 10)],
     orkArt: () => ({}),

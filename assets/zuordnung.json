@@ -1685,6 +1685,9 @@
     },
     "ui/bau-hrossmark/korn.webp": {
       "sheet": "ui/bau-hrossmark-muster-korn.png"
+    },
+    "ui/bau-kleinwurzel/wiese-hoch.webp": {
+      "sheet": "ui/bau-kleinwurzel-muster-wiese-hoch.png"
     }
   },
   "figuren": {
@@ -1912,6 +1915,11 @@
       "wiese": "ui/bau-hrossmark/wiese.webp",
       "wiese-hoch": "ui/bau-hrossmark/wiese-hoch.webp",
       "weg": "ui/bau-hrossmark/weg.webp",
+      "wasser": "ui/bau-hrossmark/wasser.webp",
+      "korn": "ui/bau-hrossmark/korn.webp"
+    },
+    "bau-kleinwurzel": {
+      "wiese-hoch": "ui/bau-kleinwurzel/wiese-hoch.webp",
       "wasser": "ui/bau-hrossmark/wasser.webp",
       "korn": "ui/bau-hrossmark/korn.webp"
     }

@@ -1,6 +1,6 @@
 // Offline-Unterstützung: zuerst aus dem Netz laden (damit Änderungen an items.json sofort ankommen),
 // ohne Netz aus dem Zwischenspeicher. Bei neuen Dateien die Versionsnummer erhöhen.
-const CACHE = 'runenrucksack-v36';
+const CACHE = 'runenrucksack-v37';
 const FILES = [
   './',
   'index.html',
@@ -206,6 +206,7 @@ const FILES = [
   'assets/ui/bau-hrossmark/weg.webp',
   'assets/ui/bau-hrossmark/wasser.webp',
   'assets/ui/bau-hrossmark/korn.webp',
+  'assets/ui/bau-kleinwurzel/wiese-hoch.webp',
   // Ende des Baukastens
   'js/baukasten.js',
   'js/vollbild.js',

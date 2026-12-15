@@ -8,6 +8,7 @@ import { pathToFileURL } from 'node:url';
 import { openChrome } from './chrome.mjs';
 
 const ROH = 'assets/roh/ui/';
+// leihen: Muster, die ein Ort von einem anderen mitbenutzt (der muss weiter oben stehen)
 export const BOEGEN = {
   hrossmark: {
     boegen: [
@@ -16,6 +17,15 @@ export const BOEGEN = {
       { datei: 'bau-hrossmark-tiere.png', max: 480, reihen: [['pferd-braun', 'pferd-weiss', 'pferd-schwarz'], ['fohlen', 'trog', 'bruecke']] },
     ],
     muster: ['wiese', 'wiese-hoch', 'weg', 'wasser', 'korn'], // bau-<ort>-muster-<id>.png
+  },
+  kleinwurzel: {
+    boegen: [
+      { datei: 'bau-kleinwurzel-haeuser.png', max: 720, reihen: [['hoehle', 'hoehle-2'], ['hoehle-3', 'buehlhaus'], ['muehle', 'garten']] },
+      { datei: 'bau-kleinwurzel-natur.png', max: 400, reihen: [['apfelbaum', 'laubbaum', 'laubbaum-2', 'busch'], ['fels', 'fels-2', 'heu', 'heu-2'], ['hecke', 'briefkasten', 'bienenkorb', 'vogelscheuche'], ['blumen', 'blumen-2', 'gras', 'schilf']] },
+      { datei: 'bau-kleinwurzel-leben.png', max: 512, reihen: [['festbaum', 'bruecke', 'ente'], ['huhn', 'schaf', 'bank']] },
+    ],
+    muster: ['wiese', 'wiese-hoch', 'weg'],
+    leihen: { wasser: 'hrossmark', korn: 'hrossmark' },
   },
 };
 
@@ -110,6 +120,7 @@ export async function schneideBaukaesten(chrome, z) {
       if (t.klein) console.log(`  ${datei}: kleiner als 900 Pixel, wirkt weich`);
       schreibe(id, t.webp, datei);
     }
+    for (const [id, von] of Object.entries(o.leihen || {})) if (z.ui[`bau-${von}`]?.[id]) z.ui[gruppe][id] = z.ui[`bau-${von}`][id];
     console.log(`${gruppe}: ${Object.keys(z.ui[gruppe]).length} Teile, ${kb.toFixed(0)} KB${fehlt.length ? ` – es fehlen: ${fehlt.join(', ')}` : ''}`);
   }
   const sw = readFileSync('sw.js', 'utf8').replace(/\r\n/g, '\n');

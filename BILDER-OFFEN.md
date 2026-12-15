@@ -6,6 +6,7 @@ Es fehlen:
 
 | Bild | Wofür | Ersatz bis dahin | Ablage |
 | --- | --- | --- | --- |
+| Minispiel: Baukasten Kleinwurzel | Höhlen, Natur, Tiere und zwei Bodenmuster | die gemalte Karte (weich) | `assets/roh/ui/bau-kleinwurzel-*.png` |
 | Minispiel: Wasser für Hrossmark (freiwillig) | Bodenmuster Fluss – geliefert wurde versehentlich eine Blumenwiese | per Code gemaltes Wasser | `assets/roh/ui/bau-hrossmark-muster-wasser.png` |
 
 ### Laufbögen der Helden (erledigt, als Vorlage für weitere Figuren)
@@ -28,6 +29,46 @@ ich schneide die Felder aus und richte die Füße auf eine Linie.
 
 **`assets/roh/laufen-ysolde.png`** – 768 × 1024, transparent, 3 Spalten × 4 Reihen (je 256 × 256)
 > Top-down game character sprite sheet, seen from above at a slight 3/4 angle so the face is visible. Use the attached character as exact reference. Ysolde, a knight in shining silver armour with a blue tabard, a blue banner on a spear and a shield with a white heron. Hand-painted storybook fantasy style, warm earthy palette, thick dark ink outline, small slightly chibi proportions (big head, short body). 4 rows = facing down, left, right, up. 3 columns = standing, left foot forward, right foot forward. Same size, centred, feet on the same line in every cell, no ground shadow, no background, no text, transparent background.
+
+### Minispiel: Baukasten für Kleinwurzel (3 Bögen und 2 Bodenmuster)
+
+Wie bei Hrossmark. Wasser und Korn kommen von dort, die Blumenwiese (`bau-kleinwurzel-muster-wiese-hoch.png`) ist schon da.
+Solange ein Bild fehlt, bleibt die gemalte Karte. Ablage: `assets/roh/ui/`, dann `node tools/baukasten.mjs`. Alles in einem Prompt:
+
+```text
+Create 5 separate PNG images for a top-down fantasy RPG map: a cosy hobbit-like village in green rolling hills. Make them one after another and keep exactly the same style in all of them.
+
+STYLE REFERENCE (attached or in the repository SimFischer/Runenrucksack, use for style only): assets/roh/ui/bau-hrossmark-haeuser.png (quality, angle and level of detail), assets/roh/ui/runen-kleinwurzel.png (objects of this village), assets/roh/ui/welt-kleinwurzel.png (colours and mood), assets/roh/ui/bau-kleinwurzel-muster-wiese-hoch.png (the finished flower meadow, the new ground must match its green).
+
+RULES FOR THE THREE SPRITE SHEETS (images 1 to 3): Hand-painted storybook look, fine dark ink outlines, textured gouache, warm cheerful palette. Every object is seen from above at the same slight 3/4 angle (we see the front and the top), light comes from the upper left. Crisp and highly detailed. Fully TRANSPARENT background: no ground, no grass patch around the object, no cast shadow, no glow, no frame, no grid lines, no text, no people. All cells are equally large. Exactly one object per cell, horizontally centred, standing on the same baseline near the bottom of its cell, completely inside its cell with at least 25 pixels of empty space on every side.
+
+IMAGE 1: bau-kleinwurzel-haeuser.png, 1536 x 1536 pixels, 2 columns x 3 rows, each cell 768 x 512.
+Row 1 left: a hobbit hole: a low, wide, rounded grassy hill with a round BLUE door in a stone arch, two round yellow-lit windows, a small brick chimney, flower pots beside the door.
+Row 1 right: a second hobbit hole with a round YELLOW door, a wooden frame, climbing roses and sunflowers.
+Row 2 left: a third hobbit hole with a round GREEN door, a crooked chimney, ivy and a small round dormer window.
+Row 2 right: the big house of the mayor: a much wider and higher grassy hill with a large round RED door, stone steps, four round windows, two chimneys and flower boxes.
+Row 3 left: a small watermill with stone base, timber walls, mossy shingle roof and ONE big wooden water wheel on its left side.
+Row 3 right: a rectangular vegetable garden seen from above, about 1.6 times as wide as high, with a low wooden fence on all four sides, dark soil, neat rows of cabbages, carrots and lettuce.
+
+IMAGE 2: bau-kleinwurzel-natur.png, 1536 x 1536 pixels, 4 columns x 4 rows, each cell 384 x 384.
+Row 1: an apple tree with red apples; a round leafy green tree; a second leafy tree, taller and lighter green; a round green bush with small pink blossoms.
+Row 2: a mossy grey boulder; a group of two smaller rocks; a round golden hay bale; a tall cone-shaped haystack.
+Row 3: ONE single compact, neatly trimmed round hedge bush (about as wide as high, dense dark green, many of them will be placed side by side to form a hedge); ONE small wooden mailbox on a post; ONE straw beehive on a little wooden stand with two tiny bees; ONE friendly scarecrow with a straw hat and a patched shirt.
+Row 4, small low plants: a loose patch of yellow and orange garden flowers; a loose patch of white daisies and blue bellflowers; a tuft of fresh green grass; a clump of reeds with brown cattails.
+
+IMAGE 3: bau-kleinwurzel-leben.png, 1536 x 1024 pixels, 3 columns x 2 rows, each cell 512 x 512.
+Row 1: a huge, very old party tree with a thick gnarled trunk, a broad round crown and small colourful paper lanterns in the branches, filling most of its cell; a wooden footbridge seen from above, running horizontally from the left to the right side of its cell, planks crosswise, low railing with flower garlands along the upper and the lower side, about 1.8 times as wide as high; ONE mallard duck swimming, seen from the side facing right, with no water around it.
+Row 2: ONE brown hen standing, seen from the side facing right; ONE fluffy white sheep standing, seen from the side facing right; ONE small wooden garden bench, seen from the front.
+Every animal has exactly one head at the right end and one tail at the left end; the hen and the sheep have the correct number of legs (hen 2, sheep 4).
+
+RULES FOR THE TWO GROUND TEXTURES (images 4 and 5): 1024 x 1024 pixels, NOT transparent, filling the whole image from edge to edge, seen straight from above. Seamless and tileable: the left edge continues exactly at the right edge, the top edge at the bottom edge. Same hand-painted gouache style with crisp fine brush strokes. Completely even lighting: no large light or dark areas, no single eye-catching object, no border, no shadow, no text.
+
+IMAGE 4: bau-kleinwurzel-muster-wiese.png: short, soft, fresh green meadow grass with fine blades and only very few tiny white flowers. Same basic green as the finished flower meadow.
+
+IMAGE 5: bau-kleinwurzel-muster-weg.png: a light, sandy village path of trodden earth with fine gravel and a few small flat stones. ONLY earth, no grass.
+
+BEFORE YOU FINISH: look at every image at 100 % and check it. Does each file really show what its name says? Is every object complete, not cut off, not doubled, not melted? Is the background of images 1 to 3 really transparent? Count doors, wheels, heads and legs. Repaint every faulty cell. Deliver all five PNG files in one zip with exactly these file names, in the folder assets/roh/ui/.
+```
 
 ### Minispiel: Baukasten für Hrossmark (erledigt, Vorlage für die anderen Orte)
 

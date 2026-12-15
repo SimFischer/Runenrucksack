@@ -211,21 +211,21 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
       ...stationen.map((s) => ({ y: s.y, male: (g) => {
         const w = s.wackel > 0 ? Math.sin(s.wackel * 40) * 6 : 0;
         maleStation(g, s.x + w, s.y, s.figur);
-        schild(g, s.x, s.y - 215, [[s.art, 34, s.key.length === 1 ? '#7a2e1e' : '#3a2410'], [s.frage, 24, '#6b4423']]);
       } })),
       ...truhen.map((t) => ({ y: t.y, male: (g) => maleSchatz(g, karte.schatz || 'truhe', t.x, t.y, t.offen, zeit) })),
-      ...steine.filter((s) => s.zustand === 'liegt').map((s) => ({ y: s.y, male: (g) => {
-        maleStein(g, s.x, s.y, zeit, false);
-        schild(g, s.x, s.y - 62, [[s.rune.wort, 30]], { hell: '#eaf6ff', rand: '#4a7fa8' });
-      } })),
+      ...steine.filter((s) => s.zustand === 'liegt').map((s) => ({ y: s.y, male: (g) => maleStein(g, s.x, s.y, zeit, false) })),
     ],
     ueberHeld: (g, P) => {
       if (!getragen) return;
       const y = P.y - 185 - Math.abs(Math.sin(zeit * 4)) * 4;
       maleStein(g, P.x, y + 20, zeit, true);
-      schild(g, P.x, y - 40, [[getragen.rune.wort, 32]], { hell: '#eaf6ff', rand: '#4a7fa8' });
     },
     ueberAllem: (g, { kamera, sichtB, sichtH }) => {
+      // Schilder liegen über Bäumen und Häusern: Die Wörter müssen immer lesbar sein
+      const blau = { hell: '#eaf6ff', rand: '#4a7fa8' };
+      for (const s of stationen) schild(g, s.x, s.y - 215, [[s.art, 34, s.key.length === 1 ? '#7a2e1e' : '#3a2410'], [s.frage, 24, '#6b4423']]);
+      for (const s of steine) if (s.zustand === 'liegt') schild(g, s.x, s.y - 62, [[s.rune.wort, 30]], blau);
+      if (getragen) schild(g, welt.held.x, welt.held.y - 225 - Math.abs(Math.sin(zeit * 4)) * 4, [[getragen.rune.wort, 32]], blau);
       if (karte.dunkel) { // Mine: nur um die Figur und an den Fackeln ist es hell
         const P = welt.held;
         const gl = g.createRadialGradient(P.x, P.y - 60, 120, P.x, P.y - 60, 620);
