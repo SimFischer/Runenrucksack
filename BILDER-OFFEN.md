@@ -6,7 +6,7 @@ Es fehlen:
 
 | Bild | Wofür | Ersatz bis dahin | Ablage |
 | --- | --- | --- | --- |
-| Minispiel: Baukasten Hrossmark | „Die verstreuten Runen“ – Häuser, Natur, Tiere und fünf Bodenmuster; das Spiel setzt die Karte selbst zusammen | die gemalte Karte (weich, Pferde mit zwei Köpfen) | `assets/roh/ui/bau-hrossmark-*.png` |
+| Minispiel: Wasser für Hrossmark (freiwillig) | Bodenmuster Fluss – geliefert wurde versehentlich eine Blumenwiese | per Code gemaltes Wasser | `assets/roh/ui/bau-hrossmark-muster-wasser.png` |
 
 ### Laufbögen der Helden (erledigt, als Vorlage für weitere Figuren)
 
@@ -29,7 +29,7 @@ ich schneide die Felder aus und richte die Füße auf eine Linie.
 **`assets/roh/laufen-ysolde.png`** – 768 × 1024, transparent, 3 Spalten × 4 Reihen (je 256 × 256)
 > Top-down game character sprite sheet, seen from above at a slight 3/4 angle so the face is visible. Use the attached character as exact reference. Ysolde, a knight in shining silver armour with a blue tabard, a blue banner on a spear and a shield with a white heron. Hand-painted storybook fantasy style, warm earthy palette, thick dark ink outline, small slightly chibi proportions (big head, short body). 4 rows = facing down, left, right, up. 3 columns = standing, left foot forward, right foot forward. Same size, centred, feet on the same line in every cell, no ground shadow, no background, no text, transparent background.
 
-### Minispiel: Baukasten für Hrossmark (3 Bögen und 5 Bodenmuster)
+### Minispiel: Baukasten für Hrossmark (erledigt, Vorlage für die anderen Orte)
 
 Das Spiel setzt die Karte aus einzelnen Teilen selbst zusammen (`js/baukasten.js`). Dadurch ist alles scharf, und ein misslungenes
 Pferd tauscht man einmal aus. Solange auch nur ein Bild fehlt, bleibt die gemalte Karte im Spiel.

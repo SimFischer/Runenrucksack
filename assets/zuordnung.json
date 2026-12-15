@@ -1586,6 +1586,105 @@
         512,
         512
       ]
+    },
+    "ui/bau-hrossmark/halle.webp": {
+      "sheet": "ui/bau-hrossmark-haeuser.png"
+    },
+    "ui/bau-hrossmark/langhaus.webp": {
+      "sheet": "ui/bau-hrossmark-haeuser.png"
+    },
+    "ui/bau-hrossmark/langhaus-2.webp": {
+      "sheet": "ui/bau-hrossmark-haeuser.png"
+    },
+    "ui/bau-hrossmark/stall.webp": {
+      "sheet": "ui/bau-hrossmark-haeuser.png"
+    },
+    "ui/bau-hrossmark/giebelhaus.webp": {
+      "sheet": "ui/bau-hrossmark-haeuser.png"
+    },
+    "ui/bau-hrossmark/koppel.webp": {
+      "sheet": "ui/bau-hrossmark-haeuser.png"
+    },
+    "ui/bau-hrossmark/birke.webp": {
+      "sheet": "ui/bau-hrossmark-natur.png"
+    },
+    "ui/bau-hrossmark/birke-2.webp": {
+      "sheet": "ui/bau-hrossmark-natur.png"
+    },
+    "ui/bau-hrossmark/eiche.webp": {
+      "sheet": "ui/bau-hrossmark-natur.png"
+    },
+    "ui/bau-hrossmark/busch.webp": {
+      "sheet": "ui/bau-hrossmark-natur.png"
+    },
+    "ui/bau-hrossmark/fels.webp": {
+      "sheet": "ui/bau-hrossmark-natur.png"
+    },
+    "ui/bau-hrossmark/fels-2.webp": {
+      "sheet": "ui/bau-hrossmark-natur.png"
+    },
+    "ui/bau-hrossmark/heu.webp": {
+      "sheet": "ui/bau-hrossmark-natur.png"
+    },
+    "ui/bau-hrossmark/heu-2.webp": {
+      "sheet": "ui/bau-hrossmark-natur.png"
+    },
+    "ui/bau-hrossmark/huegelgrab.webp": {
+      "sheet": "ui/bau-hrossmark-natur.png"
+    },
+    "ui/bau-hrossmark/brunnen.webp": {
+      "sheet": "ui/bau-hrossmark-natur.png"
+    },
+    "ui/bau-hrossmark/pfahl.webp": {
+      "sheet": "ui/bau-hrossmark-natur.png"
+    },
+    "ui/bau-hrossmark/torpfosten.webp": {
+      "sheet": "ui/bau-hrossmark-natur.png"
+    },
+    "ui/bau-hrossmark/blumen.webp": {
+      "sheet": "ui/bau-hrossmark-natur.png"
+    },
+    "ui/bau-hrossmark/blumen-2.webp": {
+      "sheet": "ui/bau-hrossmark-natur.png"
+    },
+    "ui/bau-hrossmark/gras.webp": {
+      "sheet": "ui/bau-hrossmark-natur.png"
+    },
+    "ui/bau-hrossmark/schilf.webp": {
+      "sheet": "ui/bau-hrossmark-natur.png"
+    },
+    "ui/bau-hrossmark/pferd-braun.webp": {
+      "sheet": "ui/bau-hrossmark-tiere.png"
+    },
+    "ui/bau-hrossmark/pferd-weiss.webp": {
+      "sheet": "ui/bau-hrossmark-tiere.png"
+    },
+    "ui/bau-hrossmark/pferd-schwarz.webp": {
+      "sheet": "ui/bau-hrossmark-tiere.png"
+    },
+    "ui/bau-hrossmark/fohlen.webp": {
+      "sheet": "ui/bau-hrossmark-tiere.png"
+    },
+    "ui/bau-hrossmark/trog.webp": {
+      "sheet": "ui/bau-hrossmark-tiere.png"
+    },
+    "ui/bau-hrossmark/bruecke.webp": {
+      "sheet": "ui/bau-hrossmark-tiere.png"
+    },
+    "ui/bau-hrossmark/wiese.webp": {
+      "sheet": "ui/bau-hrossmark-muster-wiese.png"
+    },
+    "ui/bau-hrossmark/wiese-hoch.webp": {
+      "sheet": "ui/bau-hrossmark-muster-wiese-hoch.png"
+    },
+    "ui/bau-hrossmark/weg.webp": {
+      "sheet": "ui/bau-hrossmark-muster-weg.png"
+    },
+    "ui/bau-hrossmark/wasser.webp": {
+      "sheet": "ui/bau-hrossmark-muster-wasser.png"
+    },
+    "ui/bau-hrossmark/korn.webp": {
+      "sheet": "ui/bau-hrossmark-muster-korn.png"
     }
   },
   "figuren": {
@@ -1780,6 +1879,41 @@
         "spalten": 4,
         "zeilen": 3
       }
+    },
+    "bau-hrossmark": {
+      "halle": "ui/bau-hrossmark/halle.webp",
+      "langhaus": "ui/bau-hrossmark/langhaus.webp",
+      "langhaus-2": "ui/bau-hrossmark/langhaus-2.webp",
+      "stall": "ui/bau-hrossmark/stall.webp",
+      "giebelhaus": "ui/bau-hrossmark/giebelhaus.webp",
+      "koppel": "ui/bau-hrossmark/koppel.webp",
+      "birke": "ui/bau-hrossmark/birke.webp",
+      "birke-2": "ui/bau-hrossmark/birke-2.webp",
+      "eiche": "ui/bau-hrossmark/eiche.webp",
+      "busch": "ui/bau-hrossmark/busch.webp",
+      "fels": "ui/bau-hrossmark/fels.webp",
+      "fels-2": "ui/bau-hrossmark/fels-2.webp",
+      "heu": "ui/bau-hrossmark/heu.webp",
+      "heu-2": "ui/bau-hrossmark/heu-2.webp",
+      "huegelgrab": "ui/bau-hrossmark/huegelgrab.webp",
+      "brunnen": "ui/bau-hrossmark/brunnen.webp",
+      "pfahl": "ui/bau-hrossmark/pfahl.webp",
+      "torpfosten": "ui/bau-hrossmark/torpfosten.webp",
+      "blumen": "ui/bau-hrossmark/blumen.webp",
+      "blumen-2": "ui/bau-hrossmark/blumen-2.webp",
+      "gras": "ui/bau-hrossmark/gras.webp",
+      "schilf": "ui/bau-hrossmark/schilf.webp",
+      "pferd-braun": "ui/bau-hrossmark/pferd-braun.webp",
+      "pferd-weiss": "ui/bau-hrossmark/pferd-weiss.webp",
+      "pferd-schwarz": "ui/bau-hrossmark/pferd-schwarz.webp",
+      "fohlen": "ui/bau-hrossmark/fohlen.webp",
+      "trog": "ui/bau-hrossmark/trog.webp",
+      "bruecke": "ui/bau-hrossmark/bruecke.webp",
+      "wiese": "ui/bau-hrossmark/wiese.webp",
+      "wiese-hoch": "ui/bau-hrossmark/wiese-hoch.webp",
+      "weg": "ui/bau-hrossmark/weg.webp",
+      "wasser": "ui/bau-hrossmark/wasser.webp",
+      "korn": "ui/bau-hrossmark/korn.webp"
     }
   }
 }

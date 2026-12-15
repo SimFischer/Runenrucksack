@@ -444,7 +444,8 @@ function landschaft(o) {
   const stellen = plaetze.map(([x, y]) => [x, y]).filter((p) => frei(...p, 100));
   // Fundorte: überall, wo frei ist – auf Wegen und Wiesen, weit verteilt
   // Im Baukasten ragen Häuser und Kronen nach oben über ihren Grundriss: Dahinter liegt nichts, was man finden soll
-  const verdeckt = ([x, y]) => o.hoch && hindernisse.some(([hx, hy, hb, hh, art]) => art !== 'unsichtbar' && hb < 1000 && hh < 1000 && x > hx - 60 && x < hx + hb + 60 && y > hy - 150 && y <= hy + hh);
+  const zaeune = deko.filter((d) => d.art === 'palisade').flatMap((d) => d.pkt);
+  const verdeckt = ([x, y]) => o.hoch && (zaeune.some(([px, py]) => Math.abs(px - x) < 70 && y > py - 170 && y < py + 20) || hindernisse.some(([hx, hy, hb, hh, art]) => art !== 'unsichtbar' && hb < 1000 && hh < 1000 && x > hx - 60 && x < hx + hb + 60 && y > hy - 150 && y <= hy + hh));
   const kandidaten = [];
   for (let x = 200; x < B - 150; x += 110) for (let y = 200; y < H - 150; y += 110) kandidaten.push([x + (z() - 0.5) * 40, y + (z() - 0.5) * 40]);
   const runen = verteilt(kandidaten.filter((p) => frei(...p, 45) && !verdeckt(p) && stellen.every((q) => weit(p, q, 300))), 18, 600);

@@ -68,7 +68,7 @@ export function stehendeTeile(k) {
       if (!i) return;
       const v = d.pkt[i - 1];
       s += Math.hypot(p[0] - v[0], p[1] - v[1]);
-      if (offen(p) !== offen(v)) { aus.push({ id: 'torpfosten', x: p[0], y: p[1] + 24, b: 74, tiefe: 30, fest: true }); return; }
+      if (offen(p) !== offen(v)) { aus.push({ id: 'torpfosten', x: p[0], y: p[1] + 24, b: 104, tiefe: 30, fest: true }); return; }
       if (offen(p) || s < 30) return;
       s = 0;
       aus.push({ id: 'pfahl', x: p[0], y: p[1] + 20, b: 46, spiegel: i % 2 === 0, tiefe: 24, fest: true });

@@ -1,6 +1,6 @@
 // Offline-Unterstützung: zuerst aus dem Netz laden (damit Änderungen an items.json sofort ankommen),
 // ohne Netz aus dem Zwischenspeicher. Bei neuen Dateien die Versionsnummer erhöhen.
-const CACHE = 'runenrucksack-v34';
+const CACHE = 'runenrucksack-v35';
 const FILES = [
   './',
   'index.html',
@@ -173,6 +173,39 @@ const FILES = [
   'assets/ui/welt/zwergenmine/klein.webp',
   // Ende der Kacheln
   // Baukasten der Minispiel-Karten (trägt tools/baukasten.mjs ein)
+  'assets/ui/bau-hrossmark/halle.webp',
+  'assets/ui/bau-hrossmark/langhaus.webp',
+  'assets/ui/bau-hrossmark/langhaus-2.webp',
+  'assets/ui/bau-hrossmark/stall.webp',
+  'assets/ui/bau-hrossmark/giebelhaus.webp',
+  'assets/ui/bau-hrossmark/koppel.webp',
+  'assets/ui/bau-hrossmark/birke.webp',
+  'assets/ui/bau-hrossmark/birke-2.webp',
+  'assets/ui/bau-hrossmark/eiche.webp',
+  'assets/ui/bau-hrossmark/busch.webp',
+  'assets/ui/bau-hrossmark/fels.webp',
+  'assets/ui/bau-hrossmark/fels-2.webp',
+  'assets/ui/bau-hrossmark/heu.webp',
+  'assets/ui/bau-hrossmark/heu-2.webp',
+  'assets/ui/bau-hrossmark/huegelgrab.webp',
+  'assets/ui/bau-hrossmark/brunnen.webp',
+  'assets/ui/bau-hrossmark/pfahl.webp',
+  'assets/ui/bau-hrossmark/torpfosten.webp',
+  'assets/ui/bau-hrossmark/blumen.webp',
+  'assets/ui/bau-hrossmark/blumen-2.webp',
+  'assets/ui/bau-hrossmark/gras.webp',
+  'assets/ui/bau-hrossmark/schilf.webp',
+  'assets/ui/bau-hrossmark/pferd-braun.webp',
+  'assets/ui/bau-hrossmark/pferd-weiss.webp',
+  'assets/ui/bau-hrossmark/pferd-schwarz.webp',
+  'assets/ui/bau-hrossmark/fohlen.webp',
+  'assets/ui/bau-hrossmark/trog.webp',
+  'assets/ui/bau-hrossmark/bruecke.webp',
+  'assets/ui/bau-hrossmark/wiese.webp',
+  'assets/ui/bau-hrossmark/wiese-hoch.webp',
+  'assets/ui/bau-hrossmark/weg.webp',
+  'assets/ui/bau-hrossmark/wasser.webp',
+  'assets/ui/bau-hrossmark/korn.webp',
   // Ende des Baukastens
   'js/baukasten.js',
   'assets/ui/laufen/spaeher.webp',
