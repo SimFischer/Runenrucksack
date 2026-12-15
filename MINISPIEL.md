@@ -76,6 +76,11 @@ gemalten Karte aus.
 - Häuser und Bäume haben Tiefe: Man kann dahinter entlanglaufen, dann werden sie durchscheinend. Runen und Schätze liegen nie dahinter.
 - Zuschneiden: `node tools/baukasten.mjs`. Prompts stehen in BILDER-OFFEN.md.
 
+## Begleiter-Tiere laufen mit
+
+Das gewählte Tier folgt der Spur der Figur (`js/mitlaufen.js`): Igel, Pony und Fuchs laufen, Eule, Rabe und Falke fliegen.
+Es ist nur Schmuck, stößt nirgends an und wird von Orks nicht beachtet.
+
 ## Aufgaben auf der Karte und Fundstücke (zuerst Kleinwurzel)
 
 - Das Minispiel kommt nach Tag 4 (Kleinwurzel, vor dem ersten Anführer) und nach Tag 7. Auf der Reisekarte

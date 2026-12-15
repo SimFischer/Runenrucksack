@@ -105,6 +105,13 @@ const UI_EINZELN = [
   { datei: 'laufen-spaeher.png', id: 'laufen/spaeher', breite: 768, qualitaet: 0.85 },
   { datei: 'laufen-wolfsreiter.png', id: 'laufen/wolfsreiter', breite: 768, qualitaet: 0.85 },
   { datei: 'laufen-hoehlenork.png', id: 'laufen/hoehlenork', breite: 768, qualitaet: 0.85 },
+  // Begleiter-Tiere (js/mitlaufen.js)
+  { datei: 'laufen-tier-eule.png', id: 'laufen/tier-eule', breite: 768, qualitaet: 0.85 },
+  { datei: 'laufen-tier-igel.png', id: 'laufen/tier-igel', breite: 768, qualitaet: 0.85 },
+  { datei: 'laufen-tier-pony.png', id: 'laufen/tier-pony', breite: 768, qualitaet: 0.85 },
+  { datei: 'laufen-tier-fuchs.png', id: 'laufen/tier-fuchs', breite: 768, qualitaet: 0.85 },
+  { datei: 'laufen-tier-rabe.png', id: 'laufen/tier-rabe', breite: 768, qualitaet: 0.85 },
+  { datei: 'laufen-tier-falke.png', id: 'laufen/tier-falke', breite: 768, qualitaet: 0.85 },
 ];
 
 // Schriftrollen ohne passendes Verb im Spiel – für neue Verben vorgemerkt.

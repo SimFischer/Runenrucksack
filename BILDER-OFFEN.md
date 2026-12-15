@@ -29,10 +29,10 @@ ich schneide die Felder aus und richte die Füße auf eine Linie.
 **`assets/roh/laufen-ysolde.png`** – 768 × 1024, transparent, 3 Spalten × 4 Reihen (je 256 × 256)
 > Top-down game character sprite sheet, seen from above at a slight 3/4 angle so the face is visible. Use the attached character as exact reference. Ysolde, a knight in shining silver armour with a blue tabard, a blue banner on a spear and a shield with a white heron. Hand-painted storybook fantasy style, warm earthy palette, thick dark ink outline, small slightly chibi proportions (big head, short body). 4 rows = facing down, left, right, up. 3 columns = standing, left foot forward, right foot forward. Same size, centred, feet on the same line in every cell, no ground shadow, no background, no text, transparent background.
 
-### Minispiel: Begleiter laufen mit (6 Bilder, offen)
+### Minispiel: Begleiter laufen mit (erledigt, Vorlage für weitere Tiere)
 
 Das gewählte Begleiter-Tier läuft oder fliegt im Minispiel hinter der Figur her (nur Schmuck, kein Vorteil). Gleiches Format wie
-die Laufbögen der Helden. Als Vorlage `assets/roh/begleiter.webp` mitgeben. Ablage: `assets/roh/`.
+die Laufbögen der Helden. Als Vorlage `assets/roh/begleiter.webp` mitgeben. Ablage: `assets/roh/ui/`. Größe, Abstand und Flughöhe je Tier: `js/mitlaufen.js`.
 
 ```text
 Create SIX separate images, one per animal. The attached picture (begleiter.webp) shows all six animals: use it as the exact reference for colours, fur or feathers, clothing and accessories. Do not mix the animals.

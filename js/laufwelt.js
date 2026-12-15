@@ -6,6 +6,8 @@
 // Gemalte Karten kommen in Kacheln (karte.kacheln, siehe tools/zerschneide.mjs): Erst liegt eine kleine Übersicht darunter,
 // darüber werden nur die sichtbaren Kacheln in voller Auflösung gezeichnet – scharf und trotzdem sparsam mit dem Speicher.
 
+import { erstelleTier } from './mitlaufen.js';
+
 const BILD = {};
 export function bildLaden(src) {
   if (!src) return null;
@@ -212,6 +214,8 @@ export function erstelleWelt(o) {
     if (!trifft(f.x + dx, f.y, R)) f.x += dx;
     if (!trifft(f.x, f.y + dy, R)) f.y += dy;
   }
+  // Begleiter-Tier (o.tier: { id, bogen }), folgt der Figur
+  const tier = o.tier ? erstelleTier(o.tier.id, P, (x, y) => !trifft(x, y, R)) : null;
   function schritt(dt) {
     const tempo = o.tempo || 330;
     const kx = (tasten.has('r') ? 1 : 0) - (tasten.has('l') ? 1 : 0), ky = (tasten.has('u') ? 1 : 0) - (tasten.has('o') ? 1 : 0);
@@ -229,6 +233,7 @@ export function erstelleWelt(o) {
       P.laeuft = true;
       P.schritt += Math.min(d, st);
     }
+    tier?.weiter(dt, tempo);
     if (P.schutz > 0) P.schutz -= dt;
 
     // Gegner: laufen ihre Runde; ist die Figur nah und frei zu sehen, jagen sie ein Stück hinterher
@@ -312,6 +317,7 @@ export function erstelleWelt(o) {
         maleFigur(g, o.held, P.x, P.y, o.held.hoehe || 190, P.laeuft, P.schritt, P.schaut);
         o.ueberHeld?.(g, P);
       } }];
+    if (tier) dinge.push({ y: tier.y, male: () => tier.male(g, bildLaden(o.tier.bogen)) });
     dinge.sort((a, b) => a.y - b.y).forEach((d) => d.male());
     o.ueberAllem?.(g, { kamera, sichtB, sichtH });
   }
@@ -329,13 +335,14 @@ export function erstelleWelt(o) {
   return {
     el: box,
     held: P,
+    tier,
     gegner,
     karte: k,
     kamera: () => ({ ...kamera, sichtB, sichtH }),
     pause: () => { pause = true; route = null; tasten.clear(); },
     weiter: () => { pause = false; zuletzt = 0; },
     oeffneWeg: (h) => { k.hindernisse = k.hindernisse.filter((x) => x !== h); messeFrei(); }, // z. B. die reparierte Brücke
-    setze: (x, y) => { P.x = x; P.y = y; route = null; },
+    setze: (x, y) => { P.x = x; P.y = y; route = null; tier?.setze(); },
     schutz: (s) => { P.schutz = s; },
     zerstoere: () => { lebt = false; cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener('keydown', runter); window.removeEventListener('keyup', hoch); box.remove(); },
   };

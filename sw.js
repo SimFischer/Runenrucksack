@@ -1,6 +1,6 @@
 // Offline-Unterstützung: zuerst aus dem Netz laden (damit Änderungen an items.json sofort ankommen),
 // ohne Netz aus dem Zwischenspeicher. Bei neuen Dateien die Versionsnummer erhöhen.
-const CACHE = 'runenrucksack-v42';
+const CACHE = 'runenrucksack-v43';
 const FILES = [
   './',
   'index.html',
@@ -96,6 +96,7 @@ const FILES = [
   'js/stimmung.js',
   'js/reisekarte.js',
   'js/laufwelt.js',
+  'js/mitlaufen.js',
   'js/laufkarten.js',
   'js/bruecke.js',
   'js/fundstuecke.js',
@@ -275,6 +276,12 @@ const FILES = [
   'assets/ui/laufen/spaeher.webp',
   'assets/ui/laufen/wolfsreiter.webp',
   'assets/ui/laufen/hoehlenork.webp',
+  'assets/ui/laufen/tier-eule.webp',
+  'assets/ui/laufen/tier-igel.webp',
+  'assets/ui/laufen/tier-pony.webp',
+  'assets/ui/laufen/tier-fuchs.webp',
+  'assets/ui/laufen/tier-rabe.webp',
+  'assets/ui/laufen/tier-falke.webp',
   'assets/ui/runen/stein.webp',
   'assets/ui/runen/stein-hell.webp',
   'assets/ui/runen/truhe.webp',

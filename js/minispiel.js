@@ -170,6 +170,9 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   const h = hero();
   const bogen = h && G.BILDER.ui?.flaechen?.['laufen/' + h.id];
   const held = { bogen: bogen ? 'assets/' + bogen : null, bild: h && figurBild(h.id), hoehe: 150 };
+  // Das gewählte Begleiter-Tier kommt mit (beim Ausprobieren durch die Lehrkraft der Igel)
+  const tierId = G.run?.begleiter || (probe ? 'igel' : null), tierBogen = tierId && G.BILDER.ui?.flaechen?.['laufen/tier-' + tierId];
+  const tier = tierBogen ? { id: tierId, bogen: 'assets/' + tierBogen } : null;
 
   const arten = stationenFuer(stufe);
   const stationen = arten.map((key, i) => ({ key, x: karte.stellen[i][0], y: karte.stellen[i][1], ...STATIONEN[key], wackel: 0 }));
@@ -221,7 +224,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   });
 
   const welt = erstelleWelt({
-    karte, held, gegner,
+    karte, held, gegner, tier,
     objekte: () => [
       ...stationen.map((s) => ({ y: s.y, male: (g) => {
         const w = s.wackel > 0 ? Math.sin(s.wackel * 40) * 6 : 0;

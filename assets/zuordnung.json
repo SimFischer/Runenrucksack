@@ -1901,7 +1901,13 @@
       "laufen/ysolde": "ui/laufen/ysolde.webp",
       "laufen/spaeher": "ui/laufen/spaeher.webp",
       "laufen/wolfsreiter": "ui/laufen/wolfsreiter.webp",
-      "laufen/hoehlenork": "ui/laufen/hoehlenork.webp"
+      "laufen/hoehlenork": "ui/laufen/hoehlenork.webp",
+      "laufen/tier-eule": "ui/laufen/tier-eule.webp",
+      "laufen/tier-igel": "ui/laufen/tier-igel.webp",
+      "laufen/tier-pony": "ui/laufen/tier-pony.webp",
+      "laufen/tier-fuchs": "ui/laufen/tier-fuchs.webp",
+      "laufen/tier-rabe": "ui/laufen/tier-rabe.webp",
+      "laufen/tier-falke": "ui/laufen/tier-falke.webp"
     },
     "symbole": {
       "gold": "ui/symbole/gold.webp",
