@@ -135,6 +135,11 @@ const KARTEN = `
   __G.run.gold = 20;
 `;
 
+// Satzzauber: Kampf bis zum leuchtenden Knopf, Karten antippen, zaubern
+const ZAUBER = `${LAUF} const run = __G.run; run.day = 3; run.queue = []; __G.PROFIL.lernstand = { faelle: { stufe: window.__stufe || 1, sicher: 0 } };
+  const __zaubere = async (stufe, worte) => { __G.PROFIL.lernstand.faelle.stufe = stufe; __G.PROFIL.satzzauberGesehen = true; (await import(new URL('js/battle-ui.js', location.href).href)).startNight(() => {}); await __s(300); document.querySelector('#btn-start-battle').click();
+    for (let t = 0; t < 300 && !document.querySelector('#btn-zauber.bereit'); t++) await __s(100); await __klick('#btn-zauber', 400); };
+  const __lege = (f) => { for (const w of f) { const b = [...document.querySelectorAll('#zauber .zb-karte:not(:disabled)')].find((x) => w.test(x.dataset.v || x.textContent)); if (!b) throw new Error('Karte fehlt: ' + w); b.click(); } };`;
 const WEGE = `${LAUF} const __w = await import(new URL('js/wege.js', location.href).href), __l = await import(new URL('js/logic.js', location.href).href);
   const __h = await import(new URL('js/halte.js', location.href).href), __r = await import(new URL('js/reisekarte.js', location.href).href); const run = __G.run;
   run.wege = __w.erzeugeWege(__l.seededRng(4)); const __geh = (bis) => { for (let d = 2; d < bis; d++) if (run.wege.plan[d]) { run.day = d; __w.geheWeg(run, __w.wahlAn(run.wege, d)[0].bahn); } run.day = bis; run.queue = []; };
@@ -292,6 +297,16 @@ const BILDSCHIRME = [
   { name: 'halt-elite', profil: PROFIL, ohneScroll: true, schritte: `${WEGE} await __halt('elite');` },
   { name: 'halt-beute', profil: PROFIL, ohneScroll: true, schritte: `${WEGE} run.beute = ['speer', 'horn', 'hammer']; __h.zeigeBeute(() => {}, () => {}); await __s(500);` },
   { name: 'kampf-stark', profil: PROFIL, ohneScroll: true, schritte: `${WEGE} run.day = 3; run.queue = []; run.elite = { tag: 3, falle: true }; (await import(new URL('js/battle-ui.js', location.href).href)).startNight(() => {}); await __s(900);` },
+  { name: 'zauber-legen', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} __G.ohneUebergang = true; await __zaubere(1);` },
+  { name: 'zauber-schwer', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} await __zaubere(3); __lege([/^den .* Ork/, /^schaden/]); await __s(200);` },
+  { name: 'zauber-treffer', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} await __zaubere(1); __lege([/^den Ork/, /^schaden/, /^der (Fuchs|Igel|Zauberer)/]); __G.ohneUebergang = false; document.querySelector('#zauber [data-los]').click(); await __s(1950);` },
+  { name: 'zauber-falscher', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} await __zaubere(1); __lege([/^den (Fuchs|Igel|Zauberer)/, /^schaden/, /^der Ork/]); __G.ohneUebergang = false; document.querySelector('#zauber [data-los]').click(); await __s(1850);` },
+  { name: 'zauber-plural', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} for (let i = 0; i < 12; i++) { await __zaubere(2); if (/die (Füchse|Igel|Zauberer|Raben|Falken|Eulen|Ponys)/.test(document.querySelector('#zauber').textContent)) break; document.querySelector('#zauber').remove(); }
+      const viele = [...document.querySelectorAll('#zauber [data-v^=schaden]')].find((x) => x.dataset.v.endsWith('mz')); __lege([/^den Ork/, /^die /]); viele.click(); __G.ohneUebergang = false; document.querySelector('#zauber [data-los]').click(); await __s(2050);` },
+  { name: 'zauber-schutz', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} for (let i = 0; i < 12; i++) { await __zaubere(1); if (document.querySelector('#zauber [data-v^=block]')) break; document.querySelector('#zauber').remove(); }
+      __lege([/^mich/, /^block/, /^der (Fuchs|Igel|Zauberer)/]); __G.ohneUebergang = false; document.querySelector('#zauber [data-los]').click(); await __s(2000);` },
+  { name: 'zauber-hinweis', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} await __zaubere(1); __lege([/^der Ork/, /^schaden/, /^der (Fuchs|Igel|Zauberer)/]); document.querySelector('#zauber [data-los]').click(); await __s(900);` },
+  { name: 'zauber-verpufft', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} await __zaubere(2); for (const _ of [1, 2]) { __lege([/^der Ork/, /^schaden/, /^den Ork/]); document.querySelector('#zauber [data-los]').click(); await __s(1000); } if (!document.querySelector('#zauber [data-weiter]')) throw new Error('keine Auflösung'); ` },
   { name: 'runen-kampf', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);
       window.__rs = __m.starteRunen(() => {}, { ort: 'kleinwurzel', stufe: 1 }); await __s(1500); __G.ohneUebergang = false; const __o = window.__rs.welt.gegner[0]; window.__rs.welt.setze(__o.x + 40, __o.y); await __s(1100);` },
   { name: 'lehrkraft-themen', profil: PROFIL, ohneScroll: true, schritte: `await __klick('#btn-lehrkraft', 300);

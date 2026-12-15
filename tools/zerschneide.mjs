@@ -99,7 +99,7 @@ const UI_EINZELN = [
   { datei: 'lager-truhe.png', id: 'lager-truhe', breite: 1024 },
   { datei: 'haendlerstand.png', id: 'haendlerstand', breite: 1600 },
   { datei: 'reisekarte.png', id: 'reisekarte', breite: 1600, qualitaet: 0.8 },
-  { datei: 'reisekarte-wege.png', id: 'reisekarte-wege', breite: 1600, qualitaet: 0.8 },
+  { datei: 'reisekarte-wege.png', id: 'reisekarte-wege', breite: 1920, qualitaet: 0.7 },
   // Laufbögen der Helden (3 × 4 Felder: Stand, Schritt, Schritt × unten, links, rechts, oben) für Minispiel und Reisekarte
   { datei: 'laufen-borga.png', id: 'laufen/borga', breite: 768, qualitaet: 0.85 },
   { datei: 'laufen-eadrun.png', id: 'laufen/eadrun', breite: 768, qualitaet: 0.85 },

@@ -28,21 +28,29 @@ const VORRAT = [
   ['elite', 'feuer', 'feuer', 'schatz', 'schatz', 'haendler', 'haendler', 'brief', 'brief', 'begegnung', 'begegnung', 'begegnung'],
 ];
 
-// Wege zwischen zwei Tagen: immer geradeaus, dazu schräg zur Nachbarbahn, ohne dass sich zwei Wege kreuzen
-function verbinde(rng) {
-  const k = [[0], [1], [2]];
-  for (const a of [0, 1]) {
-    const r = rng();
-    if (r < 0.45) k[a].push(a + 1); else if (r < 0.9) k[a + 1].push(a);
-  }
-  return k.map((z) => z.sort());
-}
+// Das Wegenetz ist auf assets/ui/reisekarte-wege.webp gemalt (1920 × 1080, Skizze: tools/wegvorlage.mjs)
+export const KARTE = [1920, 1080];
+// Plätze je Tag (Bahn oben, Mitte, unten) in px; Tag 1, 5 und 10 haben nur einen
+export const PLAETZE = {
+  1: [[125, 600]],
+  2: [[335, 330], [350, 590], [320, 845]], 3: [[545, 285], [565, 545], [530, 825]], 4: [[750, 345], [770, 600], [735, 850]],
+  5: [[960, 560]],
+  6: [[1140, 310], [1150, 570], [1135, 830]], 7: [[1320, 350], [1330, 600], [1310, 860]],
+  8: [[1495, 300], [1510, 555], [1490, 820]], 9: [[1665, 395], [1680, 625], [1660, 855]],
+  10: [[1835, 520]],
+};
+// Feste Verbindungen von einem Tag zum nächsten: [von, nach]. Kein Weg kreuzt einen anderen.
+export const KANTEN = {
+  1: [[0, 0], [0, 1], [0, 2]], 2: [[0, 0], [1, 0], [1, 1], [1, 2], [2, 2]], 3: [[0, 0], [0, 1], [1, 1], [2, 1], [2, 2]], 4: [[0, 0], [1, 0], [2, 0]],
+  5: [[0, 0], [0, 1], [0, 2]], 6: [[0, 0], [1, 0], [1, 1], [1, 2], [2, 2]], 7: [[0, 0], [0, 1], [1, 1], [2, 1], [2, 2]],
+  8: [[0, 0], [1, 0], [1, 1], [1, 2], [2, 2]], 9: [[0, 0], [1, 0], [2, 0]],
+};
 
 function abschnitt(tage, vorrat, rng) {
   for (let versuch = 0; versuch < 3000; versuch++) {
     const beutel = mische(vorrat, rng), plan = {};
     tage.forEach((tag, i) => {
-      const kanten = tag === tage.at(-1) ? [[1], [1], [1]] : verbinde(rng); // am Ende laufen alle Wege beim Anführer zusammen
+      const kanten = tag === tage.at(-1) ? [[1], [1], [1]] : [0, 1, 2].map((b) => KANTEN[tag].filter(([von]) => von === b).map(([, nach]) => nach)); // am Ende laufen alle Wege beim Anführer zusammen
       plan[tag] = [0, 1, 2].map((bahn) => ({ bahn, art: beutel[i * 3 + bahn], zu: kanten[bahn] }));
     });
     if (abschnittGut(tage, plan)) return plan;

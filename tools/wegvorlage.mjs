@@ -3,23 +3,9 @@
 //   node tools/wegvorlage.mjs --pruefen    →  assets/roh/pruefung-reisekarte.png: Wege und Plätze über der gemalten Karte (nicht einchecken)
 import { writeFileSync, readFileSync } from 'node:fs';
 import { openChrome } from './chrome.mjs';
+import { PLAETZE, KANTEN } from '../js/wege.js';
 
-// Plätze je Tag (Bahn oben, Mitte, unten) in px; Tag 1, 5 und 10 haben nur einen
-export const PLAETZE = {
-  1: [[125, 600]],
-  2: [[335, 330], [350, 590], [320, 845]], 3: [[545, 285], [565, 545], [530, 825]], 4: [[750, 345], [770, 600], [735, 850]],
-  5: [[960, 560]],
-  6: [[1140, 310], [1150, 570], [1135, 830]], 7: [[1320, 350], [1330, 600], [1310, 860]],
-  8: [[1495, 300], [1510, 555], [1490, 820]], 9: [[1665, 395], [1680, 625], [1660, 855]],
-  10: [[1835, 520]],
-};
-// Feste Verbindungen von einem Tag zum nächsten: [von, nach]. Kein Weg kreuzt einen anderen.
-export const KANTEN = {
-  1: [[0, 0], [0, 1], [0, 2]], 2: [[0, 0], [1, 0], [1, 1], [1, 2], [2, 2]], 3: [[0, 0], [0, 1], [1, 1], [2, 1], [2, 2]], 4: [[0, 0], [1, 0], [2, 0]],
-  5: [[0, 0], [0, 1], [0, 2]], 6: [[0, 0], [1, 0], [1, 1], [1, 2], [2, 2]], 7: [[0, 0], [0, 1], [1, 1], [2, 1], [2, 2]],
-  8: [[0, 0], [1, 0], [1, 1], [1, 2], [2, 2]], 9: [[0, 0], [1, 0], [2, 0]],
-};
-const weg = ([x1, y1], [x2, y2]) => { const d = (x2 - x1) * 0.45; return `M${x1} ${y1} C${x1 + d} ${y1} ${x2 - d} ${y2} ${x2} ${y2}`; };
+const weg = ([x1, y1], [x2, y2]) => { const d = (x2 - x1) * 0.28; return `M${x1} ${y1} C${x1 + d} ${y1} ${x2 - d} ${y2} ${x2} ${y2}`; };
 const wege = Object.entries(KANTEN).flatMap(([t, l]) => l.map(([a, b]) => weg(PLAETZE[t][a], PLAETZE[+t + 1][b])));
 const plaetze = Object.entries(PLAETZE).flatMap(([t, l]) => l.map((p) => [...p, ['5', '10'].includes(t) ? 58 : 46]));
 

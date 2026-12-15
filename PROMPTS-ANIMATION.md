@@ -1,0 +1,105 @@
+# Prompts für Animationen (Stand 15.12.2026)
+
+Vier Pakete, nach Wichtigkeit geordnet. Jedes Paket ist ein eigener Prompt zum Kopieren. Am besten einzeln bestellen und erst das
+nächste beginnen, wenn das vorige gut aussieht.
+
+| Paket | Wofür | Bilder |
+|---|---|---|
+| 1. Helfer | Satzzauber: Fuchs, Igel, Zauberer, Zwerg, Adler, Bär und andere greifen an, helfen, werden getroffen | 3 |
+| 2. Kämpfer | Wuchtige Kämpfe: Helden und Orks holen aus, schlagen zu, zucken zurück. Die Helden sind zugleich die **Gefährten** | 3 |
+| 3. Effekte | Hiebe, Einschläge, Schutzkuppel, Heilung als kleine Bildfolgen | 1 |
+| 4. Rätseltor | Tor der Zwergenmine, zu und offen | 2 |
+
+**Idee für die Gefährten:** Die vier Helden, die das Kind nicht gewählt hat, schließen sich unterwegs an und stehen am letzten Tag neben ihm.
+Dafür braucht es keine neuen Figuren, nur die Posen aus Paket 2.
+
+## Paket 1: Helfer für den Satzzauber
+
+```text
+Create 3 separate PNG pose sheets for a fantasy RPG for children aged 10 to 12. The game swaps the poses quickly, so each figure must look like the SAME individual in all of its poses: same face, colours, clothes, proportions and size.
+
+STYLE: exactly as in the repository SimFischer/Runenrucksack. Please open these files first and copy their look: assets/roh/begleiter.webp (the animals), assets/roh/figur-fenwick.png (the wizard), assets/roh/begegnungen.webp (the dwarf with the green hood). Hand-painted storybook gouache, fine dark ink outlines, rich warm colours, crisp details, light from the upper left.
+
+EVERY SHEET: 2048 x 2048 pixels, 4 columns x 4 rows, each cell exactly 512 x 512 pixels, fully TRANSPARENT background, no lines between the cells. One figure per row, one pose per column. Full body, always seen from the side or three-quarter view and ALWAYS FACING RIGHT. Within a row the figure has the same scale in every cell and all feet stand on the same ground line, 40 pixels above the bottom edge of the cell (flying birds: body at the same height). At least 25 pixels of empty space on every side, nothing reaches into the next cell. No cast shadow on the ground, no text, no speed lines.
+
+COLUMNS:
+1. STANDS: calm, alert, ready to help.
+2. ATTACKS: the most dynamic moment of the attack, body stretched to the right, full of energy, like a film still.
+3. HELPS: a protective, kind magical gesture to the right, a soft golden glow around hands, paws or wings.
+4. IS HIT: thrown back to the left, surprised and funny, eyes wide, not injured, no blood.
+
+SHEET 1: helfer-1.png
+Row 1: the fox with the green scarf (attack: leaps with open mouth). Row 2: the hedgehog with the acorn helmet (attack: rolls forward as a spiky ball, face still visible). Row 3: the old wizard Fenwick with blue hat and crystal staff (attack: thrusts the staff forward, blue light at the crystal). Row 4: a sturdy dwarf with a brown braided beard and green hood, FULL BODY with boots (attack: swings a big hammer).
+
+SHEET 2: helfer-2.png
+Row 1: the dark blue raven with the leather bag, without a coin (attack: dives with its beak forward). Row 2: the falcon with the leather cap (attack: claws forward). Row 3: the owl with glasses (attack: wings spread, claws forward). Row 4: the pony with the braided mane and green saddle cloth (attack: kicks with its front hooves).
+
+SHEET 3: helfer-3.png, four new, majestic helpers in the same style
+Row 1: a giant golden-brown eagle (attack: dives with huge wings and claws forward). Row 2: a big friendly brown bear with a leather collar (attack: strikes with its paw). Row 3: a young elf woman archer with a silver-green cloak and pointed ears (attack: shoots, the bow fully drawn, the arrow still on the string). Row 4: a tree giant, an old walking tree with a kind bark face, moss beard and branch arms (attack: swings a branch arm). The large figures also fit completely into their cells.
+
+NOT ALLOWED: no letters, numbers or runes, no ornaments that resemble real-world or political symbols, no figures or costumes from existing films.
+
+BEFORE YOU FINISH: look at every cell at 100 %. Is every figure complete and not cut off? Two arms, two legs, five fingers (birds two wings, two legs; fox, pony, bear and hedgehog four legs)? Does every figure face right in all columns? Is it clearly the same individual in its row? Is the background really transparent? Repaint every faulty cell. Deliver the three PNG files in one zip, in the folder assets/roh/ui/, with exactly these names.
+```
+
+## Paket 2: Kampfposen für Helden, Orks und Anführer
+
+```text
+Create 3 separate PNG pose sheets for the battles of a fantasy RPG for children aged 10 to 12. The game swaps the poses quickly, so each figure must look like the SAME individual in all of its poses: same face, colours, clothes, weapon, proportions and size.
+
+STYLE AND FIGURES: exactly as in the repository SimFischer/Runenrucksack. Please open these files first and copy every figure precisely: assets/roh/figur-borga.png, figur-eadrun.png, figur-faelith.png, figur-theron.png, figur-ysolde.png, assets/roh/gegner-orks.png, boss-pluenderer.png, boss-wolfsreiter.png, assets/roh/ui/orks-stark.png. Hand-painted storybook gouache, fine dark ink outlines, rich colours, light from the upper left.
+
+EVERY SHEET: 4 columns, each cell exactly 640 x 640 pixels, fully TRANSPARENT background, no lines between the cells. One figure per row, one pose per column, full body, ALWAYS FACING RIGHT (the orcs too, the game mirrors them). Within a row the same scale in every cell, all feet on the same ground line, 40 pixels above the bottom edge. At least 25 pixels of empty space on every side, also around weapons. No cast shadow, no text, no speed lines, no effects.
+
+COLUMNS:
+1. STANDS: fighting stance, weapon ready.
+2. SWINGS BACK: weapon far back, body tense, just before the strike.
+3. STRIKES: the strike at its strongest moment, body leaning to the right, one foot forward.
+4. IS HIT: thrown back, shield or arm raised, teeth clenched, not injured, no blood.
+
+SHEET 1: kampf-helden.png, 2560 x 3200 pixels, 5 rows: Borga (red braids, axe, WITHOUT the anvil), Eadrun (spear and horse shield), Faelith, Theron, Ysolde, each with the weapon from the original picture.
+
+SHEET 2: kampf-orks.png, 2560 x 2560 pixels, 4 rows, the four orcs from gegner-orks.png: the scout with hood and dagger, the shield orc with spiked club, the shaman with staff, the wolf rider on his wolf (strike: the wolf leaps).
+
+SHEET 3: kampf-anfuehrer.png, 2560 x 2560 pixels, 4 rows: the raider leader from boss-pluenderer.png, the chieftain from boss-wolfsreiter.png, and the two champions from orks-stark.png (copper pots and club; wolf fur cloak and round shield). Smooth EMPTY metal plates stay empty.
+
+NOT ALLOWED: no letters, numbers or runes, no ornaments that resemble real-world or political symbols, no skull close-ups, no blood.
+
+BEFORE YOU FINISH: look at every cell at 100 %. Is every figure complete, also its weapon? Exactly two arms, two legs, five fingers per hand, one weapon in the same hand in all four poses? Does every figure face right? Is the background really transparent? Repaint every faulty cell. Deliver the three PNG files in one zip, in the folder assets/roh/ui/, with exactly these names.
+```
+
+## Paket 3: Effekte als Bildfolgen
+
+```text
+Create ONE PNG image: effekte-folgen.png, 3072 x 3072 pixels, 6 columns x 6 rows, each cell exactly 512 x 512 pixels, fully TRANSPARENT background, no lines between the cells. Every row is a short animation of 6 frames from left to right: it appears, grows, reaches full strength in frames 3 and 4 and dissolves completely by frame 6. The centre of the effect is always exactly in the middle of the cell, nothing touches the edge (at least 20 pixels of empty space).
+
+STYLE: hand-painted storybook magic for children aged 10 to 12, as in assets/roh/ui/effekte.png of the repository SimFischer/Runenrucksack: rich gouache colours, fine ink details, bright core, soft glow.
+
+Row 1: SWORD SLASH: a bright silver-golden arc from the upper left to the lower right.
+Row 2: IMPACT: a yellow-orange star burst with flying sparks and small wood splinters.
+Row 3: SHIELD DOME: a translucent blue dome of light that closes and shimmers, the inside stays see-through.
+Row 4: HEALING: green-golden leaves and light spiralling upwards.
+Row 5: LIGHTNING: a violet-blue flash from the top edge area to the centre with small stars.
+Row 6: MAGIC PORTAL: a round golden-blue light circle seen at an angle, lying on the ground, sparks rising.
+
+NOT ALLOWED: no letters, numbers, runes or symbols inside the effects, no figures, no background, no hard rectangular edges.
+
+BEFORE YOU FINISH: look at every cell at 100 %. Do the 6 frames of each row look like one fluent movement? Is every effect centred and not cut off? Is the background really transparent, without a dark or white halo? Deliver the PNG as assets/roh/ui/effekte-folgen.png.
+```
+
+## Paket 4: Das Rätseltor der Zwergenmine
+
+```text
+Create 2 separate PNG images for a fantasy RPG for children aged 10 to 12, 1920 x 1080 pixels each, landscape format, not transparent. Both show EXACTLY the same scene from the same position, only the gate changes. The game fades from the first to the second.
+
+STYLE: exactly as in assets/roh/hintergrund-kleinwurzel.png and assets/roh/ui/welt-zwergenmine.png of the repository SimFischer/Runenrucksack: hand-painted storybook gouache, fine dark ink outlines, rich colours, crisp details.
+
+SCENE: night in front of a steep mountain wall, moonlight from the upper left, two old holly trees left and right, a still dark pond in the foreground, some ferns and stones, warm light of two lanterns. In the middle of the picture stands a mighty round-arched dwarf gate of smooth grey stone with two door wings, as high as three quarters of the picture. The arch is decorated with simple carved hammers, leaves and stars. Above the gate there is one large EMPTY smooth stone tablet (about 900 x 150 pixels), the game writes the riddle there. Beside the gate, left and right, sits a friendly stone guardian: a dwarf statue with a closed mouth.
+
+IMAGE 1: raetseltor-zu.png: the gate is closed, the thin carved lines of the arch glow in faint silver-blue moonlight.
+IMAGE 2: raetseltor-offen.png: both door wings are open inwards, behind them a huge dwarf hall with pillars, golden light, glittering crystals and a stairway. The carved lines now shine bright golden. Everything else is unchanged.
+
+NOT ALLOWED: no letters, numbers or runes anywhere, no ornaments that resemble real-world or political symbols, no people, no monsters, nothing taken from existing films.
+
+BEFORE YOU FINISH: place both pictures on top of each other. Are trees, pond, guardians, arch and tablet in exactly the same position? Is the tablet empty? If not, repaint it. Deliver both PNG files in one zip, in the folder assets/roh/ui/, with exactly these names.
+```

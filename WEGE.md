@@ -28,7 +28,7 @@ auch mal einen schwierigeren mit größerem Lohn.
 - In den ersten beiden Läufen eines Kindes kommt höchstens eine Gabelung pro Gebiet, damit es nicht zu viel auf einmal ist.
 - Die Lehrkraft kann die Wege ausschalten; dann läuft alles wie bisher. Der Heldencode ändert sich nicht.
 
-## Neue Karte: durchgehende Landschaft mit festem Wegenetz (bestellt am 15.12.2026)
+## Neue Karte: durchgehende Landschaft mit festem Wegenetz (geliefert und eingebaut am 15.12.2026)
 
 Die erste Karte wirkte wie aufgeklebt: leeres Pergament, Bilder unter den Halten. Die neue ist ganz gemalt, Wege und Plätze gehören
 zum Bild. Das Wegenetz ist dadurch immer gleich; nur was an den Plätzen wartet, wechselt von Lauf zu Lauf. Die Skizze

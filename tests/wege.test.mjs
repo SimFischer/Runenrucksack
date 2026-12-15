@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ABSCHNITTE, HALTE, ELITE, erzeugeWege, abschnittGut, wahlAn, erreichbar, geheWeg, eliteFaktor, besondere, glanzFuerAlle, halberPreis } from '../js/wege.js';
+import { ABSCHNITTE, HALTE, KANTEN, PLAETZE, ELITE, erzeugeWege, abschnittGut, wahlAn, erreichbar, geheWeg, eliteFaktor, besondere, glanzFuerAlle, halberPreis } from '../js/wege.js';
 import { newRun, finishBattle, seededRng, shopPool, CFG } from '../js/logic.js';
 import { klassenCode, leseKlassenCode, registryAus } from '../js/code.js';
 import { prepareData, simulateMany, summarize } from '../js/sim.js';
@@ -24,6 +24,16 @@ test('Jeder Plan hält die Regeln ein: am starken Ork kommt man immer vorbei, vo
         // keine zwei Wege kreuzen sich
         for (const m of w.plan[t]) if (m.bahn === n.bahn + 1) assert.ok(!(n.zu.includes(m.bahn) && m.zu.includes(n.bahn)));
       }
+    }
+  }
+});
+test('Jeder Weg des Plans ist auf der Karte gemalt, auch im einfachen Plan', () => {
+  const bahnen = (t) => PLAETZE[t].length;
+  for (const einfach of [false, true]) for (let s = 1; s <= 50; s++) {
+    const { plan } = erzeugeWege(seededRng(s), einfach);
+    for (const [t, l] of Object.entries(plan)) for (const n of l) {
+      assert.ok(n.bahn < bahnen(t));
+      for (const z of n.zu) assert.ok(KANTEN[t].some(([a, b]) => a === n.bahn && b === (bahnen(+t + 1) > 1 ? z : 0)), `Tag ${t}: ${n.bahn} nach ${z}`);
     }
   }
 });

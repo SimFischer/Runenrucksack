@@ -16,6 +16,7 @@ import { playerContext, evaluateBag } from './mods.js';
 import { baueBuch, entdeckungenIn } from './buch.js';
 import { neuesProfil, entdecke, merkeAntwort, laufStand, laufAbschluss, rangVon } from './fortschritt.js';
 import { Battle, makeFighter, runToEnd } from './battle.js';
+import { ZAUBER, zauberAn, wirke } from './satzzauber.js';
 import { begleiterDefs } from './begleiter.js';
 import { erzeugeWege, wahlAn, geheWeg, eliteFaktor, eliteHeute, besondere, halberPreis, glanzFuerAlle, ELITE, SCHATZ, HAENDLER_AUSWAHL } from './wege.js';
 import { waehleBrief, werteAus, merkeHinweis, hinweisMods } from './botschaften.js';
@@ -341,8 +342,9 @@ export function simulateRun(data, rng, opts = {}) {
       info: evaluateBag(bag, data.defs, ctx), leben: ctx.leben, tempo: ctx.tempo, selbstschaden: ctx.selbstschaden, rng,
       ersterAngriffDoppelt: ctx.ersterAngriffDoppelt,
     });
+    const zauber = opts.zauber && zauberAn(run, null); // Satzzauber: einmal pro Kampf (js/satzzauber.js)
     const anteil = run.freieItems.length / Math.max(1, data.items.filter((d) => d.freischaltung).length);
-    const enemy = makeEnemy(run.day, { ...foeDef, anteil: Math.min(1, anteil), budgetFaktor: bestandFaktor(Math.min(1, anteil)) * (foeDef.boss ? 1 : eliteFaktor(run)), einstieg: run.einstieg }, enemyPool(data.items, data.compounds, run.day, run.freieItems), data.defs, rng, enemyPool(data.items, data.compounds, run.day));
+    const enemy = makeEnemy(run.day, { ...foeDef, anteil: Math.min(1, anteil), budgetFaktor: bestandFaktor(Math.min(1, anteil)) * (foeDef.boss ? 1 : eliteFaktor(run)) * (zauber ? ZAUBER.ausgleich : 1), einstieg: run.einstieg }, enemyPool(data.items, data.compounds, run.day, run.freieItems), data.defs, rng, enemyPool(data.items, data.compounds, run.day));
     const armor = rng() < skill;
     merkeAntwort(run, 'rechtschreibung', armor, true);
     if (armor) laufStand(run).orkFehler++;
@@ -351,6 +353,11 @@ export function simulateRun(data, rng, opts = {}) {
     const faehigkeit = f ? (f.typ === 'wolf' ? { ...f, schaden: Math.round(f.schaden + (f.schadenProTag || 0) * run.day) } : { ...f }) : null;
     const foe = makeFighter('e', enemy.items, data.defs, run.day, { startHp: armor ? 1 - ARMOR_BONUS : 1, rng, klug: enemy.klug, faehigkeit });
     const battle = new Battle(player, foe);
+    if (zauber) {
+      battle.advance(ZAUBER.laden);
+      const faktor = rng() < skill ? (rng() < 0.5 ? ZAUBER.umgestellt : 1) : rng() < skill ? ZAUBER.zweiterVersuch : 0;
+      if (!battle.result && faktor) wirke(battle, rng() < 0.5 ? 'schaden' : pickOne(['betaeubung', 'block', 'heilung'], rng), faktor);
+    }
     const won = runToEnd(battle) === 'win';
     days.push({ day: run.day, won, time: battle.time, boss: !!foeDef.boss, gegner: foeDef.id, stark: eliteHeute(run), halt: run.wege?.plan[run.day]?.find((n) => n.bahn === run.wege.gegangen[run.day])?.art,
       gold: run.gold, haendler: haendlerStufe(run), schmied: run.schmiedTag === run.day ? 1 : 0, wuerfe: run.wuerfeTag || 0 });

@@ -7,6 +7,9 @@ import { evaluateBag } from './mods.js';
 import { merkeAntwort, laufStand } from './fortschritt.js';
 import { frageImSpiel } from './aufgaben/spiel.js';
 import { eliteHeute, eliteFaktor, ELITE_NAME } from './wege.js';
+import { ZAUBER, zauberAn } from './satzzauber.js';
+import { zeigeSatzzauber } from './satzzauber-ui.js';
+import { einstellungen } from './aufgaben/spiel.js';
 import { $, fmt, buildGrid, drawItems, openModal, closeModal, toast } from './ui.js';
 import { hinweisMods, hinweiseImKampf } from './botschaften.js';
 import { sym, bild, symbolPfad } from './symbole.js';
@@ -14,6 +17,7 @@ import { schwebelicht } from './stimmung.js';
 
 let battle = null, enemy = null, speed = 1, rafId = 0, lastFrame = 0, itemEls = {}, onDone = null;
 let bcell = 100, selfHit = 0, armor = null, paused = false;
+let zauber = null; // Satzzauber dieses Kampfs: { status: 'laedt' | 'bereit' | 'offen' | 'vorbei' }
 
 // Für das Tutorial: Kampf von außen starten und kurz anhalten.
 export const battleControl = {
@@ -21,7 +25,7 @@ export const battleControl = {
   pause: () => { paused = true; },
   resume: () => { paused = false; },
   // Zum Hauptmenü im Kampf: Kampf abbrechen, ohne ihn zu werten – der Lauf geht vor diesem Kampf weiter
-  abbrechen: () => { cancelAnimationFrame(rafId); battle = null; paused = false; },
+  abbrechen: () => { cancelAnimationFrame(rafId); battle = null; paused = false; zauber = null; document.getElementById('zauber')?.remove(); },
 };
 
 // Feste Bereiche der Kampfszene (siehe gestaltung.css): Mitte 150 px für VS und „Los!“, je Seite eine Spalte
@@ -58,9 +62,11 @@ export function startNight(done) {
   const rng = tut ? seededRng(G.TUTORIAL.start.zufall) : laufRng(run, 'kampf');
   const foeDef = tut || pickEnemy(run.day, G.REGIONS, G.ENEMIES, laufRng(run, 'gegner'));
   const best = bestandVon(run), stark = !tut && !foeDef.boss && eliteHeute(run); // starker Ork (js/wege.js)
+  zauber = zauberAn(run, einstellungen()) ? { status: 'laedt' } : null;
+  const ausgleich = zauber ? ZAUBER.ausgleich : 1;
   enemy = tut
     ? { ...tut, items: tut.ausruestung.map((a, i) => ({ uid: i + 1, rot: 0, ...a })) }
-    : makeEnemy(run.day, { ...foeDef, ...best, ...(stark ? { stark, name: ELITE_NAME[reg.id], budgetFaktor: best.budgetFaktor * eliteFaktor(run) } : {}) }, enemyPool(G.ITEMS, G.COMPOUNDS, run.day, run.freieItems || []), G.DEFS, laufRng(run, 'gegner-rucksack'), enemyPool(G.ITEMS, G.COMPOUNDS, run.day));
+    : makeEnemy(run.day, { ...foeDef, ...best, ...(stark ? { stark, name: ELITE_NAME[reg.id], budgetFaktor: best.budgetFaktor * eliteFaktor(run) * ausgleich } : { budgetFaktor: best.budgetFaktor * ausgleich }) }, enemyPool(G.ITEMS, G.COMPOUNDS, run.day, run.freieItems || []), G.DEFS, laufRng(run, 'gegner-rucksack'), enemyPool(G.ITEMS, G.COMPOUNDS, run.day));
   // Rüstung mit Fehler: im Tutorial ein festes Wort, sonst ein Satz mit einem Fehler (Aufgabenformat „Fehler finden“)
   armor = !foeDef.fehler?.length ? null : tut ? { ...pickOne(foeDef.fehler), status: 'offen' } : { satz: true, status: 'offen' };
 
@@ -92,6 +98,7 @@ export function startNight(done) {
   buildFighter('enemy', gb ? `<img class="f-img" src="${gb}" alt="">` : '', enemy.name, armorHtml(), enemy.items, enemyGrid, analyze(enemy.items, G.DEFS));
   bindArmor();
   updateBattleUi();
+  zeigeZauberknopf();
   setSpeed(speed);
   $('btn-start-battle').hidden = false;
   $('btn-start-battle').innerHTML = `${sym('kampf')} Los!`;
@@ -152,11 +159,19 @@ function beginBattle() {
 }
 
 function frame(now) {
-  const dt = paused ? 0 : Math.min(0.1, (now - lastFrame) / 1000) * speed;
+  const dt = paused || zauber?.status === 'offen' ? 0 : Math.min(0.1, (now - lastFrame) / 1000) * speed;
   lastFrame = now;
   const events = battle.advance(dt);
   for (const ev of events) showEvent(ev);
   updateBattleUi();
+  if (zauber?.status === 'laedt') {
+    $('btn-zauber').style.setProperty('--p', Math.min(1, battle.time / ZAUBER.laden));
+    if (battle.time >= ZAUBER.laden && !battle.result) {
+      zauber.status = 'bereit';
+      zeigeZauberknopf();
+      if (!G.PROFIL.satzzauberGesehen) zaubern(); // beim ersten Mal öffnet er sich von selbst
+    }
+  }
   if (battle.result) {
     $('btn-skip').disabled = true;
     setTimeout(finish, 700);
@@ -165,7 +180,30 @@ function frame(now) {
   rafId = requestAnimationFrame(frame);
 }
 
+// Satzzauber (js/satzzauber.js): einmal pro Kampf, sobald der Knopf leuchtet
+function zeigeZauberknopf() {
+  const b = $('btn-zauber');
+  b.hidden = !zauber || zauber.status === 'vorbei';
+  b.disabled = zauber?.status !== 'bereit';
+  b.classList.toggle('bereit', zauber?.status === 'bereit');
+  b.onclick = zaubern;
+}
+
+async function zaubern() {
+  if (zauber?.status !== 'bereit' || battle.result) return;
+  const z = zauber, b = battle;
+  z.status = 'offen';
+  $('btn-skip').disabled = true;
+  zeigeZauberknopf();
+  const verbraucht = await zeigeSatzzauber({ battle, enemy, zauber: z, floater, neuZeichnen: updateBattleUi });
+  if (battle !== b) return; // Kampf inzwischen verlassen
+  z.status = verbraucht ? 'vorbei' : 'bereit';
+  $('btn-skip').disabled = !!battle.result;
+  zeigeZauberknopf();
+}
+
 function skipBattle() {
+  if (zauber) { zauber.status = 'vorbei'; zeigeZauberknopf(); }
   cancelAnimationFrame(rafId);
   $('btn-start-battle').hidden = true;
   $('btn-skip').disabled = true;
