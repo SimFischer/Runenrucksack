@@ -10,6 +10,7 @@
 // Objekte von links nach rechts). Braucht Chrome oder Edge (Umgebungsvariable CHROME, falls nicht gefunden).
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { openChrome } from './chrome.mjs';
+import { schneideBaukaesten } from './baukasten.mjs';
 import { schreibeVorschau } from './vorschau.mjs';
 
 const ROH = 'assets/roh/';
@@ -315,6 +316,7 @@ async function zerschneideUi() {
     z.ui.welt[ort] = { pfad: ordner, breite: r.W, hoehe: r.H, kachel: 1024, spalten: r.spalten, zeilen: r.zeilen };
     console.log(`welt-${ort}.png: ${r.W}×${r.H} in ${r.kacheln.length} Kacheln, ${(groesse / 1024 / 1024).toFixed(1)} MB`);
   }
+  await schneideBaukaesten(chrome, z);
   // Der Service Worker bekommt die Kacheln zwischen zwei Merkzeilen eingetragen
   const sw = readFileSync('sw.js', 'utf8').replace(/\r\n/g, '\n');
   const anfang = '  // Kacheln der Minispiel-Karten (trägt tools/zerschneide.mjs ein)\n', ende = '  // Ende der Kacheln\n';

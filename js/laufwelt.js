@@ -279,7 +279,8 @@ export function erstelleWelt(o) {
     }
   }
   function male() {
-    if (!hgFertig) maleHintergrund();
+    const bau = k.baukasten?.bereit() ? k.baukasten : null;
+    if (!bau && !hgFertig) maleHintergrund();
     const c = kameraZiel();
     kamera.x += (c.x - kamera.x) * 0.14;
     kamera.y += (c.y - kamera.y) * 0.14;
@@ -288,15 +289,19 @@ export function erstelleWelt(o) {
     g.fillRect(0, 0, cv.width, cv.height);
     g.setTransform(mass, 0, 0, mass, (-kamera.x + sichtB / 2) * mass, (-kamera.y + sichtH / 2) * mass);
     g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
-    if (hgFertig) g.drawImage(hintergrund, 0, 0, k.b, k.h);
-    if (hgFertig && k.kacheln && hintergrund !== null) maleKacheln();
+    const sicht = { x0: kamera.x - sichtB / 2, x1: kamera.x + sichtB / 2, y0: kamera.y - sichtH / 2, y1: kamera.y + sichtH / 2 };
+    if (bau) bau.boden(g, sicht, mass, !P.laeuft);
+    else if (hgFertig) {
+      g.drawImage(hintergrund, 0, 0, k.b, k.h);
+      if (k.kacheln && hintergrund !== null) maleKacheln();
+    }
     if (marke) {
       g.strokeStyle = `rgba(255, 214, 120, ${marke.t * 1.5})`;
       g.lineWidth = 6;
       g.beginPath(); g.arc(marke.x, marke.y, 40 - marke.t * 30, 0, Math.PI * 2); g.stroke();
     }
     // Dinge und Figuren von hinten nach vorn (nach y)
-    const dinge = [...(o.objekte?.() || []).map((d) => ({ y: d.y, male: () => d.male(g) })),
+    const dinge = [...(bau ? bau.stehend(sicht, P).map((d) => ({ y: d.y, male: () => d.male(g) })) : []), ...(o.objekte?.() || []).map((d) => ({ y: d.y, male: () => d.male(g) })),
       ...gegner.filter((q) => !q.weg).map((q) => ({ y: q.y, male: () => {
         if (q.jagt > 0) { g.fillStyle = '#c0392b'; g.font = 'bold 54px Andika, sans-serif'; g.textAlign = 'center'; g.fillText('!', q.x, q.y - (q.hoehe || 130) - 14); }
         maleFigur(g, q, q.x, q.y, q.hoehe || 130, true, q.schritt, q.schaut);

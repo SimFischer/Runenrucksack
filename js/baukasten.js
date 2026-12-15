@@ -1,0 +1,270 @@
+// Baukasten für die Karten des Minispiels: Statt eines großen Bildes setzt das Spiel die Karte aus einzelnen gemalten
+// Teilen zusammen (assets/ui/bau-<ort>/, zugeschnitten von tools/baukasten.mjs). Der Grundriss bleibt der aus
+// js/laufkarten.js – Bild und Hindernis gehören immer zusammen, und die Karte kann wachsen, ohne dass neue Bilder nötig sind.
+//
+// Boden: nahtlose Muster (Wiese, Weg, Wasser …) mit weichen Rändern, dazu Schatten, Blumen und Gras. Er wird in Feldern
+// vorgemalt und aufgehoben: solange die Figur steht, eines nach dem anderen für die ganze Karte – so bleibt das Laufen flüssig.
+// Stehendes: Häuser, Bäume, Zäune. Sie werden mit den Figuren nach der Tiefe sortiert. Läuft die Heldin hinter ein Haus,
+// wird es durchscheinend.
+import { bildLaden } from './laufwelt.js';
+
+const FELD = 700; // Kantenlänge eines Bodenfelds in Welt-Einheiten
+const MERKEN = 40; // so viele Felder bleiben im Speicher
+
+// Welche Teile ein Ort braucht. Fehlt eines, bleibt das Spiel bei der gemalten Karte.
+export const BAUKASTEN = {
+  hrossmark: {
+    muster: ['wiese', 'wiese-hoch', 'weg', 'wasser', 'korn'],
+    teile: ['halle', 'langhaus', 'langhaus-2', 'giebelhaus', 'stall', 'koppel',
+      'birke', 'birke-2', 'eiche', 'busch', 'fels', 'fels-2', 'heu', 'heu-2', 'huegelgrab', 'brunnen', 'pfahl', 'torpfosten',
+      'blumen', 'blumen-2', 'gras', 'schilf', 'pferd-braun', 'pferd-weiss', 'pferd-schwarz', 'fohlen', 'trog', 'bruecke'],
+  },
+};
+
+export function baukastenVollstaendig(ort, bilder) {
+  const b = BAUKASTEN[ort];
+  return !!b && !!bilder && [...b.muster, ...b.teile].every((id) => bilder[id]);
+}
+
+function zufall(seed) { let s = (Math.abs(Math.round(seed)) % 2147483646) + 1; return () => ((s = (s * 16807) % 2147483647) / 2147483647); }
+
+// Bäume stehen auf einem Stamm: Blockiert wird nur der Fuß, unter der Krone kann man hindurch
+export function baukastenHindernisse(hindernisse) {
+  return hindernisse.map((h) => (h[4] === 'baum' && h[2] < 300 && h[3] < 300 ? [h[0] + h[2] / 2 - 30, h[1] + h[3] - 50, 60, 50, 'baum'] : h));
+}
+
+// Aus den Hindernissen wird die Liste der stehenden Teile: { id, x, y (Fußlinie), b (Breite), spiegel, tiefe }
+export function stehendeTeile(k) {
+  const aus = [];
+  const wahl = (z, liste) => liste[Math.floor(z() * liste.length)];
+  for (const [x, y, b, h, art] of k.hindernisse) {
+    const z = zufall(x * 7 + y * 13 + 1), mx = x + b / 2, fuss = y + h, spiegel = z() < 0.5;
+    const teil = (id, breite, mehr) => aus.push({ id, x: mx, y: fuss, b: breite, spiegel, tiefe: h, ...mehr });
+    if (art === 'baum' && (b > 300 || h > 300)) { // Waldrand
+      const n = Math.round(Math.max(b, h) / 95);
+      for (let i = 0; i < n; i++) {
+        const t = (i + 0.5) / n, quer = b > h;
+        aus.push({ id: wahl(z, ['eiche', 'birke', 'eiche', 'birke-2', 'busch']), x: quer ? x + t * b : mx + (z() - 0.5) * 30, y: quer ? fuss - z() * 24 : y + t * h, b: 170 + z() * 50, spiegel: z() < 0.5, tiefe: 40, rand: true });
+      }
+    } else if (art === 'baum') teil(wahl(z, ['birke', 'birke-2', 'birke', 'eiche']), 190 + z() * 40, { tiefe: 40 });
+    else if (art === 'halle') teil('halle', b * 1.16, { spiegel: false });
+    else if (art === 'langhaus') (b >= h ? teil(wahl(z, ['langhaus', 'langhaus-2']), b * 1.12) : teil('giebelhaus', b * 1.35));
+    else if (art === 'stall') teil('stall', b * 1.15);
+    else if (art === 'heu') teil(wahl(z, ['heu', 'heu-2']), b * 1.15);
+    else if (art === 'fels') teil(wahl(z, ['fels', 'fels-2']), b * 1.3);
+    else if (art === 'grabhuegel') teil('huegelgrab', b * 1.15);
+    else if (art === 'brunnen') teil('brunnen', b * 1.15);
+    else if (art === 'koppel') {
+      const pferde = ['pferd-braun', 'pferd-weiss', 'pferd-schwarz', 'fohlen'].map((id) => [z(), id]).sort((p, q) => p[0] - q[0]).slice(0, 3)
+        .map(([, id], i) => ({ id, dx: (i - 1) * b * 0.28 + (z() - 0.5) * 30, dy: -h * (i === 1 ? 0.22 : 0.48), b: id === 'fohlen' ? 80 : 118, spiegel: z() < 0.5 }));
+      teil('koppel', b * 1.04, { spiegel: false, ohneSchatten: true, inhalt: [...pferde, { id: 'trog', dx: b * 0.34, dy: -h * 0.16, b: 74 }].sort((p, q) => p.dy - q.dy) });
+    }
+  }
+  // Palisade: Pfahl an Pfahl entlang der Linie, an den Toren geschnitzte Torpfosten
+  for (const d of k.deko.filter((e) => e.art === 'palisade')) {
+    const offen = (p) => d.luecken.some((l) => Math.hypot(p[0] - l[0], p[1] - l[1]) < d.lueckeLang);
+    let s = 0;
+    d.pkt.forEach((p, i) => {
+      if (!i) return;
+      const v = d.pkt[i - 1];
+      s += Math.hypot(p[0] - v[0], p[1] - v[1]);
+      if (offen(p) !== offen(v)) { aus.push({ id: 'torpfosten', x: p[0], y: p[1] + 24, b: 74, tiefe: 30, fest: true }); return; }
+      if (offen(p) || s < 30) return;
+      s = 0;
+      aus.push({ id: 'pfahl', x: p[0], y: p[1] + 20, b: 46, spiegel: i % 2 === 0, tiefe: 24, fest: true });
+    });
+  }
+  return aus.sort((p, q) => p.y - q.y);
+}
+
+// Kleinkram am Boden: Blumen und Gras auf der Wiese, Schilf und Steine am Ufer
+function bodenschmuck(k) {
+  const z = zufall(4711), aus = [];
+  const fluss = k.deko.filter((d) => d.art === 'fluss'), wege = k.deko.filter((d) => d.art === 'weg'), felder = k.deko.filter((d) => d.art === 'feld');
+  const frei = (x, y) => !wege.some((w) => w.pkt.some((p) => Math.hypot(p[0] - x, p[1] - y) < w.breite / 2 + 22))
+    && !fluss.some((w) => w.pkt.some((p) => Math.hypot(p[0] - x, p[1] - y) < w.dicke / 2 + 40))
+    && !felder.some((f) => x > f.x - 20 && x < f.x + f.b + 20 && y > f.y - 20 && y < f.y + f.h + 40);
+  for (let i = 0; i < 900; i++) {
+    const x = z() * k.b, y = z() * k.h, w = z();
+    if (frei(x, y)) aus.push({ id: w < 0.22 ? 'blumen' : w < 0.4 ? 'blumen-2' : 'gras', x, y, b: w < 0.4 ? 70 + z() * 40 : 44 + z() * 34, spiegel: z() < 0.5 });
+  }
+  const amRand = (pkt, weite, schritt, setze) => {
+    let s = 0;
+    for (let i = 1; i < pkt.length - 1; i++) {
+      s += Math.hypot(pkt[i][0] - pkt[i - 1][0], pkt[i][1] - pkt[i - 1][1]);
+      if (s < schritt) continue;
+      s = 0;
+      const dx = pkt[i + 1][0] - pkt[i - 1][0], dy = pkt[i + 1][1] - pkt[i - 1][1], l = Math.hypot(dx, dy) || 1;
+      for (const sg of [1, -1]) setze(pkt[i][0] - (dy / l) * sg * weite, pkt[i][1] + (dx / l) * sg * weite, pkt[i]);
+    }
+  };
+  for (const f of fluss) amRand(f.pkt, f.dicke / 2 + 12, 70, (x, y, p) => {
+    if (f.luecken.some((l) => Math.hypot(p[0] - l[0], p[1] - l[1]) < f.lueckeLang + 40)) return;
+    const w = z();
+    if (w < 0.45) aus.push({ id: 'schilf', x, y: y + 16, b: 62 + z() * 30, spiegel: z() < 0.5 });
+    else if (w < 0.75) aus.push({ id: z() < 0.5 ? 'fels' : 'fels-2', x, y: y + 12, b: 34 + z() * 26, spiegel: z() < 0.5 });
+  });
+  return aus.sort((p, q) => p.y - q.y);
+}
+
+// pfade: id → Bildadresse. Rückgabe: { bereit(), boden(g, sicht, mass), stehend(sicht, held) }
+export function erstelleBaukasten(k, pfade) {
+  const bild = (id) => bildLaden(pfade[id]);
+  const alle = Object.keys(pfade);
+  alle.forEach(bild);
+  const teile = stehendeTeile(k), schmuck = bodenschmuck(k);
+  const nach = (art) => k.deko.filter((d) => d.art === art);
+  const wege = nach('weg'), fluss = nach('fluss'), bruecken = nach('bruecke'), felder = nach('feld'), huegel = nach('huegel');
+
+  const z = zufall(99);
+  const inseln = Array.from({ length: 90 }, () => ({ x: z() * k.b, y: z() * k.h, r: 130 + z() * 260 })); // hohes Gras
+  const linie = (pkt, zittern = 0) => {
+    const p = new Path2D();
+    pkt.forEach(([x, y], i) => {
+      const dx = zittern * (Math.sin(i * 1.7) + Math.sin(i * 0.61 + 2)) * 0.5, dy = zittern * (Math.cos(i * 1.3) + Math.sin(i * 0.47)) * 0.5;
+      if (i) p.lineTo(x + dx, y + dy); else p.moveTo(x + dx, y + dy);
+    });
+    return p;
+  };
+  const wegLinien = wege.map((w) => ({ p: linie(w.pkt, 7), pkt: w.pkt, b: w.breite }));
+  const flussLinien = fluss.map((w) => ({ p: linie(w.pkt, 5), pkt: w.pkt, b: w.dicke }));
+  // Furten: Lücken im Fluss, an denen keine Brücke steht
+  const furten = fluss.flatMap((f) => f.luecken.filter((l) => !bruecken.some((b) => Math.hypot(b.x + b.b / 2 - l[0], b.y + b.h / 2 - l[1]) < 200)));
+
+  const merk = new Map();
+  let stand = 0, letztesMass = 0;
+  const hilfe = document.createElement('canvas'), hg = hilfe.getContext('2d');
+
+  function maleTeil(g, t, alpha = 1) {
+    const im = bild(t.id);
+    if (!im) return;
+    const h = (t.b * im.height) / im.width;
+    g.save();
+    if (alpha < 1) g.globalAlpha = alpha;
+    g.translate(t.x, t.y);
+    if (t.spiegel) g.scale(-1, 1);
+    g.drawImage(im, -t.b / 2, -h, t.b, h);
+    g.restore();
+  }
+
+  function maleFeld(sx, sy, mass) {
+    const c = document.createElement('canvas');
+    c.width = c.height = hilfe.width = hilfe.height = Math.ceil((FELD + 6) * mass); // etwas größer als das Feld: Die Nachbarn überlappen, sonst sieht man Fugen
+    const g = c.getContext('2d'), x0 = sx * FELD, y0 = sy * FELD;
+    const lage = (q) => { q.setTransform(mass, 0, 0, mass, -x0 * mass, -y0 * mass); q.imageSmoothingQuality = 'high'; q.lineCap = 'round'; q.lineJoin = 'round'; };
+    lage(g);
+    const nah = (x, y, r) => x + r > x0 && x - r < x0 + FELD + 8 && y + r > y0 && y - r < y0 + FELD + 8;
+    const muster = (id, welt) => { // welt: so breit liegt das Muster auf der Karte
+      const im = bild(id), m = g.createPattern(im, 'repeat'), f = welt / im.width;
+      m.setTransform(new DOMMatrix([f, 0, 0, f, 0, 0]));
+      return m;
+    };
+    const flaeche = (fuellung) => { g.fillStyle = fuellung; g.fillRect(x0, y0, FELD + 12, FELD + 12); };
+    // Muster durch eine weiche Maske: erst die Form auf die Hilfsfläche, dann das Muster hineinlegen
+    const schicht = (fuellung, form, alpha = 1) => {
+      hg.setTransform(1, 0, 0, 1, 0, 0); hg.globalCompositeOperation = 'source-over'; hg.clearRect(0, 0, hilfe.width, hilfe.height);
+      lage(hg); form(hg);
+      hg.globalCompositeOperation = 'source-in'; hg.fillStyle = fuellung; hg.fillRect(x0, y0, FELD + 12, FELD + 12);
+      g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = alpha; g.drawImage(hilfe, 0, 0); g.restore();
+    };
+    const weich = (q, linien, mehr = 0, rand = 16) => { // Linie mit weichem Rand
+      for (const [i, a] of [0.3, 0.45, 0.7, 1].entries()) {
+        q.strokeStyle = `rgba(0,0,0,${a})`;
+        for (const l of linien) { q.lineWidth = l.b + mehr + rand * (1 - i / 1.5); q.stroke(l.p); }
+      }
+    };
+    const fleck = (q, x, y, rx, ry, a) => {
+      q.save(); q.translate(x, y); q.scale(1, ry / rx);
+      const v = q.createRadialGradient(0, 0, 0, 0, 0, rx);
+      v.addColorStop(0, `rgba(0,0,0,${a})`); v.addColorStop(0.55, `rgba(0,0,0,${a * 0.75})`); v.addColorStop(1, 'rgba(0,0,0,0)');
+      q.fillStyle = v; q.fillRect(-rx, -rx, rx * 2, rx * 2); q.restore();
+    };
+
+    flaeche(muster('wiese', 820));
+    schicht(muster('wiese-hoch', 930), (q) => { for (const i of inseln) if (nah(i.x, i.y, i.r)) fleck(q, i.x, i.y, i.r, i.r * 0.7, 0.95); });
+    // der Hügel: oben Licht, unten ein Schattensaum
+    for (const d of huegel) {
+      for (const [dy, f, farbe] of [[70, 1.06, '40,45,10,.20'], [-20, 1, '255,238,160,.20']]) {
+        g.save(); g.translate(d.x, d.y + dy); g.scale(1, d.ry / d.rx);
+        const v = g.createRadialGradient(0, 0, d.rx * 0.35, 0, 0, d.rx * f);
+        v.addColorStop(0, `rgba(${farbe})`); v.addColorStop(0.8, `rgba(${farbe})`); v.addColorStop(1, `rgba(${farbe.replace(/,[^,]+$/, ',0')})`);
+        g.fillStyle = v; g.fillRect(-d.rx * 1.1, -d.rx * 1.1, d.rx * 2.2, d.rx * 2.2); g.restore();
+      }
+    }
+    for (const f of felder) if (nah(f.x + f.b / 2, f.y + f.h / 2, f.b / 2)) schicht(muster('korn', 520), (q) => {
+      for (const [i, a] of [0.35, 0.6, 1].entries()) { q.fillStyle = `rgba(0,0,0,${a})`; q.beginPath(); q.roundRect(f.x + i * 6, f.y + i * 6, f.b - i * 12, f.h - i * 12, 34); q.fill(); }
+    });
+    const beruehrt = (linien, mehr) => linien.some((l) => l.pkt.some(([x, y]) => nah(x, y, l.b / 2 + mehr)));
+    if (beruehrt(wegLinien, 50)) {
+      schicht('#4d3a1c', (q) => weich(q, wegLinien, 8, 22), 0.4);
+      schicht(muster('weg', 640), (q) => weich(q, wegLinien, -4));
+    }
+    if (beruehrt(flussLinien, 70)) {
+      schicht(muster('weg', 420), (q) => weich(q, flussLinien, 26, 26)); // Uferstreifen
+      schicht('#3a2c18', (q) => weich(q, flussLinien, 8, 12), 0.55);
+      schicht(muster('wasser', 620), (q) => weich(q, flussLinien, -6, 8));
+      // Furt: flaches Wasser, durch das der Weg hindurchscheint
+      schicht(muster('weg', 640), (q) => { for (const [x, y] of furten) if (nah(x, y, 190)) fleck(q, x, y, 180, 105, 1); }, 0.62);
+    }
+    for (const s of schmuck) if (nah(s.x, s.y - 30, 130)) maleTeil(g, s);
+    for (const t of teile) {
+      if (t.ohneSchatten || !nah(t.x, t.y, t.b)) continue;
+      fleck(g, t.x + t.b * 0.04, t.y - Math.min(t.tiefe, 120) * 0.22, t.b * 0.6, Math.max(14, Math.min(t.tiefe, 120) * 0.42), t.fest ? 0.3 : 0.42);
+    }
+    for (const b of bruecken) if (nah(b.x + b.b / 2, b.y + b.h / 2, b.b)) {
+      const im = bild('bruecke'), w = b.b * 1.06;
+      fleck(g, b.x + b.b / 2, b.y + b.h * 0.8, b.b * 0.5, b.h * 0.4, 0.45);
+      if (im) g.drawImage(im, b.x + b.b / 2 - w / 2, b.y - b.h * 0.06, w, b.h * 1.12);
+    }
+    return c;
+  }
+
+  // Wo steht die Heldin hinter einem Haus oder einer Krone? Dort wird das Teil durchscheinend.
+  const verdeckt = (t, h, held) => !t.fest && held.y < t.y && held.y > t.y - h + 10 && Math.abs(held.x - t.x) < t.b * 0.46;
+
+  return {
+    teile,
+    bereit: () => alle.every(bild),
+    boden(g, s, mass, ruhig) { // ruhig: die Figur steht, es ist Zeit zum Vormalen
+      if (mass !== letztesMass) { merk.clear(); letztesMass = mass; }
+      const b0 = Math.floor(s.x0 / FELD), b1 = Math.floor(s.x1 / FELD), h0 = Math.floor(s.y0 / FELD), h1 = Math.floor(s.y1 / FELD);
+      const hole = (x, y) => {
+        const key = x + ',' + y;
+        let f = merk.get(key);
+        if (!f) merk.set(key, (f = { c: maleFeld(x, y, mass), t: 0 }));
+        f.t = ++stand;
+        return f.c;
+      };
+      const da = (x, y) => x * FELD < k.b && y * FELD < k.h && x >= 0 && y >= 0;
+      let neu = 0;
+      for (let y = h0; y <= h1; y++) for (let x = b0; x <= b1; x++) if (da(x, y)) {
+        if (!merk.has(x + ',' + y)) neu++;
+        const c = hole(x, y);
+        g.drawImage(c, x * FELD, y * FELD, c.width / mass, c.height / mass);
+      }
+      // Vorrat: beim Laufen nur die Nachbarfelder, im Stehen nach und nach die weitere Umgebung
+      const weite = ruhig && merk.size < MERKEN ? 8 : 1;
+      if (!neu) vorrat: for (let r = 1; r <= weite; r++) for (let y = h0 - r; y <= h1 + r; y++) for (let x = b0 - r; x <= b1 + r; x++) if (da(x, y) && !merk.has(x + ',' + y)) { hole(x, y); break vorrat; }
+      while (merk.size > MERKEN) {
+        let alt = null;
+        for (const [key, f] of merk) if (!alt || f.t < merk.get(alt).t) alt = key;
+        merk.delete(alt);
+      }
+    },
+    stehend(s, held) {
+      const aus = [];
+      for (const t of teile) {
+        if (t.x + t.b < s.x0 || t.x - t.b > s.x1 || t.y < s.y0 || t.y - t.b * 2.2 > s.y1) continue;
+        const im = bild(t.id);
+        if (!im) continue;
+        const ziel = verdeckt(t, (t.b * im.height) / im.width, held) ? 0.42 : 1;
+        t.alpha = (t.alpha ?? 1) + (ziel - (t.alpha ?? 1)) * 0.18;
+        aus.push({ y: t.y, male: (g) => {
+          maleTeil(g, t, t.alpha > 0.98 ? 1 : t.alpha);
+          for (const i of t.inhalt || []) maleTeil(g, { ...i, x: t.x + i.dx, y: t.y + i.dy });
+        } });
+      }
+      return aus;
+    },
+  };
+}

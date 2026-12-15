@@ -68,3 +68,10 @@ Arme läuft, muss kämpfen.
 Bauen lässt sich die Spielmechanik schon vorher mit gezeichneten Platzhaltern (wie im Krippenspiel): laufen, Kamera, Orks,
 Steine, Stationen, Kampf. Sobald die Bilder kommen, ersetzen sie die Platzhalter; die Hindernisse messe ich dann an der
 gemalten Karte aus.
+
+## Baukasten statt großer Karte (zuerst Hrossmark)
+
+- `js/baukasten.js` setzt die Karte aus einzelnen gemalten Teilen und nahtlosen Bodenmustern zusammen, sobald alle Bilder in
+  `assets/ui/bau-<ort>/` liegen. Vorher bleibt die gemalte Karte. Grundriss und Hindernisse kommen unverändert aus `js/laufkarten.js`.
+- Häuser und Bäume haben Tiefe: Man kann dahinter entlanglaufen, dann werden sie durchscheinend. Runen und Schätze liegen nie dahinter.
+- Zuschneiden: `node tools/baukasten.mjs`. Prompts stehen in BILDER-OFFEN.md.

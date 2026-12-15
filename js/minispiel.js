@@ -4,6 +4,7 @@
 import { G, hero, figurBild, save } from './state.js';
 import { erstelleWelt, bildLaden } from './laufwelt.js';
 import { KARTEN } from './laufkarten.js';
+import { baukastenVollstaendig, baukastenHindernisse, erstelleBaukasten } from './baukasten.js';
 import { STATIONEN, stationenFuer, runenWoerter, falschText, runenLohn, RUNEN_ANZAHL } from './runen.js';
 import { kurzerKampf } from './battle-ui.js';
 import { shopPool, rarityWeights, randomShopItem, addItem } from './logic.js';
@@ -147,6 +148,12 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   // die gemalte Karte in Kacheln (assets/zuordnung.json → ui.welt); fehlt sie, zeichnet die Welt den Platzhalter
   const kw = G.BILDER.ui?.welt?.[ort];
   const karte = { ...KARTEN[ort], bild: null, kacheln: kw ? { ...kw, pfad: 'assets/' + kw.pfad } : null };
+  // Liegen alle Teile des Baukastens vor, setzt das Spiel die Karte daraus zusammen
+  const teile = G.BILDER.ui?.['bau-' + ort];
+  if (baukastenVollstaendig(ort, teile)) {
+    karte.hindernisse = baukastenHindernisse(karte.hindernisse);
+    karte.baukasten = erstelleBaukasten(karte, Object.fromEntries(Object.entries(teile).map(([id, p]) => [id, 'assets/' + p])));
+  }
   weltOrt = ort;
   const h = hero();
   const bogen = h && G.BILDER.ui?.flaechen?.['laufen/' + h.id];

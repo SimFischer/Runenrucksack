@@ -193,6 +193,16 @@ const BILDSCHIRME = [
       window.__rs = __m.starteRunen(() => {}, { ort: 'hrossmark', stufe: 1, probe: true }); await __s(1500); const __t = window.__rs.truhen[0]; window.__rs.welt.setze(__t.x + 60, __t.y + 30); await __s(900);` },
   { name: 'runen-schatz-zwergenmine', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);
       window.__rs = __m.starteRunen(() => {}, { ort: 'zwergenmine', stufe: 1, probe: true }); await __s(1500); const __t = window.__rs.truhen[0]; window.__rs.welt.setze(__t.x + 60, __t.y + 30); await __s(900);` },
+  { name: 'runen-hrossmark-halle', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);
+      window.__rs = __m.starteRunen(() => {}, { ort: 'hrossmark', stufe: 1, probe: true }); await __s(1200); window.__rs.welt.setze(3150, 1250); window.__rs.welt.gegner.forEach((q) => { q.weg = true; }); await __s(1500);` },
+  { name: 'runen-hrossmark-furt', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);
+      window.__rs = __m.starteRunen(() => {}, { ort: 'hrossmark', stufe: 1, probe: true }); await __s(1200); window.__rs.welt.setze(1150, 680); window.__rs.welt.gegner.forEach((q) => { q.weg = true; }); await __s(1500);` },
+  { name: 'runen-hrossmark-tor', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);
+      window.__rs = __m.starteRunen(() => {}, { ort: 'hrossmark', stufe: 1, probe: true }); await __s(1200); window.__rs.welt.setze(3080, 2480); window.__rs.welt.gegner.forEach((q) => { q.weg = true; }); await __s(1500);` },
+  { name: 'runen-hrossmark-koppel', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);
+      window.__rs = __m.starteRunen(() => {}, { ort: 'hrossmark', stufe: 1, probe: true }); await __s(1200); window.__rs.welt.setze(1650, 1230); window.__rs.welt.gegner.forEach((q) => { q.weg = true; }); await __s(1500);` },
+  { name: 'runen-hrossmark-dahinter', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);
+      window.__rs = __m.starteRunen(() => {}, { ort: 'hrossmark', stufe: 1, probe: true }); await __s(1200); window.__rs.welt.gegner.forEach((q) => { q.weg = true; }); window.__rs.welt.setze(3250, 745); await __s(1800);` },
   { name: 'runen-kampf', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);
       window.__rs = __m.starteRunen(() => {}, { ort: 'kleinwurzel', stufe: 1 }); await __s(1500); __G.ohneUebergang = false; const __o = window.__rs.welt.gegner[0]; window.__rs.welt.setze(__o.x + 40, __o.y); await __s(1100);` },
   { name: 'lehrkraft-minispiel', profil: PROFIL, ohneScroll: true, schritte: `await __klick('#btn-lehrkraft', 300);

@@ -443,9 +443,11 @@ function landschaft(o) {
   };
   const stellen = plaetze.map(([x, y]) => [x, y]).filter((p) => frei(...p, 100));
   // Fundorte: überall, wo frei ist – auf Wegen und Wiesen, weit verteilt
+  // Im Baukasten ragen Häuser und Kronen nach oben über ihren Grundriss: Dahinter liegt nichts, was man finden soll
+  const verdeckt = ([x, y]) => o.hoch && hindernisse.some(([hx, hy, hb, hh, art]) => art !== 'unsichtbar' && hb < 1000 && hh < 1000 && x > hx - 60 && x < hx + hb + 60 && y > hy - 150 && y <= hy + hh);
   const kandidaten = [];
   for (let x = 200; x < B - 150; x += 110) for (let y = 200; y < H - 150; y += 110) kandidaten.push([x + (z() - 0.5) * 40, y + (z() - 0.5) * 40]);
-  const runen = verteilt(kandidaten.filter((p) => frei(...p, 45) && stellen.every((q) => weit(p, q, 300))), 18, 600);
+  const runen = verteilt(kandidaten.filter((p) => frei(...p, 45) && !verdeckt(p) && stellen.every((q) => weit(p, q, 300))), 18, 600);
   // Orks: Runden um Wahrzeichen (o.runden) oder Strecken auf den Wegen – nie nah am Start, nie zwei auf derselben Strecke
   const gegner = [], benutzt = new Set();
   for (let v = 0; v < 1500 && gegner.length < o.orks; v++) {
@@ -470,7 +472,7 @@ function landschaft(o) {
     gegner.push({ pfad: pfad.map(([x, y]) => [Math.round(x), Math.round(y)]), ...(o.orkArt?.(runde, z, pfad) || {}) });
   }
   // drei Schatzkisten: weit weg vom Start, von Runen und Stationen
-  const schaetze = verteilt(kandidaten.filter((p) => frei(...p, 60) && [...stellen, ...runen].every((q) => weit(p, q, 250))), 3, 1100);
+  const schaetze = verteilt(kandidaten.filter((p) => frei(...p, 60) && !verdeckt(p) && [...stellen, ...runen].every((q) => weit(p, q, 250))), 3, 1100);
   return { b: B, h: H, start, hindernisse, deko, stellen, runen, gegner, schaetze };
 }
 
@@ -540,7 +542,7 @@ kleinwurzel.male = maler('#7fa84a', [['#8cb455', 520, 30, 5], ['#6e9a3e', 400, 2
 const hrossmark = {
   id: 'hrossmark', name: 'Hrossmark', bild: 'welt/hrossmark', schatz: 'waffen',
   ...landschaft({
-    seed: 23, randArt: 'baum', orks: 8, start: [260, 1450],
+    seed: 23, hoch: true, randArt: 'baum', orks: 8, start: [260, 1450],
     wegFarbe: '#d9c08a', wegRand: 'rgba(120,90,50,.3)',
     runden: [ellipse(1650, 1000, 400, 260, 10), ellipse(1700, 2250, 400, 270, 10), ellipse(4250, 2800, 390, 250, 10), ellipse(4300, 380, 330, 200, 9)],
     orkArt: (runde, z) => (runde || z() < 0.3 ? { art: 'wolfsreiter' } : {}),

@@ -6,7 +6,7 @@ Es fehlen:
 
 | Bild | Wofür | Ersatz bis dahin | Ablage |
 | --- | --- | --- | --- |
-| Minispiel: Karten schärfer (Hrossmark zuerst) | „Die verstreuten Runen“ – 6144 × 4096, in Abschnitten gemalt, Pferde und Banner berichtigt | die jetzigen Karten (etwas weich) | `assets/roh/ui/welt-<ort>.png` |
+| Minispiel: Baukasten Hrossmark | „Die verstreuten Runen“ – Häuser, Natur, Tiere und fünf Bodenmuster; das Spiel setzt die Karte selbst zusammen | die gemalte Karte (weich, Pferde mit zwei Köpfen) | `assets/roh/ui/bau-hrossmark-*.png` |
 
 ### Laufbögen der Helden (erledigt, als Vorlage für weitere Figuren)
 
@@ -29,27 +29,48 @@ ich schneide die Felder aus und richte die Füße auf eine Linie.
 **`assets/roh/laufen-ysolde.png`** – 768 × 1024, transparent, 3 Spalten × 4 Reihen (je 256 × 256)
 > Top-down game character sprite sheet, seen from above at a slight 3/4 angle so the face is visible. Use the attached character as exact reference. Ysolde, a knight in shining silver armour with a blue tabard, a blue banner on a spear and a shield with a white heron. Hand-painted storybook fantasy style, warm earthy palette, thick dark ink outline, small slightly chibi proportions (big head, short body). 4 rows = facing down, left, right, up. 3 columns = standing, left foot forward, right foot forward. Same size, centred, feet on the same line in every cell, no ground shadow, no background, no text, transparent background.
 
-### Minispiel: Karten schärfer malen (vierte Runde – gleicher Grundriss, echte Details)
+### Minispiel: Baukasten für Hrossmark (3 Bögen und 5 Bodenmuster)
 
-Die drei Karten sind im Spiel, wirken beim Laufen aber weich: Das Bild ist zwar 4096 Pixel breit, wurde aber kleiner gemalt und
-nur hochgerechnet. Nur größer speichern hilft nicht. Die Karte muss **in Abschnitten** gemalt und dann zusammengesetzt werden.
-Ziel: **6144 × 4096** (mehr kann das iPad nicht zeigen). Am besten **zuerst nur Hrossmark** als Probe, danach die anderen zwei.
-Als Vorlage die fertige Karte mitgeben: `assets/roh/ui/welt-<ort>.png`.
+Das Spiel setzt die Karte aus einzelnen Teilen selbst zusammen (`js/baukasten.js`). Dadurch ist alles scharf, und ein misslungenes
+Pferd tauscht man einmal aus. Solange auch nur ein Bild fehlt, bleibt die gemalte Karte im Spiel.
+Als Stilvorlage bei **jedem** Bild mitgeben: `assets/roh/ui/runen-hrossmark.png` (die fertigen Stationen) und `assets/roh/ui/welt-hrossmark.png`.
+Am besten alles in **einer** Unterhaltung erzeugen, damit der Stil gleich bleibt.
 
-Gemeinsamer Prompt für alle drei Karten:
+**Dieser Absatz steht am Anfang jedes Bogens:**
 
-> Repaint the attached finished game map at a true resolution of 6144 × 4096 pixels. Do NOT simply upscale it and do not use a sharpening filter: the current image is soft because it was painted small and enlarged. Work in 16 sections (a grid of 4 columns × 4 rows, each section 1536 × 1024 pixels in the final image). For each section, take the matching crop of the attached map, including a margin of about 150 pixels from the neighbouring sections, and repaint it at full native resolution with crisp dark ink outlines and real fine detail: single blades of grass, flower petals, wood grain, straw, stones. Then blend the overlapping margins and join all sections into ONE image without visible seams. Colours, light, brush style and line thickness must be identical in all sections.
+> Game asset sprite sheet for a top-down fantasy RPG map. Use the attached images ONLY as style reference (same hand-painted storybook look, fine dark ink outlines, textured gouache, warm earthy palette). Every object is seen from above at the same slight 3/4 angle (we see the front and the top), light comes from the upper left. Crisp and highly detailed. Fully TRANSPARENT background: no ground, no grass patch, no cast shadow, no glow, no frame, no grid lines, no text, no people. All cells are equally large. Exactly one object per cell, horizontally centred, standing on the same baseline near the bottom of its cell, and completely inside its cell with at least 25 pixels of empty space on every side. Objects never touch or overlap the neighbouring cell.
 >
-> Keep the layout EXACTLY: every building, tree, hedge, fence, rock, hay bale, field, path, river and bridge stays at the same position with the same size and outline. Do not add, move or remove anything. No text, no people, no animals except the ones already inside the fences.
->
-> Before you finish, zoom in to 100 % on every section and check it: every animal has exactly one head, one tail and four legs; nothing is doubled, melted or half finished; doors, windows, fences and bridges are complete; no seams between the sections. Repaint every faulty spot. Deliver one PNG, 6144 × 4096.
+> Before you finish, zoom in to 100 % on every cell and check it: the object is complete and not cut off, nothing is doubled, melted or half finished. Repaint every faulty cell.
 
-**Zusätzlich für Hrossmark** (`assets/roh/ui/welt-hrossmark.png`):
+**1. `bau-hrossmark-haeuser.png`** – 1536 × 1536, transparent, **2 Spalten × 3 Reihen**
 
-> Fix these mistakes in the attached map: (1) In all three horse paddocks the brown horse has a second small head where its tail should be, and in the paddock at the lower left the white horse at the right has the same mistake. Repaint all seven horses as clean, anatomically correct horses seen from the side: one head at the front, a long hair tail at the back, four legs, clearly readable as horses. Keep their position, size and colour. (2) The two green banners on the great golden hall show a strange creature that looks like a ram. Repaint both with the same simple heraldic emblem: a white galloping horse in clean silhouette with one head, a flowing mane, four legs and a long tail, no horns. The right banner is the exact mirror image of the left one.
+> Sheet of 1536 × 1536 pixels, 2 columns × 3 rows, each cell 768 × 512. Setting: a proud horse-riding people on wide windy grassland, wooden halls with golden thatched roofs. Row 1 left: the great golden hall of the king – very wide, steep golden thatched roof, carved crossed horse heads on the gable, stone steps to a dark open door, two identical green banners, each with the same simple emblem: a white galloping horse in clean silhouette, one head, flowing mane, four legs, long tail, no horns. Row 1 right: a wooden longhouse with straw roof, door on the long front side, small windows. Row 2 left: a second, different longhouse with a darker mossy straw roof, a small porch, shields hanging on the wall. Row 2 right: an open horse stable with a straw roof, two stalls with hay inside, saddles on a rail, NO horses. Row 3 left: a narrow, deep wooden house seen from its gable end, the roof running away from the viewer, door in the gable, taller than wide. Row 3 right: an empty rectangular horse paddock seen from above: only the wooden fence as a closed rectangle filling most of the cell, about 1.75 times as wide as high, sturdy posts and two rails on all four sides; the inside is completely TRANSPARENT and empty.
 
-Ablage: die alte Datei in `assets/roh/ui/` ersetzen, dann `node tools/zerschneide.mjs ui`. Das Spiel schneidet die Karte in Kacheln
-und zeichnet nur die sichtbaren.
+**2. `bau-hrossmark-natur.png`** – 1536 × 1536, transparent, **4 Spalten × 4 Reihen**
+
+> Sheet of 1536 × 1536 pixels, 4 columns × 4 rows, each cell 384 × 384. Row 1: a birch tree with white trunk and light green crown; a second birch with a different, slimmer shape and slightly golden leaves; a broad old oak tree; a round green bush. Row 2: a grey boulder with moss; a group of two smaller rocks; a round golden hay bale; a tall cone-shaped haystack. Row 3: a grass-covered burial mound with a small stone entrance and tiny white flowers on top; a round stone well with a little wooden roof and bucket; ONE single upright palisade log (slim, sharpened top, rope binding, about three times as high as wide); ONE single thick gate post with a carved horse head on top and a small green ribbon (about three times as high as wide). Row 4, small low plants: a loose patch of yellow meadow flowers; a loose patch of white and violet meadow flowers; a tuft of long windblown grass; a clump of reeds with brown cattails.
+
+**3. `bau-hrossmark-tiere.png`** – 1536 × 1024, transparent, **3 Spalten × 2 Reihen**
+
+> Sheet of 1536 × 1024 pixels, 3 columns × 2 rows, each cell 512 × 512. All animals are seen from the side with a slight view from above, facing RIGHT. Row 1: a chestnut brown horse standing with its head raised; a white horse grazing with its head down on the right side; a black horse walking calmly. Row 2: a light brown foal with long legs; a wooden water trough filled with water; a wooden bridge seen from above, running horizontally from the left edge to the right edge of its cell, planks crosswise, a low railing along the upper and the lower side, about 1.8 times as wide as high. IMPORTANT for every horse: exactly ONE head, at the right end; exactly ONE long hair tail, at the left end (never a second head there); exactly four legs; anatomically correct. Count heads, tails and legs of each animal before you finish.
+
+**4.–8. Bodenmuster** – fünf einzelne Bilder, je 1024 × 1024, **nicht** transparent. Gemeinsamer Anfang:
+
+> Seamless tileable ground texture for a top-down RPG map, 1024 × 1024 pixels, seen straight from above, filling the whole image from edge to edge. The left edge continues exactly at the right edge, the top edge at the bottom edge. Hand-painted storybook gouache style like the attached map, with crisp fine brush strokes. Completely even lighting and even distribution: no large light or dark areas, no eye-catching single object, no border, no path, no shadow, no text.
+
+- **`bau-hrossmark-muster-wiese.png`**
+> Short green-golden steppe grass with fine single blades and very few tiny flowers.
+- **`bau-hrossmark-muster-wiese-hoch.png`**
+> Taller, denser windblown grass, slightly more yellow and straw coloured, all blades bent gently in the same direction.
+- **`bau-hrossmark-muster-weg.png`**
+> Trodden light brown dirt road with fine gravel, small pebbles and faint hoof marks.
+- **`bau-hrossmark-muster-wasser.png`**
+> Clear blue river water with small gentle ripples and fine light lines, no foam, no shore.
+- **`bau-hrossmark-muster-korn.png`**
+> Dense ripe golden wheat seen from above, ears of grain close together, no bare soil.
+
+Ablage: alle acht Dateien nach `assets/roh/ui/`, dann `node tools/baukasten.mjs`. Das Werkzeug stellt frei, gleicht die Muster an den Rändern
+an und meldet fehlende oder angeschnittene Teile. Kleinwurzel und die Zwergenmine folgen, wenn Hrossmark gefällt.
 
 ### Minispiel: Karten nach Vorlage (erledigt – Grundlage der jetzigen Karten)
 

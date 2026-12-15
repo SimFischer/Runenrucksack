@@ -1,6 +1,6 @@
 // Offline-Unterstützung: zuerst aus dem Netz laden (damit Änderungen an items.json sofort ankommen),
 // ohne Netz aus dem Zwischenspeicher. Bei neuen Dateien die Versionsnummer erhöhen.
-const CACHE = 'runenrucksack-v33';
+const CACHE = 'runenrucksack-v34';
 const FILES = [
   './',
   'index.html',
@@ -172,6 +172,9 @@ const FILES = [
   'assets/ui/welt/zwergenmine/2-3.webp',
   'assets/ui/welt/zwergenmine/klein.webp',
   // Ende der Kacheln
+  // Baukasten der Minispiel-Karten (trägt tools/baukasten.mjs ein)
+  // Ende des Baukastens
+  'js/baukasten.js',
   'assets/ui/laufen/spaeher.webp',
   'assets/ui/laufen/wolfsreiter.webp',
   'assets/ui/laufen/hoehlenork.webp',
