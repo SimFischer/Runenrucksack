@@ -5,6 +5,7 @@
 // Händler; „vorsichtig“ würfelt höchstens einmal und kauft nur, was noch Platz hat oder sich verbindet.
 // „abwehr“ spielt wie „gut“, bevorzugt aber Block, Heilung, Leben, Startblock und Regeneration.
 // Händler-Vertrauen und Schmied lassen sich für den Vergleich abschalten (opts.haendler, opts.schmied, opts.wuerfelAlt).
+import { TOR } from './raetsel.js';
 import {
   CFG, newRun, finishBattle, rollShop, pickEnemy, makeEnemy, findSpot, bagGrid, STORE_GRID,
   growBag, attachTasche, enemyPool, shopPool, pickEncounters, pickOne, sellValue, seededRng, ARMOR_BONUS, reroll, wuerfelPreis,
@@ -245,6 +246,13 @@ function morning(run, data, rng, skill, opts = {}) {
   if (run.queue.includes('weg')) simWeg(run, rng, opts);
   for (const step of run.queue) {
     if (step.startsWith('halt-') || step === 'beute') { simHalt(step, run, data, rng, skill, opts); continue; }
+    if (step === 'tor') { // Rätseltor: zwei Versuche je Rätsel
+      let n = 0;
+      const wurf = seededRng(run.gold * 131 + run.wins * 17 + run.hearts); // eigener Zufall: die übrigen Würfe des Laufs bleiben gleich
+      for (let i = 0; i < TOR.raetsel; i++) { const v = wurf() < skill ? 0 : wurf() < skill ? 1 : -1; if (v >= 0) { n++; run.gold += TOR.gold[v]; } }
+      if (n >= TOR.offenAb) run.gold += TOR.schatz;
+      continue;
+    }
     if (step === 'unterklasse') {
       const h = data.heroes.find((x) => x.id === run.hero);
       run.unterklasse = pickOne(h.unterklassen, rng).id;

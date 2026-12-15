@@ -277,6 +277,7 @@ node --test
 | `tests/oberflaeche.test.mjs` | Keine Emojis in Oberfläche und Texten, Symbole und Schriften liegen im Projekt |
 | `tests/stille.test.mjs` | Keine Töne im Code |
 | `tests/verbsatz.test.mjs` | Verb-Rollen: natürliche Sätze für alle Vorlagen, Gegenstände und Personen (Dativ nach „mit“), Aufgabe aus dem Aufgabensystem |
+| `tests/raetsel.test.mjs` | Rätseltor: Rätsel vollständig, Auswahl nach Themen, genau einmal am Morgen von Tag 7 (RAETSELTOR.md) |
 | `tests/ablauf.test.mjs` | Gebiete, Bosse, Figuren, Schicksalsrunen, Unterklassen, Taschen, Ork-Rüstungen |
 | `tests/balance.test.mjs` | 200 simulierte Läufe: Siegquote pro Tag, Siege und Spielzeit; Sternstufen der Gegner; Rang-Aufstieg über viele Läufe |
 | `tests/sterne.test.mjs` | Mehrzahl- und Verbformen aller Items, Verbinden beim Kaufen, beim Ziehen auf ein gleiches Item, bei Belohnungen und als Kette, „Nicht verbinden“, Laden-Gewichtung |

@@ -1107,8 +1107,7 @@ h2 .amboss { width: 40px; height: 26px; margin-right: 6px; }
 .zb-szene { position: absolute; inset: 0; pointer-events: none; }
 .zb-figur { position: absolute; transform: translate(-50%, -100%); }
 /* vier Posen nebeneinander; die Füße stehen im Bild 8 % über dem unteren Rand */
-.zb-pose { position: relative; top: 7%; display: block; width: 100%; height: 100%; background: 0 100% / 400% 100% no-repeat; filter: drop-shadow(0 8px 7px rgba(0, 0, 0, .55)); }
-.zb-pose.um { transform: scaleX(-1); }
+.zb-pose { transform-origin: 50% 90%; position: relative; top: 7%; display: block; width: 100%; height: 100%; background: 0 100% / 400% 100% no-repeat; filter: drop-shadow(0 8px 7px rgba(0, 0, 0, .55)); }
 .zb-geschoss { position: absolute; z-index: 6; }
 .zb-geschoss.pfeil { width: 96px; height: 12px; background: linear-gradient(#f2d9a0, #7a4a22) 0 50% / 100% 4px no-repeat; clip-path: none; filter: drop-shadow(0 0 7px #fff3c4); }
 .zb-geschoss.pfeil::before { content: ''; position: absolute; right: -8px; top: -1px; border: 7px solid transparent; border-left: 16px solid #dfe6ee; border-right: 0; }
@@ -1116,7 +1115,6 @@ h2 .amboss { width: 40px; height: 26px; margin-right: 6px; }
 .zb-geschoss.blitz { width: 74px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 70% 50%, #fff 12%, #8fdcff 38%, rgba(60, 130, 255, .55) 62%, transparent 74%); box-shadow: 0 0 30px 10px rgba(110, 190, 255, .75); }
 .zb-kreis { position: absolute; left: 50%; bottom: -16px; width: 100%; height: 46px; translate: -50% 0; border-radius: 50%; background: radial-gradient(ellipse, rgba(190, 235, 255, .95), rgba(90, 170, 255, .4) 50%, transparent 72%); animation: zb-kreis .9s ease-out both; }
 @keyframes zb-kreis { from { scale: 0; opacity: 0; } 50% { opacity: 1; } to { scale: 1; opacity: .25; } }
-.zb-effekt { position: absolute; width: min(210px, 18vw); margin: 0; translate: -50% -50%; z-index: 6; filter: drop-shadow(0 0 16px rgba(255, 220, 140, .9)); }
 .zb-splitter { position: absolute; width: 13px; height: 13px; border-radius: 3px; background: #ffd65a; box-shadow: 0 0 10px #ff9b2e; z-index: 6; }
 .zb-rauch { position: absolute; width: 110px; height: 110px; border-radius: 50%; margin: -55px; background: radial-gradient(circle, rgba(190, 180, 215, .9), rgba(120, 110, 150, .4) 55%, transparent 72%); z-index: 6; }
 .zb-ruf { position: absolute; left: 50%; top: 33%; translate: -50% 0; z-index: 6; font: 900 26px var(--titel); color: #bfe9ff; -webkit-text-stroke: 4px #22143a; paint-order: stroke fill; animation: zb-wort .4s both; white-space: nowrap; }
@@ -1124,3 +1122,56 @@ h2 .amboss { width: 40px; height: 26px; margin-right: 6px; }
 body:has(#zauber.buehne) #battle .versus { visibility: hidden; }
 #battle .f-rucksack { transition: opacity .3s; }
 body:has(#zauber.buehne) #battle .f-rucksack { opacity: .12; }
+
+/* ---------- Kampfposen (js/posen.js): vier Posen nebeneinander, die Füße stehen 6 % über dem unteren Bildrand ---------- */
+.f-pose { display: block; height: min(100%, calc(var(--figur-b, 200px) * 1.6)); aspect-ratio: 1; flex: none;
+  background: 0 100% / 400% 100% no-repeat; transform-origin: 50% 94%; filter: drop-shadow(0 10px 8px rgba(0, 0, 0, .6)); animation: f-atmet 2.6s ease-in-out infinite; }
+#battle .f-figur:has(.f-pose) { justify-content: center; }
+#battle .f-figur .f-pose { position: relative; bottom: -6%; left: 18px; }
+#battle #fighter-enemy .f-figur .f-pose { left: -18px; }
+#fighter-enemy.stark .f-pose { filter: drop-shadow(0 0 12px rgba(255, 90, 40, .95)) drop-shadow(0 0 3px #ffb03a); }
+#battle .f-figur.vorn { z-index: 4; }
+@keyframes f-atmet { 50% { scale: 1 1.018; } }
+.f-figur.faellt .f-pose { animation: pose-faellt .6s ease-in forwards; }
+@keyframes pose-faellt { to { rotate: 78deg; opacity: .4; } }
+.f-figur.liegt .f-pose { animation: none; rotate: 78deg; filter: grayscale(.4) drop-shadow(0 10px 8px rgba(0, 0, 0, .6)); }
+@media (prefers-reduced-motion: reduce) { .f-pose { animation: none; } }
+.folge { position: fixed; z-index: 250; pointer-events: none; transform: translate(-50%, -50%); background: 0 0 / 600% 100% no-repeat; filter: drop-shadow(0 0 10px rgba(255, 220, 140, .55)); }
+.zb-szene .folge { z-index: 2; }
+.zb-szene .folge:not([style*=portal]) { z-index: 6; }
+
+/* ---------- Rätseltor (js/raetseltor.js): das Bild füllt den Bildschirm, oben bündig; Maße in % des Bilds (1920 x 1080) ---------- */
+.raetseltor { position: fixed; inset: 0; z-index: 60; overflow: hidden; background: #0c1220; }
+.rt-bild { position: absolute; top: 0; left: 50%; width: max(100vw, 177.78vh); aspect-ratio: 16 / 9; transform: translateX(-50%); background: 0 0 / 100% 100% no-repeat; container-type: inline-size; perspective: 130cqw; }
+.rt-bild > i { position: absolute; pointer-events: none; }
+.rt-zu, .rt-fluegel { inset: 0; background: 0 0 / 100% 100% no-repeat; transition: opacity .5s; }
+.rt-fluegel.links { clip-path: polygon(50% 27.6%, 50% 84%, 31.9% 84%, 31.9% 56%, 33% 48%, 35.5% 40.5%, 39.5% 33.5%, 44.5% 29%); transform-origin: 31.9% 50%; }
+.rt-fluegel.rechts { clip-path: polygon(50% 27.6%, 50% 84%, 68.1% 84%, 68.1% 56%, 67% 48%, 64.5% 40.5%, 60.5% 33.5%, 55.5% 29%); transform-origin: 68.1% 50%; }
+.auf .rt-zu { opacity: 0; }
+.auf .rt-fluegel { transition: transform 1.8s .5s cubic-bezier(.5, 0, .4, 1), opacity .4s 2s; opacity: 0; }
+.auf .rt-fluegel.links { transform: rotateY(78deg); }
+.auf .rt-fluegel.rechts { transform: rotateY(-78deg); }
+.rt-stern { width: 7cqw; aspect-ratio: 1; transform: translate(-50%, -50%) scale(.3); opacity: 0; transition: opacity .6s, transform .6s; background: radial-gradient(circle, #fffbe0 0 12%, rgba(255, 214, 90, .9) 26%, rgba(255, 170, 40, .35) 48%, transparent 68%); mix-blend-mode: screen; }
+.rt-stern.an { opacity: 1; transform: translate(-50%, -50%); }
+.rt-stern.s0 { left: 30.2%; top: 42.4%; } .rt-stern.s1 { left: 50%; top: 21.4%; } .rt-stern.s2 { left: 69.8%; top: 42.4%; }
+.rt-tafel { position: absolute; left: 28.2%; width: 43.6%; top: 4.4%; height: 12.8%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #16181f; font-family: Andika, "Andika New Basic", sans-serif; line-height: 1.22; text-shadow: 0 1px 0 rgba(255, 255, 255, .45); }
+.rt-tafel small { font-size: max(13px, 1.1cqw); font-weight: 700; }
+.rt-tafel p { margin: 0; font-size: max(17px, 1.62cqw); font-weight: 700; }
+.rt-tuer { position: absolute; left: 35%; width: 30%; top: 37%; bottom: 17%; display: flex; flex-direction: column; align-items: center; gap: 1.1cqw; font-family: Andika, "Andika New Basic", sans-serif; }
+.rt-antwort { width: 100%; flex: none; min-height: 4.1cqw; padding: 2px 10px; font: 700 max(18px, 1.8cqw)/1.15 Andika, "Andika New Basic", sans-serif; color: #1c1a16; background: linear-gradient(#d9d4c4, #aaa592); border: 3px solid #4b4a52; border-radius: 12px; box-shadow: 0 4px 0 #35343c, 0 6px 12px rgba(0, 0, 0, .45); cursor: pointer; }
+.rt-antwort:active { transform: translateY(3px); box-shadow: 0 1px 0 #35343c; }
+.rt-antwort:disabled { opacity: .5; cursor: default; }
+.rt-antwort.richtig { opacity: 1; background: linear-gradient(#e9ffc9, #a9d873); border-color: #3f8f3a; }
+.rt-antwort.falsch { opacity: .85; border-color: #b8432f; background: linear-gradient(#f3cfc4, #d99a8a); }
+.rt-hinweis { margin: 0; padding: 4px 12px; font-size: max(15px, 1.3cqw); line-height: 1.25; color: #2b1a0e; background: #f6e8c6; border: 2px solid #c9a24e; border-radius: 12px; text-align: center; }
+.rt-hinweis:empty { display: none; }
+.rt-hinweis .sym, .rt-lohn .sym { width: 1.2em; height: 1.2em; vertical-align: -.2em; }
+.rt-tuer .btn { flex: none; }
+.rt-lohn { margin: auto 0 0; padding: 8px 18px; font-size: max(18px, 1.6cqw); text-align: center; color: #2b1a0e; background: rgba(246, 232, 198, .95); border: 3px solid #c9a24e; border-radius: 14px; }
+.auf .rt-lohn, .auf .rt-tuer .btn { animation: rt-da .5s 2.2s both; }
+@keyframes rt-da { from { opacity: 0; translate: 0 14px; } }
+.bebt { animation: rt-bebt .35s; }
+@keyframes rt-bebt { 25% { translate: -8px 0; } 60% { translate: 7px 0; } }
+.rt-oben { position: absolute; top: 10px; left: 12px; right: 12px; display: flex; justify-content: space-between; pointer-events: none; }
+.rt-oben > * { pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .auf .rt-fluegel { transition: opacity .6s; transform: none !important; } .auf .rt-lohn, .auf .rt-tuer .btn, .bebt { animation: none; } }

@@ -42,7 +42,7 @@ NOT ALLOWED: no letters, numbers or runes, no ornaments that resemble real-world
 BEFORE YOU FINISH: look at every cell at 100 %. Is every figure complete and not cut off? Two arms, two legs, five fingers (birds two wings, two legs; fox, pony, bear and hedgehog four legs)? Does every figure face right in all columns? Is it clearly the same individual in its row? Is the background really transparent? Repaint every faulty cell. Deliver the three PNG files in one zip, in the folder assets/roh/ui/, with exactly these names.
 ```
 
-## Paket 2: Kampfposen für Helden, Orks und Anführer
+## Paket 2: Kampfposen für Helden, Orks und Anführer (geliefert und eingebaut am 15.12.2026)
 
 ```text
 Create 3 separate PNG pose sheets for the battles of a fantasy RPG for children aged 10 to 12. The game swaps the poses quickly, so each figure must look like the SAME individual in all of its poses: same face, colours, clothes, weapon, proportions and size.
@@ -68,7 +68,7 @@ NOT ALLOWED: no letters, numbers or runes, no ornaments that resemble real-world
 BEFORE YOU FINISH: look at every cell at 100 %. Is every figure complete, also its weapon? Exactly two arms, two legs, five fingers per hand, one weapon in the same hand in all four poses? Does every figure face right? Is the background really transparent? Repaint every faulty cell. Deliver the three PNG files in one zip, in the folder assets/roh/ui/, with exactly these names.
 ```
 
-## Paket 3: Effekte als Bildfolgen
+## Paket 3: Effekte als Bildfolgen (geliefert und eingebaut am 15.12.2026)
 
 ```text
 Create ONE PNG image: effekte-folgen.png, 3072 x 3072 pixels, 6 columns x 6 rows, each cell exactly 512 x 512 pixels, fully TRANSPARENT background, no lines between the cells. Every row is a short animation of 6 frames from left to right: it appears, grows, reaches full strength in frames 3 and 4 and dissolves completely by frame 6. The centre of the effect is always exactly in the middle of the cell, nothing touches the edge (at least 20 pixels of empty space).
@@ -87,7 +87,7 @@ NOT ALLOWED: no letters, numbers, runes or symbols inside the effects, no figure
 BEFORE YOU FINISH: look at every cell at 100 %. Do the 6 frames of each row look like one fluent movement? Is every effect centred and not cut off? Is the background really transparent, without a dark or white halo? Deliver the PNG as assets/roh/ui/effekte-folgen.png.
 ```
 
-## Paket 4: Das Rätseltor der Zwergenmine
+## Paket 4: Das Rätseltor der Zwergenmine (geliefert und eingebaut am 15.12.2026)
 
 ```text
 Create 2 separate PNG images for a fantasy RPG for children aged 10 to 12, 1920 x 1080 pixels each, landscape format, not transparent. Both show EXACTLY the same scene from the same position, only the gate changes. The game fades from the first to the second.

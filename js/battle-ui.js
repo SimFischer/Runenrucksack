@@ -14,6 +14,7 @@ import { $, fmt, buildGrid, drawItems, openModal, closeModal, toast } from './ui
 import { hinweisMods, hinweiseImKampf } from './botschaften.js';
 import { sym, bild, symbolPfad } from './symbole.js';
 import { schwebelicht } from './stimmung.js';
+import { kampfPosen, posenStart, kampfSchlag, kampfTreffer, kampfPose, folgeAuf } from './posen.js';
 
 let battle = null, enemy = null, speed = 1, rafId = 0, lastFrame = 0, itemEls = {}, onDone = null;
 let bcell = 100, selfHit = 0, armor = null, paused = false;
@@ -94,8 +95,9 @@ export function startNight(done) {
   $('fighter-enemy').classList.toggle('stark', !!enemy.stark);
   const h = hero();
   const hb = h && figurBild(h.id), gb = enemy.stark ? bild('stark', reg.id) : gegnerBild(enemy.id);
-  buildFighter('player', hb ? `<img class="f-img" src="${hb}" alt="">` : '', h?.kurz || 'Dein Rucksack', '', bag, playerGrid, evaluateBag(bag, G.DEFS, ctx));
-  buildFighter('enemy', gb ? `<img class="f-img" src="${gb}" alt="">` : '', enemy.name, armorHtml(), enemy.items, enemyGrid, analyze(enemy.items, G.DEFS));
+  buildFighter('player', (h && kampfPosen(h.id)) || (hb ? `<img class="f-img" src="${hb}" alt="">` : ''), h?.kurz || 'Dein Rucksack', '', bag, playerGrid, evaluateBag(bag, G.DEFS, ctx));
+  buildFighter('enemy', kampfPosen(enemy.stark ? 'stark-' + reg.id : enemy.id) || (gb ? `<img class="f-img" src="${gb}" alt="">` : ''), enemy.name, armorHtml(), enemy.items, enemyGrid, analyze(enemy.items, G.DEFS));
+  posenStart();
   bindArmor();
   updateBattleUi();
   zeigeZauberknopf();
@@ -271,6 +273,8 @@ function effektFuer(def) {
 
 function effektFliegt(side, el, def) {
   const e = effektFuer(def);
+  // Schutz und Heilung leuchten direkt um die eigene Figur auf
+  if (e?.ziel === 'selbst') { folgeAuf(side, e.bild === 'heilung' ? 'heilung' : 'schutz', speed); return; }
   if (!e || !el || !document.body.animate || document.querySelectorAll('.effekt').length > 6) return;
   const zielSeite = e.ziel === 'selbst' ? side : side === 'player' ? 'enemy' : 'player';
   const ziel = $('fighter-' + zielSeite).querySelector('.f-figur')?.getBoundingClientRect();
@@ -289,12 +293,15 @@ function effektFliegt(side, el, def) {
     { opacity: 1, offset: .2 },
     { transform: `translate(${bx}px, ${by}px) translate(-50%, -50%)${dreh} scale(1.15)`, opacity: 1, offset: .85 },
     { transform: `translate(${bx}px, ${by}px) translate(-50%, -50%)${dreh} scale(1.4)`, opacity: 0 },
-  ], { duration: dauer, easing: 'ease-in' }).onfinish = () => f.remove();
+  ], { duration: dauer, easing: 'ease-in' }).onfinish = () => {
+    f.remove();
+    if (['treffer', 'pfeil', 'blitz'].includes(e.bild)) folgeAuf(zielSeite, { treffer: 'hieb', pfeil: 'einschlag', blitz: 'blitz' }[e.bild], speed);
+  };
 }
 
 function wackeln(side) {
   const p = $('fighter-' + side).querySelector('.f-figur');
-  if (!p) return;
+  if (!p || p.querySelector('.f-pose')) return; // gemalte Posen zucken selbst zurück (js/posen.js)
   p.classList.remove('hit'); void p.offsetWidth; p.classList.add('hit');
 }
 
@@ -317,7 +324,9 @@ function showEvent(ev) {
   if (ev.type === 'trigger') {
     const el = itemEls[ev.side][ev.uid];
     if (el) { el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); }
-    effektFliegt(ev.side, el, battle.sides[ev.side].items.find((x) => x.uid === ev.uid)?.def);
+    const def = battle.sides[ev.side].items.find((x) => x.uid === ev.uid)?.def;
+    effektFliegt(ev.side, el, def);
+    if (effektFuer(def)?.ziel === 'gegner') kampfSchlag(ev.side, speed);
     if (!ev.crit) return;
     text = 'Glück! ×2';
     cls = 'glueck';
@@ -325,6 +334,7 @@ function showEvent(ev) {
     if (ev.amount > 0) {
       text = `-${ev.amount}`;
       cls = ev.kind;
+      if (ev.kind === 'schaden') kampfTreffer(ev.side, speed);
       wackeln(ev.side);
     } else if (ev.blocked > 0) { text = 'geblockt'; cls = 'block'; }
   } else if (ev.type === 'block') { text = `+${ev.amount} Block`; cls = 'block'; }
@@ -452,6 +462,8 @@ export function zeigeKampfErgebnis(opts) {
   box.querySelector('[data-weiter]').onclick = () => { box.remove(); opts.weiter(); };
   if (opts.won) orkFaellt();
   else {
+    posenStart();
+    kampfPose('player', 3);
     // das zuletzt verlorene Herz zerbricht
     const h = box.querySelector('.erg-herz.bricht');
     if (h) setTimeout(() => h.classList.add('zerbrochen'), 900);
@@ -461,13 +473,15 @@ export function zeigeKampfErgebnis(opts) {
 
 function orkFaellt() {
   const fig = $('fighter-enemy').querySelector('.f-figur');
-  const img = fig?.querySelector('img');
+  posenStart();
+  const img = fig?.querySelector('img, .f-pose');
   if (!img) return;
+  kampfPose('enemy', 3);
   fig.classList.add('faellt');
   const besiegt = !enemy.stark && G.BILDER.ui?.besiegt?.[enemy.id]; // starke Orks haben kein eigenes Bild im Liegen
   setTimeout(() => {
     fig.classList.remove('faellt');
-    if (besiegt) { img.src = 'assets/' + besiegt; fig.classList.add('besiegt'); } else fig.classList.add('liegt');
+    if (besiegt) { fig.innerHTML = `<img class="f-img" src="assets/${besiegt}" alt="">`; fig.classList.add('besiegt'); } else fig.classList.add('liegt');
   }, 600);
 }
 

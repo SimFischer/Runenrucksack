@@ -19,6 +19,7 @@ import { istSockelTeil, kannEinsetzen, einsetzen, herausnehmen, sockelVon, socke
 import { sym, symbolPfad } from './symbole.js';
 import { zeigeReisekarte } from './reisekarte.js';
 import { erzeugeWege } from './wege.js';
+import { zeigeRaetseltor } from './raetseltor.js';
 import { zeigeHalt, zeigeBeute } from './halte.js';
 import { zeigeUebergang, nachtText, morgenText, schwebelicht, haendlerAufstellen, haendlerSagt } from './stimmung.js';
 import {
@@ -337,6 +338,7 @@ function continueFlow() {
   else if (step.startsWith('halt-')) zeigeHalt(step.slice(5), next, render);
   else if (step === 'beute') zeigeBeute(next, render);
   else if (step === 'runen') zeigeRunenspiel(next);
+  else if (step === 'tor') zeigeRaetseltor(() => { render(); next(); }, { hauptmenue: zumHauptmenue });
   // Brief statt Begegnung – hat die Lehrkraft das Leseverständnis ausgeschaltet, kommt doch eine Begegnung
   else if (step === 'brief') (themaAn(einstellungen(), 'lesen') && G.BOTSCHAFTEN?.length ? zeigeBrief(next, laufRng(G.run, 'brief')) : runEncounter(next, render));
   else next(); // z. B. „verschmelzen“ aus älteren Spielständen – Komposita entstehen jetzt sofort

@@ -21,7 +21,7 @@ export function felderJetzt() {
 }
 
 // Regeln der Lernauswertung (fortschritt.js) je Thema – für Lernbericht und Erfahrung
-const REGEL_GRUPPE = {
+export const REGEL_GRUPPE = {
   artikel: 'artikel', komposita: 'artikel', faelle: 'artikel', mehrzahl: 'mehrzahl', personalformen: 'personalform', zeitformen: 'praeteritum', steigerung: 'steigerung',
   verlaengerung: 'rechtschreibung', ableitung: 'rechtschreibung', doppel: 'rechtschreibung', ie: 'rechtschreibung', tzck: 'rechtschreibung',
   grossklein: 'rechtschreibung', wortarten: 'wortarten', satzglieder: 'satzglieder', wortfelder: 'wortfelder',

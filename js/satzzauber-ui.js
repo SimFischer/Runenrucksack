@@ -8,10 +8,11 @@ import { merkeAntwort } from './fortschritt.js';
 import { laufRng } from './logic.js';
 import { $, toast } from './ui.js';
 import { sym, bild, FENWICK } from './symbole.js';
+import { posenBild, setzePose, kampfPose, folge } from './posen.js';
 
 const WIRKUNG = { schaden: ['kampf', 'Angriff'], betaeubung: ['betaeubung', 'Betäubung'], block: ['block', 'Schutz'], heilung: ['heilung', 'Heilung'] };
-const EFFEKT = { schaden: 'treffer', betaeubung: 'blitz', block: 'schildblitz', heilung: 'heilung' };
-const posen = (h) => 'assets/' + (G.BILDER.ui?.flaechen?.['helfer/' + h.id] || `ui/helfer/${h.id}.webp`);
+const EFFEKT = { schaden: 'einschlag', betaeubung: 'blitz', block: 'schutz', heilung: 'heilung' };
+const posen = (h) => posenBild('helfer/' + h.id) || `assets/ui/helfer/${h.id}.webp`;
 const warte = (ms) => new Promise((r) => { setTimeout(r, G.ohneUebergang ? Math.min(ms, 30) : ms); });
 const ruhig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -136,9 +137,10 @@ async function spiele(box, k, satz, d, beimTreffer) {
     const g = hoch * k.helfer.masse * (anzahl > 1 ? 0.74 : 1);
     el.className = 'zb-figur';
     el.style.cssText = `left:${start + (i - (anzahl - 1) / 2) * g * 0.56}px;top:${boden - (i % 2) * 26}px;height:${g}px;width:${g}px;z-index:${3 - (i % 2)}`;
-    el.innerHTML = `<i class="zb-kreis"></i><b class="zb-pose" style="background-image:url('${posen(k.helfer)}')"></b>`;
+    el.innerHTML = `<i class="zb-kreis"></i><b class="zb-pose" data-figur="helfer/${k.helfer.id}" style="background-image:url('${posen(k.helfer)}')"></b>`;
     szene.append(el);
     helfer.push(el);
+    folge('portal', start + (i - (anzahl - 1) / 2) * g * 0.56, boden - (i % 2) * 26 - g * 0.06, g * 1.35, { ms: 900, ort: szene });
     lauf(el.querySelector('.zb-pose'), [{ opacity: 0, translate: '0 -60px', filter: 'brightness(4)' }, { opacity: 1, translate: '0 0', filter: 'brightness(1)' }], 520, { delay: i * 120, fill: 'both' });
   }
   await warte(braucht ? 900 : 650);
@@ -162,7 +164,7 @@ async function spiele(box, k, satz, d, beimTreffer) {
     const fern = !taeterOrk && !beiMir && k.helfer.fern;
     const ab = selbst ? 0 : (Z.b + A.b) * (beiMir ? 0.4 : 0.36) + i * 46;
     const dx = selbst ? 0 : Z.x + seite * ab - A.x;
-    if (!taeterOrk) { pose(el, beiMir ? 'zauber' : 'steht'); dreh(el, Z.x < A.x); }
+    if (!taeterOrk) { dreh(el, Z.x < A.x); pose(el, beiMir ? 'zauber' : 'steht'); }
     el.dataset.dx = fern ? 0 : dx;
     await warte(i * 170);
     if (beiMir) await lauf(el, [{ translate: '0 0' }, { translate: `${dx / 2}px ${k.helfer.fliegt ? -130 : -34}px` }, { translate: `${dx}px 0` }], 620);
@@ -172,13 +174,18 @@ async function spiele(box, k, satz, d, beimTreffer) {
       lauf(el, [{ translate: '0 0' }, { translate: `${seite * 16}px 0`, offset: 0.3 }, { translate: '0 0' }], 300);
       await geschoss(szene, fern, A.x - seite * A.b * 0.42, A.y - A.h * (fern === 'pfeil' ? 0.48 : 0.46), Z.x, Z.y - Z.h * 0.5);
     } else {
+      if (taeterOrk) kampfPose('enemy', 1);
       await lauf(el, [{ translate: '0 0', rotate: '0deg' }, { translate: `${Math.sign(dx || 1) * -34}px 0`, rotate: `${Math.sign(dx || 1) * -7}deg` }], 260);
-      if (!taeterOrk) pose(el, 'angriff');
+      if (taeterOrk) kampfPose('enemy', 2); else pose(el, 'angriff');
       await lauf(el, [{ translate: `${Math.sign(dx || 1) * -34}px 0`, rotate: `${Math.sign(dx || 1) * -7}deg` }, { translate: `${dx * 0.6}px ${!taeterOrk && k.helfer.fliegt ? -190 : -90}px`, rotate: '0deg', offset: 0.55 }, { translate: `${dx}px 0`, rotate: `${Math.sign(dx || 1) * 9}deg` }], 380, { easing: 'ease-in' });
     }
-    effekt(szene, EFFEKT[w], Z.x + (i - (taeter.length - 1) / 2) * 46, Z.y - Z.h * 0.5, beiMir);
+    const ex = Z.x + (i - (taeter.length - 1) / 2) * 46, ey = boden - hoch * 0.45;
+    folge(EFFEKT[w], ex, ey, hoch * (beiMir ? 1.35 : 1.15), { ms: beiMir ? 1000 : 560, ort: szene });
+    if (w === 'schaden' && !k.helfer.fern) folge('hieb', ex, ey, hoch, { ms: 400, um: Z.x < A.x, ort: szene });
     if (w === 'schaden') splitter(szene, Z.x, Z.y - Z.h * 0.5);
     if (zielEl !== held && zielEl !== ork && !beiMir) pose(zielEl, 'getroffen');
+    if (!beiMir && zielEl === ork && !taeterOrk) kampfPose('enemy', 3);
+    if (!beiMir && zielEl === held) kampfPose('player', 3);
     if (w === 'schaden' || w === 'betaeubung') stoss(zielEl, Math.sign(dx || 1));
   }));
   if (w === 'schaden') beben();
@@ -186,6 +193,8 @@ async function spiele(box, k, satz, d, beimTreffer) {
   box.querySelector('.zb-band').classList.add(d.hilft ? 'gut' : 'falsch');
   if (d.hilft && d.umgestellt) ruf(szene, 'Objekt voran: noch stärker!');
   await warte(d.hilft ? 950 : 1250);
+  kampfPose('player', 0);
+  kampfPose('enemy', 0);
   // zurück; der Ork geht wieder an seinen Platz
   await Promise.all(taeter.map((el) => (taeterOrk
     ? lauf(el, [{ translate: `${el.dataset.dx}px 0`, rotate: '0deg' }, { translate: '0 0', rotate: '0deg' }], 420).then(() => { el.getAnimations().forEach((a) => a.cancel()); })
@@ -195,18 +204,8 @@ async function spiele(box, k, satz, d, beimTreffer) {
 }
 
 const POSEN = ['steht', 'angriff', 'zauber', 'getroffen'];
-const pose = (el, name) => { el.querySelector('.zb-pose').style.backgroundPositionX = `${(POSEN.indexOf(name) / 3) * 100}%`; };
-const dreh = (el, um) => el.querySelector('.zb-pose').classList.toggle('um', um);
-
-function effekt(szene, name, x, y, ruhigDa) {
-  const e = document.createElement('img');
-  e.className = 'zb-effekt';
-  e.src = bild('effekte', name);
-  e.style.cssText = `left:${x}px;top:${y}px`;
-  szene.append(e);
-  lauf(e, ruhigDa ? [{ scale: 0.3, opacity: 0 }, { scale: 1.25, opacity: 1, offset: 0.35 }, { scale: 1.1, opacity: 1, offset: 0.75 }, { scale: 1.5, opacity: 0 }]
-    : [{ scale: 0.2, opacity: 0, rotate: '-20deg' }, { scale: 1.5, opacity: 1, rotate: '0deg', offset: 0.25 }, { scale: 1.2, opacity: 1, offset: 0.6 }, { scale: 1.9, opacity: 0 }], ruhigDa ? 1100 : 700);
-}
+const pose = (el, name) => { const p = el.querySelector('.zb-pose'); setzePose(p, p.dataset.figur, POSEN.indexOf(name), !!el.dataset.um); };
+const dreh = (el, um) => { el.dataset.um = um ? 1 : ''; };
 
 // Pfeil der Elfe oder Lichtkugel des Zauberers
 async function geschoss(szene, art, x, y, zx, zy) {

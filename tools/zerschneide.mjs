@@ -98,6 +98,8 @@ const UI_EINZELN = [
   { datei: 'rucksack-flaeche.png', id: 'rucksack-flaeche', breite: 1024 },
   { datei: 'lager-truhe.png', id: 'lager-truhe', breite: 1024 },
   { datei: 'haendlerstand.png', id: 'haendlerstand', breite: 1600 },
+  { datei: 'raetseltor-zu.png', id: 'raetseltor-zu', breite: 1920, qualitaet: 0.8 },
+  { datei: 'raetseltor-offen.png', id: 'raetseltor-offen', breite: 1920, qualitaet: 0.8 },
   { datei: 'reisekarte.png', id: 'reisekarte', breite: 1600, qualitaet: 0.8 },
   { datei: 'reisekarte-wege.png', id: 'reisekarte-wege', breite: 1920, qualitaet: 0.7 },
   // Laufbögen der Helden (3 × 4 Felder: Stand, Schritt, Schritt × unten, links, rechts, oben) für Minispiel und Reisekarte
@@ -119,6 +121,10 @@ const UI_EINZELN = [
   { datei: 'laufen-tier-falke.png', id: 'laufen/tier-falke', breite: 768, qualitaet: 0.85 },
   // Helfer im Satzzauber: je Figur ein Streifen mit vier Posen (steht, greift an, hilft, wird getroffen)
   ...[['fuchs', 'igel', 'zauberer', 'zwerg'], ['rabe', 'falke', 'eule', 'pony'], ['adler', 'baer', 'elfe', 'baumriese']].flatMap((r, b) => r.map((id, i) => ({ datei: `helfer-${b + 1}.png`, id: 'helfer/' + id, breite: 1600, qualitaet: 0.82, zeile: [i * 512, 512] }))),
+  // Effekte als Bildfolgen: je Effekt ein Streifen mit sechs Bildern
+  ...['hieb', 'einschlag', 'schutz', 'heilung', 'blitz', 'portal'].map((id, i) => ({ datei: 'effekte-folgen.png', id: 'folge/' + id, breite: 1920, qualitaet: 0.8, zeile: [i * 512, 512] })),
+  // Kampfposen: je Figur ein Streifen (steht, holt aus, schlägt, wird getroffen). saum: heller Rand wird entfernt
+  ...Object.entries({helden: ['borga', 'eadrun', 'faelith', 'theron', 'ysolde'], orks: ['spaeher', 'schildork', 'schamane', 'wolfsreiter'], anfuehrer: ['pluenderer', 'haeuptling', 'stark-kleinwurzel', 'stark-hrossmark']}).flatMap(([b, r]) => r.map((id, i) => ({ datei: `kampf-${b}.png`, id: 'kampf/' + id, breite: 1920, qualitaet: 0.8, zeile: [i * 640, 640], saum: id === 'borga' }))),
 ];
 
 // Schriftrollen ohne passendes Verb im Spiel – für neue Verben vorgemerkt.
@@ -289,6 +295,13 @@ async function zerschneideUi() {
       const f = Math.min(1, ${e.breite} / img.width), o = document.createElement('canvas');
       o.width = Math.round(sw * f); o.height = Math.round(sh * f);
       const g = o.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, sx, sy, sw, sh, 0, 0, o.width, o.height);
+      if (${!!e.saum}) { // weißen Saum vom Rand her abtragen
+        const B = o.width, H = o.height, d = g.getImageData(0, 0, B, H), p = d.data, mn = (i) => Math.min(p[i], p[i + 1], p[i + 2]), mx = (i) => Math.max(p[i], p[i + 1], p[i + 2]);
+        for (let n = 0; n < 7; n++) { const weg = [];
+          for (let y = 1; y < H - 1; y++) for (let x = B / 4; x < B / 2; x++) { const i = (y * B + x) * 4;
+            if (p[i + 3] > 0 && mn(i) > 120 && mx(i) - mn(i) < 60 && [i - 4, i + 4, i - B * 4, i + B * 4].some((j) => p[j + 3] < 30)) weg.push(i); }
+          for (const i of weg) p[i + 3] = 0; }
+        g.putImageData(d, 0, 0); }
       return { w: o.width, h: o.height, webp: o.toDataURL('image/webp', ${e.qualitaet || 0.82}) }; })()`);
     const buf = Buffer.from(r.webp.split(',')[1], 'base64');
     const pfad = `ui/${e.id}.webp`;

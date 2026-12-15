@@ -1,5 +1,7 @@
 // Spielregeln ohne Darstellung: Raster, Laden, Lauf-Zustand, Gebiete, Gegner.
 
+import { TOR } from './raetsel.js';
+
 export const CFG = {
   bagCols: 4, bagRows: 3,
   storeCols: 4, storeRows: 3,
@@ -353,6 +355,7 @@ export function finishBattle(run, items, regions, won, enemyName, rng = null) {
   if (regions[1] && run.day === regions[1].tage[0]) run.queue.push('unterklasse');
   // Minispiel „Die verstreuten Runen“ am Morgen nach Tag 4 und Tag 7 (MINISPIEL.md)
   if (RUNEN_MORGEN.includes(run.day)) run.queue.push('runen');
+  if (run.day === TOR.tag) run.queue.push('tor'); // Rätseltor der Zwergenmine (js/raetseltor.js)
   // Wege auf der Reisekarte: zuerst den Halt für heute wählen. Nach dem Sieg über einen starken Ork davor noch die Beute.
   const mitWahl = run.wege?.plan[run.day];
   if (mitWahl) run.queue.unshift('weg');

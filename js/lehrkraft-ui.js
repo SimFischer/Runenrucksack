@@ -10,6 +10,7 @@ import { zeigeSiegelPruefung } from './wochenrune-ui.js';
 import { starteRunen } from './minispiel.js';
 import { KARTEN } from './laufkarten.js';
 import { newRun, RUNEN_MORGEN } from './logic.js';
+import { zeigeRaetseltor } from './raetseltor.js';
 
 const reg = () => registryAus(G.REGISTRY);
 
@@ -110,7 +111,7 @@ function minispielWahl() {
     <div class="lk-zeile"><span class="lk-name"><b>Karte</b></span><span class="lk-wahl" data-gruppe="ort">${Object.values(KARTEN).map((k) => `<button class="btn small" data-wert="${k.id}">${k.name}</button>`).join('')}</span></div>
     <div class="lk-zeile"><span class="lk-name"><b>Stufe</b></span><span class="lk-wahl lk-stufen" data-gruppe="stufe">${STUFEN_NAMEN.map(([s, t]) => `<button class="btn small" data-wert="${s}">${t}</button>`).join('')}</span></div>
     <div class="lk-zeile"><span class="lk-name"><b>Begleiter</b></span><span class="lk-wahl" data-gruppe="tier">${G.BEGLEITER.map((b) => `<button class="btn small" data-wert="${b.id}">${b.name}</button>`).join('')}</span></div>
-    <div class="row"><button class="btn primary big" data-los>Los!</button><button class="btn" data-zurueck>Zurück</button></div>`);
+    <div class="row"><button class="btn primary big" data-los>Los!</button><button class="btn" data-tor>Rätseltor ausprobieren</button><button class="btn" data-zurueck>Zurück</button></div>`);
   const markiere = () => {
     box.querySelectorAll('[data-gruppe="ort"] [data-wert]').forEach((b) => b.classList.toggle('primary', b.dataset.wert === ort));
     box.querySelectorAll('[data-gruppe="stufe"] [data-wert]').forEach((b) => b.classList.toggle('primary', +b.dataset.wert === stufe));
@@ -121,6 +122,13 @@ function minispielWahl() {
   });
   markiere();
   box.querySelector('[data-zurueck]').onclick = () => einstellungen();
+  // Das Rätseltor (im Spiel am Morgen von Tag 7) mit drei Rätseln aus den eingeschalteten Themen
+  box.querySelector('[data-tor]').onclick = () => {
+    box.remove();
+    const echt = G.run;
+    G.run = newRun(G.ITEMS, G.REGIONS, { hero: G.HEROES[0], fates: G.FATES, freieItems: [] });
+    zeigeRaetseltor(() => { G.run = echt; minispielWahl(); }, { probe: true });
+  };
   box.querySelector('[data-los]').onclick = () => {
     box.remove();
     const echt = G.run;
