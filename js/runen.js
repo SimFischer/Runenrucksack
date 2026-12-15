@@ -8,11 +8,11 @@ export const RUNEN_ANZAHL = 8;
 
 // Stationen je Art. figur: Platzhalter-Zeichnung (später Bild aus runen-stationen.png)
 export const STATIONEN = {
-  nomen: { name: 'Truhe', art: 'Nomen', figur: 'truhe', frage: 'Dinge, Lebewesen, Orte', eins: 'ein Nomen', hin: 'in die Truhe' },
-  verb: { name: 'Schmiede', art: 'Verben', figur: 'schmiede', frage: 'Was tut jemand?', eins: 'ein Verb', hin: 'in die Schmiede' },
-  adjektiv: { name: 'Farbenstand', art: 'Adjektive', figur: 'farben', frage: 'Wie ist etwas?', eins: 'ein Adjektiv', hin: 'an den Farbenstand' },
-  artikel: { name: 'Siegelstein', art: 'Artikel', figur: 'siegel', frage: 'Begleiter vor dem Nomen', eins: 'ein Artikel', hin: 'zum Siegelstein' },
-  pronomen: { name: 'Wegweiser', art: 'Pronomen', figur: 'wegweiser', frage: 'Steht für ein Nomen', eins: 'ein Pronomen', hin: 'zum Wegweiser' },
+  nomen: { name: 'Truhe', art: 'Nomen', figur: 'truhe', frage: 'Dinge, Lebewesen, Orte', eins: 'ein Nomen', hin: 'zu den Nomen' },
+  verb: { name: 'Schmiede', art: 'Verben', figur: 'schmiede', frage: 'Was tut jemand?', eins: 'ein Verb', hin: 'zu den Verben' },
+  adjektiv: { name: 'Farbenstand', art: 'Adjektive', figur: 'farben', frage: 'Wie ist etwas?', eins: 'ein Adjektiv', hin: 'zu den Adjektiven' },
+  artikel: { name: 'Siegelstein', art: 'Artikel', figur: 'siegel', frage: 'Begleiter vor dem Nomen', eins: 'ein Artikel', hin: 'zu den Artikeln' },
+  pronomen: { name: 'Wegweiser', art: 'Pronomen', figur: 'wegweiser', frage: 'Steht für ein Nomen', eins: 'ein Pronomen', hin: 'zu den Pronomen' },
   N: { name: 'Erster Fall', art: 'Nominativ', figur: 'truhe', frage: 'Wer oder was?', eins: 'der Nominativ', hin: 'zum ersten Fall' },
   G: { name: 'Zweiter Fall', art: 'Genitiv', figur: 'siegel', frage: 'Wessen?', eins: 'der Genitiv', hin: 'zum zweiten Fall' },
   D: { name: 'Dritter Fall', art: 'Dativ', figur: 'schmiede', frage: 'Wem?', eins: 'der Dativ', hin: 'zum dritten Fall' },

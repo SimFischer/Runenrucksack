@@ -1343,6 +1343,249 @@
         443,
         443
       ]
+    },
+    "ui/runen-kleinwurzel/truhe.webp": {
+      "sheet": "ui/runen-kleinwurzel.png",
+      "ausschnitt": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    "ui/runen-kleinwurzel/schmiede.webp": {
+      "sheet": "ui/runen-kleinwurzel.png",
+      "ausschnitt": [
+        512,
+        0,
+        512,
+        512
+      ]
+    },
+    "ui/runen-kleinwurzel/farben.webp": {
+      "sheet": "ui/runen-kleinwurzel.png",
+      "ausschnitt": [
+        1024,
+        0,
+        512,
+        512
+      ]
+    },
+    "ui/runen-kleinwurzel/siegel.webp": {
+      "sheet": "ui/runen-kleinwurzel.png",
+      "ausschnitt": [
+        0,
+        512,
+        512,
+        512
+      ]
+    },
+    "ui/runen-kleinwurzel/wegweiser.webp": {
+      "sheet": "ui/runen-kleinwurzel.png",
+      "ausschnitt": [
+        512,
+        512,
+        512,
+        512
+      ]
+    },
+    "ui/runen-kleinwurzel/stein.webp": {
+      "sheet": "ui/runen-kleinwurzel.png",
+      "ausschnitt": [
+        1024,
+        512,
+        512,
+        512
+      ]
+    },
+    "ui/runen-kleinwurzel/stein-hell.webp": {
+      "sheet": "ui/runen-kleinwurzel.png",
+      "ausschnitt": [
+        0,
+        1024,
+        512,
+        512
+      ]
+    },
+    "ui/runen-kleinwurzel/schatz-zu.webp": {
+      "sheet": "ui/runen-kleinwurzel.png",
+      "ausschnitt": [
+        512,
+        1024,
+        512,
+        512
+      ]
+    },
+    "ui/runen-kleinwurzel/schatz-offen.webp": {
+      "sheet": "ui/runen-kleinwurzel.png",
+      "ausschnitt": [
+        1024,
+        1024,
+        512,
+        512
+      ]
+    },
+    "ui/runen-hrossmark/truhe.webp": {
+      "sheet": "ui/runen-hrossmark.png",
+      "ausschnitt": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    "ui/runen-hrossmark/schmiede.webp": {
+      "sheet": "ui/runen-hrossmark.png",
+      "ausschnitt": [
+        512,
+        0,
+        512,
+        512
+      ]
+    },
+    "ui/runen-hrossmark/farben.webp": {
+      "sheet": "ui/runen-hrossmark.png",
+      "ausschnitt": [
+        1024,
+        0,
+        512,
+        512
+      ]
+    },
+    "ui/runen-hrossmark/siegel.webp": {
+      "sheet": "ui/runen-hrossmark.png",
+      "ausschnitt": [
+        0,
+        512,
+        512,
+        512
+      ]
+    },
+    "ui/runen-hrossmark/wegweiser.webp": {
+      "sheet": "ui/runen-hrossmark.png",
+      "ausschnitt": [
+        512,
+        512,
+        512,
+        512
+      ]
+    },
+    "ui/runen-hrossmark/stein.webp": {
+      "sheet": "ui/runen-hrossmark.png",
+      "ausschnitt": [
+        1024,
+        512,
+        512,
+        512
+      ]
+    },
+    "ui/runen-hrossmark/stein-hell.webp": {
+      "sheet": "ui/runen-hrossmark.png",
+      "ausschnitt": [
+        0,
+        1024,
+        512,
+        512
+      ]
+    },
+    "ui/runen-hrossmark/schatz-zu.webp": {
+      "sheet": "ui/runen-hrossmark.png",
+      "ausschnitt": [
+        512,
+        1024,
+        512,
+        512
+      ]
+    },
+    "ui/runen-hrossmark/schatz-offen.webp": {
+      "sheet": "ui/runen-hrossmark.png",
+      "ausschnitt": [
+        1024,
+        1024,
+        512,
+        512
+      ]
+    },
+    "ui/runen-zwergenmine/truhe.webp": {
+      "sheet": "ui/runen-zwergenmine.png",
+      "ausschnitt": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    "ui/runen-zwergenmine/schmiede.webp": {
+      "sheet": "ui/runen-zwergenmine.png",
+      "ausschnitt": [
+        512,
+        0,
+        512,
+        512
+      ]
+    },
+    "ui/runen-zwergenmine/farben.webp": {
+      "sheet": "ui/runen-zwergenmine.png",
+      "ausschnitt": [
+        1024,
+        0,
+        512,
+        512
+      ]
+    },
+    "ui/runen-zwergenmine/siegel.webp": {
+      "sheet": "ui/runen-zwergenmine.png",
+      "ausschnitt": [
+        0,
+        512,
+        512,
+        512
+      ]
+    },
+    "ui/runen-zwergenmine/wegweiser.webp": {
+      "sheet": "ui/runen-zwergenmine.png",
+      "ausschnitt": [
+        512,
+        512,
+        512,
+        512
+      ]
+    },
+    "ui/runen-zwergenmine/stein.webp": {
+      "sheet": "ui/runen-zwergenmine.png",
+      "ausschnitt": [
+        1024,
+        512,
+        512,
+        512
+      ]
+    },
+    "ui/runen-zwergenmine/stein-hell.webp": {
+      "sheet": "ui/runen-zwergenmine.png",
+      "ausschnitt": [
+        0,
+        1024,
+        512,
+        512
+      ]
+    },
+    "ui/runen-zwergenmine/schatz-zu.webp": {
+      "sheet": "ui/runen-zwergenmine.png",
+      "ausschnitt": [
+        512,
+        1024,
+        512,
+        512
+      ]
+    },
+    "ui/runen-zwergenmine/schatz-offen.webp": {
+      "sheet": "ui/runen-zwergenmine.png",
+      "ausschnitt": [
+        1024,
+        1024,
+        512,
+        512
+      ]
     }
   },
   "figuren": {
@@ -1374,9 +1617,6 @@
       "laufen/faelith": "ui/laufen/faelith.webp",
       "laufen/theron": "ui/laufen/theron.webp",
       "laufen/ysolde": "ui/laufen/ysolde.webp",
-      "welt/kleinwurzel": "ui/welt/kleinwurzel.webp",
-      "welt/hrossmark": "ui/welt/hrossmark.webp",
-      "welt/zwergenmine": "ui/welt/zwergenmine.webp",
       "laufen/spaeher": "ui/laufen/spaeher.webp",
       "laufen/wolfsreiter": "ui/laufen/wolfsreiter.webp",
       "laufen/hoehlenork": "ui/laufen/hoehlenork.webp"
@@ -1481,6 +1721,65 @@
       "siegel": "ui/runen/siegel.webp",
       "wegweiser": "ui/runen/wegweiser.webp",
       "brunnen": "ui/runen/brunnen.webp"
+    },
+    "runen-kleinwurzel": {
+      "truhe": "ui/runen-kleinwurzel/truhe.webp",
+      "schmiede": "ui/runen-kleinwurzel/schmiede.webp",
+      "farben": "ui/runen-kleinwurzel/farben.webp",
+      "siegel": "ui/runen-kleinwurzel/siegel.webp",
+      "wegweiser": "ui/runen-kleinwurzel/wegweiser.webp",
+      "stein": "ui/runen-kleinwurzel/stein.webp",
+      "stein-hell": "ui/runen-kleinwurzel/stein-hell.webp",
+      "schatz-zu": "ui/runen-kleinwurzel/schatz-zu.webp",
+      "schatz-offen": "ui/runen-kleinwurzel/schatz-offen.webp"
+    },
+    "runen-hrossmark": {
+      "truhe": "ui/runen-hrossmark/truhe.webp",
+      "schmiede": "ui/runen-hrossmark/schmiede.webp",
+      "farben": "ui/runen-hrossmark/farben.webp",
+      "siegel": "ui/runen-hrossmark/siegel.webp",
+      "wegweiser": "ui/runen-hrossmark/wegweiser.webp",
+      "stein": "ui/runen-hrossmark/stein.webp",
+      "stein-hell": "ui/runen-hrossmark/stein-hell.webp",
+      "schatz-zu": "ui/runen-hrossmark/schatz-zu.webp",
+      "schatz-offen": "ui/runen-hrossmark/schatz-offen.webp"
+    },
+    "runen-zwergenmine": {
+      "truhe": "ui/runen-zwergenmine/truhe.webp",
+      "schmiede": "ui/runen-zwergenmine/schmiede.webp",
+      "farben": "ui/runen-zwergenmine/farben.webp",
+      "siegel": "ui/runen-zwergenmine/siegel.webp",
+      "wegweiser": "ui/runen-zwergenmine/wegweiser.webp",
+      "stein": "ui/runen-zwergenmine/stein.webp",
+      "stein-hell": "ui/runen-zwergenmine/stein-hell.webp",
+      "schatz-zu": "ui/runen-zwergenmine/schatz-zu.webp",
+      "schatz-offen": "ui/runen-zwergenmine/schatz-offen.webp"
+    },
+    "welt": {
+      "kleinwurzel": {
+        "pfad": "ui/welt/kleinwurzel/",
+        "breite": 4096,
+        "hoehe": 2731,
+        "kachel": 1024,
+        "spalten": 4,
+        "zeilen": 3
+      },
+      "hrossmark": {
+        "pfad": "ui/welt/hrossmark/",
+        "breite": 4096,
+        "hoehe": 2731,
+        "kachel": 1024,
+        "spalten": 4,
+        "zeilen": 3
+      },
+      "zwergenmine": {
+        "pfad": "ui/welt/zwergenmine/",
+        "breite": 4096,
+        "hoehe": 2731,
+        "kachel": 1024,
+        "spalten": 4,
+        "zeilen": 3
+      }
     }
   }
 }

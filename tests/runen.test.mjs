@@ -71,5 +71,5 @@ test('Runen-Stufe: Lehrkraft-Themen und Lernstand entscheiden', () => {
 
 test('Runen: Die Station erklärt kurz, wohin der Stein gehört', () => {
   const t = falschText({ wort: 'Garten', ziel: 'nomen', hilfe: 'Man kann „der“ davorsetzen: der Garten.' }, 'verb');
-  assert.equal(t, '„Garten“ gehört nicht in die Schmiede. Man kann „der“ davorsetzen: der Garten. Es ist ein Nomen.');
+  assert.equal(t, '„Garten“ gehört nicht zu den Verben. Man kann „der“ davorsetzen: der Garten. Es ist ein Nomen.');
 });

@@ -6,8 +6,7 @@ Es fehlen:
 
 | Bild | Wofür | Ersatz bis dahin | Ablage |
 | --- | --- | --- | --- |
-| Minispiel: Kleinwurzel und Hrossmark nach Vorlage | „Die verstreuten Runen“ – nach den Skizzen `assets/roh/vorlage-welt-<ort>.png` (die Zwergenmine ist fertig) | gezeichnete Platzhalter (der Grundriss) | `assets/roh/welt-<ort>.png` |
-| Minispiel: Steine, Stationen und Schätze je Welt | drei Bögen 3 × 3 – Kleinwurzel, Hrossmark, Zwergenmine | allgemeiner Bogen, gezeichneter Schatz | `assets/roh/ui/runen-<ort>.png` |
+| Minispiel: Karten schärfer (Hrossmark zuerst) | „Die verstreuten Runen“ – 6144 × 4096, in Abschnitten gemalt, Pferde und Banner berichtigt | die jetzigen Karten (etwas weich) | `assets/roh/ui/welt-<ort>.png` |
 
 ### Laufbögen der Helden (erledigt, als Vorlage für weitere Figuren)
 
@@ -30,7 +29,29 @@ ich schneide die Felder aus und richte die Füße auf eine Linie.
 **`assets/roh/laufen-ysolde.png`** – 768 × 1024, transparent, 3 Spalten × 4 Reihen (je 256 × 256)
 > Top-down game character sprite sheet, seen from above at a slight 3/4 angle so the face is visible. Use the attached character as exact reference. Ysolde, a knight in shining silver armour with a blue tabard, a blue banner on a spear and a shield with a white heron. Hand-painted storybook fantasy style, warm earthy palette, thick dark ink outline, small slightly chibi proportions (big head, short body). 4 rows = facing down, left, right, up. 3 columns = standing, left foot forward, right foot forward. Same size, centred, feet on the same line in every cell, no ground shadow, no background, no text, transparent background.
 
-### Minispiel: Karten nach Vorlage (dritte Runde – Kleinwurzel und Hrossmark mit eigenem Charakter)
+### Minispiel: Karten schärfer malen (vierte Runde – gleicher Grundriss, echte Details)
+
+Die drei Karten sind im Spiel, wirken beim Laufen aber weich: Das Bild ist zwar 4096 Pixel breit, wurde aber kleiner gemalt und
+nur hochgerechnet. Nur größer speichern hilft nicht. Die Karte muss **in Abschnitten** gemalt und dann zusammengesetzt werden.
+Ziel: **6144 × 4096** (mehr kann das iPad nicht zeigen). Am besten **zuerst nur Hrossmark** als Probe, danach die anderen zwei.
+Als Vorlage die fertige Karte mitgeben: `assets/roh/ui/welt-<ort>.png`.
+
+Gemeinsamer Prompt für alle drei Karten:
+
+> Repaint the attached finished game map at a true resolution of 6144 × 4096 pixels. Do NOT simply upscale it and do not use a sharpening filter: the current image is soft because it was painted small and enlarged. Work in 16 sections (a grid of 4 columns × 4 rows, each section 1536 × 1024 pixels in the final image). For each section, take the matching crop of the attached map, including a margin of about 150 pixels from the neighbouring sections, and repaint it at full native resolution with crisp dark ink outlines and real fine detail: single blades of grass, flower petals, wood grain, straw, stones. Then blend the overlapping margins and join all sections into ONE image without visible seams. Colours, light, brush style and line thickness must be identical in all sections.
+>
+> Keep the layout EXACTLY: every building, tree, hedge, fence, rock, hay bale, field, path, river and bridge stays at the same position with the same size and outline. Do not add, move or remove anything. No text, no people, no animals except the ones already inside the fences.
+>
+> Before you finish, zoom in to 100 % on every section and check it: every animal has exactly one head, one tail and four legs; nothing is doubled, melted or half finished; doors, windows, fences and bridges are complete; no seams between the sections. Repaint every faulty spot. Deliver one PNG, 6144 × 4096.
+
+**Zusätzlich für Hrossmark** (`assets/roh/ui/welt-hrossmark.png`):
+
+> Fix these mistakes in the attached map: (1) In all three horse paddocks the brown horse has a second small head where its tail should be, and in the paddock at the lower left the white horse at the right has the same mistake. Repaint all seven horses as clean, anatomically correct horses seen from the side: one head at the front, a long hair tail at the back, four legs, clearly readable as horses. Keep their position, size and colour. (2) The two green banners on the great golden hall show a strange creature that looks like a ram. Repaint both with the same simple heraldic emblem: a white galloping horse in clean silhouette with one head, a flowing mane, four legs and a long tail, no horns. The right banner is the exact mirror image of the left one.
+
+Ablage: die alte Datei in `assets/roh/ui/` ersetzen, dann `node tools/zerschneide.mjs ui`. Das Spiel schneidet die Karte in Kacheln
+und zeichnet nur die sichtbaren.
+
+### Minispiel: Karten nach Vorlage (erledigt – Grundlage der jetzigen Karten)
 
 Die Zwergenmine ist fertig und im Spiel. Kleinwurzel und Hrossmark sahen in der zweiten Runde gleich aus (Straßenraster wie ein
 Spielteppich). Jetzt sind beide **Landschaften**: Die Wiese ist überall begehbar, Hindernisse sind nur Häuser, Hecken, Zäune,
@@ -50,7 +71,7 @@ Gemeinsamer Anfang für beide Karten:
 **`assets/roh/welt-hrossmark.png`** – Vorlage: `assets/roh/vorlage-welt-hrossmark.png`
 > The proud hill town of a horse-riding people, inspired by early medieval Northern Europe, NOT a town grid: in the middle a broad green hill, ringed by a tall wooden palisade of sharpened logs with four wooden gate towers exactly at the gaps in the sketch. On top of the hill stands the great golden hall of the king: a long hall with a golden thatched roof, carved horse heads crossing on the gables, green and white banners and wide stone steps; next to it a stone well. Inside the palisade, wooden long houses with golden thatched roofs and carved gables, and wooden stables, stand loosely on the grassy slopes along a winding road that zigzags up from the south gate to the hall. Outside the wall: wide golden-green grassland. Fenced rectangles are horse paddocks with horses grazing inside the fences (horses stay inside). Along the road south of the gate, the green mounds are ancient burial mounds covered with small white flowers. Golden rectangles are wheat fields, golden circles are hay stacks, dark green circles are lone birch trees, grey shapes are boulders. In the west a river flows from top to bottom with two sturdy wooden bridges and a shallow stony ford exactly where the sketch shows the gaps. Bright windy afternoon light, long grass moving in the wind, wide open sky feeling.
 
-### Minispiel: Steine, Stationen und Schätze passend zur Welt
+### Minispiel: Steine, Stationen und Schätze passend zur Welt (erledigt)
 
 Jede Welt bekommt ihren eigenen Bogen, damit alles in die Welt passt: Hobbit-Sachen in Kleinwurzel, geschnitztes Holz der
 Reiter in Hrossmark, Stein, Eisen und Edelsteine in der Zwergenmine. Bis ein Bogen da ist, nimmt das Spiel den allgemeinen

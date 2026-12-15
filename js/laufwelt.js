@@ -3,6 +3,8 @@
 //
 // Welt-Koordinaten wie die Karte (z. B. 3200 × 2000). Hindernisse sind Rechtecke [x, y, b, h, art].
 // Bilder werden genutzt, sobald es sie gibt; bis dahin zeichnet der Platzhalter (karte.male).
+// Gemalte Karten kommen in Kacheln (karte.kacheln, siehe tools/zerschneide.mjs): Erst liegt eine kleine Übersicht darunter,
+// darüber werden nur die sichtbaren Kacheln in voller Auflösung gezeichnet – scharf und trotzdem sparsam mit dem Speicher.
 
 const BILD = {};
 export function bildLaden(src) {
@@ -16,6 +18,7 @@ export function bildLaden(src) {
   }
   return BILD[src] || null;
 }
+const bildFehlt = (src) => BILD[src] === false;
 
 const ZELLE = 40, R = 20; // Raster für die Wegsuche, Radius der Figur
 export const SICHT_H = 1350; // so viel Welt-Höhe zeigt der Bildschirm (Rest scrollt)
@@ -248,9 +251,10 @@ export function erstelleWelt(o) {
   let hintergrund = null;
   let hgFertig = false;
   function maleHintergrund() {
-    // Gemalte Karte in voller Auflösung, sobald es sie gibt – sonst der Platzhalter (einmal vorgezeichnet, halbe Auflösung)
-    const im = bildLaden(k.bild);
-    if (k.bild && im === null) return; // lädt noch
+    // Gemalte Karte: Übersicht (darüber die Kacheln) oder ein ganzes Bild – sonst der Platzhalter (halbe Auflösung)
+    const quelle = k.kacheln ? k.kacheln.pfad + 'klein.webp' : k.bild;
+    const im = bildLaden(quelle);
+    if (quelle && im === null && !bildFehlt(quelle)) return; // lädt noch
     if (im) hintergrund = im;
     else {
       hintergrund = document.createElement('canvas');
@@ -262,6 +266,18 @@ export function erstelleWelt(o) {
     }
     hgFertig = true;
   }
+  // nur die Kacheln, die man gerade sieht (mit einem Rand, damit beim Laufen nichts aufblitzt)
+  function maleKacheln() {
+    const t = k.kacheln, f = k.b / t.breite, rand = 200;
+    const x0 = kamera.x - sichtB / 2 - rand, x1 = kamera.x + sichtB / 2 + rand, y0 = kamera.y - sichtH / 2 - rand, y1 = kamera.y + sichtH / 2 + rand;
+    for (let r = 0; r < t.zeilen; r++) for (let s = 0; s < t.spalten; s++) {
+      const sx = s * t.kachel, sy = r * t.kachel, sw = Math.min(t.kachel, t.breite - sx), sh = Math.min(t.kachel, t.hoehe - sy);
+      const wx = sx * f, wy = sy * f, ww = sw * f, wh = sh * f;
+      if (wx > x1 || wx + ww < x0 || wy > y1 || wy + wh < y0) continue;
+      const im = bildLaden(`${t.pfad}${r}-${s}.webp`);
+      if (im) g.drawImage(im, wx, wy, ww + 0.6, wh + 0.6); // ein Hauch Überlappung gegen feine Fugen
+    }
+  }
   function male() {
     if (!hgFertig) maleHintergrund();
     const c = kameraZiel();
@@ -271,7 +287,9 @@ export function erstelleWelt(o) {
     g.fillStyle = '#1b120b';
     g.fillRect(0, 0, cv.width, cv.height);
     g.setTransform(mass, 0, 0, mass, (-kamera.x + sichtB / 2) * mass, (-kamera.y + sichtH / 2) * mass);
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
     if (hgFertig) g.drawImage(hintergrund, 0, 0, k.b, k.h);
+    if (hgFertig && k.kacheln && hintergrund !== null) maleKacheln();
     if (marke) {
       g.strokeStyle = `rgba(255, 214, 120, ${marke.t * 1.5})`;
       g.lineWidth = 6;

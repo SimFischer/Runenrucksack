@@ -5,7 +5,7 @@
 // Der Grundriss entsteht hier im Code (fester Zufall); daraus wird die Vorlagen-Skizze für die gemalte Karte
 // (tools/kartenvorlage.mjs, BILDER-OFFEN.md). So passen Bild und Hindernisse zusammen.
 // hindernisse: [x, y, b, h, art] – blockieren. deko: nur gemalt. stellen: Plätze für Stationen, runen: Fundorte,
-// gegner: Runden der Orks, schaetze: Fundorte der Schätze (schatz: Fass, Waffenkiste oder Truhe – passend zum Ort). bild: gemalte Karte (sobald vorhanden) – sonst zeichnet male() den Platzhalter.
+// bild: Kennung der gemalten Karte (Kacheln in assets/zuordnung.json, ui.welt). gegner: Runden der Orks, schaetze: Fundorte der Schätze (schatz: Fass, Waffenkiste oder Truhe – passend zum Ort). bild: gemalte Karte (sobald vorhanden) – sonst zeichnet male() den Platzhalter.
 
 const B = 4800, H = 3200;
 const rand = (b, h, art) => [[0, 0, b, 90, art], [0, h - 90, b, 90, art], [0, 0, 90, h, art], [b - 90, 0, 90, h, art]];
@@ -478,7 +478,7 @@ function landschaft(o) {
 // Der Bühl mit Höhlen in Terrassen und dem großen Haus oben, die Festwiese mit dem alten Baum, der Bach mit Mühle und drei
 // Brücken, ein Weiher, Obstgarten und Felder. Wege schlängeln sich zwischen den runden Türen hindurch.
 const kleinwurzel = {
-  id: 'kleinwurzel', name: 'Kleinwurzel', bild: 'assets/ui/welt/kleinwurzel.webp', schatz: 'fass',
+  id: 'kleinwurzel', name: 'Kleinwurzel', bild: 'welt/kleinwurzel', schatz: 'fass',
   ...landschaft({
     seed: 11, randArt: 'baum', orks: 7, start: [420, 1560],
     wegFarbe: '#d6bd86', wegRand: 'rgba(120,90,50,.35)',
@@ -538,7 +538,7 @@ kleinwurzel.male = maler('#7fa84a', [['#8cb455', 520, 30, 5], ['#6e9a3e', 400, 2
 // führt hinauf, Langhäuser und Ställe säumen ihn. Draußen: Koppeln mit Pferden, Kornfelder, Hügelgräber mit weißen Blumen
 // am Südweg, im Westen ein Fluss mit zwei Brücken und einer Furt.
 const hrossmark = {
-  id: 'hrossmark', name: 'Hrossmark', bild: 'assets/ui/welt/hrossmark.webp', schatz: 'waffen',
+  id: 'hrossmark', name: 'Hrossmark', bild: 'welt/hrossmark', schatz: 'waffen',
   ...landschaft({
     seed: 23, randArt: 'baum', orks: 8, start: [260, 1450],
     wegFarbe: '#d9c08a', wegRand: 'rgba(120,90,50,.3)',
@@ -602,7 +602,7 @@ hrossmark.male = maler('#a3b14f', [['#b5bd5e', 600, 34, 25], ['#8d9d42', 440, 28
 
 // ---------- Zwergenmine: verlassene Hallen mit Säulenwäldern, Felsen, Trümmern und einer Schlucht ----------
 const zwergenmine = {
-  id: 'zwergenmine', name: 'Zwergenmine', bild: 'assets/ui/welt/zwergenmine.webp', dunkel: true, schatz: 'truhe',
+  id: 'zwergenmine', name: 'Zwergenmine', bild: 'welt/zwergenmine', dunkel: true, schatz: 'truhe',
   ...dorf({
     seed: 37, gasse: 230, wackel: 0, knick: 55, randArt: 'wand', orks: 8, start: [4, 6],
     plan: ['WWPWPWTWW', 'PTWPWGWTP', 'WWPWEWPWT', 'TPWWPWWPW', 'WGPTWPTWP', 'PWWPWWEPW'],

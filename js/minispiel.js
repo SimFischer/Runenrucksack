@@ -144,7 +144,9 @@ function maleStation(g, x, y, figur) {
 
 // fertig(lohn) – nach dem Abschlussfenster. opts: { ort, stufe, probe: true → kein Gold, nichts speichern (Lehrkraft) }
 export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = false } = {}) {
-  const karte = KARTEN[ort];
+  // die gemalte Karte in Kacheln (assets/zuordnung.json → ui.welt); fehlt sie, zeichnet die Welt den Platzhalter
+  const kw = G.BILDER.ui?.welt?.[ort];
+  const karte = { ...KARTEN[ort], bild: null, kacheln: kw ? { ...kw, pfad: 'assets/' + kw.pfad } : null };
   weltOrt = ort;
   const h = hero();
   const bogen = h && G.BILDER.ui?.flaechen?.['laufen/' + h.id];

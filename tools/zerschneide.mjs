@@ -100,10 +100,6 @@ const UI_EINZELN = [
   { datei: 'laufen-faelith.png', id: 'laufen/faelith', breite: 768, qualitaet: 0.85 },
   { datei: 'laufen-theron.png', id: 'laufen/theron', breite: 768, qualitaet: 0.85 },
   { datei: 'laufen-ysolde.png', id: 'laufen/ysolde', breite: 768, qualitaet: 0.85 },
-  // Gemalte Karten des Minispiels (nach den Skizzen aus tools/kartenvorlage.mjs), volle Auflösung
-  { datei: 'welt-kleinwurzel.png', id: 'welt/kleinwurzel', breite: 4096, qualitaet: 0.8 },
-  { datei: 'welt-hrossmark.png', id: 'welt/hrossmark', breite: 4096, qualitaet: 0.8 },
-  { datei: 'welt-zwergenmine.png', id: 'welt/zwergenmine', breite: 4096, qualitaet: 0.8 },
   // Laufbögen der Orks im Minispiel
   { datei: 'laufen-spaeher.png', id: 'laufen/spaeher', breite: 768, qualitaet: 0.85 },
   { datei: 'laufen-wolfsreiter.png', id: 'laufen/wolfsreiter', breite: 768, qualitaet: 0.85 },
@@ -285,6 +281,46 @@ async function zerschneideUi() {
     z.ui.flaechen[e.id] = pfad;
     console.log(`${e.datei}: ${r.w}×${r.h}`);
   }
+  // Gemalte Karten des Minispiels (assets/roh/ui/welt-<ort>.png, nach den Skizzen aus tools/kartenvorlage.mjs):
+  // in Kacheln zu 1024 px in voller Auflösung (höchstens 6144 breit) plus eine kleine Übersicht. Das Spiel zeichnet nur die
+  // sichtbaren Kacheln – so bleibt die Karte auch bei 6144 × 4096 scharf, ohne das iPad zu überlasten.
+  const kachelListe = [];
+  z.ui.welt = {};
+  for (const ort of ['kleinwurzel', 'hrossmark', 'zwergenmine']) {
+    const datei = `${ROH}ui/welt-${ort}.png`;
+    if (!existsSync(datei)) { console.log(`welt-${ort}.png: fehlt noch`); continue; }
+    const b64 = readFileSync(datei).toString('base64');
+    const r = await chrome.run(`(async () => { const img = new Image(); img.src = 'data:image/png;base64,${b64}'; await img.decode();
+      const f = Math.min(1, 6144 / img.width), W = Math.round(img.width * f), H = Math.round(img.height * f), K = 1024;
+      const voll = document.createElement('canvas'); voll.width = W; voll.height = H;
+      const vg = voll.getContext('2d'); vg.imageSmoothingQuality = 'high'; vg.drawImage(img, 0, 0, W, H);
+      const kacheln = [];
+      for (let y = 0, r = 0; y < H; y += K, r++) for (let x = 0, s = 0; x < W; x += K, s++) {
+        const o = document.createElement('canvas'); o.width = Math.min(K, W - x); o.height = Math.min(K, H - y);
+        o.getContext('2d').drawImage(voll, x, y, o.width, o.height, 0, 0, o.width, o.height);
+        kacheln.push({ name: r + '-' + s, webp: o.toDataURL('image/webp', 0.84) });
+      }
+      const k = document.createElement('canvas'); k.width = 1200; k.height = Math.round(H * 1200 / W);
+      const kg = k.getContext('2d'); kg.imageSmoothingQuality = 'high'; kg.drawImage(voll, 0, 0, k.width, k.height);
+      return { W, H, spalten: Math.ceil(W / K), zeilen: Math.ceil(H / K), kacheln, klein: k.toDataURL('image/webp', 0.8) }; })()`);
+    const ordner = `ui/welt/${ort}/`;
+    mkdirSync('assets/' + ordner, { recursive: true });
+    let groesse = 0;
+    for (const { name, webp } of [...r.kacheln, { name: 'klein', webp: r.klein }]) {
+      const buf = Buffer.from(webp.split(',')[1], 'base64');
+      writeFileSync(`assets/${ordner}${name}.webp`, buf);
+      kachelListe.push(`assets/${ordner}${name}.webp`);
+      groesse += buf.length;
+    }
+    z.ui.welt[ort] = { pfad: ordner, breite: r.W, hoehe: r.H, kachel: 1024, spalten: r.spalten, zeilen: r.zeilen };
+    console.log(`welt-${ort}.png: ${r.W}×${r.H} in ${r.kacheln.length} Kacheln, ${(groesse / 1024 / 1024).toFixed(1)} MB`);
+  }
+  // Der Service Worker bekommt die Kacheln zwischen zwei Merkzeilen eingetragen
+  const sw = readFileSync('sw.js', 'utf8').replace(/\r\n/g, '\n');
+  const anfang = '  // Kacheln der Minispiel-Karten (trägt tools/zerschneide.mjs ein)\n', ende = '  // Ende der Kacheln\n';
+  if (sw.includes(anfang) && sw.includes(ende)) {
+    writeFileSync('sw.js', sw.slice(0, sw.indexOf(anfang) + anfang.length) + kachelListe.map((p) => `  '${p}',\n`).join('') + sw.slice(sw.indexOf(ende)));
+  } else console.log('sw.js: Merkzeilen für die Kacheln fehlen');
   writeFileSync('assets/zuordnung.json', JSON.stringify(z, null, 2) + '\n');
   console.log(`Oberfläche zusammen ${(summe / 1024).toFixed(0)} KB`);
   schreibeVorschau(z);
