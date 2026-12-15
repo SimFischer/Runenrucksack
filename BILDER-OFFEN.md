@@ -239,3 +239,17 @@ Erledigt:
 - Alle zehn Oberflächen-Bilder aus „Neue Bilder.zip“ (`assets/ui/`).
 
 Fehlt später wieder ein Bild, hier eintragen: Bild, wofür, Ersatz bis dahin.
+
+### Minispiel: Fundstücke (1 Bogen)
+
+Datei `assets/roh/ui/fundstuecke.png`, 1536 × 512, drei Felder 512 × 512, durchsichtig: Festschmaus (Kleinwurzel), Reiterschwert
+(Hrossmark), Zwergenrüstung (Zwergenmine). Bis dahin zeigt der Festschmaus die Vorratstruhe aus runen-kleinwurzel.png.
+
+```text
+Create ONE PNG sprite sheet with three item icons for a fantasy RPG: fundstuecke.png, 1536 x 512 pixels, 3 cells side by side, each cell 512 x 512, fully TRANSPARENT background.
+STYLE REFERENCE (attached or in the repository SimFischer/Runenrucksack): assets/roh/ui/bau-kleinwurzel-leben.png. Same hand-painted storybook look, fine dark ink outlines, textured gouache, warm rich colours, light from the upper left. Crisp, highly detailed, a clear silhouette that can still be recognised at 60 pixels. No ground, no cast shadow, no glow, no frame, no text, no people. Exactly one object per cell, centred, filling most of its cell, with at least 25 pixels of empty space on every side.
+Cell 1: a cosy village feast on ONE round wooden board: a golden pie, a loaf of bread, a wedge of cheese, a few mushrooms and red apples.
+Cell 2: ONE noble early medieval rider's sword, standing upright with the point down: broad straight steel blade with a fuller, golden guard and pommel shaped like two horse heads, green leather grip, fine knotwork engraving.
+Cell 3: ONE dwarven breastplate with shoulder plates, seen from the front, heavy blue-grey steel with golden borders and angular geometric patterns, a red gem in the middle.
+BEFORE YOU FINISH: look at every cell at 100 %. Is every object complete, not cut off, not doubled? Is the background really transparent? Deliver the PNG with exactly this file name.
+```

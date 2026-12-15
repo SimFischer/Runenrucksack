@@ -23,6 +23,8 @@ export const BOEGEN = {
       { datei: 'bau-kleinwurzel-haeuser.png', max: 720, reihen: [['hoehle', 'hoehle-2'], ['hoehle-3', 'buehlhaus'], ['muehle', 'garten']] },
       { datei: 'bau-kleinwurzel-natur.png', max: 400, reihen: [['apfelbaum', 'laubbaum', 'laubbaum-2', 'busch'], ['fels', 'fels-2', 'heu', 'heu-2'], ['hecke', 'briefkasten', 'bienenkorb', 'vogelscheuche'], ['blumen', 'blumen-2', 'gras', 'schilf']] },
       { datei: 'bau-kleinwurzel-leben.png', max: 512, reihen: [['festbaum', 'bruecke', 'ente'], ['huhn', 'schaf', 'bank']] },
+      // zusätzlich, das Spiel läuft auch ohne: die Aufgaben auf der Karte (js/bruecke.js)
+      { datei: 'bau-kleinwurzel-aufgaben.png', zusatz: true, max: 512, reihen: [['bruecke-kaputt', 'planke', 'gartentor'], ['mueller', 'gaertnerin', 'buergermeister']] },
     ],
     muster: ['wiese', 'wiese-hoch', 'weg'],
     leihen: { wasser: 'hrossmark', korn: 'hrossmark' },

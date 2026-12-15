@@ -335,14 +335,14 @@ function continueFlow() {
   else next(); // z. B. „verschmelzen“ aus älteren Spielständen – Komposita entstehen jetzt sofort
 }
 
-// Minispiel „Die verstreuten Runen“: Tag 4 auf dem Marktplatz von Kleinwurzel, Tag 8 in der Hrossmark oder der Zwergenmine.
+// Minispiel „Die verstreuten Runen“: Tag 2 auf dem Marktplatz von Kleinwurzel, Tag 8 in der Hrossmark oder der Zwergenmine.
 // Hat die Lehrkraft Wortarten und Fälle ausgeschaltet, fällt es aus.
 function zeigeRunenspiel(weiter, ort = null) {
   const run = G.run;
   const stufe = runenStufe(run.day, (t) => themaAn(einstellungen(), t), (t) => lernstandVon(G.PROFIL, t).stufe);
   if (run.tutorial || !stufe || !G.WORTSCHATZ) { weiter(); return; }
   ort ||= run.day < 6 ? 'kleinwurzel' : laufRng(run, 'runen')() < 0.5 ? 'hrossmark' : 'zwergenmine';
-  starteRunen(() => { render(); weiter(); }, { ort, stufe });
+  starteRunen(() => { render(); weiter(); }, { ort, stufe, bruecke: themaAn(einstellungen(), 'faelle') });
 }
 
 function applyTheme() {

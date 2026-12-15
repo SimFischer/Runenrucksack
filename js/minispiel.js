@@ -6,6 +6,8 @@ import { erstelleWelt, bildLaden } from './laufwelt.js';
 import { KARTEN } from './laufkarten.js';
 import { baukastenVollstaendig, baukastenHindernisse, erstelleBaukasten } from './baukasten.js';
 import { STATIONEN, stationenFuer, runenWoerter, falschText, runenLohn, RUNEN_ANZAHL } from './runen.js';
+import { brueckeVon, runduebers, waehlePlanken, zeigeBruecke, PLANKEN } from './bruecke.js';
+import { fundstueckVon } from './fundstuecke.js';
 import { kurzerKampf } from './battle-ui.js';
 import { shopPool, rarityWeights, randomShopItem, addItem } from './logic.js';
 import { sym } from './symbole.js';
@@ -143,15 +145,25 @@ function maleStation(g, x, y, figur) {
   g.restore();
 }
 
+// bruecke: false → die Brücke ist ganz (Lehrkraft hat die Fälle ausgeschaltet)
 // fertig(lohn) – nach dem Abschlussfenster. opts: { ort, stufe, probe: true → kein Gold, nichts speichern (Lehrkraft) }
-export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = false } = {}) {
+export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = false, bruecke: mitBruecke = true } = {}) {
   // die gemalte Karte in Kacheln (assets/zuordnung.json → ui.welt); fehlt sie, zeichnet die Welt den Platzhalter
   const kw = G.BILDER.ui?.welt?.[ort];
   const karte = { ...KARTEN[ort], bild: null, kacheln: kw ? { ...kw, pfad: 'assets/' + kw.pfad } : null };
+  let bruecke = null;
   // Liegen alle Teile des Baukastens vor, setzt das Spiel die Karte daraus zusammen
   const teile = G.BILDER.ui?.['bau-' + ort];
   if (baukastenVollstaendig(ort, teile)) {
     karte.hindernisse = baukastenHindernisse(karte.hindernisse);
+    bruecke = mitBruecke ? brueckeVon(karte) : null;
+    if (bruecke) {
+      const kaputt = { ...bruecke.deko, kaputt: true };
+      karte.deko = karte.deko.map((d) => (d === bruecke.deko ? kaputt : d));
+      karte.hindernisse.push(bruecke.luecke);
+      karte.gegner = karte.gegner.filter((q) => !runduebers(q.pfad, bruecke)); // sonst liefe ein Ork über das Wasser
+      Object.assign(bruecke, { deko: kaputt, planken: waehlePlanken(), fertig: 0, fehler: 0, hilfeFrei: false, gold: 0, gefragt: false });
+    }
     karte.baukasten = erstelleBaukasten(karte, Object.fromEntries(Object.entries(teile).map(([id, p]) => [id, 'assets/' + p])));
   }
   weltOrt = ort;
@@ -164,6 +176,9 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   const woerter = runenWoerter(stufe, G.WORTSCHATZ ? { ...G.WORTSCHATZ } : null, Math.random, RUNEN_ANZAHL);
   const steine = mische(karte.runen).slice(0, woerter.length).map(([x, y], i) => ({ x, y, ox: x, oy: y, rune: woerter[i], zustand: 'liegt', fehler: 0 }));
   const truhen = (karte.schaetze || []).map(([x, y]) => ({ x, y, offen: false }));
+  const fund = fundstueckVon(ort), brueckeOffen = () => !!bruecke && bruecke.fertig < PLANKEN;
+  const runenFertig = () => steine.every((x) => x.zustand === 'fertig');
+  const goldJetzt = () => runenLohn(ersterVersuch, orksBesiegt) + (bruecke?.gold || 0);
   let getragen = null, ersterVersuch = 0, orksBesiegt = 0, zeit = 0, vorbei = false, sperre = 0;
 
   const el = document.createElement('div');
@@ -192,7 +207,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   }
   function zaehler() {
     const fertigZahl = steine.filter((s) => s.zustand === 'fertig').length;
-    $q('.rs-zaehler').innerHTML = `Runen: <b>${fertigZahl} von ${steine.length}</b> · ${sym('gold')} ${runenLohn(ersterVersuch, orksBesiegt)}`;
+    $q('.rs-zaehler').innerHTML = `Runen: <b>${fertigZahl} von ${steine.length}</b>${bruecke ? ` · Brücke: <b>${bruecke.fertig} von ${PLANKEN}</b>` : ''} · ${sym('gold')} ${goldJetzt()}`;
     const t = $q('.rs-trage');
     if (getragen) {
       t.hidden = false;
@@ -212,6 +227,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
         const w = s.wackel > 0 ? Math.sin(s.wackel * 40) * 6 : 0;
         maleStation(g, s.x + w, s.y, s.figur);
       } })),
+      ...(brueckeOffen() && teile.mueller ? [{ y: bruecke.y - 70, male: (g) => { const im = bildLaden('assets/' + teile.mueller); if (im) { const hh = 130, b = (hh * im.width) / im.height; g.drawImage(im, bruecke.x - 200 - b / 2, bruecke.y - 70 - hh, b, hh); } } }] : []),
       ...truhen.map((t) => ({ y: t.y, male: (g) => maleSchatz(g, karte.schatz || 'truhe', t.x, t.y, t.offen, zeit) })),
       ...steine.filter((s) => s.zustand === 'liegt').map((s) => ({ y: s.y, male: (g) => maleStein(g, s.x, s.y, zeit, false) })),
     ],
@@ -225,6 +241,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
       const blau = { hell: '#eaf6ff', rand: '#4a7fa8' };
       for (const s of stationen) schild(g, s.x, s.y - 215, [[s.art, 34, s.key.length === 1 ? '#7a2e1e' : '#3a2410'], [s.frage, 24, '#6b4423']]);
       for (const s of steine) if (s.zustand === 'liegt') schild(g, s.x, s.y - 62, [[s.rune.wort, 30]], blau);
+      if (brueckeOffen()) schild(g, bruecke.x, bruecke.y - 105, [['Kaputte Brücke', 30, '#7a2e1e'], ['Hilf dem Müller!', 24, '#6b4423']], { hell: '#ffe9b0', rand: '#b8432f' });
       if (getragen) schild(g, welt.held.x, welt.held.y - 225 - Math.abs(Math.sin(zeit * 4)) * 4, [[getragen.rune.wort, 32]], blau);
       if (karte.dunkel) { // Mine: nur um die Figur und an den Fackeln ist es hell
         const P = welt.held;
@@ -240,6 +257,11 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
       for (const s of stationen) if (s.wackel > 0) s.wackel -= dt;
       const truhe = truhen.find((t) => !t.offen && Math.hypot(t.x - P.x, t.y - P.y) < 90);
       if (truhe) oeffne(truhe);
+      if (brueckeOffen()) {
+        const d = Math.hypot(bruecke.x - P.x, bruecke.y - P.y);
+        if (d > 260) bruecke.gefragt = false;
+        else if (d < 150 && !bruecke.gefragt) { repariere(); return; }
+      }
       if (!getragen) {
         const s = steine.find((x) => x.zustand === 'liegt' && Math.hypot(x.x - P.x, x.y - P.y) < 70);
         if (s) {
@@ -278,7 +300,10 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
       if (!s.fehler) ersterVersuch++;
       nachricht(`Richtig! „<b>${s.rune.wort}</b>“ ist ${STATIONEN[s.rune.ziel].eins}.${s.fehler ? '' : ` ${sym('gold')} +1`}`, 'gut', 2600);
       zaehler();
-      if (steine.every((x) => x.zustand === 'fertig')) setTimeout(() => ende(true), 900);
+      if (runenFertig()) {
+        if (!brueckeOffen()) setTimeout(() => ende(true), 900);
+        else nachricht(`Alle Runen sind zurück! Jetzt wartet noch der Müller an der kaputten Brücke. Hilf ihm, dann bekommst du ${fund.artikel === 'der' ? 'den' : fund.artikel} <b>${fund.name}</b>.`, 'gut', 0);
+      }
     } else {
       s.fehler++;
       s.zustand = 'liegt'; s.x = s.ox; s.y = s.oy; // der Stein fliegt an seinen Fundort zurück
@@ -287,6 +312,29 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
       nachricht(`${falschText(s.rune, st.key)}<br><small>Der Stein ist an seinen Fundort zurückgeflogen.</small>`, 'falsch', 7000);
       zaehler();
     }
+  }
+
+  // Die kaputte Brücke: Kasus, Numerus und Genus bestimmen (js/bruecke.js)
+  function repariere() {
+    bruecke.gefragt = true; // erst wieder fragen, wenn man weggegangen ist
+    welt.pause();
+    $q('.rs-nachricht').hidden = true;
+    zeigeBruecke(el, bruecke, {
+      bild: teile.mueller ? 'assets/' + teile.mueller : null,
+      gold: () => { bruecke.gold++; },
+      zurueck: () => {
+        zaehler();
+        if (!brueckeOffen()) {
+          bruecke.deko.kaputt = false;
+          karte.baukasten.neuMalen();
+          welt.oeffneWeg(bruecke.luecke);
+          if (runenFertig()) { ende(true); return; }
+          nachricht(`Die Brücke ist wieder ganz! Bring noch alle Runen zurück, dann bekommst du den <b>${fund.name}</b>.`, 'gut', 6000);
+        }
+        welt.schutz(2);
+        welt.weiter();
+      },
+    });
   }
 
   // ---------- Übersichtskarte ----------
@@ -307,6 +355,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
     for (const s of stationen) { mg.fillStyle = '#ffd77a'; mg.fillRect(s.x * f - 6, s.y * f - 6, 12, 12); }
     for (const s of steine) if (s.zustand === 'liegt') punkt(s.x, s.y, 5, '#8fdcff');
     for (const t of truhen) if (!t.offen) { mg.fillStyle = '#f0b93a'; mg.save(); mg.translate(t.x * f, t.y * f); mg.rotate(Math.PI / 4); mg.fillRect(-5, -5, 10, 10); mg.restore(); }
+    if (brueckeOffen()) { punkt(bruecke.x, bruecke.y, 11, '#b8432f'); mg.fillStyle = '#fff'; mg.font = 'bold 18px Andika, sans-serif'; mg.textAlign = 'center'; mg.textBaseline = 'middle'; mg.fillText('!', bruecke.x * f, bruecke.y * f); }
     for (const q of welt.gegner) if (!q.weg) punkt(q.x, q.y, 5, '#e74c3c');
     punkt(welt.held.x, welt.held.y, 7, '#fff');
   }
@@ -374,11 +423,18 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   }
 
   // ---------- Ende ----------
-  function ende(alle) {
+  function ende() {
     if (vorbei) return;
+    const alle = runenFertig();
     vorbei = true;
     welt.pause();
-    const lohn = runenLohn(ersterVersuch, orksBesiegt);
+    $q('.rs-nachricht').hidden = true;
+    let lohn = goldJetzt();
+    // Fundstück des Ortes: nur wenn alles geschafft ist. Ist kein Platz mehr, gibt es seinen Wert in Gold.
+    const geschafft = alle && !brueckeOffen() && fund && G.run;
+    const platz = geschafft && addItem(G.run, G.DEFS, fund.id);
+    if (geschafft && !platz) lohn += fund.preis;
+    if (platz && !probe) save();
     const fertigZahl = steine.filter((s) => s.zustand === 'fertig').length;
     const box = document.createElement('div');
     box.className = 'rs-kampf rs-ende';
@@ -387,6 +443,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
         <h2>${alle ? 'Alle Runen sind zurück!' : 'Für heute genug gesucht'}</h2>
         <p>Du hast <b>${fertigZahl} von ${steine.length}</b> Runen an die richtige Station gebracht, <b>${ersterVersuch}</b> davon gleich beim ersten Versuch.</p>
         ${orksBesiegt ? `<p>Du hast ${orksBesiegt === 1 ? 'einen Ork' : `${orksBesiegt} Orks`} in die Flucht geschlagen.</p>` : ''}
+        ${geschafft ? `<div class="rs-fund"><img src="assets/${fund.bild}" alt=""><p>${platz ? `Die Hobbits schenken dir ${fund.artikel === 'der' ? 'den' : fund.artikel} <b>${fund.name}</b>! Ihn gibt es nur in ${karte.name}. Er heilt dich im Kampf und liegt jetzt ${platz.area === 'bag' ? 'in deinem Rucksack' : 'in deinem Lager'}.` : `Dein Rucksack und dein Lager sind voll. Statt des Geschenks bekommst du ${fund.preis} Gold mehr.`}</p></div>` : alle && fund ? `<p>Hilf beim nächsten Mal auch dem Müller an der Brücke, dann wartet ein besonderes Geschenk auf dich.</p>` : ''}
         <p class="rs-lohn">${sym('gold')} ${lohn} Gold</p>
         <button class="btn primary rs-weiter">Weiter</button>
       </div>`;
@@ -404,7 +461,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   const liste = stationen.map((s) => `<b>${s.art}</b>`).join(', ').replace(/, ([^,]*)$/, ' und $1');
   nachricht(stufe === 3
     ? `Die Runensteine tragen Satzglieder. Bring jedes zu seinem Fall: ${liste}. Tippe dorthin, wo du hinlaufen willst, und weiche den Orks aus!`
-    : `Die Runensteine tragen Wörter. Bring jedes zu seiner Station: ${liste}. Tippe dorthin, wo du hinlaufen willst, und weiche den Orks aus!`, '', 9000);
+    : `Die Runensteine tragen Wörter. Bring jedes zu seiner Station: ${liste}. Tippe dorthin, wo du hinlaufen willst, und weiche den Orks aus!${bruecke ? `<br>Reparierst du auch die Brücke bei der Mühle, bekommst du am Ende den <b>${fund.name}</b>.` : ''}`, '', 11000);
   bildLaden(held.bogen);
-  return { welt, steine, stationen, truhen, ende };
+  return { welt, steine, stationen, truhen, ende, bruecke };
 }

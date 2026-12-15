@@ -75,3 +75,12 @@ gemalten Karte aus.
   `assets/ui/bau-<ort>/` liegen. Vorher bleibt die gemalte Karte. Grundriss und Hindernisse kommen unverändert aus `js/laufkarten.js`.
 - Häuser und Bäume haben Tiefe: Man kann dahinter entlanglaufen, dann werden sie durchscheinend. Runen und Schätze liegen nie dahinter.
 - Zuschneiden: `node tools/baukasten.mjs`. Prompts stehen in BILDER-OFFEN.md.
+
+## Aufgaben auf der Karte und Fundstücke (zuerst Kleinwurzel)
+
+- Das Minispiel kommt am Morgen von Tag 2 (Kleinwurzel) und Tag 8.
+- **Die kaputte Brücke** (`js/bruecke.js`): drei Planken, je Planke Kasus, Numerus und Genus einer Wortgruppe bestimmen.
+  Zuerst stehen nur die Fachbegriffe da; nach zwei Fehlversuchen kann man sich Hilfe holen. Die Aufgabe ist freiwillig,
+  die anderen Brücken sind offen. Hat die Lehrkraft die Fälle ausgeschaltet, ist die Brücke ganz.
+- **Fundstücke** (`js/fundstuecke.js`): Gegenstände, die es nur im Minispiel gibt. Man bekommt sie für alle Runen und die gelöste
+  Aufgabe des Ortes. Kleinwurzel: Festschmaus (Heilung). Geplant: Hrossmark ein Schwert der Reiter, Zwergenmine eine Rüstung aus Zwergenstahl.

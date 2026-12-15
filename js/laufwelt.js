@@ -118,7 +118,8 @@ export function erstelleWelt(o) {
   const frei = new Uint8Array(spalten * zeilen);
   const trifft = (x, y, r) => x < r || y < r || x > k.b - r || y > k.h - r
     || k.hindernisse.some(([hx, hy, hb, hh]) => x + r > hx && x - r < hx + hb && y + r > hy && y - r < hy + hh);
-  for (let zy = 0; zy < zeilen; zy++) for (let zx = 0; zx < spalten; zx++) frei[zy * spalten + zx] = trifft(zx * ZELLE + ZELLE / 2, zy * ZELLE + ZELLE / 2, R) ? 0 : 1;
+  const messeFrei = () => { for (let zy = 0; zy < zeilen; zy++) for (let zx = 0; zx < spalten; zx++) frei[zy * spalten + zx] = trifft(zx * ZELLE + ZELLE / 2, zy * ZELLE + ZELLE / 2, R) ? 0 : 1; };
+  messeFrei();
   const ok = (zx, zy) => zx >= 0 && zy >= 0 && zx < spalten && zy < zeilen && frei[zy * spalten + zx] === 1;
   function naechsteZelle(x, y) {
     const sx = Math.floor(x / ZELLE), sy = Math.floor(y / ZELLE);
@@ -333,6 +334,7 @@ export function erstelleWelt(o) {
     kamera: () => ({ ...kamera, sichtB, sichtH }),
     pause: () => { pause = true; route = null; tasten.clear(); },
     weiter: () => { pause = false; zuletzt = 0; },
+    oeffneWeg: (h) => { k.hindernisse = k.hindernisse.filter((x) => x !== h); messeFrei(); }, // z. B. die reparierte Brücke
     setze: (x, y) => { P.x = x; P.y = y; route = null; },
     schutz: (s) => { P.schutz = s; },
     zerstoere: () => { lebt = false; cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener('keydown', runter); window.removeEventListener('keyup', hoch); box.remove(); },

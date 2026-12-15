@@ -103,7 +103,7 @@ function minispielWahl() {
   let ort = 'kleinwurzel', stufe = 1;
   const box = ebene(`
     <h2>${sym('stern')} Minispiel ausprobieren</h2>
-    <p class="lk-text">„Die verstreuten Runen“ kommt im Spiel am Morgen von Tag 4 und Tag 8. Hier können Sie jede Karte mit jeder Stufe ausprobieren. Es wird nichts gespeichert.</p>
+    <p class="lk-text">„Die verstreuten Runen“ kommt im Spiel am Morgen von Tag 2 und Tag 8. Hier können Sie jede Karte mit jeder Stufe ausprobieren. Es wird nichts gespeichert.</p>
     <div class="lk-zeile"><span class="lk-name"><b>Karte</b></span><span class="lk-wahl" data-gruppe="ort">${Object.values(KARTEN).map((k) => `<button class="btn small" data-wert="${k.id}">${k.name}</button>`).join('')}</span></div>
     <div class="lk-zeile"><span class="lk-name"><b>Stufe</b></span><span class="lk-wahl lk-stufen" data-gruppe="stufe">${STUFEN_NAMEN.map(([s, t]) => `<button class="btn small" data-wert="${s}">${t}</button>`).join('')}</span></div>
     <div class="row"><button class="btn primary big" data-los>Los!</button><button class="btn" data-zurueck>Zurück</button></div>`);

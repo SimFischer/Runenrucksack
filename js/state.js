@@ -6,6 +6,7 @@ import { placeWaiting } from './sterne.js';
 import { baueBuch } from './buch.js';
 import { neuesProfil } from './fortschritt.js';
 import { begleiterDefs } from './begleiter.js';
+import { FUNDSTUECKE } from './fundstuecke.js';
 import { SPRUCH_DEF } from './satzschmiede.js';
 import { paketeAnwenden } from './pakete.js';
 
@@ -59,6 +60,7 @@ export async function loadData() {
   G.BEGLEITER = begleiterJson.begleiter;
   G.BOTSCHAFTEN = botschaften.briefe;
   for (const d of begleiterDefs(G.BEGLEITER)) G.DEFS[d.id] = d;
+  for (const d of FUNDSTUECKE) G.DEFS[d.id] = d;
   G.SATZSCHMIEDE = satzschmiede;
   G.DEFS[SPRUCH_DEF.id] = SPRUCH_DEF;
   G.ENEMIES = enemyData.gegner;

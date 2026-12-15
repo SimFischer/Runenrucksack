@@ -1,6 +1,6 @@
 // Offline-Unterstützung: zuerst aus dem Netz laden (damit Änderungen an items.json sofort ankommen),
 // ohne Netz aus dem Zwischenspeicher. Bei neuen Dateien die Versionsnummer erhöhen.
-const CACHE = 'runenrucksack-v38';
+const CACHE = 'runenrucksack-v39';
 const FILES = [
   './',
   'index.html',
@@ -97,6 +97,8 @@ const FILES = [
   'js/reisekarte.js',
   'js/laufwelt.js',
   'js/laufkarten.js',
+  'js/bruecke.js',
+  'js/fundstuecke.js',
   'js/runen.js',
   'js/minispiel.js',
   'assets/ui/laufen/borga.webp',

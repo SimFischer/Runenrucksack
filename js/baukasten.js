@@ -259,9 +259,18 @@ export function erstelleBaukasten(k, pfade) {
       fleck(g, t.x + t.b * 0.04, t.y - Math.min(t.tiefe, 120) * 0.22, t.b * 0.6, Math.max(14, Math.min(t.tiefe, 120) * 0.42), t.fest ? 0.3 : 0.42);
     }
     for (const b of bruecken) if (nah(b.x + b.b / 2, b.y + b.h / 2, b.b)) {
-      const im = bild('bruecke'), w = b.b * 1.06;
+      const w = b.b * 1.06, x = b.x + b.b / 2 - w / 2, y = b.y - b.h * 0.06, h = b.h * 1.12;
+      const kaputt = b.kaputt && bild('bruecke-kaputt'), im = kaputt || bild('bruecke');
       fleck(g, b.x + b.b / 2, b.y + b.h * 0.8, b.b * 0.5, b.h * 0.4, 0.45);
-      if (im) g.drawImage(im, b.x + b.b / 2 - w / 2, b.y - b.h * 0.06, w, b.h * 1.12);
+      if (im && b.kaputt && !kaputt) { // die Mitte fehlt: zwei Stücke mit zackigen Bruchkanten
+        const zacken = [0.36, 0.3, 0.39, 0.32, 0.37, 0.29, 0.38, 0.33];
+        g.save(); g.beginPath();
+        for (const links of [true, false]) {
+          const kante = (i) => x + w * (links ? zacken[i] : 1 - zacken[(i + 3) % 8]), aussen = links ? x : x + w;
+          g.moveTo(aussen, y); zacken.forEach((_, i) => g.lineTo(kante(i), y + (h * i) / 7)); g.lineTo(aussen, y + h); g.closePath();
+        }
+        g.clip(); g.drawImage(im, x, y, w, h); g.restore();
+      } else if (im) g.drawImage(im, x, y, w, h);
     }
     return c;
   }
@@ -272,6 +281,7 @@ export function erstelleBaukasten(k, pfade) {
   return {
     teile,
     bereit: () => alle.every(bild),
+    neuMalen: () => merk.clear(), // der Boden hat sich geändert (Brücke repariert)
     boden(g, s, mass, ruhig) { // ruhig: die Figur steht, es ist Zeit zum Vormalen
       if (mass !== letztesMass) { merk.clear(); letztesMass = mass; }
       const b0 = Math.floor(s.x0 / FELD), b1 = Math.floor(s.x1 / FELD), h0 = Math.floor(s.y0 / FELD), h1 = Math.floor(s.y1 / FELD);

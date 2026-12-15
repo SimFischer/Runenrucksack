@@ -357,7 +357,7 @@ export function finishBattle(run, items, regions, won, enemyName, rng = null) {
 
 // ---------- Gegner ----------
 
-export const RUNEN_MORGEN = [4, 8];
+export const RUNEN_MORGEN = [2, 8]; // früh: In einer Schulstunde sollen alle das Minispiel erreichen
 
 export const COMPOUNDS_FROM_DAY = 4; // ab diesem Tag bringen Orks auch Komposita mit
 // Gegnerstärke als durchgehende Kurve: Faktor auf das Gegner-Gold je Tag (1 = Grundformel). Boss-Tage sind eingerechnet,

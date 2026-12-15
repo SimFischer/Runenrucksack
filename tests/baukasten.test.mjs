@@ -7,7 +7,7 @@ import { KARTEN } from '../js/laufkarten.js';
 
 for (const [ort, b] of Object.entries(BAUKASTEN)) {
   test(`${ort}: die Bildbögen liefern genau die Teile, die das Spiel braucht`, () => {
-    assert.deepEqual(BOEGEN[ort].boegen.flatMap((s) => s.reihen.flat()).sort(), [...b.teile].sort());
+    assert.deepEqual(BOEGEN[ort].boegen.filter((s) => !s.zusatz).flatMap((s) => s.reihen.flat()).sort(), [...b.teile].sort());
     assert.deepEqual([...BOEGEN[ort].muster, ...Object.keys(BOEGEN[ort].leihen || {})].sort(), [...b.muster].sort());
   });
   test(`${ort}: jedes Hindernis bekommt ein Bild, und jedes Bild gibt es`, () => {
