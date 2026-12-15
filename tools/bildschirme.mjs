@@ -135,6 +135,10 @@ const KARTEN = `
   __G.run.gold = 20;
 `;
 
+const WEGE = `${LAUF} const __w = await import(new URL('js/wege.js', location.href).href), __l = await import(new URL('js/logic.js', location.href).href);
+  const __h = await import(new URL('js/halte.js', location.href).href), __r = await import(new URL('js/reisekarte.js', location.href).href); const run = __G.run;
+  run.wege = __w.erzeugeWege(__l.seededRng(4)); const __geh = (bis) => { for (let d = 2; d < bis; d++) if (run.wege.plan[d]) { run.day = d; __w.geheWeg(run, __w.wahlAn(run.wege, d)[0].bahn); } run.day = bis; run.queue = []; };
+  const __karte = (waehlen) => __r.zeigeReisekarte(() => {}, { held: __G.HEROES[0], waehlen }); const __halt = async (art) => { __h.zeigeHalt(art, () => { window.__fertig = true; }, () => {}); await __s(500); };`;
 const KAMPF = (sieg) => `${LAUF}
   ${sieg ? '' : "__G.run.items = [{ uid: 900, id: 'apfel', area: 'bag', x: 0, y: 0, rot: 0 }];"}
   await __klick('#btn-fight', 800);
@@ -276,8 +280,22 @@ const BILDSCHIRME = [
       const rs = window.__rs = __m.starteRunen(() => {}, { ort: 'hrossmark', stufe: 3 }); await __s(1200); const w = rs.welt; w.gegner.forEach((q) => { q.weg = true; }); const kl = async (s) => { document.querySelector(s).click(); await __s(60); }; w.setze(rs.steine[0].x, rs.steine[0].y + 20); await __s(500); await kl('.rs-eule-frage'); await __s(400);` },
   { name: 'tier-igel', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.run.begleiter = 'igel'; const __m = await import(new URL('js/minispiel.js', location.href).href);
       const rs = window.__rs = __m.starteRunen(() => {}, { ort: 'kleinwurzel', stufe: 1 }); await __s(1200); const w = rs.welt; const q = w.gegner[0]; w.setze(q.x + 30, q.y + 10); await __s(400); if (!q.weg || document.querySelector('.rs-kampf')) throw new Error('Igel');` },
+  { name: 'wege-anfang', profil: PROFIL, ohneScroll: true, schritte: `${WEGE} __geh(2); __karte(true); await __s(700);` },
+  { name: 'wege-wahl', profil: PROFIL, ohneScroll: true, schritte: `${WEGE} __geh(3); __karte(true); await __s(500); document.querySelector('[data-bahn]').click(); await __s(300);` },
+  { name: 'wege-spaet', profil: PROFIL, ohneScroll: true, schritte: `${WEGE} __geh(8); __karte(true); await __s(700);` },
+  { name: 'wege-ansehen', profil: PROFIL, ohneScroll: true, schritte: `${WEGE} __geh(7); __karte(false); await __s(700);` },
+  { name: 'wege-einfach', profil: PROFIL, ohneScroll: true, schritte: `${WEGE} run.wege = __w.erzeugeWege(__l.seededRng(4), true); __geh(3); __karte(true); await __s(700);` },
+  { name: 'halt-haendler', profil: PROFIL, ohneScroll: true, schritte: `${WEGE} run.gold = 5; run.halt = { tag: run.day, ids: ['speer', 'horn', 'hammer'], gefeilscht: true }; await __halt('haendler');` },
+  { name: 'halt-feuer', profil: PROFIL, ohneScroll: true, schritte: `${WEGE} run.hearts = 3; run.halt = { tag: run.day, geloest: true }; await __halt('feuer');` },
+  { name: 'halt-schatz', profil: PROFIL, ohneScroll: true, schritte: `${WEGE} run.halt = { tag: run.day, offen: 1 }; await __halt('schatz');` },
+  { name: 'halt-schatz-aufgabe', profil: PROFIL, ohneScroll: true, schritte: `${WEGE} await __halt('schatz'); document.querySelector('[data-k]').click(); await __s(700);` },
+  { name: 'halt-elite', profil: PROFIL, ohneScroll: true, schritte: `${WEGE} await __halt('elite');` },
+  { name: 'halt-beute', profil: PROFIL, ohneScroll: true, schritte: `${WEGE} run.beute = ['speer', 'horn', 'hammer']; __h.zeigeBeute(() => {}, () => {}); await __s(500);` },
+  { name: 'kampf-stark', profil: PROFIL, ohneScroll: true, schritte: `${WEGE} run.day = 3; run.queue = []; run.elite = { tag: 3, falle: true }; (await import(new URL('js/battle-ui.js', location.href).href)).startNight(() => {}); await __s(900);` },
   { name: 'runen-kampf', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);
       window.__rs = __m.starteRunen(() => {}, { ort: 'kleinwurzel', stufe: 1 }); await __s(1500); __G.ohneUebergang = false; const __o = window.__rs.welt.gegner[0]; window.__rs.welt.setze(__o.x + 40, __o.y); await __s(1100);` },
+  { name: 'lehrkraft-themen', profil: PROFIL, ohneScroll: true, schritte: `await __klick('#btn-lehrkraft', 300);
+      document.querySelector('#lk-layer .code-input').value = __G.LEHRKRAFT.code; await __klick('#lk-layer [data-ok]', 500); await __klick('#lk-layer [data-wege="0"]', 200);` },
   { name: 'lehrkraft-minispiel', profil: PROFIL, ohneScroll: true, schritte: `await __klick('#btn-lehrkraft', 300);
       document.querySelector('#lk-layer .code-input').value = __G.LEHRKRAFT.code; await __klick('#lk-layer [data-ok]', 300);
       await __klick('#lk-layer [data-minispiel]', 300); await __klick('#lk-layer [data-wert="hrossmark"]', 100); await __klick('#lk-layer [data-wert="3"]', 200);` },

@@ -46,6 +46,7 @@ const STUFEN = [['Aus', 0], ['★', 1], ['★★', 2], ['★★★', 3]];
 
 function einstellungen() {
   const themen = { ...standard(), ...(G.PROFIL.klasse?.themen || {}) };
+  let wege = G.PROFIL.klasse?.wege !== false; // Wege auf der Reisekarte
   const box = ebene(`
     <h2>${sym('eule')} Themen für die Klasse</h2>
     <p class="lk-text">Schalten Sie Themen aus oder begrenzen Sie die höchste Stufe. Ohne Klassen-Code gelten alle Themen mit Stufe 1–3.</p>
@@ -67,22 +68,24 @@ function einstellungen() {
         <span class="lk-name"><span><b>${t.name}</b></span><small>${max ? `bis Stufe ${max}: ${t.stufen[max - 1].text}` : 'ausgeschaltet'}</small></span>
         <span class="lk-wahl">${STUFEN.map(([text, s]) => `<button class="btn small${s === max ? ' primary' : ''}" data-thema="${t.id}" data-stufe="${s}">${text}</button>`).join('')}</span>
       </div>`;
-    }).join('');
-    const code = klassenCode({ themen }, reg());
+    }).join('') + `<div class="lk-zeile${wege ? '' : ' aus'}"><span class="lk-name"><span><b>Wege auf der Reisekarte</b></span><small>${wege ? 'Die Kinder wählen jeden Morgen selbst den nächsten Halt.' : 'Es gibt nur einen Weg mit Begegnungen und Briefen.'}</small></span>
+        <span class="lk-wahl"><button class="btn small${wege ? '' : ' primary'}" data-wege="0">Aus</button><button class="btn small${wege ? ' primary' : ''}" data-wege="1">An</button></span></div>`;
+    const code = klassenCode({ themen, wege }, reg());
     const an = Object.values(themen).filter(Boolean).length;
     box.querySelector('.lk-code').innerHTML = `<p>Klassen-Code (${an} von ${G.THEMEN.themen.length} Themen an):</p>
       <div class="code-text lk-code-text">${code.split('-').map((g) => `<span>${g}</span>`).join('')}</div>
       <p class="muted">Die Kinder tippen ihn im Startmenü bei „Heldencode“ ein. Er wird auf ihrem iPad gespeichert.</p>`;
+    liste.querySelectorAll('[data-wege]').forEach((b) => { b.onclick = () => { wege = b.dataset.wege === '1'; zeichne(); }; });
     liste.querySelectorAll('[data-thema]').forEach((b) => {
       b.onclick = () => { themen[b.dataset.thema] = +b.dataset.stufe; zeichne(); };
     });
   };
   zeichne();
-  box.querySelector('[data-standard]').onclick = () => { Object.assign(themen, standard()); zeichne(); };
+  box.querySelector('[data-standard]').onclick = () => { Object.assign(themen, standard()); wege = true; zeichne(); };
   box.querySelector('[data-woche]').onclick = () => zeigeSiegelPruefung(einstellungen);
   box.querySelector('[data-minispiel]').onclick = () => minispielWahl();
   box.querySelector('[data-uebernehmen]').onclick = () => {
-    G.PROFIL.klasse = { themen: { ...themen } };
+    G.PROFIL.klasse = { themen: { ...themen }, ...(wege ? {} : { wege: false }) };
     saveProfil();
     toast('Die Themen gelten jetzt auf diesem iPad.');
     box.remove();

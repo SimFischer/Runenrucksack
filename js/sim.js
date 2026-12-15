@@ -17,6 +17,7 @@ import { baueBuch, entdeckungenIn } from './buch.js';
 import { neuesProfil, entdecke, merkeAntwort, laufStand, laufAbschluss, rangVon } from './fortschritt.js';
 import { Battle, makeFighter, runToEnd } from './battle.js';
 import { begleiterDefs } from './begleiter.js';
+import { erzeugeWege, wahlAn, geheWeg, eliteFaktor, eliteHeute, besondere, halberPreis, glanzFuerAlle, ELITE, SCHATZ, HAENDLER_AUSWAHL } from './wege.js';
 import { waehleBrief, werteAus, merkeHinweis, hinweisMods } from './botschaften.js';
 import { karten, pruefeSatz, spruchWerte, schmiedeVerben, schmiedeStern, schmiedeOffen, SPRUCH_DEF } from './satzschmiede.js';
 import { applyMod } from './mods.js';
@@ -212,9 +213,37 @@ function verbinde(run, data, rng, skill, p, check = null) {
   if (letzt && erster) letzt.glanz = 1;
 }
 
+// Wege (js/wege.js): Wer gut spielt, geht mit verlorenen Herzen ans Lagerfeuer und meidet dann den starken Ork; sonst Zufall.
+// opts.weg: diese Art Halt immer bevorzugen (zum Vergleichen)
+function simWeg(run, rng, opts) {
+  const klug = ['gut', 'abwehr'].includes(opts.strategie);
+  const rang = (n) => (opts.weg === n.art ? 9 : 0) + rng() + (!klug ? 0 : n.art === 'feuer' ? (run.hearts < CFG.hearts ? 3 : 0.5) : n.art === 'elite' ? (run.hearts >= 4 ? 2 : -1) : n.art === 'schatz' ? 2 : 1);
+  geheWeg(run, wahlAn(run.wege, run.day).map((n) => [n, rang(n)]).sort((a, b) => b[1] - a[1])[0][0].bahn);
+}
+function simHalt(step, run, data, rng, skill, opts) {
+  const ok = () => { const r = rng() < skill; merkeAntwort(run, 'mehrzahl', r, r); return r; };
+  const pool = shopPool(run, data.items, data.regions).filter((d) => worth(d) > 0);
+  const bester = (ids) => (['gut', 'abwehr'].includes(opts.strategie) ? [...ids].sort((a, b) => worth(data.defs[b]) - worth(data.defs[a]))[0] : ids[0]);
+  const nimm = (id) => { if (id) verbinde(run, data, rng, skill, placeNew(run, data.defs, id)); };
+  if (step === 'halt-elite') run.elite.falle = ok();
+  if (step === 'halt-feuer' && ok()) { if (run.hearts < CFG.hearts) run.hearts++; else glanzFuerAlle(run); }
+  if (step === 'halt-schatz') {
+    let offen = 0;
+    while (offen < SCHATZ.schloesser && ok()) { offen++; run.gold += SCHATZ.gold; }
+    if (offen === SCHATZ.schloesser) nimm(besondere(pool, 1, rng, ['selten'])[0]);
+  }
+  if (step === 'halt-haendler' && ok()) {
+    const id = bester(besondere(pool, HAENDLER_AUSWAHL, rng).filter((x) => run.gold >= halberPreis(data.defs[x])));
+    if (id) { run.gold -= halberPreis(data.defs[id]); nimm(id); }
+  }
+  if (step === 'beute') nimm(bester(besondere(pool, ELITE.auswahl, rng)));
+}
+
 function morning(run, data, rng, skill, opts = {}) {
   const { defs } = data;
+  if (run.queue.includes('weg')) simWeg(run, rng, opts);
   for (const step of run.queue) {
+    if (step.startsWith('halt-') || step === 'beute') { simHalt(step, run, data, rng, skill, opts); continue; }
     if (step === 'unterklasse') {
       const h = data.heroes.find((x) => x.id === run.hero);
       run.unterklasse = pickOne(h.unterklassen, rng).id;
@@ -297,7 +326,7 @@ export function simulateRun(data, rng, opts = {}) {
   // Bestand: „start“ = nur das Startpaket (Neuling), sonst alle Gegenstände
   const freieItems = opts.bestand === 'start' ? [] : data.items.filter((d) => d.freischaltung).map((d) => d.id);
   // opts.lauf: der wievielte Lauf eines Kindes (1, 2, 3 … mit leichterem Einstieg); ohne Angabe die normale Kurve
-  const run = newRun(data.items, data.regions, { hero, fates: data.fates, rng, begleiter, freieItems, einstieg: opts.lauf ? einstiegFaktor(opts.lauf - 1) : 1 });
+  const run = newRun(data.items, data.regions, { hero, fates: data.fates, rng, begleiter, freieItems, einstieg: opts.lauf ? einstiegFaktor(opts.lauf - 1) : 1, wege: opts.wege ? erzeugeWege(rng, opts.wege === 'einfach') : null });
   const ctxData = { heroes: data.heroes, fates: data.fates, begleiter: data.begleiter };
   const days = [];
   while (!run.over) {
@@ -313,7 +342,7 @@ export function simulateRun(data, rng, opts = {}) {
       ersterAngriffDoppelt: ctx.ersterAngriffDoppelt,
     });
     const anteil = run.freieItems.length / Math.max(1, data.items.filter((d) => d.freischaltung).length);
-    const enemy = makeEnemy(run.day, { ...foeDef, anteil: Math.min(1, anteil), budgetFaktor: bestandFaktor(Math.min(1, anteil)), einstieg: run.einstieg }, enemyPool(data.items, data.compounds, run.day, run.freieItems), data.defs, rng, enemyPool(data.items, data.compounds, run.day));
+    const enemy = makeEnemy(run.day, { ...foeDef, anteil: Math.min(1, anteil), budgetFaktor: bestandFaktor(Math.min(1, anteil)) * (foeDef.boss ? 1 : eliteFaktor(run)), einstieg: run.einstieg }, enemyPool(data.items, data.compounds, run.day, run.freieItems), data.defs, rng, enemyPool(data.items, data.compounds, run.day));
     const armor = rng() < skill;
     merkeAntwort(run, 'rechtschreibung', armor, true);
     if (armor) laufStand(run).orkFehler++;
@@ -323,7 +352,7 @@ export function simulateRun(data, rng, opts = {}) {
     const foe = makeFighter('e', enemy.items, data.defs, run.day, { startHp: armor ? 1 - ARMOR_BONUS : 1, rng, klug: enemy.klug, faehigkeit });
     const battle = new Battle(player, foe);
     const won = runToEnd(battle) === 'win';
-    days.push({ day: run.day, won, time: battle.time, boss: !!foeDef.boss, gegner: foeDef.id,
+    days.push({ day: run.day, won, time: battle.time, boss: !!foeDef.boss, gegner: foeDef.id, stark: eliteHeute(run), halt: run.wege?.plan[run.day]?.find((n) => n.bahn === run.wege.gegangen[run.day])?.art,
       gold: run.gold, haendler: haendlerStufe(run), schmied: run.schmiedTag === run.day ? 1 : 0, wuerfe: run.wuerfeTag || 0 });
     finishBattle(run, data.items, data.regions, won, enemy.name, rng);
   }

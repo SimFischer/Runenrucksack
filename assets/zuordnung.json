@@ -1587,6 +1587,150 @@
         512
       ]
     },
+    "ui/wege/begegnung.webp": {
+      "sheet": "ui/wege-symbole.png",
+      "ausschnitt": [
+        24,
+        32,
+        336,
+        320
+      ]
+    },
+    "ui/wege/brief.webp": {
+      "sheet": "ui/wege-symbole.png",
+      "ausschnitt": [
+        408,
+        64,
+        336,
+        255
+      ]
+    },
+    "ui/wege/haendler.webp": {
+      "sheet": "ui/wege-symbole.png",
+      "ausschnitt": [
+        792,
+        27,
+        336,
+        330
+      ]
+    },
+    "ui/wege/feuer.webp": {
+      "sheet": "ui/wege-symbole.png",
+      "ausschnitt": [
+        1191,
+        24,
+        305,
+        336
+      ]
+    },
+    "ui/wege/schatz.webp": {
+      "sheet": "ui/wege-symbole.png",
+      "ausschnitt": [
+        24,
+        428,
+        336,
+        296
+      ]
+    },
+    "ui/wege/ork.webp": {
+      "sheet": "ui/wege-symbole.png",
+      "ausschnitt": [
+        413,
+        408,
+        326,
+        336
+      ]
+    },
+    "ui/wege/elite.webp": {
+      "sheet": "ui/wege-symbole.png",
+      "ausschnitt": [
+        793,
+        408,
+        333,
+        336
+      ]
+    },
+    "ui/wege/runenstein.webp": {
+      "sheet": "ui/wege-symbole.png",
+      "ausschnitt": [
+        1177,
+        408,
+        333,
+        336
+      ]
+    },
+    "ui/halte/feuer.webp": {
+      "sheet": "ui/wege-orte.png",
+      "ausschnitt": [
+        32,
+        74,
+        447,
+        419
+      ]
+    },
+    "ui/halte/schatz-zu.webp": {
+      "sheet": "ui/wege-orte.png",
+      "ausschnitt": [
+        555,
+        180,
+        425,
+        313
+      ]
+    },
+    "ui/halte/schatz-offen.webp": {
+      "sheet": "ui/wege-orte.png",
+      "ausschnitt": [
+        1067,
+        73,
+        426,
+        420
+      ]
+    },
+    "ui/halte/wegweiser.webp": {
+      "sheet": "ui/wege-orte.png",
+      "ausschnitt": [
+        76,
+        565,
+        360,
+        440
+      ]
+    },
+    "ui/halte/haendler.webp": {
+      "sheet": "ui/wege-orte.png",
+      "ausschnitt": [
+        536,
+        580,
+        464,
+        425
+      ]
+    },
+    "ui/halte/beute.webp": {
+      "sheet": "ui/wege-orte.png",
+      "ausschnitt": [
+        1043,
+        646,
+        474,
+        359
+      ]
+    },
+    "ui/stark/kleinwurzel.webp": {
+      "sheet": "ui/orks-stark.png",
+      "ausschnitt": [
+        158,
+        213,
+        707,
+        777
+      ]
+    },
+    "ui/stark/hrossmark.webp": {
+      "sheet": "ui/orks-stark.png",
+      "ausschnitt": [
+        1140,
+        34,
+        792,
+        956
+      ]
+    },
     "ui/bau-hrossmark/halle.webp": {
       "sheet": "ui/bau-hrossmark-haeuser.png"
     },
@@ -1912,6 +2056,7 @@
       "lager-truhe": "ui/lager-truhe.webp",
       "haendlerstand": "ui/haendlerstand.webp",
       "reisekarte": "ui/reisekarte.webp",
+      "reisekarte-wege": "ui/reisekarte-wege.webp",
       "laufen/borga": "ui/laufen/borga.webp",
       "laufen/eadrun": "ui/laufen/eadrun.webp",
       "laufen/faelith": "ui/laufen/faelith.webp",
@@ -2008,6 +2153,28 @@
       "wochenrune": "ui/satzschmiede/wochenrune.webp",
       "brief": "ui/satzschmiede/brief.webp",
       "spruchrolle": "ui/satzschmiede/spruchrolle.webp"
+    },
+    "wege": {
+      "begegnung": "ui/wege/begegnung.webp",
+      "brief": "ui/wege/brief.webp",
+      "haendler": "ui/wege/haendler.webp",
+      "feuer": "ui/wege/feuer.webp",
+      "schatz": "ui/wege/schatz.webp",
+      "ork": "ui/wege/ork.webp",
+      "elite": "ui/wege/elite.webp",
+      "runenstein": "ui/wege/runenstein.webp"
+    },
+    "halte": {
+      "feuer": "ui/halte/feuer.webp",
+      "schatz-zu": "ui/halte/schatz-zu.webp",
+      "schatz-offen": "ui/halte/schatz-offen.webp",
+      "wegweiser": "ui/halte/wegweiser.webp",
+      "haendler": "ui/halte/haendler.webp",
+      "beute": "ui/halte/beute.webp"
+    },
+    "stark": {
+      "kleinwurzel": "ui/stark/kleinwurzel.webp",
+      "hrossmark": "ui/stark/hrossmark.webp"
     },
     "haendler": {
       "ruhig": "ui/haendler/ruhig.webp",

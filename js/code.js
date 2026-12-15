@@ -470,6 +470,7 @@ export const istKlassenCode = (text) => saeubern(text).startsWith(KLASSEN_PREFIX
 export function klassenCode(einst, reg) {
   const w = new Schreiber();
   packe(w, reg.teil('thema:').map((t) => einst.themen?.[t] ?? STANDARD_STUFE), 2);
+  if (einst.wege === false) w.uint(1); // Wege auf der Reisekarte aus (fehlt: an, so bleiben alte Codes gültig)
   return `${KLASSEN_PREFIX}-${bytesZuText(w.b)}`;
 }
 
@@ -479,7 +480,8 @@ export function leseKlassenCode(text, reg) {
   if (!roh.startsWith(KLASSEN_PREFIX)) throw new CodeFehler('kaputt');
   const r = new Leser(textZuBytes(roh.slice(KLASSEN_PREFIX.length)));
   const werte = entpacke(r, 2);
-  return { themen: Object.fromEntries(reg.teil('thema:').map((t, k) => [t, werte[k] ?? 0])) };
+  const ohneWege = r.mehr() && r.uint() === 1;
+  return { ...(ohneWege ? { wege: false } : {}), themen: Object.fromEntries(reg.teil('thema:').map((t, k) => [t, werte[k] ?? 0])) };
 }
 
 // Liest einen Heldencode: 6 Zeichen – oder einen alten, langen Helden- oder Reisecode, aus dem Erfahrung und

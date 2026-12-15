@@ -18,6 +18,8 @@ import { evaluateBag, GLANZ_BONUS } from './mods.js';
 import { istSockelTeil, kannEinsetzen, einsetzen, herausnehmen, sockelVon, sockelPlaetze } from './sockel.js';
 import { sym, symbolPfad } from './symbole.js';
 import { zeigeReisekarte } from './reisekarte.js';
+import { erzeugeWege } from './wege.js';
+import { zeigeHalt, zeigeBeute } from './halte.js';
 import { zeigeUebergang, nachtText, morgenText, schwebelicht, haendlerAufstellen, haendlerSagt } from './stimmung.js';
 import {
   $, fmt, fullName, genusChip, toast, bump, openModal, closeModal, modal, itemEl, buildGrid, drawItems, mergeAnimation, syncGold, iconHtml, baenderEinpassen,
@@ -293,6 +295,8 @@ function startNewRun(h, b = null, extra = {}) {
   G.run = newRun(G.ITEMS, G.REGIONS, { hero: h, fates: G.FATES, freieItems: frei,
     begleiter: b ? G.DEFS[BEGLEITER_PREFIX + b.id] : null, rng: extra.rng, neuImLaden: extra.woche ? [] : G.PROFIL.neuImLaden || [],
     // Die ersten Läufe sind leichter (nicht bei der Rune der Woche, die für alle gleich ist)
+    // Wege auf der Reisekarte; in den ersten beiden Läufen gabeln sie sich nur einmal je Gebiet
+    wege: einstellungen()?.wege === false ? null : erzeugeWege(extra.woche ? seededRng(hashText(`${extra.woche.seed}|wege`)) : Math.random, !extra.woche && (G.PROFIL.stats?.laeufe || 0) < 2),
     einstieg: extra.woche ? 1 : einstiegFaktor(G.PROFIL.stats?.laeufe || 0) });
   if (G.PROFIL.neuImLaden?.length && !extra.woche) { delete G.PROFIL.neuImLaden; saveProfil(); }
   if (extra.woche) G.run.woche = extra.woche;
@@ -329,6 +333,9 @@ function continueFlow() {
   else if (step === 'schicksal') showFate(next);
   else if (step === 'unterklasse') chooseSubclass(next);
   else if (step === 'begegnung') runEncounter(next, render);
+  else if (step === 'weg') zeigeReisekarte(continueFlow, { held: hero(), waehlen: true }); // geheWeg ersetzt den Schritt
+  else if (step.startsWith('halt-')) zeigeHalt(step.slice(5), next, render);
+  else if (step === 'beute') zeigeBeute(next, render);
   else if (step === 'runen') zeigeRunenspiel(next);
   // Brief statt Begegnung – hat die Lehrkraft das Leseverständnis ausgeschaltet, kommt doch eine Begegnung
   else if (step === 'brief') (themaAn(einstellungen(), 'lesen') && G.BOTSCHAFTEN?.length ? zeigeBrief(next, laufRng(G.run, 'brief')) : runEncounter(next, render));
@@ -1745,10 +1752,9 @@ function afterBattle() {
   const reg = region();
   // … dann die Reisekarte: Die Figur wandert ein Stück weiter
   zeigeUebergang('morgen', morgenText(reg.name, letzteNachtGewonnen, G.run.day, CFG.lastDay, income(G.run.day)), hintergrundBild(reg.id), () => {
-    zeigeReisekarte(() => {
-      continueFlow();
-      haendlerSagt('morgen');
-    }, { held: hero(), wandern: true, auto: 3400 });
+    const los = () => { continueFlow(); haendlerSagt('morgen'); };
+    if (G.run.queue.includes('weg')) { los(); return; } // die Karte kommt gleich mit der Wahl des Wegs
+    zeigeReisekarte(los, { held: hero(), wandern: true, auto: 3400 });
   });
 }
 

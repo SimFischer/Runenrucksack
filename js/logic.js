@@ -237,6 +237,7 @@ export function newRun(items, regions, opts = {}) {
     unterklasse: null,
     freieItems: opts.freieItems || [], // freigeschaltete Items (Gegenstandspakete, Drachenfeuerschwert …)
     neuImLaden: opts.neuImLaden || [], // gerade freigeschaltet: mindestens eins davon kommt in diesem Lauf in den Laden
+    ...(opts.wege ? { wege: opts.wege } : {}), // Wege auf der Reisekarte (js/wege.js); ohne: Begegnung oder Brief
     einstieg: opts.einstieg ?? 1, // leichtere Gegner in den ersten Läufen (EINSTIEG)
   };
   if (opts.fates?.length) {
@@ -352,6 +353,11 @@ export function finishBattle(run, items, regions, won, enemyName, rng = null) {
   if (regions[1] && run.day === regions[1].tage[0]) run.queue.push('unterklasse');
   // Minispiel „Die verstreuten Runen“ am Morgen nach Tag 4 und Tag 7 (MINISPIEL.md)
   if (RUNEN_MORGEN.includes(run.day)) run.queue.push('runen');
+  // Wege auf der Reisekarte: zuerst den Halt für heute wählen. Nach dem Sieg über einen starken Ork davor noch die Beute.
+  const mitWahl = run.wege?.plan[run.day];
+  if (mitWahl) run.queue.unshift('weg');
+  if (won && run.elite?.tag === run.day - 1) run.queue.unshift('beute');
+  if (mitWahl) return;
   if (briefAmMorgen(run, rng)) { run.queue.push('brief'); run.briefTag = run.day; } else run.queue.push('begegnung');
 }
 

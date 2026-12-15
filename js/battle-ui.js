@@ -6,6 +6,7 @@ import { G, itemsIn, gridOf, region, hero, playerCtx, emit, figurBild, gegnerBil
 import { evaluateBag } from './mods.js';
 import { merkeAntwort, laufStand } from './fortschritt.js';
 import { frageImSpiel } from './aufgaben/spiel.js';
+import { eliteHeute, eliteFaktor, ELITE_NAME } from './wege.js';
 import { $, fmt, buildGrid, drawItems, openModal, closeModal, toast } from './ui.js';
 import { hinweisMods, hinweiseImKampf } from './botschaften.js';
 import { sym, bild, symbolPfad } from './symbole.js';
@@ -56,9 +57,10 @@ export function startNight(done) {
   // Rune der Woche: fester Zufall für Gegner und Kampf (laufRng), sonst Math.random
   const rng = tut ? seededRng(G.TUTORIAL.start.zufall) : laufRng(run, 'kampf');
   const foeDef = tut || pickEnemy(run.day, G.REGIONS, G.ENEMIES, laufRng(run, 'gegner'));
+  const best = bestandVon(run), stark = !tut && !foeDef.boss && eliteHeute(run); // starker Ork (js/wege.js)
   enemy = tut
     ? { ...tut, items: tut.ausruestung.map((a, i) => ({ uid: i + 1, rot: 0, ...a })) }
-    : makeEnemy(run.day, { ...foeDef, ...bestandVon(run) }, enemyPool(G.ITEMS, G.COMPOUNDS, run.day, run.freieItems || []), G.DEFS, laufRng(run, 'gegner-rucksack'), enemyPool(G.ITEMS, G.COMPOUNDS, run.day));
+    : makeEnemy(run.day, { ...foeDef, ...best, ...(stark ? { stark, name: ELITE_NAME[reg.id], budgetFaktor: best.budgetFaktor * eliteFaktor(run) } : {}) }, enemyPool(G.ITEMS, G.COMPOUNDS, run.day, run.freieItems || []), G.DEFS, laufRng(run, 'gegner-rucksack'), enemyPool(G.ITEMS, G.COMPOUNDS, run.day));
   // Rüstung mit Fehler: im Tutorial ein festes Wort, sonst ein Satz mit einem Fehler (Aufgabenformat „Fehler finden“)
   armor = !foeDef.fehler?.length ? null : tut ? { ...pickOne(foeDef.fehler), status: 'offen' } : { satz: true, status: 'offen' };
 
@@ -81,10 +83,11 @@ export function startNight(done) {
   const kampfCols = Math.max(playerGrid.cols, enemyGrid.cols, 4);
   bcell = cellSize(kampfCols, Math.max(playerGrid.rows, enemyGrid.rows, 3));
 
-  $('battle-title').innerHTML = `${sym('nacht')} ${reg.name} · Nacht ${run.day}${enemy.boss ? ' · Anführer!' : ''}`;
+  $('battle-title').innerHTML = `${sym('nacht')} ${reg.name} · Nacht ${run.day}${enemy.boss ? ' · Anführer!' : enemy.stark ? ' · Starker Ork!' : ''}`;
   $('battle-gold').innerHTML = `${sym('gold')}${run.gold}`;
+  $('fighter-enemy').classList.toggle('stark', !!enemy.stark);
   const h = hero();
-  const hb = h && figurBild(h.id), gb = gegnerBild(enemy.id);
+  const hb = h && figurBild(h.id), gb = enemy.stark ? bild('stark', reg.id) : gegnerBild(enemy.id);
   buildFighter('player', hb ? `<img class="f-img" src="${hb}" alt="">` : '', h?.kurz || 'Dein Rucksack', '', bag, playerGrid, evaluateBag(bag, G.DEFS, ctx));
   buildFighter('enemy', gb ? `<img class="f-img" src="${gb}" alt="">` : '', enemy.name, armorHtml(), enemy.items, enemyGrid, analyze(enemy.items, G.DEFS));
   bindArmor();
@@ -342,7 +345,7 @@ function openArmor() {
   const run = G.run;
   if (armor.satz) {
     // Begleiter Rabe im Rucksack: Er zeigt das falsche Wort – verbessern muss das Kind es selbst.
-    frageImSpiel({ art: 'ork', format: 'fehler', einVersuch: true, nein: 'Lieber nicht', zielMarkieren: !!playerCtx().ruestungMarkieren,
+    frageImSpiel({ art: 'ork', format: 'fehler', einVersuch: true, nein: 'Lieber nicht', zielMarkieren: !!playerCtx().ruestungMarkieren, ...(enemy.stark ? { bereich: [2, 3] } : {}),
       kopf: `<span class="af-wer">Rüstung · nur ein Versuch!</span>` }).then((r) => {
       if (r.abgebrochen) return;
       const a = r.aufgabe;
@@ -423,7 +426,7 @@ function orkFaellt() {
   const img = fig?.querySelector('img');
   if (!img) return;
   fig.classList.add('faellt');
-  const besiegt = G.BILDER.ui?.besiegt?.[enemy.id];
+  const besiegt = !enemy.stark && G.BILDER.ui?.besiegt?.[enemy.id]; // starke Orks haben kein eigenes Bild im Liegen
   setTimeout(() => {
     fig.classList.remove('faellt');
     if (besiegt) { img.src = 'assets/' + besiegt; fig.classList.add('besiegt'); } else fig.classList.add('liegt');

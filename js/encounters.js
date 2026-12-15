@@ -200,7 +200,7 @@ function giveUp(enc) {
 
 // Neues Item in Rucksack oder Lager legen. Gibt es schon ein gleiches, verbindet es sich sofort
 // (sobald das Fenster zu ist) – dann geht es auch, wenn kein Platz mehr frei ist.
-function gewinn(id, extra = {}) {
+export function gewinn(id, extra = {}) {
   const p = placeNew(G.run, G.DEFS, id, null, extra);
   if (p) emit('neuesItem', { uid: p.uid });
   return p;

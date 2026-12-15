@@ -6,6 +6,7 @@ import { runenStufe } from './runen.js';
 import { einstellungen } from './aufgaben/spiel.js';
 import { themaAn } from './aufgaben/wahl.js';
 import { sym, bild } from './symbole.js';
+import { zeigeWegkarte } from './wegkarte.js';
 
 // Wegpunkte auf assets/ui/reisekarte.webp in % (x, y) – Tag 1 bis 10, ausgemessen am gemalten Pfad.
 // Tag 5 liegt an der Zwergenmine (erster Anführer), Tag 10 am Fuß des Dunkelturms (zweiter Anführer).
@@ -31,6 +32,13 @@ const avatar = (held) => {
 export function zeigeReisekarte(weiter, opts = {}) {
   if (G.ohneUebergang && opts.auto) { weiter(); return; }
   const run = G.run, tag = Math.min(run.day, WEG.length);
+  // Das Minispiel kann ausfallen (Themen ausgeschaltet), dann fehlt auch sein Runenstein
+  const mitRunen = runenStufe(run.day, (t) => themaAn(einstellungen(), t), () => 1) > 0;
+  if (run.wege && !opts.auto) { // mit Wegen: Halte statt Tage
+    zeigeWegkarte(weiter, { avatar: avatar(opts.held), runen: mitRunen, waehlen: opts.waehlen });
+    return;
+  }
+  if (run.wege) { weiter(); return; } // am Morgen des Anführers gibt es nichts zu wählen
   const gebiete = G.REGIONS || [];
   const bosse = gebiete.map((g) => ({ tag: g.tage[1], name: G.ENEMIES.find((e) => e.id === g.boss)?.name }));
   const marken = WEG.map(([x, y], i) => {
@@ -38,8 +46,7 @@ export function zeigeReisekarte(weiter, opts = {}) {
     const art = t < tag ? 'war' : t === tag ? 'heute' : 'kommt';
     return `<span class="reise-marke ${art}${boss ? ' boss' : ''}" style="left:${x}%;top:${y}%">${boss ? sym('kampf') : `<b>${t}</b>`}</span>`;
   }).join('');
-  // Besonderes auf dem Weg: ein leuchtender Runenstein. Fällt das Minispiel aus (Themen ausgeschaltet), fehlt er auch.
-  const mitRunen = runenStufe(run.day, (t) => themaAn(einstellungen(), t), () => 1) > 0;
+  // Besonderes auf dem Weg: ein leuchtender Runenstein
   const runen = !mitRunen ? '' : RUNEN_MORGEN.map((t, i) => `<span class="reise-rune ${t < tag ? 'war' : t === tag ? 'heute' : 'kommt'}" style="left:${RUNEN_ORTE[i][0]}%;top:${RUNEN_ORTE[i][1]}%"><img src="${bild('satzschmiede', 'wochenrune')}" alt=""></span>`).join('');
   const naechste = mitRunen && RUNEN_MORGEN.find((t) => t >= tag);
   const hinweis = !naechste ? '' : naechste === tag ? 'Unterwegs findest du verstreute Runen!' : `Nach Tag ${naechste - 1} wartet etwas Besonderes auf dich.`;

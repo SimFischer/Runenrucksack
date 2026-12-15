@@ -75,6 +75,10 @@ const UI_SHEETS = [
   { datei: 'laterne-an.png', gruppe: 'symbole', max: 160, reihen: [['laterne-an']] },
   { datei: '../begleiter.webp', gruppe: 'begleiter', max: 360, reihen: [['eule', 'pony', 'rabe'], ['fuchs', 'igel', 'falke']] },
   { datei: '../satzschmiede.webp', gruppe: 'satzschmiede', max: 420, reihen: [['amboss', 'wochenrune'], ['brief', 'spruchrolle']] },
+  // Wege auf der Reisekarte (WEGE.md): Symbole der Halte, Bilder für ihre Fenster und zwei starke Orks
+  { datei: 'wege-symbole.png', gruppe: 'wege', max: 160, reihen: [['begegnung', 'brief', 'haendler', 'feuer'], ['schatz', 'ork', 'elite', 'runenstein']] },
+  { datei: 'wege-orte.png', gruppe: 'halte', max: 440, reihen: [['feuer', 'schatz-zu', 'schatz-offen'], ['wegweiser', 'haendler', 'beute']] },
+  { datei: 'orks-stark.png', gruppe: 'stark', max: 640, reihen: [['kleinwurzel', 'hrossmark']] },
 ];
 // Posen einer Figur: feste, gleich große Felder statt Zuschneiden – so liegt die Figur in jeder Pose genau gleich
 // und kann überblendet werden. start/schritt/zelle in px des Bogens, breite = Zielbreite.
@@ -95,6 +99,7 @@ const UI_EINZELN = [
   { datei: 'lager-truhe.png', id: 'lager-truhe', breite: 1024 },
   { datei: 'haendlerstand.png', id: 'haendlerstand', breite: 1600 },
   { datei: 'reisekarte.png', id: 'reisekarte', breite: 1600, qualitaet: 0.8 },
+  { datei: 'reisekarte-wege.png', id: 'reisekarte-wege', breite: 1600, qualitaet: 0.8 },
   // Laufbögen der Helden (3 × 4 Felder: Stand, Schritt, Schritt × unten, links, rechts, oben) für Minispiel und Reisekarte
   { datei: 'laufen-borga.png', id: 'laufen/borga', breite: 768, qualitaet: 0.85 },
   { datei: 'laufen-eadrun.png', id: 'laufen/eadrun', breite: 768, qualitaet: 0.85 },

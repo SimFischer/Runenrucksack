@@ -269,9 +269,9 @@ Erledigt:
 
 Fehlt später wieder ein Bild, hier eintragen: Bild, wofür, Ersatz bis dahin.
 
-### Wege auf der Reisekarte (4 Bilder)
+### Wege auf der Reisekarte (4 Bilder, erledigt)
 
-Noch nicht bestellt. Konzept und Prompt stehen in `WEGE.md`.
+Geliefert und eingebaut (`assets/ui/wege`, `halte`, `stark`, `reisekarte-wege.webp`). Konzept und Prompt stehen in `WEGE.md`.
 
 ### Minispiel: Gesamtpaket – Fundstücke, Aufgaben in allen drei Orten, Baukasten Zwergenmine (9 Bilder)
 

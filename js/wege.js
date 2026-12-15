@@ -1,0 +1,132 @@
+// Wege auf der Reisekarte (WEGE.md), ohne Darstellung und testbar: Jeden Morgen wählt man den nächsten Halt.
+// Fest bleiben Tag 1 und die Tage der Anführer (5 und 10); dazwischen gibt es drei Bahnen (0 oben, 1 Mitte, 2 unten).
+// Der Halt ersetzt die Begegnung am Morgen, der Kampf am Abend bleibt.
+
+export const ABSCHNITTE = [[2, 3, 4], [6, 7, 8, 9]];
+
+// name, text: auf der Reisekarte; lohn: was man bekommen kann
+export const HALTE = {
+  begegnung: { name: 'Begegnung', text: 'Am Wegesrand braucht jemand deine Hilfe.', lohn: 'Du suchst dir aus, wem du hilfst.' },
+  brief: { name: 'Brief', text: 'Ein Brief ist für dich angekommen. Lies genau!', lohn: 'Jede richtige Antwort bringt etwas.' },
+  haendler: { name: 'Händler', text: 'Ein fahrender Händler lässt mit sich feilschen.', lohn: 'Ein guter Gegenstand zum halben Preis.' },
+  feuer: { name: 'Lagerfeuer', text: 'Hier kannst du dich ausruhen.', lohn: 'Ein verlorenes Herz zurück oder Glanz für deinen Rucksack.' },
+  schatz: { name: 'Schatztruhe', text: 'Eine Truhe mit drei Schlössern. Jedes Schloss ist eine Aufgabe.', lohn: 'Gold und ein seltener Gegenstand.' },
+  elite: { name: 'Starker Ork', text: 'Vorsicht! Heute Abend wartet ein besonders starker Ork.', lohn: 'Nach dem Sieg suchst du dir einen von drei besonderen Gegenständen aus.' },
+};
+
+export const ELITE = { staerke: 1.3, mitFalle: 1.15, auswahl: 3 }; // Faktor auf das Gegner-Gold; mitFalle: die Aufgabe am Morgen ist gelöst
+export const ELITE_NAME = { kleinwurzel: 'Kesselräuber', hrossmark: 'Wolfspelz-Krieger' }; // Bilder: assets/ui/stark/<gebiet>.webp
+export const SCHATZ = { schloesser: 3, gold: 2 };
+export const HAENDLER_AUSWAHL = 3;
+export const halberPreis = (d) => Math.max(1, Math.floor(d.preis / 2));
+
+const mische = (a, rng) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+
+// Halte je Abschnitt: höchstens ein starker Ork
+const VORRAT = [
+  ['elite', 'feuer', 'schatz', 'haendler', 'brief', 'brief', 'begegnung', 'begegnung', 'begegnung'],
+  ['elite', 'feuer', 'feuer', 'schatz', 'schatz', 'haendler', 'haendler', 'brief', 'brief', 'begegnung', 'begegnung', 'begegnung'],
+];
+
+// Wege zwischen zwei Tagen: immer geradeaus, dazu schräg zur Nachbarbahn, ohne dass sich zwei Wege kreuzen
+function verbinde(rng) {
+  const k = [[0], [1], [2]];
+  for (const a of [0, 1]) {
+    const r = rng();
+    if (r < 0.45) k[a].push(a + 1); else if (r < 0.9) k[a + 1].push(a);
+  }
+  return k.map((z) => z.sort());
+}
+
+function abschnitt(tage, vorrat, rng) {
+  for (let versuch = 0; versuch < 3000; versuch++) {
+    const beutel = mische(vorrat, rng), plan = {};
+    tage.forEach((tag, i) => {
+      const kanten = tag === tage.at(-1) ? [[1], [1], [1]] : verbinde(rng); // am Ende laufen alle Wege beim Anführer zusammen
+      plan[tag] = [0, 1, 2].map((bahn) => ({ bahn, art: beutel[i * 3 + bahn], zu: kanten[bahn] }));
+    });
+    if (abschnittGut(tage, plan)) return plan;
+  }
+  throw new Error('Kein gültiger Wegeplan');
+}
+
+// Regeln: kein Tag mit zwei gleichen Halten (außer Begegnungen), nie zweimal dasselbe Besondere hintereinander,
+// der starke Ork nicht am ersten Tag, und man kommt immer an ihm vorbei; am letzten Tag brennt ein Lagerfeuer.
+export function abschnittGut(tage, plan) {
+  const besonders = (art) => art !== 'begegnung';
+  if (!plan[tage.at(-1)].some((n) => n.art === 'feuer')) return false;
+  if (plan[tage[0]].some((n) => n.art === 'elite')) return false;
+  for (const [i, tag] of tage.entries()) {
+    const arten = plan[tag].map((n) => n.art);
+    if (new Set(arten).size < 2 || arten.filter(besonders).length !== new Set(arten.filter(besonders)).size) return false;
+    if (i + 1 === tage.length) continue;
+    for (const n of plan[tag]) {
+      const ziele = n.zu.map((b) => plan[tage[i + 1]].find((m) => m.bahn === b));
+      if (ziele.every((z) => z.art === 'elite')) return false;
+      if (besonders(n.art) && ziele.some((z) => z.art === n.art)) return false;
+    }
+  }
+  return true;
+}
+
+// Die ersten Läufe eines Kindes: ein Weg, der sich in jedem Gebiet nur einmal gabelt
+function einfacherPlan(rng) {
+  const ein = (art, zu) => [{ bahn: 1, art, zu }];
+  const gabel = (a, b) => mische([a, b], rng).map((art, i) => ({ bahn: i * 2, art, zu: [1] }));
+  return {
+    2: ein('begegnung', [0, 2]), 3: gabel('schatz', 'begegnung'), 4: ein('brief', [1]),
+    6: ein('begegnung', [0, 2]), 7: gabel('elite', 'feuer'), 8: ein('haendler', [1]), 9: ein('begegnung', [1]),
+  };
+}
+
+// Plan für einen ganzen Lauf: { plan: { tag: [{ bahn, art, zu: [Bahnen am nächsten Tag] }] }, gegangen: { tag: bahn } }
+export function erzeugeWege(rng = Math.random, einfach = false) {
+  const plan = einfach ? einfacherPlan(rng) : Object.assign({}, ...ABSCHNITTE.map((t, i) => abschnitt(t, VORRAT[i], rng)));
+  return { plan, gegangen: {} };
+}
+
+// Welche Halte stehen heute zur Wahl? Am Anfang eines Abschnitts alle, sonst die, zu denen der gestrige Halt führt.
+export function wahlAn(wege, tag) {
+  const heute = wege?.plan[tag];
+  if (!heute) return [];
+  const gestern = wege.plan[tag - 1]?.find((n) => n.bahn === wege.gegangen[tag - 1]);
+  return gestern ? heute.filter((n) => gestern.zu.includes(n.bahn)) : heute;
+}
+
+// Welche Halte sind ab diesem Tag noch erreichbar? Ergebnis: Set aus „tag-bahn“
+export function erreichbar(wege, tag) {
+  const aus = new Set();
+  for (const tage of ABSCHNITTE) {
+    let bahnen = null;
+    for (const t of tage.filter((x) => x >= tag)) {
+      const da = bahnen ? wege.plan[t].filter((n) => bahnen.includes(n.bahn)) : wahlAn(wege, t);
+      da.forEach((n) => aus.add(`${t}-${n.bahn}`));
+      bahnen = da.flatMap((n) => n.zu);
+    }
+  }
+  return aus;
+}
+
+// Den Halt für heute festlegen: ersetzt den Schritt „weg“ am Morgen. Ergebnis: der Halt oder null (nicht erreichbar)
+export function geheWeg(run, bahn) {
+  const n = wahlAn(run.wege, run.day).find((x) => x.bahn === bahn);
+  if (!n) return null;
+  run.wege.gegangen[run.day] = bahn;
+  run.queue = run.queue.filter((s) => s !== 'weg');
+  run.queue.push(['begegnung', 'brief'].includes(n.art) ? n.art : `halt-${n.art}`);
+  if (n.art === 'elite') run.elite = { tag: run.day, falle: null }; // null: Aufgabe noch offen
+  return n;
+}
+
+export const eliteHeute = (run) => !!run.elite && run.elite.tag === run.day;
+export const eliteFaktor = (run) => (!eliteHeute(run) ? 1 : run.elite.falle ? ELITE.mitFalle : ELITE.staerke);
+
+// Seltene oder epische Gegenstände für Händler und Beute (aus dem Angebot des Gebiets, ohne Taschen)
+export function besondere(pool, anzahl, rng = Math.random, seltenheiten = ['selten', 'episch']) {
+  return mische(pool.filter((d) => seltenheiten.includes(d.seltenheit) && d.art !== 'tasche'), rng).slice(0, anzahl).map((d) => d.id);
+}
+
+// Lagerfeuer: Glanz für alles im Rucksack (hält bis zum Ende der nächsten Nacht)
+export function glanzFuerAlle(run) {
+  for (const p of run.items) if (p.area === 'bag' && !p.id.startsWith('begleiter-')) p.glanz = 1;
+}

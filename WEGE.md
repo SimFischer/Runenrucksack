@@ -1,4 +1,4 @@
-# Wege auf der Reisekarte (Konzept, noch nicht gebaut)
+# Wege auf der Reisekarte (gebaut, Version 45)
 
 Idee (Simon, 15.12.2026): Man entscheidet auf der Reisekarte selbst, welchen Weg man geht, ähnlich wie in „Slay the Spire“ –
 auch mal einen schwierigeren mit größerem Lohn.
@@ -28,7 +28,7 @@ auch mal einen schwierigeren mit größerem Lohn.
 - In den ersten beiden Läufen eines Kindes kommt höchstens eine Gabelung pro Gebiet, damit es nicht zu viel auf einmal ist.
 - Die Lehrkraft kann die Wege ausschalten; dann läuft alles wie bisher. Der Heldencode ändert sich nicht.
 
-## Bilder: Prompt für ChatGPT
+## Bilder (geliefert am 15.12.2026): Prompt für ChatGPT
 
 Ohne neue Bilder ginge es auch, aber auf der heutigen Karte ist der eine Weg fest eingemalt.
 
