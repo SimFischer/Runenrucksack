@@ -4,7 +4,7 @@ import { Battle, makeFighter, runToEnd } from './battle.js';
 import { orkKraft, WUETEND_AB, WUETEND_GOLD, orkSchwaeche } from './herausforderung.js';
 import { analyze } from './grammar.js';
 import { G, itemsIn, gridOf, region, hero, playerCtx, emit, figurBild, gegnerBild, tagHeute } from './state.js';
-import { lichtFaktor } from './kapitel.js';
+import { lichtFaktor, mauerBlock } from './kapitel.js';
 import { evaluateBag } from './mods.js';
 import { merkeAntwort, laufStand } from './fortschritt.js';
 import { frageImSpiel } from './aufgaben/spiel.js';
@@ -90,6 +90,7 @@ export function startNight(done) {
   enemy.wuetend = enemy.kraft >= WUETEND_AB;
   const foe = bauGegner(enemy.kraft);
   if (run.dunkel) foe.hp = Math.round(foe.maxHp * lichtFaktor(run)); // Laternen in der Mine (js/kapitel.js)
+  player.block += mauerBlock(run, player.maxHp); // Steine in der Stadtmauer von Aldamar
   battle = new Battle(player, foe);
   itemEls = { player: {}, enemy: {} };
 

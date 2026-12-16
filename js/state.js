@@ -10,6 +10,7 @@ import { begleiterDefs } from './begleiter.js';
 import { FUNDSTUECKE } from './fundstuecke.js';
 import { SPRUCH_DEF } from './satzschmiede.js';
 import { paketeAnwenden } from './pakete.js';
+import { ergaenzeWege } from './wege.js';
 
 export const G = {
   ITEMS: [],      // Items im Laden (items.json)
@@ -120,6 +121,7 @@ export function loadRun() {
     // Ein Item, das beim Schließen gerade aufs Verbinden wartete, kommt in Rucksack oder Lager.
     for (const p of r.items.filter((i) => i.area === 'neu')) if (!placeWaiting(r, G.DEFS, p)) r.items = r.items.filter((i) => i !== p);
     r.shop = r.shop.map((s) => (s && G.DEFS[s.id] ? s : null));
+    ergaenzeWege(r);
     return r;
   } catch { return null; }
 }

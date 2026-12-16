@@ -4,7 +4,7 @@
 
 import { kapitelVon } from './logic.js';
 
-export const ABSCHNITTE = [[2, 3, 4], [6, 7, 8, 9], [12, 13, 14]]; // ab Tag 11: Kapitel 2
+export const ABSCHNITTE = [[2, 3, 4], [6, 7, 8, 9], [12, 13, 14], [17, 18, 19]]; // ab Tag 11: Kapitel 2, ab Tag 16: Aldamar
 
 // name, text: auf der Reisekarte; lohn: was man bekommen kann
 export const HALTE = {
@@ -17,7 +17,7 @@ export const HALTE = {
 };
 
 export const ELITE = { staerke: 1.3, mitFalle: 1.15, auswahl: 3 }; // Faktor auf das Gegner-Gold; mitFalle: die Aufgabe am Morgen ist gelöst
-export const ELITE_NAME = { kleinwurzel: 'Kesselräuber', hrossmark: 'Wolfspelz-Krieger', duramar: 'Stollen-Hauptmann' }; // Bilder: assets/ui/stark/<gebiet>.webp
+export const ELITE_NAME = { kleinwurzel: 'Kesselräuber', hrossmark: 'Wolfspelz-Krieger', duramar: 'Stollen-Hauptmann', aldamar: 'Belagerer' }; // Bilder: assets/ui/stark/<gebiet>.webp
 export const SCHATZ = { schloesser: 3, gold: 2 };
 export const HAENDLER_AUSWAHL = 3;
 export const halberPreis = (d) => Math.max(1, Math.floor(d.preis / 2));
@@ -44,6 +44,10 @@ export const PLAETZE = {
   11: [[170, 620]],
   12: [[560, 300], [580, 590], [545, 875]], 13: [[940, 270], [965, 560], [930, 860]], 14: [[1320, 310], [1340, 600], [1310, 880]],
   15: [[1720, 560]],
+  // Aldamar (assets/ui/reisekarte-aldamar.webp): derselbe Wegeplan
+  16: [[170, 620]],
+  17: [[560, 300], [580, 590], [545, 875]], 18: [[940, 270], [965, 560], [930, 860]], 19: [[1320, 310], [1340, 600], [1310, 880]],
+  20: [[1720, 560]],
 };
 // Feste Verbindungen von einem Tag zum nächsten: [von, nach]. Kein Weg kreuzt einen anderen.
 export const KANTEN = {
@@ -51,6 +55,7 @@ export const KANTEN = {
   5: [[0, 0], [0, 1], [0, 2]], 6: [[0, 0], [1, 0], [1, 1], [1, 2], [2, 2]], 7: [[0, 0], [0, 1], [1, 1], [2, 1], [2, 2]],
   8: [[0, 0], [1, 0], [1, 1], [1, 2], [2, 2]], 9: [[0, 0], [1, 0], [2, 0]],
   11: [[0, 0], [0, 1], [0, 2]], 12: [[0, 0], [1, 0], [1, 1], [1, 2], [2, 2]], 13: [[0, 0], [0, 1], [1, 1], [2, 1], [2, 2]], 14: [[0, 0], [1, 0], [2, 0]],
+  16: [[0, 0], [0, 1], [0, 2]], 17: [[0, 0], [1, 0], [1, 1], [1, 2], [2, 2]], 18: [[0, 0], [0, 1], [1, 1], [2, 1], [2, 2]], 19: [[0, 0], [1, 0], [2, 0]],
 };
 
 function abschnitt(tage, vorrat, rng) {
@@ -88,7 +93,8 @@ export function abschnittGut(tage, plan) {
 function einfacherPlan(rng, kapitel) {
   const ein = (art, zu) => [{ bahn: 1, art, zu }];
   const gabel = (a, b) => mische([a, b], rng).map((art, i) => ({ bahn: i * 2, art, zu: [1] }));
-  if (kapitel === 2) return { 12: ein('begegnung', [0, 2]), 13: gabel('schatz', 'feuer'), 14: ein('haendler', [1]) };
+  if (kapitel === 2) return { 12: ein('begegnung', [0, 2]), 13: gabel('schatz', 'feuer'), 14: ein('haendler', [1]),
+    17: ein('begegnung', [0, 2]), 18: gabel('brief', 'feuer'), 19: ein('schatz', [1]) };
   return {
     2: ein('begegnung', [0, 2]), 3: gabel('schatz', 'begegnung'), 4: ein('brief', [1]),
     6: ein('begegnung', [0, 2]), 7: gabel('elite', 'feuer'), 8: ein('haendler', [1]), 9: ein('begegnung', [1]),
@@ -97,9 +103,16 @@ function einfacherPlan(rng, kapitel) {
 
 // Plan für einen ganzen Lauf: { plan: { tag: [{ bahn, art, zu: [Bahnen am nächsten Tag] }] }, gegangen: { tag: bahn } }
 export function erzeugeWege(rng = Math.random, einfach = false, kapitel = 1) {
-  const teile = ABSCHNITTE.map((t, i) => [t, VORRAT[i % 2]]).filter(([t]) => kapitelVon(t[0]) === kapitel);
+  const teile = ABSCHNITTE.map((t) => [t, VORRAT[t.length === 4 ? 1 : 0]]).filter(([t]) => kapitelVon(t[0]) === kapitel);
   const plan = einfach ? einfacherPlan(rng, kapitel) : Object.assign({}, ...teile.map(([t, v]) => abschnitt(t, v, rng)));
   return { plan, gegangen: {} };
+}
+
+// Läufe in Kapitel 2, die vor Aldamar begonnen haben, bekommen die fehlenden Wege dazu
+export function ergaenzeWege(run) {
+  if (run.kapitel !== 2 || !run.wege?.plan || run.wege.plan[17]) return;
+  const { plan } = erzeugeWege(Math.random, false, 2);
+  for (const t of [17, 18, 19]) run.wege.plan[t] = plan[t];
 }
 
 // Welche Halte stehen heute zur Wahl? Am Anfang eines Abschnitts alle, sonst die, zu denen der gestrige Halt führt.

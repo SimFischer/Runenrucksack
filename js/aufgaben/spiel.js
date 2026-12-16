@@ -3,7 +3,7 @@
 import { G, saveProfil, emit, region } from '../state.js';
 import { mitRegeln } from './themen.js';
 import { FORMATE } from './formate/index.js';
-import { waehleAufgabe, verbucheAufgabe, lernstandVon, maxStufe, GOLD_FUER_STUFE, aufgabenStand } from './wahl.js';
+import { themaAn, waehleAufgabe, verbucheAufgabe, lernstandVon, maxStufe, GOLD_FUER_STUFE, aufgabenStand } from './wahl.js';
 import { stelleAufgabe } from './host.js';
 import { merkeAntwort } from '../fortschritt.js';
 import { bump, toast } from '../ui.js';
@@ -20,11 +20,17 @@ export function felderJetzt() {
   return Object.entries(G.WORTSCHATZ.wortfelder).filter(([, f]) => f.gebiete?.includes(r.id)).map(([id]) => id);
 }
 
+// Themen für Aufgaben ohne Gegenstand (Halte, Truhen): alle eingeschalteten. In Aldamar geht es oft um wörtliche Rede
+export function freieThemen() {
+  const an = G.THEMEN.themen.filter((t) => !t.spiel && themaAn(einstellungen(), t.id)).map((t) => t.id);
+  return region().mauer && an.includes('rede') && Math.random() < 0.5 ? ['rede'] : an;
+}
+
 // Regeln der Lernauswertung (fortschritt.js) je Thema – für Lernbericht und Erfahrung
 export const REGEL_GRUPPE = {
   artikel: 'artikel', komposita: 'artikel', faelle: 'artikel', mehrzahl: 'mehrzahl', personalformen: 'personalform', zeitformen: 'praeteritum', steigerung: 'steigerung',
   verlaengerung: 'rechtschreibung', ableitung: 'rechtschreibung', doppel: 'rechtschreibung', ie: 'rechtschreibung', tzck: 'rechtschreibung',
-  grossklein: 'rechtschreibung', wortarten: 'wortarten', satzglieder: 'satzglieder', wortfelder: 'wortfelder',
+  grossklein: 'rechtschreibung', wortarten: 'wortarten', satzglieder: 'satzglieder', rede: 'rede', wortfelder: 'wortfelder',
 };
 
 // Eine Aufgabe auswählen (oder einen fertigen Inhalt nehmen) und stellen.

@@ -1,5 +1,5 @@
 // Kapitel der großen Reise (ohne Darstellung, testbar). Kapitel 1: Kleinwurzel und Hrossmark (Tage 1–10), Kapitel 2: ab dem
-// Eisenberg Duramar. Intern zählen die Tage weiter (Kapitel 2 beginnt mit Tag 11); angezeigt wird der Tag im Kapitel.
+// Eisenberg Duramar. Intern zählen die Tage weiter (Kapitel 2 beginnt mit Tag 11, Aldamar mit Tag 16); angezeigt wird der Tag im Kapitel.
 // Gebiete: regions.json („gebiete“ = Kapitel 1, „kapitel“ = alle weiteren).
 import { sternPreis, sternOf, kapitelVon, KAPITEL_TAGE } from './logic.js';
 
@@ -42,4 +42,10 @@ export function zuendeAn(run) {
   run.licht = { tag: run.day, zahl: Math.min(LICHT.max, vorher + 1) };
   return run.licht.zahl > vorher;
 }
+// ---------- Die Stadtmauer von Aldamar: Jede richtig gelöste Aufgabe setzt einen Stein ein, am nächsten Morgen fehlen wieder welche ----------
+export const MAUER = { max: 4, block: 0.04 }; // je Stein beginnt der Kampf mit Block in Höhe von 4 % der Leben
+export const steineHeute = (run) => (run.steine?.tag === run.day ? Math.min(MAUER.max, run.steine.zahl) : 0);
+export const setzeStein = (run) => { run.steine = { tag: run.day, zahl: Math.min(MAUER.max, steineHeute(run) + 1) }; };
+export const mauerBlock = (run, maxHp) => (run.mauer ? Math.round(maxHp * MAUER.block * steineHeute(run)) : 0);
+
 export const lichtFaktor = (run) => 1 - LICHT.schwaeche * lichtHeute(run);

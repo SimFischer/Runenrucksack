@@ -6,7 +6,7 @@
 // „abwehr“ spielt wie „gut“, bevorzugt aber Block, Heilung, Leben, Startblock und Regeneration.
 // Händler-Vertrauen und Schmied lassen sich für den Vergleich abschalten (opts.haendler, opts.schmied, opts.wuerfelAlt).
 import { TOR } from './raetsel.js';
-import { wertVon, lichtFaktor, merkeRucksack } from './kapitel.js';
+import { wertVon, lichtFaktor, mauerBlock, merkeRucksack } from './kapitel.js';
 import {
   CFG, herzenMax, newRun, finishBattle, rollShop, pickEnemy, makeEnemy, findSpot, bagGrid, STORE_GRID,
   growBag, attachTasche, enemyPool, shopPool, pickEncounters, pickOne, sellValue, seededRng, ARMOR_BONUS, reroll, wuerfelPreis,
@@ -368,6 +368,7 @@ export function simulateRun(data, rng, opts = {}) {
     const bauGegner = (kraft, startHp = 1) => makeFighter('e', enemy.items, data.defs, run.day, { startHp, rng, klug: enemy.klug, kraft, faehigkeit: faehigkeit && { ...faehigkeit } });
     const kraft = opts.wuetend ? orkKraft(spieler, bauGegner, foeDef.boss ? 'boss' : eliteHeute(run) ? 'stark' : 'nacht', run.day, rng) : 1;
     const foe = bauGegner(kraft, (armor ? 1 - ARMOR_BONUS : 1) - (1 - lichtFaktor(run)));
+    player.block += mauerBlock(run, player.maxHp);
     const battle = new Battle(player, foe);
     if (zauber) {
       battle.advance(ZAUBER.laden);

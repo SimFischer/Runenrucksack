@@ -4,6 +4,7 @@
     "haus": "Haus und Garten",
     "pferd": "Pferd und Reiten",
     "schmiede": "Schmieden und Handwerk",
+    "burg": "Burg und Rittertum",
     "wald": "Wald und Tiere",
     "natur": "Natur und Wetter",
     "zauber": "Zauber und Schrift"
@@ -51,6 +52,12 @@
     { "id": "grubenlampe", "art": "nomen", "wortfeld": "schmiede", "name": "Grubenlampe", "fuge": "Gruben|lampe", "artikel": "die", "emoji": "🔦", "w": 1, "h": 1, "seltenheit": "gewoehnlich", "preis": 4, "abklingzeit": 3.2, "brand": 2, "heilung": 3, "gebiete": ["duramar"], "kapitel": 2, "plural": {"richtig": "Grubenlampen", "falsch": ["Grubenlampes", "Grubenlämpen"]} },
     { "id": "werkzeugtasche", "art": "tasche", "wortfeld": "schmiede", "name": "Werkzeugtasche", "fuge": "Werkzeug|tasche", "artikel": "die", "emoji": "🧰", "w": 1, "h": 1, "seltenheit": "selten", "preis": 5, "abklingzeit": 0, "gebiete": ["duramar"], "kapitel": 2,
       "tasche": { "felder": [[5, 0], [5, 1]], "bonus": 20 } },
+    { "id": "fluegelhelm", "art": "nomen", "wortfeld": "burg", "name": "Flügelhelm", "fuge": "Flügel|helm", "artikel": "der", "emoji": "🪽", "w": 1, "h": 1, "seltenheit": "selten", "preis": 5, "abklingzeit": 3, "block": 10, "startblock": 6, "gebiete": ["aldamar"], "kapitel": 2, "abTag": 16, "plural": {"richtig": "Flügelhelme", "falsch": ["Flügelhelms", "Flügelhelmen"]} },
+    { "id": "lanze",       "art": "nomen", "wortfeld": "burg", "name": "Lanze",      "artikel": "die", "emoji": "🔱", "w": 1, "h": 2, "seltenheit": "gewoehnlich", "preis": 6, "abklingzeit": 2.6, "schaden": 13, "gebiete": ["aldamar"], "kapitel": 2, "abTag": 16, "plural": {"richtig": "Lanzen", "falsch": ["Lanzes", "Länzen"]} },
+    { "id": "banner",      "art": "nomen", "wortfeld": "burg", "name": "Banner",     "artikel": "das", "emoji": "🚩", "w": 1, "h": 2, "seltenheit": "selten", "preis": 6, "abklingzeit": 0, "tempo": 8, "startblock": 10, "gebiete": ["aldamar"], "kapitel": 2, "abTag": 16, "plural": {"richtig": "Banner", "falsch": ["Banners", "Bännern"]} },
+    { "id": "mauerstein",  "art": "nomen", "wortfeld": "burg", "name": "Mauerstein", "fuge": "Mauer|stein", "artikel": "der", "emoji": "🧱", "w": 1, "h": 1, "seltenheit": "gewoehnlich", "preis": 4, "abklingzeit": 0, "startblock": 14, "leben": 8, "gebiete": ["aldamar"], "kapitel": 2, "abTag": 16, "plural": {"richtig": "Mauersteine", "falsch": ["Mauersteins", "Mauersteinen"]} },
+    { "id": "rittertasche", "art": "tasche", "wortfeld": "burg", "name": "Rittertasche", "fuge": "Ritter|tasche", "artikel": "die", "emoji": "👝", "w": 1, "h": 1, "seltenheit": "selten", "preis": 5, "abklingzeit": 0, "gebiete": ["aldamar"], "kapitel": 2, "abTag": 16,
+      "tasche": { "felder": [[5, 2], [5, 3]], "bonus": 20 } },
 
     { "id": "feuer", "art": "kraft", "wortfeld": "natur", "name": "Feuer", "artikel": "das", "emoji": "🔥", "w": 1, "h": 1, "seltenheit": "gewoehnlich", "preis": 3, "abklingzeit": 3.0, "schaden": 2, "brand": 3, "plural": {"richtig": "Feuer", "falsch": ["Feuers", "Feuern"]} },
     { "id": "gift",  "art": "kraft", "wortfeld": "wald", "name": "Gift",  "artikel": "das", "emoji": "🧪", "w": 1, "h": 1, "seltenheit": "gewoehnlich", "preis": 3, "abklingzeit": 2.5, "gift": 2, "plural": {"richtig": "Gifte", "falsch": ["Gifts", "Giften"]} },

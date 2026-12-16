@@ -141,6 +141,9 @@ Funke|wn|Der Funke springt aus dem Feuer.|Beim Schmieden fliegt ein Funke durch 
 Werkzeug|ge|Das Werkzeug liegt auf der Bank.|Borga braucht gutes Werkzeug.|In der Schmiede hängen viele Werkzeuge.
 Spitzhacke|ge|Die Spitzhacke ist schwer.|Der Bergmann schlägt mit der Spitzhacke gegen den Felsen.|Im Stollen lehnen drei Spitzhacken an der Wand.
 Grubenlampe|ge|Die Grubenlampe leuchtet im Stollen.|Jeder Bergmann trägt eine Grubenlampe.|Im dunklen Gang brennen viele Grubenlampen.
+Flügelhelm|ge|Der Flügelhelm glänzt silbern.|Der Ritter trägt einen Flügelhelm.|Auf dem Regal stehen drei Flügelhelme.
+Mauerstein|ge|Der Mauerstein ist schwer.|Pim setzt einen Mauerstein in die Lücke.|Am Tor liegen viele Mauersteine.
+Rittertasche|ge|Die Rittertasche hängt am Sattel.|Theron packt die Rittertasche.|Am Haken hängen zwei Rittertaschen.
 Werkzeugtasche|ge|Die Werkzeugtasche ist aus Leder.|Borga steckt den Hammer in die Werkzeugtasche.|Am Haken hängen zwei Werkzeugtaschen.
 Griff|ge|Der Griff des Schwertes ist aus Leder.|Ich halte die Tasse am Griff.|Die Schwerter haben goldene Griffe.
 Klinge|ge|Die Klinge ist scharf.|Borga schleift die Klinge.|In der Schmiede glänzen neue Klingen.

@@ -11,13 +11,24 @@
         {
           "art": "finden",
           "frage": "Wo lag der Kürbis, der heil geblieben ist?",
-          "antworten": ["unter den großen Blättern", "im Keller", "auf dem Dach", "neben dem Brunnen"],
+          "antworten": [
+            "unter den großen Blättern",
+            "im Keller",
+            "auf dem Dach",
+            "neben dem Brunnen"
+          ],
           "richtig": "unter den großen Blättern",
           "textstelle": "Er lag gut versteckt unter den großen Blättern.",
-          "belohnung": { "typ": "item", "id": "kuerbis" }
+          "belohnung": {
+            "typ": "item",
+            "id": "kuerbis"
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "kw-wirtin-honig",
@@ -29,21 +40,39 @@
         {
           "art": "finden",
           "frage": "Welchen Weg soll das Kind nehmen?",
-          "antworten": ["den Weg am Bach entlang", "die alte Mühlenstraße", "den Weg durch den Wald", "den Pfad über den Berg"],
+          "antworten": [
+            "den Weg am Bach entlang",
+            "die alte Mühlenstraße",
+            "den Weg durch den Wald",
+            "den Pfad über den Berg"
+          ],
           "richtig": "den Weg am Bach entlang",
           "textstelle": "Darum nimm bitte den Weg am Bach entlang.",
-          "belohnung": { "typ": "item", "id": "honig" }
+          "belohnung": {
+            "typ": "item",
+            "id": "honig"
+          }
         },
         {
           "art": "wort",
           "frage": "Was bedeutet „erschöpft“ in diesem Brief?",
-          "antworten": ["sehr müde", "sehr hungrig", "sehr fröhlich"],
+          "antworten": [
+            "sehr müde",
+            "sehr hungrig",
+            "sehr fröhlich"
+          ],
           "richtig": "sehr müde",
           "textstelle": "Honig gibt neue Kraft, wenn man erschöpft ist.",
-          "belohnung": { "typ": "gold", "menge": 2 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "kw-eule-buch",
@@ -55,13 +84,24 @@
         {
           "art": "finden",
           "frage": "Wohin ist der Kobold mit dem Buch gelaufen?",
-          "antworten": ["zum Brunnen", "zur Mühle", "in den Wald", "zum Gasthaus"],
+          "antworten": [
+            "zum Brunnen",
+            "zur Mühle",
+            "in den Wald",
+            "zum Gasthaus"
+          ],
           "richtig": "zum Brunnen",
           "textstelle": "Er ist zum Brunnen gelaufen.",
-          "belohnung": { "typ": "item", "id": "rune-scharf" }
+          "belohnung": {
+            "typ": "item",
+            "id": "rune-scharf"
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "kw-baecker-brot",
@@ -73,21 +113,39 @@
         {
           "art": "finden",
           "frage": "Um wie viel Uhr steht Anton jeden Morgen auf?",
-          "antworten": ["um vier Uhr", "um sechs Uhr", "um acht Uhr", "um zehn Uhr"],
+          "antworten": [
+            "um vier Uhr",
+            "um sechs Uhr",
+            "um acht Uhr",
+            "um zehn Uhr"
+          ],
           "richtig": "um vier Uhr",
           "textstelle": "Jeden Morgen stehe ich um vier Uhr auf.",
-          "belohnung": { "typ": "item", "id": "brot" }
+          "belohnung": {
+            "typ": "item",
+            "id": "brot"
+          }
         },
         {
           "art": "wort",
           "frage": "Was bedeutet „stibitzen“?",
-          "antworten": ["heimlich wegnehmen", "laut rufen", "schnell backen"],
+          "antworten": [
+            "heimlich wegnehmen",
+            "laut rufen",
+            "schnell backen"
+          ],
           "richtig": "heimlich wegnehmen",
           "textstelle": "Pass auf, dass die Raben es nicht stibitzen!",
-          "belohnung": { "typ": "gold", "menge": 2 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "kw-gaertner-apfel",
@@ -99,13 +157,24 @@
         {
           "art": "finden",
           "frage": "Wer frisst in der Nacht die Äpfel im Gras?",
-          "antworten": ["Wildschweine", "Orks", "Raben", "Hasen"],
+          "antworten": [
+            "Wildschweine",
+            "Orks",
+            "Raben",
+            "Hasen"
+          ],
           "richtig": "Wildschweine",
           "textstelle": "Leider kommen in der Nacht oft Wildschweine.",
-          "belohnung": { "typ": "item", "id": "apfel" }
+          "belohnung": {
+            "typ": "item",
+            "id": "apfel"
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "kw-schmiedin-helm",
@@ -117,48 +186,90 @@
         {
           "art": "schliessen",
           "frage": "Warum ist Grete sicher, dass kein Specht klopft?",
-          "antworten": ["Spechte klopfen nicht im Dunkeln.", "Im Wald gibt es keine Bäume.", "Grete mag keine Vögel.", "Der Specht ist krank."],
+          "antworten": [
+            "Spechte klopfen nicht im Dunkeln.",
+            "Im Wald gibt es keine Bäume.",
+            "Grete mag keine Vögel.",
+            "Der Specht ist krank."
+          ],
           "richtig": "Spechte klopfen nicht im Dunkeln.",
           "textstelle": "Aber Spechte klopfen nicht im Dunkeln.",
-          "belohnung": { "typ": "item", "id": "helm" }
+          "belohnung": {
+            "typ": "item",
+            "id": "helm"
+          }
         },
         {
           "art": "finden",
           "frage": "Was bauen die Orks im Wald?",
-          "antworten": ["eine Brücke über den Bach", "einen Turm", "eine Mauer", "ein Boot"],
+          "antworten": [
+            "eine Brücke über den Bach",
+            "einen Turm",
+            "eine Mauer",
+            "ein Boot"
+          ],
           "richtig": "eine Brücke über den Bach",
           "textstelle": "Die Orks bauen dort eine Brücke über den Bach!",
-          "belohnung": { "typ": "gold", "menge": 3 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "kw-mila-eis",
       "gebiet": "kleinwurzel",
       "schwierigkeit": 2,
       "absender": "Mila aus Kleinwurzel",
-      "hinweis": { "gegner": "alle", "kraft": "eis", "prozent": 15 },
+      "hinweis": {
+        "gegner": "alle",
+        "kraft": "eis",
+        "prozent": 15
+      },
       "text": "Hallo, ich bin es wieder, Mila! Ich habe heute etwas Wichtiges beobachtet. Ein Ork wollte über den zugefrorenen Teich laufen. Als das Eis knackte, ist er schreiend weggerannt. Mein Opa sagt, alle Orks fürchten Eis und Kälte. In ihren Höhlen ist es nämlich immer warm. Ich habe am Teich einen Eis-Kristall gefunden. Er glitzert blau und ist ganz kalt. Vielleicht hilft er dir im Kampf. Ich drücke dir beide Daumen! Deine Mila",
       "fragen": [
         {
           "art": "finden",
           "frage": "Was fürchten alle Orks laut Milas Opa?",
-          "antworten": ["Eis und Kälte", "Feuer und Rauch", "Wasser und Regen", "Licht und Sonne"],
+          "antworten": [
+            "Eis und Kälte",
+            "Feuer und Rauch",
+            "Wasser und Regen",
+            "Licht und Sonne"
+          ],
           "richtig": "Eis und Kälte",
           "textstelle": "Mein Opa sagt, alle Orks fürchten Eis und Kälte.",
-          "belohnung": { "typ": "item", "id": "eis" }
+          "belohnung": {
+            "typ": "item",
+            "id": "eis"
+          }
         },
         {
           "art": "schliessen",
           "frage": "Warum ist der Ork weggerannt?",
-          "antworten": ["Das Eis hat geknackt.", "Mila hat ihn gerufen.", "Er war müde.", "Es hat geregnet."],
+          "antworten": [
+            "Das Eis hat geknackt.",
+            "Mila hat ihn gerufen.",
+            "Er war müde.",
+            "Es hat geregnet."
+          ],
           "richtig": "Das Eis hat geknackt.",
           "textstelle": "Als das Eis knackte, ist er schreiend weggerannt.",
-          "belohnung": { "typ": "gold", "menge": 2 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "kw-wache-laterne",
@@ -170,40 +281,73 @@
         {
           "art": "wort",
           "frage": "Was bedeutet „stockfinster“?",
-          "antworten": ["ganz dunkel", "sehr kalt", "sehr laut", "ganz still"],
+          "antworten": [
+            "ganz dunkel",
+            "sehr kalt",
+            "sehr laut",
+            "ganz still"
+          ],
           "richtig": "ganz dunkel",
           "textstelle": "Dann ist es stockfinster, und man sieht kaum die eigene Hand.",
-          "belohnung": { "typ": "item", "id": "laterne" }
+          "belohnung": {
+            "typ": "item",
+            "id": "laterne"
+          }
         },
         {
           "art": "schliessen",
           "frage": "Warum blendet das Licht die Orks?",
-          "antworten": ["Ihre Augen sind an die Dunkelheit gewöhnt.", "Die Laterne ist aus Gold.", "Die Orks schlafen gerade.", "Ida ruft dabei laut."],
+          "antworten": [
+            "Ihre Augen sind an die Dunkelheit gewöhnt.",
+            "Die Laterne ist aus Gold.",
+            "Die Orks schlafen gerade.",
+            "Ida ruft dabei laut."
+          ],
           "richtig": "Ihre Augen sind an die Dunkelheit gewöhnt.",
           "textstelle": "Ihr Licht blendet die Orks, denn ihre Augen sind an die Dunkelheit gewöhnt.",
-          "belohnung": { "typ": "gold", "menge": 2 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "kw-eule-gift",
       "gebiet": "kleinwurzel",
       "schwierigkeit": 2,
       "absender": "die Eulenbibliothekarin",
-      "hinweis": { "gegner": "schamane", "kraft": "gift", "prozent": 30 },
+      "hinweis": {
+        "gegner": "schamane",
+        "kraft": "gift",
+        "prozent": 30
+      },
       "text": "Uhu, hier schreibt wieder die Eule! Ich habe in einem alten Buch über Orks gelesen. Dort steht: Der Schamane der Orks braut Tränke aus Pilzen. Wer davon trinkt, wird stark, aber auch langsam. Gegen Gift sind die Schamanen aber empfindlich. Schon ein kleiner Tropfen macht sie schwach. Darum schicke ich dir einen Gift-Kristall. Leg ihn neben eine Waffe, dann wird sie giftig. Vorsicht: Fass den Kristall nie mit der Zunge an! Weise Grüße, deine Eule",
       "fragen": [
         {
           "art": "wort",
           "frage": "Was bedeutet „empfindlich“ hier?",
-          "antworten": ["leicht zu verletzen", "sehr mutig", "schnell beleidigt"],
+          "antworten": [
+            "leicht zu verletzen",
+            "sehr mutig",
+            "schnell beleidigt"
+          ],
           "richtig": "leicht zu verletzen",
           "textstelle": "Gegen Gift sind die Schamanen aber empfindlich. Schon ein kleiner Tropfen macht sie schwach.",
-          "belohnung": { "typ": "item", "id": "gift" }
+          "belohnung": {
+            "typ": "item",
+            "id": "gift"
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "kw-kind-schild",
@@ -215,21 +359,39 @@
         {
           "art": "finden",
           "frage": "Warum hat der Schild eine Delle?",
-          "antworten": ["Ein Ork hat mit der Keule zugeschlagen.", "Er ist vom Kamin gefallen.", "Paul hat damit gespielt.", "Ein Pferd ist darauf getreten."],
+          "antworten": [
+            "Ein Ork hat mit der Keule zugeschlagen.",
+            "Er ist vom Kamin gefallen.",
+            "Paul hat damit gespielt.",
+            "Ein Pferd ist darauf getreten."
+          ],
           "richtig": "Ein Ork hat mit der Keule zugeschlagen.",
           "textstelle": "Er hat eine tiefe Delle, weil ein Ork mit der Keule zugeschlagen hat.",
-          "belohnung": { "typ": "item", "id": "schild" }
+          "belohnung": {
+            "typ": "item",
+            "id": "schild"
+          }
         },
         {
           "art": "wort",
           "frage": "Was bedeutet „stabil“?",
-          "antworten": ["fest und haltbar", "leicht und dünn", "neu und glänzend"],
+          "antworten": [
+            "fest und haltbar",
+            "leicht und dünn",
+            "neu und glänzend"
+          ],
           "richtig": "fest und haltbar",
           "textstelle": "Trotzdem ist er noch stabil.",
-          "belohnung": { "typ": "gold", "menge": 2 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "kw-fenwick-blitz",
@@ -241,21 +403,40 @@
         {
           "art": "schliessen",
           "frage": "Warum trauen sich die Kinder nicht mehr zur Eiche?",
-          "antworten": ["Die Rinde knistert, wenn man sie berührt.", "Die Eiche ist umgefallen.", "Ein Ork wohnt in der Eiche.", "Fenwick hat es verboten."],
+          "antworten": [
+            "Die Rinde knistert, wenn man sie berührt.",
+            "Die Eiche ist umgefallen.",
+            "Ein Ork wohnt in der Eiche.",
+            "Fenwick hat es verboten."
+          ],
           "richtig": "Die Rinde knistert, wenn man sie berührt.",
           "textstelle": "Seitdem knistert ihre Rinde, sobald man sie berührt. Die Dorfkinder trauen sich nicht mehr in ihre Nähe.",
-          "belohnung": { "typ": "item", "id": "blitz" }
+          "belohnung": {
+            "typ": "item",
+            "id": "blitz"
+          }
         },
         {
           "art": "wort",
           "frage": "Was bedeutet „launisch“ hier?",
-          "antworten": ["mal so, mal anders", "immer gleich stark", "sehr gefährlich", "ganz leise"],
+          "antworten": [
+            "mal so, mal anders",
+            "immer gleich stark",
+            "sehr gefährlich",
+            "ganz leise"
+          ],
           "richtig": "mal so, mal anders",
           "textstelle": "Er ist launisch: Manchmal funkelt er hell, manchmal bleibt er stumm.",
-          "belohnung": { "typ": "gold", "menge": 3 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "kw-wirtin-feuer",
@@ -267,13 +448,24 @@
         {
           "art": "schliessen",
           "frage": "Warum gibt die Wirtin den Kristall weg?",
-          "antworten": ["Er hat ihren besten Topf geschmolzen.", "Er ist zu klein.", "Sie hat zu viele Kristalle.", "Fenwick wollte ihn haben."],
+          "antworten": [
+            "Er hat ihren besten Topf geschmolzen.",
+            "Er ist zu klein.",
+            "Sie hat zu viele Kristalle.",
+            "Fenwick wollte ihn haben."
+          ],
           "richtig": "Er hat ihren besten Topf geschmolzen.",
           "textstelle": "Ich koche lieber mit gewöhnlichem Holz, denn der Kristall hat meinen besten Topf geschmolzen.",
-          "belohnung": { "typ": "item", "id": "feuer" }
+          "belohnung": {
+            "typ": "item",
+            "id": "feuer"
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "kw-mueller-sturm",
@@ -285,21 +477,39 @@
         {
           "art": "schliessen",
           "frage": "Warum bleibt das Dorf ohne frisches Brot?",
-          "antworten": ["Die Mühle kann kein Korn mahlen.", "Der Bäcker ist krank.", "Es gibt kein Wasser.", "Die Orks haben alles Brot gegessen."],
+          "antworten": [
+            "Die Mühle kann kein Korn mahlen.",
+            "Der Bäcker ist krank.",
+            "Es gibt kein Wasser.",
+            "Die Orks haben alles Brot gegessen."
+          ],
           "richtig": "Die Mühle kann kein Korn mahlen.",
           "textstelle": "Ohne Wind kann ich kein Korn mahlen, und ohne Mehl gibt es kein Brot.",
-          "belohnung": { "typ": "item", "id": "sturm" }
+          "belohnung": {
+            "typ": "item",
+            "id": "sturm"
+          }
         },
         {
           "art": "wort",
           "frage": "Was bedeutet „ich vermute“?",
-          "antworten": ["ich glaube es, weiß es aber nicht sicher", "ich weiß es ganz genau", "ich habe es selbst gesehen"],
+          "antworten": [
+            "ich glaube es, weiß es aber nicht sicher",
+            "ich weiß es ganz genau",
+            "ich habe es selbst gesehen"
+          ],
           "richtig": "ich glaube es, weiß es aber nicht sicher",
           "textstelle": "Ich vermute, der Sturm hat ihn zurückgelassen.",
-          "belohnung": { "typ": "gold", "menge": 3 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "kw-heilerin-trank",
@@ -311,21 +521,40 @@
         {
           "art": "wort",
           "frage": "Was bedeutet „leichtsinnig“?",
-          "antworten": ["ohne gut nachzudenken", "mit viel Kraft", "ganz langsam", "sehr leise"],
+          "antworten": [
+            "ohne gut nachzudenken",
+            "mit viel Kraft",
+            "ganz langsam",
+            "sehr leise"
+          ],
           "richtig": "ohne gut nachzudenken",
           "textstelle": "Benutze ihn nicht leichtsinnig, denn die Kräuter wachsen nur im Frühling.",
-          "belohnung": { "typ": "item", "id": "heiltrank" }
+          "belohnung": {
+            "typ": "item",
+            "id": "heiltrank"
+          }
         },
         {
           "art": "schliessen",
           "frage": "Woran merkt man, dass der Heiltrank gewirkt hat?",
-          "antworten": ["Der Wächter konnte nach einer Stunde wieder lachen.", "Lene hat neue Kräuter gesammelt.", "Die Orks sind geflohen.", "Der Trank war blau."],
+          "antworten": [
+            "Der Wächter konnte nach einer Stunde wieder lachen.",
+            "Lene hat neue Kräuter gesammelt.",
+            "Die Orks sind geflohen.",
+            "Der Trank war blau."
+          ],
           "richtig": "Der Wächter konnte nach einer Stunde wieder lachen.",
           "textstelle": "Ich gab ihm meinen letzten Heiltrank, und schon nach einer Stunde konnte er wieder lachen.",
-          "belohnung": { "typ": "gold", "menge": 3 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "kw-kobold-gold",
@@ -337,13 +566,24 @@
         {
           "art": "finden",
           "frage": "Wo haben die Orks ihre Beute vergraben?",
-          "antworten": ["unter der krummen Weide am Bach", "im Keller des Gasthauses", "hinter der Mühle", "in einer Höhle"],
+          "antworten": [
+            "unter der krummen Weide am Bach",
+            "im Keller des Gasthauses",
+            "hinter der Mühle",
+            "in einer Höhle"
+          ],
           "richtig": "unter der krummen Weide am Bach",
           "textstelle": "Die Orks haben ihre Beute unter der krummen Weide am Bach vergraben.",
-          "belohnung": { "typ": "gold", "menge": 5 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 5
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "kw-oma-stiefel",
@@ -355,13 +595,24 @@
         {
           "art": "finden",
           "frage": "Woher stammt die Wolle in den Stiefeln?",
-          "antworten": ["von Omas eigenen Schafen", "vom Markt in der Stadt", "von einem Händler", "aus der Bibliothek"],
+          "antworten": [
+            "von Omas eigenen Schafen",
+            "vom Markt in der Stadt",
+            "von einem Händler",
+            "aus der Bibliothek"
+          ],
           "richtig": "von Omas eigenen Schafen",
           "textstelle": "Die Wolle ist von meinen eigenen Schafen.",
-          "belohnung": { "typ": "item", "id": "stiefel" }
+          "belohnung": {
+            "typ": "item",
+            "id": "stiefel"
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "hm-hauptmann-lager",
@@ -373,13 +624,24 @@
         {
           "art": "finden",
           "frage": "Wo liegt das Lager der Orks?",
-          "antworten": ["hinter dem großen Hügel im Norden", "am Fluss im Süden", "in der Weißen Feste", "im Dorf Kleinwurzel"],
+          "antworten": [
+            "hinter dem großen Hügel im Norden",
+            "am Fluss im Süden",
+            "in der Weißen Feste",
+            "im Dorf Kleinwurzel"
+          ],
           "richtig": "hinter dem großen Hügel im Norden",
           "textstelle": "Es liegt hinter dem großen Hügel im Norden.",
-          "belohnung": { "typ": "item", "id": "speer" }
+          "belohnung": {
+            "typ": "item",
+            "id": "speer"
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "hm-hirtin-karotten",
@@ -391,21 +653,40 @@
         {
           "art": "finden",
           "frage": "Wo hat Asta das Fohlen gefunden?",
-          "antworten": ["am Bach", "im Stall", "auf dem Hügel", "im Wald"],
+          "antworten": [
+            "am Bach",
+            "im Stall",
+            "auf dem Hügel",
+            "im Wald"
+          ],
           "richtig": "am Bach",
           "textstelle": "Am Abend stand es endlich am Bach und trank Wasser.",
-          "belohnung": { "typ": "item", "id": "karotte" }
+          "belohnung": {
+            "typ": "item",
+            "id": "karotte"
+          }
         },
         {
           "art": "schliessen",
           "frage": "Warum ist das Fohlen weggelaufen?",
-          "antworten": ["Es hatte Angst vor den Wölfen.", "Es wollte Karotten suchen.", "Es war durstig.", "Asta hat es gerufen."],
+          "antworten": [
+            "Es hatte Angst vor den Wölfen.",
+            "Es wollte Karotten suchen.",
+            "Es war durstig.",
+            "Asta hat es gerufen."
+          ],
           "richtig": "Es hatte Angst vor den Wölfen.",
           "textstelle": "Es hatte Angst vor den Wölfen der Orks.",
-          "belohnung": { "typ": "gold", "menge": 2 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "hm-hufschmied-hammer",
@@ -417,13 +698,24 @@
         {
           "art": "finden",
           "frage": "Wie viele Pferde beschlägt Ragnar jeden Tag?",
-          "antworten": ["zwanzig", "zehn", "fünf", "hundert"],
+          "antworten": [
+            "zwanzig",
+            "zehn",
+            "fünf",
+            "hundert"
+          ],
           "richtig": "zwanzig",
           "textstelle": "Jeden Tag beschlage ich zwanzig Pferde mit neuen Hufeisen.",
-          "belohnung": { "typ": "item", "id": "hammer" }
+          "belohnung": {
+            "typ": "item",
+            "id": "hammer"
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "hm-kind-hafer",
@@ -435,21 +727,39 @@
         {
           "art": "finden",
           "frage": "Wie heißt Jonas' Lieblingspferd?",
-          "antworten": ["Blitz", "Donner", "Sturm", "Wolke"],
+          "antworten": [
+            "Blitz",
+            "Donner",
+            "Sturm",
+            "Wolke"
+          ],
           "richtig": "Blitz",
           "textstelle": "Mein Lieblingspferd heißt Blitz.",
-          "belohnung": { "typ": "item", "id": "hafer" }
+          "belohnung": {
+            "typ": "item",
+            "id": "hafer"
+          }
         },
         {
           "art": "finden",
           "frage": "Welche Farbe hat Blitz?",
-          "antworten": ["schwarz", "weiß", "braun"],
+          "antworten": [
+            "schwarz",
+            "weiß",
+            "braun"
+          ],
           "richtig": "schwarz",
           "textstelle": "Es ist schwarz und rennt schneller als alle anderen.",
-          "belohnung": { "typ": "gold", "menge": 2 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "hm-waechterin-horn",
@@ -461,13 +771,24 @@
         {
           "art": "finden",
           "frage": "Was tun die Bauern, wenn sie das Horn hören?",
-          "antworten": ["Sie verstecken sich.", "Sie singen ein Lied.", "Sie füttern die Pferde.", "Sie gehen schlafen."],
+          "antworten": [
+            "Sie verstecken sich.",
+            "Sie singen ein Lied.",
+            "Sie füttern die Pferde.",
+            "Sie gehen schlafen."
+          ],
           "richtig": "Sie verstecken sich.",
           "textstelle": "Dann wissen alle Bauern, dass sie sich verstecken müssen.",
-          "belohnung": { "typ": "item", "id": "horn" }
+          "belohnung": {
+            "typ": "item",
+            "id": "horn"
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "hm-hauptmann-angst",
@@ -479,21 +800,39 @@
         {
           "art": "schliessen",
           "frage": "Warum hat der Hauptmann Angst vor dem Häuptling?",
-          "antworten": ["Pfeile prallen an seiner Rüstung ab.", "Der Häuptling ist sein Bruder.", "Der Häuptling kann fliegen.", "Er hat keine Soldaten mehr."],
+          "antworten": [
+            "Pfeile prallen an seiner Rüstung ab.",
+            "Der Häuptling ist sein Bruder.",
+            "Der Häuptling kann fliegen.",
+            "Er hat keine Soldaten mehr."
+          ],
           "richtig": "Pfeile prallen an seiner Rüstung ab.",
           "textstelle": "Seine Rüstung ist so dick, dass unsere Pfeile einfach abprallen.",
-          "belohnung": { "typ": "item", "id": "rune-scharf" }
+          "belohnung": {
+            "typ": "item",
+            "id": "rune-scharf"
+          }
         },
         {
           "art": "wort",
           "frage": "Was bedeutet „gestehen“?",
-          "antworten": ["ehrlich etwas sagen", "etwas verstecken", "laut lachen"],
+          "antworten": [
+            "ehrlich etwas sagen",
+            "etwas verstecken",
+            "laut lachen"
+          ],
           "richtig": "ehrlich etwas sagen",
           "textstelle": "Ich muss dir etwas gestehen. Ich habe Angst.",
-          "belohnung": { "typ": "gold", "menge": 3 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "hm-hirtin-zaumzeug",
@@ -505,48 +844,89 @@
         {
           "art": "finden",
           "frage": "Wie hat die Stute den Wolf vertrieben?",
-          "antworten": ["Sie hat laut gewiehert und ist auf ihn zugerannt.", "Sie hat sich versteckt.", "Sie hat ihn gebissen.", "Sie ist weggelaufen."],
+          "antworten": [
+            "Sie hat laut gewiehert und ist auf ihn zugerannt.",
+            "Sie hat sich versteckt.",
+            "Sie hat ihn gebissen.",
+            "Sie ist weggelaufen."
+          ],
           "richtig": "Sie hat laut gewiehert und ist auf ihn zugerannt.",
           "textstelle": "Sie hat laut gewiehert und ist auf ihn zugerannt.",
-          "belohnung": { "typ": "item", "id": "zaumzeug" }
+          "belohnung": {
+            "typ": "item",
+            "id": "zaumzeug"
+          }
         },
         {
           "art": "wort",
           "frage": "Was bedeutet „gehorcht“?",
-          "antworten": ["tut, was man sagt", "schnell rennt", "laut wiehert"],
+          "antworten": [
+            "tut, was man sagt",
+            "schnell rennt",
+            "laut wiehert"
+          ],
           "richtig": "tut, was man sagt",
           "textstelle": "Damit ein Pferd dir gehorcht, brauchst du ein gutes Zaumzeug.",
-          "belohnung": { "typ": "gold", "menge": 2 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "hm-spaeher-mond",
       "gebiet": "hrossmark",
       "schwierigkeit": 2,
       "absender": "Finn, der Späher",
-      "hinweis": { "gegner": "alle", "kraft": "mond", "prozent": 15 },
+      "hinweis": {
+        "gegner": "alle",
+        "kraft": "mond",
+        "prozent": 15
+      },
       "text": "Hallo! Ich bin Finn, ein Späher der Weißen Feste. Ich schleiche nachts um das Lager der Orks und beobachte sie. Dabei habe ich etwas Seltsames bemerkt. Bei Vollmond bleiben die Orks in ihren Zelten. Sie fürchten das helle Licht des Mondes. Nur bei Neumond, wenn der Himmel ganz dunkel ist, greifen sie an. Gestern fand ich am Lagerrand einen silbernen Kristall. Er leuchtet wie der Mond. Vielleicht nützt er dir! Dein Finn",
       "fragen": [
         {
           "art": "finden",
           "frage": "Wann bleiben die Orks in ihren Zelten?",
-          "antworten": ["bei Vollmond", "bei Neumond", "bei Regen", "am Mittag"],
+          "antworten": [
+            "bei Vollmond",
+            "bei Neumond",
+            "bei Regen",
+            "am Mittag"
+          ],
           "richtig": "bei Vollmond",
           "textstelle": "Bei Vollmond bleiben die Orks in ihren Zelten.",
-          "belohnung": { "typ": "item", "id": "mond" }
+          "belohnung": {
+            "typ": "item",
+            "id": "mond"
+          }
         },
         {
           "art": "wort",
           "frage": "Was macht ein Späher?",
-          "antworten": ["Er beobachtet heimlich.", "Er baut Häuser.", "Er backt Brot.", "Er heilt Wunden."],
+          "antworten": [
+            "Er beobachtet heimlich.",
+            "Er baut Häuser.",
+            "Er backt Brot.",
+            "Er heilt Wunden."
+          ],
           "richtig": "Er beobachtet heimlich.",
           "textstelle": "Ich schleiche nachts um das Lager der Orks und beobachte sie.",
-          "belohnung": { "typ": "gold", "menge": 2 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "hm-bogenmacherin-bogen",
@@ -558,21 +938,39 @@
         {
           "art": "finden",
           "frage": "Was macht Svea zuerst, wenn sie einen Bogen baut?",
-          "antworten": ["Sie lässt das Holz trocknen.", "Sie spannt die Sehne.", "Sie schnitzt das Holz.", "Sie übt das Schießen."],
+          "antworten": [
+            "Sie lässt das Holz trocknen.",
+            "Sie spannt die Sehne.",
+            "Sie schnitzt das Holz.",
+            "Sie übt das Schießen."
+          ],
           "richtig": "Sie lässt das Holz trocknen.",
           "textstelle": "Zuerst muss das Holz trocknen.",
-          "belohnung": { "typ": "item", "id": "bogen" }
+          "belohnung": {
+            "typ": "item",
+            "id": "bogen"
+          }
         },
         {
           "art": "wort",
           "frage": "Was bedeutet „biegsam“?",
-          "antworten": ["lässt sich biegen", "ist sehr schwer", "ist ganz glatt"],
+          "antworten": [
+            "lässt sich biegen",
+            "ist sehr schwer",
+            "ist ganz glatt"
+          ],
           "richtig": "lässt sich biegen",
           "textstelle": "Eibenholz ist biegsam und bricht nicht so leicht.",
-          "belohnung": { "typ": "gold", "menge": 2 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "hm-koch-pfanne",
@@ -584,21 +982,40 @@
         {
           "art": "finden",
           "frage": "Womit hat Bertram den Ork vertrieben?",
-          "antworten": ["mit seiner Bratpfanne", "mit einem Schwert", "mit einem Löffel", "mit heißer Suppe"],
+          "antworten": [
+            "mit seiner Bratpfanne",
+            "mit einem Schwert",
+            "mit einem Löffel",
+            "mit heißer Suppe"
+          ],
           "richtig": "mit seiner Bratpfanne",
           "textstelle": "Ich hatte nur meine Bratpfanne zur Hand.",
-          "belohnung": { "typ": "gold", "menge": 3 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
         },
         {
           "art": "wort",
           "frage": "Was bedeutet „in die Flucht geschlagen“?",
-          "antworten": ["vertrieben", "eingeladen", "gefangen", "geheilt"],
+          "antworten": [
+            "vertrieben",
+            "eingeladen",
+            "gefangen",
+            "geheilt"
+          ],
           "richtig": "vertrieben",
           "textstelle": "Bong! Damit habe ich ihn in die Flucht geschlagen.",
-          "belohnung": { "typ": "gold", "menge": 2 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "hm-hauptmann-mauer",
@@ -610,21 +1027,40 @@
         {
           "art": "schliessen",
           "frage": "Warum müssen die Soldaten jetzt Wasser vom Fluss holen?",
-          "antworten": ["Die Orks haben die Tränke vergiftet.", "Der Fluss ist näher.", "Die Mauer ist eingestürzt.", "Es hat lange nicht geregnet."],
+          "antworten": [
+            "Die Orks haben die Tränke vergiftet.",
+            "Der Fluss ist näher.",
+            "Die Mauer ist eingestürzt.",
+            "Es hat lange nicht geregnet."
+          ],
           "richtig": "Die Orks haben die Tränke vergiftet.",
           "textstelle": "Allerdings haben sie die Tränke vor dem Tor vergiftet.",
-          "belohnung": { "typ": "gold", "menge": 5 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 5
+          }
         },
         {
           "art": "wort",
           "frage": "Was bedeutet „erklimmen“?",
-          "antworten": ["hinaufklettern", "zerstören", "bewachen", "bemalen"],
+          "antworten": [
+            "hinaufklettern",
+            "zerstören",
+            "bewachen",
+            "bemalen"
+          ],
           "richtig": "hinaufklettern",
           "textstelle": "Die Orks haben in der Nacht versucht, unsere Mauer zu erklimmen. Sie lehnten lange Leitern an die Steine",
-          "belohnung": { "typ": "gold", "menge": 3 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "hm-hirtin-drachenschuppe",
@@ -636,21 +1072,40 @@
         {
           "art": "schliessen",
           "frage": "Woher stammt die Schuppe, die Asta gefunden hat?",
-          "antworten": ["von dem Drachen, der über die Weide flog", "von einem Fisch aus dem Bach", "aus der Schmiede", "von einem Ork"],
+          "antworten": [
+            "von dem Drachen, der über die Weide flog",
+            "von einem Fisch aus dem Bach",
+            "aus der Schmiede",
+            "von einem Ork"
+          ],
           "richtig": "von dem Drachen, der über die Weide flog",
           "textstelle": "Als ich nach oben blickte, sah ich einen Drachen, der nach Westen flog.",
-          "belohnung": { "typ": "item", "id": "drachenschuppe" }
+          "belohnung": {
+            "typ": "item",
+            "id": "drachenschuppe"
+          }
         },
         {
           "art": "wort",
           "frage": "Was bedeutet „panisch“?",
-          "antworten": ["voller großer Angst", "ganz ruhig", "sehr hungrig", "fröhlich"],
+          "antworten": [
+            "voller großer Angst",
+            "ganz ruhig",
+            "sehr hungrig",
+            "fröhlich"
+          ],
           "richtig": "voller großer Angst",
           "textstelle": "Die Pferde rannten panisch durcheinander.",
-          "belohnung": { "typ": "gold", "menge": 3 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "hm-schmied-kettenhemd",
@@ -662,13 +1117,24 @@
         {
           "art": "schliessen",
           "frage": "Warum dauert es so lange, ein Kettenhemd zu machen?",
-          "antworten": ["Jeder der Tausenden Ringe muss einzeln gebogen werden.", "Ragnar arbeitet nur sonntags.", "Das Eisen muss erst wachsen.", "Der Hauptmann will es so."],
+          "antworten": [
+            "Jeder der Tausenden Ringe muss einzeln gebogen werden.",
+            "Ragnar arbeitet nur sonntags.",
+            "Das Eisen muss erst wachsen.",
+            "Der Hauptmann will es so."
+          ],
           "richtig": "Jeder der Tausenden Ringe muss einzeln gebogen werden.",
           "textstelle": "Ein Kettenhemd besteht aus Tausenden kleiner Eisenringe. Jeder Ring muss einzeln gebogen und mit den anderen verbunden werden.",
-          "belohnung": { "typ": "item", "id": "kettenhemd" }
+          "belohnung": {
+            "typ": "item",
+            "id": "kettenhemd"
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "hm-bibliothek-stab",
@@ -680,21 +1146,40 @@
         {
           "art": "wort",
           "frage": "Was bedeutet „verborgen“?",
-          "antworten": ["versteckt", "zerbrochen", "verzaubert", "verkauft"],
+          "antworten": [
+            "versteckt",
+            "zerbrochen",
+            "verzaubert",
+            "verkauft"
+          ],
           "richtig": "versteckt",
           "textstelle": "Beim Aufräumen entdeckte ich einen alten Zauberstab, der hinter den Regalen verborgen war.",
-          "belohnung": { "typ": "item", "id": "stab" }
+          "belohnung": {
+            "typ": "item",
+            "id": "stab"
+          }
         },
         {
           "art": "schliessen",
           "frage": "Warum liegen Märchen neben Kochbüchern?",
-          "antworten": ["Ein Windstoß hat die Bücher aus den Regalen gefegt.", "Die Eule sortiert gern so.", "Die Orks haben Bücher gestohlen.", "Es gibt zu wenige Regale."],
+          "antworten": [
+            "Ein Windstoß hat die Bücher aus den Regalen gefegt.",
+            "Die Eule sortiert gern so.",
+            "Die Orks haben Bücher gestohlen.",
+            "Es gibt zu wenige Regale."
+          ],
           "richtig": "Ein Windstoß hat die Bücher aus den Regalen gefegt.",
           "textstelle": "Ein Windstoß hat die Bücher aus den Regalen gefegt.",
-          "belohnung": { "typ": "gold", "menge": 3 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "hm-kind-satteltasche",
@@ -706,21 +1191,40 @@
         {
           "art": "finden",
           "frage": "Wer hat Lotta die Satteltasche genäht?",
-          "antworten": ["ihr Vater", "ihre Oma", "der Schmied", "die Hirtin"],
+          "antworten": [
+            "ihr Vater",
+            "ihre Oma",
+            "der Schmied",
+            "die Hirtin"
+          ],
           "richtig": "ihr Vater",
           "textstelle": "Dafür hat mir mein Vater eine Satteltasche genäht.",
-          "belohnung": { "typ": "item", "id": "satteltasche" }
+          "belohnung": {
+            "typ": "item",
+            "id": "satteltasche"
+          }
         },
         {
           "art": "schliessen",
           "frage": "Warum braucht Lotta die alte Tasche nicht mehr?",
-          "antworten": ["Sie hat eine größere bekommen.", "Die Tasche ist kaputt.", "Sie reitet nicht mehr.", "Die Tasche ist zu schwer."],
+          "antworten": [
+            "Sie hat eine größere bekommen.",
+            "Die Tasche ist kaputt.",
+            "Sie reitet nicht mehr.",
+            "Die Tasche ist zu schwer."
+          ],
           "richtig": "Sie hat eine größere bekommen.",
           "textstelle": "Inzwischen bin ich gewachsen, und Papa hat mir eine größere Tasche gemacht.",
-          "belohnung": { "typ": "gold", "menge": 2 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "hm-wirt-gold",
@@ -732,13 +1236,24 @@
         {
           "art": "finden",
           "frage": "Wie viele Reiter saßen an Olafs Tisch?",
-          "antworten": ["drei", "zwei", "fünf", "zehn"],
+          "antworten": [
+            "drei",
+            "zwei",
+            "fünf",
+            "zehn"
+          ],
           "richtig": "drei",
           "textstelle": "Gestern Abend saßen drei Reiter an meinem Tisch.",
-          "belohnung": { "typ": "gold", "menge": 4 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 4
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "hm-heilerin-heilen",
@@ -750,21 +1265,39 @@
         {
           "art": "schliessen",
           "frage": "Warum soll man den Spruch vorher üben?",
-          "antworten": ["Er wirkt nur, wenn man ihn richtig betont.", "Er ist sehr lang.", "Marit will es kontrollieren.", "Die Schriftrolle ist alt."],
+          "antworten": [
+            "Er wirkt nur, wenn man ihn richtig betont.",
+            "Er ist sehr lang.",
+            "Marit will es kontrollieren.",
+            "Die Schriftrolle ist alt."
+          ],
           "richtig": "Er wirkt nur, wenn man ihn richtig betont.",
           "textstelle": "Allerdings wirkt er nur, wenn man ihn richtig betont.",
-          "belohnung": { "typ": "item", "id": "heilen" }
+          "belohnung": {
+            "typ": "item",
+            "id": "heilen"
+          }
         },
         {
           "art": "wort",
           "frage": "Was bedeutet „versorgen“ hier?",
-          "antworten": ["sich um jemanden kümmern", "jemanden einsperren", "jemanden suchen"],
+          "antworten": [
+            "sich um jemanden kümmern",
+            "jemanden einsperren",
+            "jemanden suchen"
+          ],
           "richtig": "sich um jemanden kümmern",
           "textstelle": "Ich bin Marit und versorge die Verwundeten der Weißen Feste.",
-          "belohnung": { "typ": "gold", "menge": 3 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "kw-wiebke-schaf",
@@ -2431,81 +2964,150 @@
       "gebiet": "kleinwurzel",
       "schwierigkeit": 3,
       "absender": "Schäfer Ole",
-      "hinweis": { "gegner": "pluenderer", "kraft": "blitz", "prozent": 30 },
+      "hinweis": {
+        "gegner": "pluenderer",
+        "kraft": "blitz",
+        "prozent": 30
+      },
       "text": "Hallo, junge Heldin, junger Held! Hier schreibt Ole, der Schäfer vom Krähenhügel. Vor drei Nächten kam der Ork-Plünderer zu meinem Hof. Er trug eine brennende Fackel und lachte laut. Meine Steinmauer hielt ihn nicht auf, er kletterte einfach darüber. Dann zog plötzlich ein Gewitter auf. Beim ersten Donnerschlag ließ er den Sack mit meinen Äpfeln fallen. Als ein Blitz in die Weide neben dem Stall fuhr, rannte er davon, so schnell er konnte. Seitdem schleicht er nur noch in klaren Nächten durchs Tal. Meine Schafe haben übrigens keine Angst vor Gewittern. Sie blöken nur, wenn der Plünderer kommt. Ich lege dir etwas bei, das ich nach dem Gewitter unter der Weide gefunden habe. Es knistert leise in der Hand. Pass gut auf dich auf! Dein Ole",
       "fragen": [
         {
           "art": "schliessen",
           "frage": "Womit könntest du den Plünderer im Kampf am ehesten schwächen?",
-          "antworten": ["mit Blitz", "mit Feuer", "mit Stein", "mit Äpfeln"],
+          "antworten": [
+            "mit Blitz",
+            "mit Feuer",
+            "mit Stein",
+            "mit Äpfeln"
+          ],
           "richtig": "mit Blitz",
           "textstelle": "Als ein Blitz in die Weide neben dem Stall fuhr, rannte er davon, so schnell er konnte.",
-          "belohnung": { "typ": "item", "id": "blitz" }
+          "belohnung": {
+            "typ": "item",
+            "id": "blitz"
+          }
         },
         {
           "art": "widerspruch",
           "frage": "Welche Aussage passt NICHT zu Oles Brief?",
-          "antworten": ["Oles Schafe fürchten sich vor Gewittern.", "Der Plünderer kletterte über die Mauer.", "Der Plünderer trug eine Fackel.", "Der Plünderer kommt jetzt nur noch in klaren Nächten."],
+          "antworten": [
+            "Oles Schafe fürchten sich vor Gewittern.",
+            "Der Plünderer kletterte über die Mauer.",
+            "Der Plünderer trug eine Fackel.",
+            "Der Plünderer kommt jetzt nur noch in klaren Nächten."
+          ],
           "richtig": "Oles Schafe fürchten sich vor Gewittern.",
           "textstelle": "Meine Schafe haben übrigens keine Angst vor Gewittern.",
-          "belohnung": { "typ": "gold", "menge": 3 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "kw-tamo-spaeher",
       "gebiet": "kleinwurzel",
       "schwierigkeit": 3,
       "absender": "Tamo, der Jäger",
-      "hinweis": { "gegner": "spaeher", "kraft": "eis", "prozent": 30 },
+      "hinweis": {
+        "gegner": "spaeher",
+        "kraft": "eis",
+        "prozent": 30
+      },
       "text": "Sei gegrüßt! Ich bin Tamo, der Jäger aus dem Birkenwald. Die Späher-Orks sind die schnellsten Läufer, die ich kenne. Kein Hund kann sie einholen, und kein Pfeil trifft sie im Lauf. Letzten Winter jagten sie meinen Bruder bis zum Mühlbach. Der Bach war in der Nacht zugefroren. Mein Bruder kennt das Eis und lief vorsichtig hinüber. Die Späher aber stürmten hinterher. Sie rutschten aus, fielen übereinander und kamen kaum noch vom Fleck. Mein Bruder war längst in Sicherheit, als sie wieder auf den Beinen standen. Ich glaube, ihre Schnelligkeit ist ihre Stärke und zugleich ihre Schwäche. Wer sie bremst, hat schon halb gewonnen. Im Beutel findest du einen Kristall, der so kalt ist, dass meine Finger kribbeln. Leb wohl, dein Tamo",
       "fragen": [
         {
           "art": "schliessen",
           "frage": "Was hilft nach Tamos Erfahrung am besten gegen Späher-Orks?",
-          "antworten": ["etwas, das sie langsamer macht, zum Beispiel Eis", "ein Hund, der schneller läuft als sie", "viele Pfeile auf einmal", "ein Versteck im Birkenwald"],
+          "antworten": [
+            "etwas, das sie langsamer macht, zum Beispiel Eis",
+            "ein Hund, der schneller läuft als sie",
+            "viele Pfeile auf einmal",
+            "ein Versteck im Birkenwald"
+          ],
           "richtig": "etwas, das sie langsamer macht, zum Beispiel Eis",
           "textstelle": "Sie rutschten aus, fielen übereinander und kamen kaum noch vom Fleck.",
-          "belohnung": { "typ": "item", "id": "eis" }
+          "belohnung": {
+            "typ": "item",
+            "id": "eis"
+          }
         },
         {
           "art": "zusammenhang",
           "frage": "Was meint Tamo mit „ihre Schnelligkeit ist ihre Stärke und zugleich ihre Schwäche“?",
-          "antworten": ["Weil sie so schnell rennen, können sie nicht vorsichtig sein.", "Sie sind schnell, aber nicht besonders stark.", "Sie laufen nur im Winter schnell.", "Sie werden beim Laufen schnell müde."],
+          "antworten": [
+            "Weil sie so schnell rennen, können sie nicht vorsichtig sein.",
+            "Sie sind schnell, aber nicht besonders stark.",
+            "Sie laufen nur im Winter schnell.",
+            "Sie werden beim Laufen schnell müde."
+          ],
           "richtig": "Weil sie so schnell rennen, können sie nicht vorsichtig sein.",
           "textstelle": "Mein Bruder kennt das Eis und lief vorsichtig hinüber. Die Späher aber stürmten hinterher.",
-          "belohnung": { "typ": "gold", "menge": 3 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "kw-marlene-schildork",
       "gebiet": "kleinwurzel",
       "schwierigkeit": 3,
       "absender": "Marlene, die Köhlerin",
-      "hinweis": { "gegner": "schildork", "kraft": "feuer", "prozent": 30 },
+      "hinweis": {
+        "gegner": "schildork",
+        "kraft": "feuer",
+        "prozent": 30
+      },
       "text": "Liebe Heldin, lieber Held! Ich bin Marlene und brenne im Wald Holzkohle. Gestern kamen zwei Schild-Orks an meinem Meiler vorbei. Ihre Schilde sind riesig und mit dicken Eisennägeln beschlagen. Schwerter und Äxte prallen daran einfach ab. Doch unter dem Eisen steckt nur altes, trockenes Holz. Als ich ein Scheit nachlegte, flogen Funken aus dem Meiler. Sofort fing der Schild des ersten Orks an zu qualmen. Er warf ihn ins Gras und trampelte wild darauf herum. Der zweite Ork hielt seinen Schild ganz weit vom Meiler weg. Ohne ihre Schilde sind diese Orks gar nicht so gefährlich. Das habe ich aus meinem Versteck gut gesehen. Ich schicke dir einen kleinen Kristall, der immer warm ist. Grüße aus dem rauchigen Wald, deine Marlene",
       "fragen": [
         {
           "art": "schliessen",
           "frage": "Welche Gegenstände würden gegen Schild-Orks wohl besonders gut wirken?",
-          "antworten": ["Feuer-Gegenstände, zum Beispiel ein Feuerschwert", "Gegenstände aus Eisen, zum Beispiel ein Hammer", "eine besonders scharfe Axt", "ein großer eigener Schild"],
+          "antworten": [
+            "Feuer-Gegenstände, zum Beispiel ein Feuerschwert",
+            "Gegenstände aus Eisen, zum Beispiel ein Hammer",
+            "eine besonders scharfe Axt",
+            "ein großer eigener Schild"
+          ],
           "richtig": "Feuer-Gegenstände, zum Beispiel ein Feuerschwert",
           "textstelle": "Doch unter dem Eisen steckt nur altes, trockenes Holz. Als ich ein Scheit nachlegte, flogen Funken aus dem Meiler. Sofort fing der Schild des ersten Orks an zu qualmen.",
-          "belohnung": { "typ": "item", "id": "feuer" }
+          "belohnung": {
+            "typ": "item",
+            "id": "feuer"
+          }
         },
         {
           "art": "schliessen",
           "frage": "Warum hielt der zweite Ork seinen Schild weit vom Meiler weg?",
-          "antworten": ["Er hatte gesehen, was mit dem ersten Schild passiert war.", "Der Schild war ihm zu schwer geworden.", "Er wollte Marlene den Schild schenken.", "Er wollte sich am Meiler wärmen."],
+          "antworten": [
+            "Er hatte gesehen, was mit dem ersten Schild passiert war.",
+            "Der Schild war ihm zu schwer geworden.",
+            "Er wollte Marlene den Schild schenken.",
+            "Er wollte sich am Meiler wärmen."
+          ],
           "richtig": "Er hatte gesehen, was mit dem ersten Schild passiert war.",
           "textstelle": "Der zweite Ork hielt seinen Schild ganz weit vom Meiler weg.",
-          "belohnung": { "typ": "gold", "menge": 3 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "kw-bertram-geruechte",
@@ -2517,102 +3119,190 @@
         {
           "art": "widerspruch",
           "frage": "Was hat Bertram mit eigenen Augen gesehen – und nicht nur gehört?",
-          "antworten": ["drei Fackeln, die nach Osten zogen", "einen gezähmten Drachen", "Orks, die Bretter aus der Brücke stahlen", "den Müller und den Bäcker am Waldrand"],
+          "antworten": [
+            "drei Fackeln, die nach Osten zogen",
+            "einen gezähmten Drachen",
+            "Orks, die Bretter aus der Brücke stahlen",
+            "den Müller und den Bäcker am Waldrand"
+          ],
           "richtig": "drei Fackeln, die nach Osten zogen",
           "textstelle": "Letzte Nacht habe ich am Waldrand drei Fackeln gezählt. Sie bewegten sich langsam nach Osten, in Richtung der alten Brücke.",
-          "belohnung": { "typ": "item", "id": "laterne" }
+          "belohnung": {
+            "typ": "item",
+            "id": "laterne"
+          }
         },
         {
           "art": "schliessen",
           "frage": "Warum weiß Bertram nicht sicher, was mit der Brücke passiert ist?",
-          "antworten": ["Er hat nicht gesehen, wer oder was die Bretter fortgenommen hat.", "Er war in dieser Nacht nicht auf dem Turm.", "Der Bäcker hat ihm verboten, darüber zu sprechen.", "Der Drache hat die Brücke versteckt."],
+          "antworten": [
+            "Er hat nicht gesehen, wer oder was die Bretter fortgenommen hat.",
+            "Er war in dieser Nacht nicht auf dem Turm.",
+            "Der Bäcker hat ihm verboten, darüber zu sprechen.",
+            "Der Drache hat die Brücke versteckt."
+          ],
           "richtig": "Er hat nicht gesehen, wer oder was die Bretter fortgenommen hat.",
           "textstelle": "Ob die Orks sie gestohlen haben, weiß ich nicht.",
-          "belohnung": { "typ": "gold", "menge": 3 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "hm-arvid-haeuptling",
       "gebiet": "hrossmark",
       "schwierigkeit": 3,
       "absender": "Arvid, der Pferdeknecht",
-      "hinweis": { "gegner": "haeuptling", "kraft": "feuer", "prozent": 30 },
+      "hinweis": {
+        "gegner": "haeuptling",
+        "kraft": "feuer",
+        "prozent": 30
+      },
       "text": "Heil dir, Heldin oder Held! Ich bin Arvid und hüte die Pferde in der Goldhalle. Vor einer Woche überfiel uns der Wolfsreiter-Häuptling. Er selbst kämpft mit einer schweren Keule. Doch gefährlicher ist sein großer grauer Wolf. Der Häuptling ruft ihn erst, wenn er selbst verwundet ist. Dann springt der Wolf aus dem hohen Gras und beißt zu. In jener Nacht brannte vor unserem Stall ein großes Lagerfeuer. Der Wolf knurrte, aber er kam nicht näher als zehn Schritte heran. Er lief nur im Kreis um die Flammen und jaulte. Der Häuptling schrie vor Wut, doch der Wolf gehorchte ihm nicht. Am Ende zogen beide ab, ohne ein einziges Pferd zu stehlen. Ich lege dir einen Kristall aus der Glut unseres Feuers bei. Mögen deine Pferde immer schnell sein! Dein Arvid",
       "fragen": [
         {
           "art": "schliessen",
           "frage": "Womit könntest du dich für den Kampf gegen den Häuptling am besten rüsten?",
-          "antworten": ["mit Feuer, das den Wolf fernhält", "mit einer schweren Keule", "mit einem besonders schnellen Pferd", "mit hohem Gras als Versteck"],
+          "antworten": [
+            "mit Feuer, das den Wolf fernhält",
+            "mit einer schweren Keule",
+            "mit einem besonders schnellen Pferd",
+            "mit hohem Gras als Versteck"
+          ],
           "richtig": "mit Feuer, das den Wolf fernhält",
           "textstelle": "Der Wolf knurrte, aber er kam nicht näher als zehn Schritte heran.",
-          "belohnung": { "typ": "item", "id": "feuer" }
+          "belohnung": {
+            "typ": "item",
+            "id": "feuer"
+          }
         },
         {
           "art": "reihenfolge",
           "frage": "Was geschah in jener Nacht ganz zuletzt?",
-          "antworten": ["Der Häuptling und der Wolf zogen ab.", "Der Wolf lief um die Flammen.", "Der Häuptling schrie vor Wut.", "Der Wolf knurrte das Feuer an."],
+          "antworten": [
+            "Der Häuptling und der Wolf zogen ab.",
+            "Der Wolf lief um die Flammen.",
+            "Der Häuptling schrie vor Wut.",
+            "Der Wolf knurrte das Feuer an."
+          ],
           "richtig": "Der Häuptling und der Wolf zogen ab.",
           "textstelle": "Am Ende zogen beide ab, ohne ein einziges Pferd zu stehlen.",
-          "belohnung": { "typ": "gold", "menge": 3 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "hm-thora-wolfsreiter",
       "gebiet": "hrossmark",
       "schwierigkeit": 3,
       "absender": "Thora, die Mauerbauerin",
-      "hinweis": { "gegner": "wolfsreiter", "kraft": "stein", "prozent": 30 },
+      "hinweis": {
+        "gegner": "wolfsreiter",
+        "kraft": "stein",
+        "prozent": 30
+      },
       "text": "Sei gegrüßt! Ich bin Thora und baue Mauern für die Weiße Feste. Die Wolfsreiter greifen immer gleich an. Sie reiten im vollen Galopp heran und stoßen mit ihren langen Lanzen zu. Gegen Holzzäune hilft das wenig, die Lanzen gehen einfach hindurch. Letzten Monat haben wir am Nordtor eine neue Mauer aus Feldsteinen gesetzt. Am nächsten Morgen lagen dort zwölf zerbrochene Lanzen im Gras. An der Mauer selbst fanden wir nur ein paar Kratzer. Seitdem reiten die Wolfsreiter in einem großen Bogen um das Nordtor herum. Sie versuchen es lieber am Osttor, wo noch der alte Zaun steht. Mein Rat an dich: Mach es den Wolfsreitern so schwer wie unsere Mauer. Ich schicke dir einen Splitter von unserem härtesten Feldstein. Deine Thora",
       "fragen": [
         {
           "art": "schliessen",
           "frage": "Was hilft nach Thoras Bericht am besten gegen Wolfsreiter?",
-          "antworten": ["etwas Hartes, an dem ihre Angriffe abprallen, wie Stein", "ein schneller Gegenangriff mit der Lanze", "ein Holzzaun mit spitzen Pfählen", "ein Ritt in großem Bogen"],
+          "antworten": [
+            "etwas Hartes, an dem ihre Angriffe abprallen, wie Stein",
+            "ein schneller Gegenangriff mit der Lanze",
+            "ein Holzzaun mit spitzen Pfählen",
+            "ein Ritt in großem Bogen"
+          ],
           "richtig": "etwas Hartes, an dem ihre Angriffe abprallen, wie Stein",
           "textstelle": "Am nächsten Morgen lagen dort zwölf zerbrochene Lanzen im Gras.",
-          "belohnung": { "typ": "item", "id": "stein" }
+          "belohnung": {
+            "typ": "item",
+            "id": "stein"
+          }
         },
         {
           "art": "schliessen",
           "frage": "Warum greifen die Wolfsreiter jetzt lieber am Osttor an?",
-          "antworten": ["Dort steht noch ein Zaun, durch den ihre Lanzen hindurchgehen.", "Am Osttor wohnt Thora.", "Das Osttor liegt näher an ihrem Lager.", "Am Nordtor liegen zu viele Lanzen im Weg."],
+          "antworten": [
+            "Dort steht noch ein Zaun, durch den ihre Lanzen hindurchgehen.",
+            "Am Osttor wohnt Thora.",
+            "Das Osttor liegt näher an ihrem Lager.",
+            "Am Nordtor liegen zu viele Lanzen im Weg."
+          ],
           "richtig": "Dort steht noch ein Zaun, durch den ihre Lanzen hindurchgehen.",
           "textstelle": "Sie versuchen es lieber am Osttor, wo noch der alte Zaun steht.",
-          "belohnung": { "typ": "gold", "menge": 3 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "hm-sigrun-wind",
       "gebiet": "hrossmark",
       "schwierigkeit": 3,
       "absender": "Sigrun, die Windmüllerin",
-      "hinweis": { "gegner": "alle", "kraft": "sturm", "prozent": 15 },
+      "hinweis": {
+        "gegner": "alle",
+        "kraft": "sturm",
+        "prozent": 15
+      },
       "text": "Hallo aus der Windmühle am Pferdehügel! Ich bin Sigrun. Hier oben weht fast immer ein kräftiger Wind. Meine Flügel drehen sich Tag und Nacht, und das Korn wird zu Mehl. Gestern Abend kam eine ganze Horde Orks den Hügel herauf. Sie wollten meine Mehlsäcke holen, das war klar. Doch genau da drehte der Wind und blies ihnen mitten ins Gesicht. Ihre Umhänge flatterten, ihre Fackeln gingen aus, und sie kamen kaum noch vorwärts. Orks sind nämlich schwer und tragen dicke Rüstungen. Bei Gegenwind sind sie langsam wie Schnecken. Ich musste lachen, als der Erste rückwärts den Hang hinunterrollte. Im Säckchen findest du einen Kristall, der ganz von selbst summt und pfeift. Mit windigen Grüßen, deine Sigrun",
       "fragen": [
         {
           "art": "schliessen",
           "frage": "Welcher Kristall könnte dir nach Sigruns Beobachtung gegen Orks helfen?",
-          "antworten": ["Sturm", "Feuer", "Gold", "Mond"],
+          "antworten": [
+            "Sturm",
+            "Feuer",
+            "Gold",
+            "Mond"
+          ],
           "richtig": "Sturm",
           "textstelle": "Doch genau da drehte der Wind und blies ihnen mitten ins Gesicht.",
-          "belohnung": { "typ": "item", "id": "sturm" }
+          "belohnung": {
+            "typ": "item",
+            "id": "sturm"
+          }
         },
         {
           "art": "wort",
           "frage": "Was bedeutet „Gegenwind“ in diesem Brief?",
-          "antworten": ["Wind, der einem entgegenweht", "Wind, der einen von hinten schiebt", "ein besonders warmer Wind", "Wind, der nur nachts weht"],
+          "antworten": [
+            "Wind, der einem entgegenweht",
+            "Wind, der einen von hinten schiebt",
+            "ein besonders warmer Wind",
+            "Wind, der nur nachts weht"
+          ],
           "richtig": "Wind, der einem entgegenweht",
           "textstelle": "Bei Gegenwind sind sie langsam wie Schnecken.",
-          "belohnung": { "typ": "gold", "menge": 3 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "hm-eira-zwei-boten",
@@ -2624,21 +3314,40 @@
         {
           "art": "widerspruch",
           "frage": "Warum können nicht beide Boten recht haben?",
-          "antworten": ["Ein leeres Lager hat keine zwanzig brennenden Feuer.", "Beide Boten kamen aus dem Süden.", "Die Wölfe hatten die Feuer gelöscht.", "Eira kennt den zweiten Boten nicht."],
+          "antworten": [
+            "Ein leeres Lager hat keine zwanzig brennenden Feuer.",
+            "Beide Boten kamen aus dem Süden.",
+            "Die Wölfe hatten die Feuer gelöscht.",
+            "Eira kennt den zweiten Boten nicht."
+          ],
           "richtig": "Ein leeres Lager hat keine zwanzig brennenden Feuer.",
           "textstelle": "Der zweite Bote sagte, im Lager brennten noch zwanzig Feuer.",
-          "belohnung": { "typ": "item", "id": "stiefel" }
+          "belohnung": {
+            "typ": "item",
+            "id": "stiefel"
+          }
         },
         {
           "art": "schliessen",
           "frage": "Woran erkennt Eira, dass die Orks erst vor kurzem aufgebrochen sind?",
-          "antworten": ["Die Feuerstellen glühten noch.", "Die Zelte standen noch.", "Zwanzig Feuer brannten hell.", "Der erste Bote hat es ihr erzählt."],
+          "antworten": [
+            "Die Feuerstellen glühten noch.",
+            "Die Zelte standen noch.",
+            "Zwanzig Feuer brannten hell.",
+            "Der erste Bote hat es ihr erzählt."
+          ],
           "richtig": "Die Feuerstellen glühten noch.",
           "textstelle": "Die Zelte waren abgebaut, nur die Feuerstellen glühten noch.",
-          "belohnung": { "typ": "gold", "menge": 3 }
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
         }
       ],
-      "trost": { "typ": "gold", "menge": 1 }
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     },
     {
       "id": "du-tordis-helm",
@@ -2951,6 +3660,328 @@
           ],
           "richtig": "vom Drachenwurm in der Nähe",
           "textstelle": "Ketil fand eine Schuppe, so groß wie ein Teller.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "al-berta-suppe",
+      "gebiet": "aldamar",
+      "schwierigkeit": 1,
+      "absender": "Berta, die Köchin",
+      "text": "Willkommen in Aldamar! Ich bin Berta und koche für die ganze Burg. Heute Morgen gab es große Aufregung in meiner Küche. Mein bester Schinken war verschwunden! Ich suchte in der Vorratskammer, unter dem Tisch und sogar im Ofen. Dann sah ich die kleine Katze vom Turm. Sie saß auf der Treppe und leckte sich das Maul. Böse sein konnte ich ihr nicht. Für dich habe ich zum Glück noch ein frisches Brot. Iss es, bevor du kämpfst! Deine Berta",
+      "fragen": [
+        {
+          "art": "finden",
+          "frage": "Wer hat den Schinken gefressen?",
+          "antworten": [
+            "ein hungriger Ork",
+            "die kleine Katze vom Turm",
+            "der Koch",
+            "ein Pferd"
+          ],
+          "richtig": "die kleine Katze vom Turm",
+          "textstelle": "Dann sah ich die kleine Katze vom Turm.",
+          "belohnung": {
+            "typ": "item",
+            "id": "brot"
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "al-jaro-wache",
+      "gebiet": "aldamar",
+      "schwierigkeit": 1,
+      "absender": "Jaro, der Torwächter",
+      "text": "Guten Tag! Ich heiße Jaro und bewache das große Tor. Seit die Orks da sind, bleibt es immer geschlossen. Wer in die Stadt will, muss ein geheimes Wort sagen. Gestern hieß das Wort „Apfelkuchen“. Heute hat sich der König ein neues ausgedacht. Es lautet „Regenbogen“. Sag es leise, damit die Orks es nicht hören. Dann öffne ich dir die kleine Tür neben dem Tor. Nimm dir dahinter ein paar Münzen aus der Schale. Dein Jaro",
+      "fragen": [
+        {
+          "art": "finden",
+          "frage": "Wie lautet das geheime Wort heute?",
+          "antworten": [
+            "Apfelkuchen",
+            "Aldamar",
+            "Regenbogen",
+            "König"
+          ],
+          "richtig": "Regenbogen",
+          "textstelle": "Es lautet „Regenbogen“.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "al-pim-mauer",
+      "gebiet": "aldamar",
+      "schwierigkeit": 1,
+      "absender": "Pim, der Lehrling",
+      "text": "Hallo! Ich bin Pim und lerne bei den Maurern. Meine Meisterin sagt, ich bin fleißig, aber viel zu schnell. Heute wollte ich ihr das Gegenteil beweisen. Ganz langsam setzte ich einen Stein auf den anderen. Am Abend war meine Mauer fertig. Alle klatschten! Leider stand ich selbst auf der falschen Seite und kam nicht mehr heraus. Die Maurer mussten mir eine Leiter bringen. Wir haben alle sehr gelacht. Hier ist ein Helm für dich, denn auf der Mauer fallen manchmal Steine. Dein Pim",
+      "fragen": [
+        {
+          "art": "finden",
+          "frage": "Was brachten die Maurer Pim?",
+          "antworten": [
+            "eine Leiter",
+            "einen Hammer",
+            "einen Stein",
+            "eine Suppe"
+          ],
+          "richtig": "eine Leiter",
+          "textstelle": "Die Maurer mussten mir eine Leiter bringen.",
+          "belohnung": {
+            "typ": "item",
+            "id": "helm"
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "al-mira-rammbock",
+      "gebiet": "aldamar",
+      "schwierigkeit": 2,
+      "absender": "Mira, die Späherin",
+      "hinweis": {
+        "gegner": "rammbock",
+        "kraft": "eis",
+        "prozent": 20
+      },
+      "text": "Ich bin Mira und schleiche nachts um das Lager der Orks. Dort steht ein Rammbock. Das ist ein dicker Baumstamm, mit dem man Tore einschlägt. Zehn Orks müssen ihn tragen. Gestern regnete es, und danach wurde es sehr kalt. Am Morgen war der ganze Boden spiegelglatt. Die Rammbock-Orks rutschten aus und fielen übereinander wie Kegel. Der Baumstamm rollte in den Fluss. Nimm diesen Kristall mit, dann gelingt dir das auch ohne Winter. Deine Mira",
+      "fragen": [
+        {
+          "art": "wort",
+          "frage": "Was ist ein Rammbock?",
+          "antworten": [
+            "ein wildes Tier",
+            "ein dicker Baumstamm zum Einschlagen von Toren",
+            "ein glatter Boden",
+            "ein Lager der Orks"
+          ],
+          "richtig": "ein dicker Baumstamm zum Einschlagen von Toren",
+          "textstelle": "Das ist ein dicker Baumstamm, mit dem man Tore einschlägt.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
+        },
+        {
+          "art": "schliessen",
+          "frage": "Welcher Kristall hilft gegen die Rammbock-Orks?",
+          "antworten": [
+            "Feuer",
+            "Gift",
+            "Gold",
+            "Eis"
+          ],
+          "richtig": "Eis",
+          "textstelle": "Am Morgen war der ganze Boden spiegelglatt.",
+          "belohnung": {
+            "typ": "item",
+            "id": "eis"
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "al-liv-botin",
+      "gebiet": "aldamar",
+      "schwierigkeit": 2,
+      "absender": "Liv, die Botin",
+      "text": "Sei gegrüßt! Ich bin Liv, die schnellste Botin von Aldamar. Morgen sollst du einen Brief zum König bringen. Merk dir den Weg gut. Geh zuerst durch das Gartentor und folge der Mauer bis zum Brunnen. Trink dort ruhig einen Schluck. Danach steigst du die lange Treppe hinauf, bis du das silberne Banner siehst. Klopfe dreimal an die blaue Tür. Bevor du eintrittst, zieh deine schmutzigen Stiefel aus. Der König hat gerade neue Teppiche bekommen! Deine Liv",
+      "fragen": [
+        {
+          "art": "reihenfolge",
+          "frage": "Was kommt direkt nach dem Brunnen?",
+          "antworten": [
+            "das Gartentor",
+            "die blaue Tür",
+            "die lange Treppe",
+            "der Teppich"
+          ],
+          "richtig": "die lange Treppe",
+          "textstelle": "Danach steigst du die lange Treppe hinauf, bis du das silberne Banner siehst.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
+        },
+        {
+          "art": "schliessen",
+          "frage": "Warum sollst du die Stiefel ausziehen?",
+          "antworten": [
+            "Die neuen Teppiche sollen sauber bleiben.",
+            "Die Stiefel sind zu laut.",
+            "Du sollst schneller laufen.",
+            "Der König braucht neue Stiefel."
+          ],
+          "richtig": "Die neuen Teppiche sollen sauber bleiben.",
+          "textstelle": "Der König hat gerade neue Teppiche bekommen!",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "al-kuno-ritter",
+      "gebiet": "aldamar",
+      "schwierigkeit": 2,
+      "absender": "Ritter Kuno",
+      "text": "Hört, hört! Ich bin Ritter Kuno, und kein Pferd ist mir zu wild. Gestern brachte man mir den schwarzen Hengst Donner. Alle wichen zurück, nur ich nicht. Mutig schwang ich mich in den Sattel. Wenig später saß ich im Heuhaufen. Dort war es nämlich viel bequemer. Danach ging ich den ganzen Weg zu Fuß nach Hause, weil das Wetter so schön war. Leider hat es dabei stark geregnet. Nimm dieses Gold und berichte von meinen Reitkünsten! Dein Ritter Kuno",
+      "fragen": [
+        {
+          "art": "widerspruch",
+          "frage": "Was passt nicht zu Kunos Behauptung, das Wetter sei schön gewesen?",
+          "antworten": [
+            "Er saß im Heuhaufen.",
+            "Es hat stark geregnet.",
+            "Er ging zu Fuß.",
+            "Das Pferd war schwarz."
+          ],
+          "richtig": "Es hat stark geregnet.",
+          "textstelle": "Leider hat es dabei stark geregnet.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
+        },
+        {
+          "art": "schliessen",
+          "frage": "Was ist wirklich passiert?",
+          "antworten": [
+            "Kuno wollte im Heu schlafen.",
+            "Kuno hat das Pferd verkauft.",
+            "Das Pferd hat Kuno abgeworfen.",
+            "Kuno hat ein Rennen gewonnen."
+          ],
+          "richtig": "Das Pferd hat Kuno abgeworfen.",
+          "textstelle": "Wenig später saß ich im Heuhaufen.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "al-edda-kriegsherr",
+      "gebiet": "aldamar",
+      "schwierigkeit": 3,
+      "absender": "Edda, die Älteste der Wache",
+      "hinweis": {
+        "gegner": "kriegsherr",
+        "kraft": "blitz",
+        "prozent": 20
+      },
+      "text": "Setz dich zu mir, ich erzähle dir etwas, das nur wenige wissen. Ich heiße Edda und stehe seit vierzig Jahren auf dieser Mauer. Den Kriegsherrn kenne ich, seit er ein junger Ork war. Damals belagerte er uns zum ersten Mal. Wir schossen mit Pfeilen auf ihn, doch seine schwere Rüstung ist ganz aus Eisen. Er stand auf dem Hügel, streckte sein Schwert in den Himmel und lachte uns aus. Dann zog ein Gewitter auf. Plötzlich wurde es taghell, und der Kriegsherr lag zitternd im Gras. Seine Orks trugen ihn fort, und wir hatten zwanzig Jahre lang Ruhe. Seitdem schaut er vor jedem Kampf zuerst zum Himmel. Die Jungen hier auf der Mauer halten das für Frömmigkeit. Ich muss darüber schmunzeln. In dem Beutel findest du etwas, das ihn an jene Nacht erinnern wird. Deine Edda",
+      "fragen": [
+        {
+          "art": "schliessen",
+          "frage": "Wovor hat der Kriegsherr Angst?",
+          "antworten": [
+            "vor Pfeilen",
+            "vor Blitzen",
+            "vor der Dunkelheit",
+            "vor Eddas Schwert"
+          ],
+          "richtig": "vor Blitzen",
+          "textstelle": "Plötzlich wurde es taghell, und der Kriegsherr lag zitternd im Gras.",
+          "belohnung": {
+            "typ": "item",
+            "id": "blitz"
+          }
+        },
+        {
+          "art": "zusammenhang",
+          "frage": "Warum muss Edda schmunzeln?",
+          "antworten": [
+            "Sie findet den Himmel schön.",
+            "Sie freut sich auf das Gewitter.",
+            "Sie mag die jungen Wachen nicht.",
+            "Sie kennt den wahren Grund für seinen Blick zum Himmel."
+          ],
+          "richtig": "Sie kennt den wahren Grund für seinen Blick zum Himmel.",
+          "textstelle": "Seitdem schaut er vor jedem Kampf zuerst zum Himmel.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "al-nele-tagebuch",
+      "gebiet": "aldamar",
+      "schwierigkeit": 3,
+      "absender": "Aus dem Tagebuch von Nele, der Müllerstochter",
+      "text": "Montag: Die Orks stehen vor der Stadt. Alle sollen in die Burg ziehen. Ich sitze auf unserem Karren, halte mein Huhn fest und sage kein Wort. Dienstag: In der Halle schlafen hundert Menschen. Es riecht nach nassen Mänteln. Ich habe die ganze Nacht an die Decke gestarrt. Mittwoch: Ein Mädchen namens Ida hat mich gefragt, wie mein Huhn heißt. Es hatte noch keinen Namen. Donnerstag: Wir haben das Huhn Frau Flitzebein getauft. Den ganzen Tag trugen Ida und ich kleine Steine zu den Maurern. Freitag: Frau Flitzebein hat ein Ei auf den Thron gelegt! Der König verbeugte sich vor ihr, und die ganze Halle lachte. Samstag: Vater sagt, bald dürfen wir wieder nach Hause. Ich habe ihn gefragt, ob es wirklich so schnell gehen muss.",
+      "fragen": [
+        {
+          "art": "stimmung",
+          "frage": "Wie verändert sich Neles Stimmung?",
+          "antworten": [
+            "Erst hat sie Angst, dann fühlt sie sich wohl.",
+            "Erst ist sie fröhlich, dann wird sie wütend.",
+            "Sie ist die ganze Woche traurig.",
+            "Sie langweilt sich immer mehr."
+          ],
+          "richtig": "Erst hat sie Angst, dann fühlt sie sich wohl.",
+          "textstelle": "Ich habe die ganze Nacht an die Decke gestarrt.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        },
+        {
+          "art": "schliessen",
+          "frage": "Warum möchte Nele noch nicht nach Hause?",
+          "antworten": [
+            "Sie will auf dem Thron sitzen.",
+            "Sie fürchtet sich vor der Mühle.",
+            "Sie hat in der Burg eine Freundin gefunden.",
+            "Sie hat ihr Huhn verloren."
+          ],
+          "richtig": "Sie hat in der Burg eine Freundin gefunden.",
+          "textstelle": "Den ganzen Tag trugen Ida und ich kleine Steine zu den Maurern.",
           "belohnung": {
             "typ": "gold",
             "menge": 3

@@ -2,7 +2,7 @@
 // Buch der Wörter, Erfahrung und Rang, Freischaltungen, Erfolge, Statistik.
 // Maßgeblich ist der Heldencode (js/code.js); der Browser merkt sich den Stand nur als Komfort.
 
-import { zuendeAn } from './kapitel.js';
+import { zuendeAn, setzeStein } from './kapitel.js';
 
 export function neuesProfil() {
   return {
@@ -40,6 +40,7 @@ export const REGELN = {
   praeteritum: 'Präteritum (gestern schlug er)',
   steigerung: 'Steigerung (schärfer, am schärfsten)',
   rechtschreibung: 'Rechtschreibung',
+  rede: 'Wörtliche Rede',
   lesen: 'Leseverständnis (Briefe)',
 };
 
@@ -57,6 +58,7 @@ export function merkeAntwort(run, regel, richtig, ersterVersuch) {
   const p = laufStand(run);
   const r = (p.regeln[regel] ||= [0, 0]);
   if (richtig) {
+    if (run.mauer) setzeStein(run); // in Aldamar kommt ein Stein in die Stadtmauer
     if (run.dunkel) zuendeAn(run); // in der Mine geht eine Laterne an
     r[0]++;
     if (ersterVersuch) p.erster++;
@@ -221,6 +223,7 @@ export const TIPPS = {
   praeteritum: 'Viele Verben ändern im Präteritum ihren Vokal: schlagen → schlug, stechen → stach.',
   steigerung: 'Steigern geht so: scharf → schärfer → am schärfsten. Oft kommt ein Umlaut dazu.',
   rechtschreibung: 'Sprich das Wort langsam in Silben und achte auf doppelte Buchstaben: Ham-mer, Schup-pe.',
+  rede: 'Steht der Begleitsatz vorn, folgt ein Doppelpunkt. Steht er hinten, trennt ihn ein Komma ab.',
   lesen: 'Lies die Frage genau und such die Stelle im Brief, an der die Antwort steht. Unbekannte Wörter verstehst du oft aus den Sätzen drumherum.',
 };
 

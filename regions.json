@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Die Gebiete eines Laufs. tage: von–bis. stimmung: Hintergrundfarben (oben, unten) und Akzentfarbe. wortfeld: passt zu den Wortfeldern in items.json. gegner und boss: ids aus enemies.json; der Boss kommt am letzten Tag des Gebiets. gebiete: Kapitel 1; kapitel: alle weiteren Kapitel (Tage zählen intern weiter: Kapitel 2 ab Tag 11, js/kapitel.js). dunkel: Laternen gehen mit gelösten Aufgaben an.",
+  "_hinweis": "Die Gebiete eines Laufs. tage: von–bis. stimmung: Hintergrundfarben (oben, unten) und Akzentfarbe. wortfeld: passt zu den Wortfeldern in items.json. gegner und boss: ids aus enemies.json; der Boss kommt am letzten Tag des Gebiets. gebiete: Kapitel 1; kapitel: alle weiteren Kapitel (Tage zählen intern weiter: Kapitel 2 ab Tag 11, js/kapitel.js). dunkel: Laternen gehen mit gelösten Aufgaben an; mauer: gelöste Aufgaben setzen Steine in die Stadtmauer.",
   "erstes": { "name": "Der Aufbruch", "text": "Von den grünen Hügeln bis vor den dunklen Turm.", "bild": "kleinwurzel" },
   "gebiete": [
     {
@@ -31,7 +31,7 @@
     {
       "nr": 2,
       "name": "Berg und Feste",
-      "text": "In den Zwergenminen von Duramar sind die Lichter erloschen. Bring sie zurück!",
+      "text": "In den Zwergenminen von Duramar sind die Lichter erloschen. Bring sie zurück! Danach braucht die Weiße Feste deine Hilfe.",
       "bild": "duramar",
       "gebiete": [
         {
@@ -46,6 +46,19 @@
           "text": "Säulen aus Stein, Adern aus Gold und uralte Schmieden. Doch tief im Berg ist ein Drachenwurm erwacht – und alle Laternen sind erloschen. Jede richtig gelöste Aufgabe zündet eine wieder an.",
           "gegner": ["hoehlenork", "schildork", "schamane"],
           "boss": "drachenwurm"
+        },
+        {
+          "id": "aldamar",
+          "name": "Aldamar",
+          "emoji": "🏰",
+          "tage": [16, 20],
+          "mauer": true,
+          "stimmung": { "oben": "#6f7f96", "unten": "#1c222e", "akzent": "#cfe0f5" },
+          "wortfeld": "burg",
+          "wortfeldName": "Burg und Rittertum",
+          "text": "Weiße Türme, silberne Banner und sieben Mauerringe. Die Orks belagern die Stadt, und ihre Mauer hat Lücken. Jede richtig gelöste Aufgabe setzt einen Stein ein. In der Burgküche wirst du gesund gepflegt: Alle Herzen sind wieder da.",
+          "gegner": ["rammbock", "schildork", "schamane"],
+          "boss": "kriegsherr"
         }
       ]
     }

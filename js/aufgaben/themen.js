@@ -426,6 +426,34 @@ const THEMEN = {
       wort: 's:' + satzText(s), regel: 'satz-umstellen', merke: `${ws.regelText('satz-umstellen')} Richtig: ${richtig}` };
   },
 
+  // Wörtliche Rede: Sprecher und Sätze aus wortschatz.rede. Stufe 1: Was wird gesprochen? Stufe 2: Begleitsatz vorn
+  // (Doppelpunkt, Anführungszeichen), Stufe 3: Begleitsatz hinten (Komma, der Punkt fällt weg).
+  rede(stufe, format, ctx) {
+    const { ws, rng } = ctx;
+    const r = waehle(ws.rede, (x) => 'r:' + x.satz, ctx);
+    const wort = 'r:' + r.satz, vorn = `${gross(r.wer)} ${r.verb}`, hinten = `${r.verb} ${r.wer}`;
+    const ohnePunkt = r.satz.replace(/\.$/, '');
+    const satzVorn = `${vorn}: „${r.satz}“`, satzHinten = `„${ohnePunkt}“, ${hinten}.`;
+    if (stufe === 1) {
+      const basis = { wort, regel: 'rede-gesprochen', merke: `${ws.regelText('rede-gesprochen')} Hier spricht ${r.wer}: „${r.satz}“` };
+      if (format === 'sortieren') {
+        const andere = mische(ws.rede.filter((x) => x.satz !== r.satz && x.wer !== r.wer), rng).slice(0, 2);
+        const karten = [r, ...andere].flatMap((x) => [{ text: x.satz, kiste: 'rede' }, { text: `${gross(x.wer)} ${x.verb}`, kiste: 'begleit' }]);
+        return { ...basis, format, frage: 'Wörtliche Rede oder Begleitsatz? Sortiere.', kisten: [{ id: 'rede', name: 'wörtliche Rede' }, { id: 'begleit', name: 'Begleitsatz' }], karten: mische(karten, rng) };
+      }
+      return { ...basis, format: 'auswahl', frage: 'Was ist die wörtliche Rede? Doppelpunkt und Anführungszeichen fehlen noch.', text: `${vorn} ${r.satz}`, optionen: mische([r.satz, vorn, gross(r.wer)], rng), richtig: r.satz };
+    }
+    const vornSteht = stufe === 2, richtig = vornSteht ? satzVorn : satzHinten;
+    const basis = { wort, regel: vornSteht ? 'rede-vorn' : 'rede-hinten', merke: `${ws.regelText(vornSteht ? 'rede-vorn' : 'rede-hinten')} Richtig: ${richtig}` };
+    if (format === 'luecke') {
+      return { ...basis, format, frage: 'Welches Satzzeichen fehlt in der Lücke?', satz: vornSteht ? `${vorn}___ „${r.satz}“` : `„${ohnePunkt}“___ ${hinten}.`,
+        optionen: mische(['Doppelpunkt', 'Komma', 'Punkt'], rng), richtig: vornSteht ? 'Doppelpunkt' : 'Komma' };
+    }
+    const falsch = vornSteht ? [`${vorn}, „${r.satz}“`, `${vorn}: ${r.satz}`, `„${vorn}: ${r.satz}“`]
+      : [`„${ohnePunkt}“ ${hinten}.`, `„${ohnePunkt}“: ${hinten}.`, `„${ohnePunkt}, ${hinten}.“`];
+    return { ...basis, format: 'auswahl', frage: 'Welcher Satz ist richtig geschrieben? Achte auf die Satzzeichen.', optionen: mische([richtig, ...mische(falsch, rng).slice(0, 2)], rng), richtig };
+  },
+
   // Die vier Fälle: Sätze aus wortschatz.faelle mit markierten Satzgliedern ({D:dem Kind}).
   // Stufe 1: Mit welcher Frage findest du das Satzglied? Stufe 2: In welchem Fall steht es?
   // Stufe 3: den Artikel im richtigen Fall einsetzen oder den falschen Artikel verbessern (auch auf der Ork-Rüstung).

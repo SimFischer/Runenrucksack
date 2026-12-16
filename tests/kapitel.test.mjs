@@ -3,10 +3,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { enemyPool, shopPool, attachTasche, newRun, finishBattle, seededRng, KAPITEL2, CFG, pickEnemy, income, baseHp } from '../js/logic.js';
-import { kapitelFrei, tagImKapitel, tageImKapitel, lieblingsAuswahl, merkeRucksack, wertVon, zuendeAn, lichtHeute, lichtFaktor, LICHT, LIEBLINGE } from '../js/kapitel.js';
+import { kapitelFrei, tagImKapitel, tageImKapitel, lieblingsAuswahl, merkeRucksack, wertVon, zuendeAn, lichtHeute, lichtFaktor, steineHeute, mauerBlock, MAUER, LICHT, LIEBLINGE } from '../js/kapitel.js';
 import { neuesProfil, laufAbschluss, merkeAntwort } from '../js/fortschritt.js';
 import { heldencode, leseCode, klassenCode, leseKlassenCode, registryAus } from '../js/code.js';
-import { erzeugeWege, wahlAn, geheWeg } from '../js/wege.js';
+import { erzeugeWege, wahlAn, geheWeg, ergaenzeWege } from '../js/wege.js';
 import { evaluateBag, playerContext } from '../js/mods.js';
 import { prepareData, simulateMany, simulateRun, summarize } from '../js/sim.js';
 
@@ -36,15 +36,21 @@ test('Kapitel 2 wird frei: nach einem Sieg in Kapitel 1, durch den Heldencode od
   }
 });
 
-test('Ein Lauf in Kapitel 2: fünf Tage, Rätseltor am Anfang, Minispiel in der Mine, Drachenwurm am Ende', () => {
+test('Ein Lauf in Kapitel 2: zehn Tage, Rätseltor am Anfang, Minispiel in der Mine, Drachenwurm und Kriegsherr', () => {
   for (let s = 1; s <= 60; s++) {
     const run = newRun(data.items, K2, { hero: H.helden[0], rng: seededRng(s), wege: erzeugeWege(seededRng(s), s % 2 === 0, 2) });
     assert.equal(tagImKapitel(run.day), 1);
     assert.equal(run.hearts, KAPITEL2.herzen);
     assert.deepEqual(run.queue, ['gebiet', 'unterklasse', 'tor']);
     let runen = 0;
-    for (let d = 1; d <= 5; d++) {
-      assert.equal(pickEnemy(run.day, K2, ENEMIES, seededRng(s)).id === 'drachenwurm', d === 5);
+    for (let d = 1; d <= 10; d++) {
+      const id = pickEnemy(run.day, K2, ENEMIES, seededRng(s)).id;
+      assert.equal(id === 'drachenwurm', d === 5);
+      assert.equal(id === 'kriegsherr', d === 10);
+      assert.equal(!!run.dunkel, d <= 5);
+      assert.equal(!!run.mauer, d > 5);
+      if (d === 3) run.hearts = 1;
+      if (d === 6) assert.equal(run.hearts, KAPITEL2.herzen, 'in Aldamar sind alle Herzen wieder da');
       runen += run.queue.includes('runen') ? 1 : 0;
       if (run.queue.includes('weg')) geheWeg(run, wahlAn(run.wege, run.day)[0].bahn);
       assert.ok(!run.queue.includes('weg'));
@@ -53,7 +59,7 @@ test('Ein Lauf in Kapitel 2: fünf Tage, Rätseltor am Anfang, Minispiel in der 
     assert.equal(run.over, 'won');
     assert.equal(runen, 1);
   }
-  assert.equal(tageImKapitel(K2), 5);
+  assert.equal(tageImKapitel(K2), 10);
   assert.ok(income(11) < income(15) && baseHp(11) < baseHp(15) && baseHp(15) <= baseHp(10));
   assert.equal(newRun(data.items, R.gebiete, {}).gold, CFG.startGold, 'Kapitel 1 bleibt, wie es war');
 });
@@ -90,12 +96,30 @@ test('Laternen: jede richtige Antwort eine, höchstens vier, am nächsten Tag wi
   assert.equal(draussen.licht, undefined);
 });
 
+test('Stadtmauer: jede richtige Antwort ein Stein, höchstens vier, am nächsten Tag wieder Lücken; alte Läufe bekommen die Wege dazu', () => {
+  const run = { day: 16, mauer: true };
+  merkeAntwort(run, 'artikel', false, true);
+  assert.equal(mauerBlock(run, 400), 0);
+  for (let i = 0; i < 6; i++) merkeAntwort(run, 'artikel', true, true);
+  assert.equal(steineHeute(run), MAUER.max);
+  assert.equal(mauerBlock(run, 400), 64);
+  run.day = 17;
+  assert.equal(mauerBlock(run, 400), 0);
+  const alt = { kapitel: 2, wege: erzeugeWege(seededRng(1), false, 2) };
+  for (const t of [17, 18, 19]) delete alt.wege.plan[t];
+  ergaenzeWege(alt);
+  assert.equal(wahlAn(alt.wege, 17).length, 3);
+});
+
 test('Gegenstände aus Duramar: im Laden und bei Gegnern nur in Kapitel 2, Werkzeugtasche mit Bonus für Schmiede-Wörter', () => {
+  const burg = ['fluegelhelm', 'lanze', 'banner', 'mauerstein', 'rittertasche'];
   const neu = ['spitzhacke', 'amboss', 'edelstein', 'grubenlampe', 'werkzeugtasche'];
-  assert.deepEqual(data.items.filter((d) => d.kapitel === 2).map((d) => d.id), neu);
-  for (const d of data.items) assert.equal(!!d.kapitel, !!d.gebiete?.includes('duramar'), d.id);
+  assert.deepEqual(data.items.filter((d) => d.kapitel === 2).map((d) => d.id), [...neu, ...burg]);
+  for (const d of data.items) assert.equal(!!d.kapitel, !!d.gebiete?.some((g) => ['duramar', 'aldamar'].includes(g)), d.id);
   const eins = newRun(data.items, R.gebiete, {}), zwei = newRun(data.items, K2, { hero: H.helden[0] });
   for (const day of [1, 10]) assert.ok(!shopPool({ ...eins, day }, data.items, R.gebiete).some((d) => d.kapitel), 'Tag ' + day);
+  assert.deepEqual(shopPool({ ...zwei, day: 16 }, data.items, K2).filter((d) => d.kapitel).map((d) => d.id), burg);
+  assert.equal(enemyPool(data.items, [], 16).filter((d) => d.kapitel).length, 8);
   assert.equal(shopPool(zwei, data.items, K2).filter((d) => neu.includes(d.id)).length, 5);
   assert.ok(!enemyPool(data.items, [], 10).some((d) => d.kapitel));
   assert.equal(enemyPool(data.items, [], 11).filter((d) => d.kapitel).length, 4, 'ohne die Tasche');
@@ -116,9 +140,9 @@ test('Schwierigkeit von Kapitel 2: mit eigenem Rucksack und mit Leihgaben fair',
     const lieblinge = lieblingsAuswahl(eigen ? { rucksack: ruck[i % ruck.length] } : {}, data.defs, data.items, rng).stuecke.filter((_, k) => (eigen ? k < 3 : [0, 4, 5].includes(k))); // Leihgaben: ein Schutz, zwei Waffen
     return simulateRun(data, rng, { ...opts, strategie, satzschmiede: strategie === 'gut' ? 3 : 1, kapitel: 2, lieblinge });
   }));
-  for (const [name, s, eigen, min, max] of [['gut, eigener Rucksack', 'gut', true, 55, 80], ['gut, Leihgaben', 'gut', false, 60, 85], ['Zufall, eigener Rucksack', 'zufall', true, 25, 50]]) {
+  for (const [name, s, eigen, min, max] of [['gut, eigener Rucksack', 'gut', true, 55, 80], ['gut, Leihgaben', 'gut', false, 55, 85], ['Zufall, eigener Rucksack', 'zufall', true, 25, 50]]) {
     const x = lauf(s, eigen);
-    t.diagnostic(`${name}: je Tag ${Object.values(x.siegquoteProTag).join(' ')} % · Drachenwurm besiegt ${x.reiseGeschafft} % · ${x.minutenDurchschnitt.toFixed(1)} min`);
+    t.diagnostic(`${name}: je Tag ${Object.values(x.siegquoteProTag).join(' ')} % · Kriegsherr besiegt ${x.reiseGeschafft} % · ${x.minutenDurchschnitt.toFixed(1)} min`);
     assert.ok(x.reiseGeschafft >= min && x.reiseGeschafft <= max, `${name}: ${x.reiseGeschafft} %`);
   }
 });

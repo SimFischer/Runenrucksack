@@ -13,7 +13,7 @@ import { schwertVon, zeigeSchwertaufgabe, zeigeSchmieden, SCHMIED, SCHWERT_HINDE
 import { fundstueckVon } from './fundstuecke.js';
 import { kurzerKampf, effektFuer } from './battle-ui.js';
 import { kampfPosen, nutzeBuehne, posenStart, kampfPose, kampfSchlag, kampfTreffer, kampfKurz, folgeAuf, GETROFFEN, SCHUETZT, JUBELT, ERSCHOEPFT, VERWIRRT } from './posen.js';
-import { frageImSpiel, einstellungen } from './aufgaben/spiel.js';
+import { frageImSpiel, freieThemen, einstellungen } from './aufgaben/spiel.js';
 import { themaAn } from './aufgaben/wahl.js';
 import { shopPool, rarityWeights, randomShopItem, addItem } from './logic.js';
 import { sym } from './symbole.js';
@@ -398,7 +398,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   async function raetselschloss() {
     welt.pause();
     $q('.rs-nachricht').hidden = true;
-    const r = await frageImSpiel({ kandidaten: G.THEMEN.themen.filter((t) => !t.spiel && themaAn(einstellungen(), t.id)).map((t) => t.id), kopf: 'Geheime Truhe mit Rätselschloss', nein: 'Später' });
+    const r = await frageImSpiel({ kandidaten: freieThemen(), kopf: 'Geheime Truhe mit Rätselschloss', nein: 'Später' });
     if (vorbei) return;
     if (r?.richtig) {
       geheim.offen = true;
@@ -660,7 +660,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
     wahl.querySelector('[data-los]').onclick = () => los();
     wahl.querySelector('[data-aufgabe]').onclick = async () => {
       wahl.hidden = true;
-      const kandidaten = G.THEMEN.themen.filter((t) => !t.spiel && themaAn(einstellungen(), t.id)).map((t) => t.id);
+      const kandidaten = freieThemen();
       const r = await frageImSpiel({ kandidaten, format: mische(['auswahl', 'auswahl', 'luecke'])[0], einVersuch: true, kopf: `<span class="af-wer">${k.name} · nur ein Versuch!</span>` });
       if (vorbei || !box.isConnected) return;
       if (r.richtig) {

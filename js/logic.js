@@ -253,6 +253,7 @@ export function newRun(items, regions, opts = {}) {
     einstieg: opts.einstieg ?? 1, // leichtere Gegner in den ersten Läufen (EINSTIEG)
   };
   if (regions[0].dunkel) run.dunkel = true; // Laternen (js/kapitel.js)
+  if (regions[0].mauer) run.mauer = true;
   if (kapitel > 1) {
     if (!run.unterklasse) run.queue.push('unterklasse');
     run.queue.push('tor'); // Das Rätseltor öffnet den Eisenberg
@@ -367,7 +368,8 @@ export function finishBattle(run, items, regions, won, enemyName, rng = null) {
   run.gold += income(run.day) + (run.goldBonus || 0);
   run.wuerfe = 0;
   run.freiWuerfe = run.freiWuerfeProTag || 0;
-  if (regionOf(run.day, regions).dunkel) run.dunkel = true; else delete run.dunkel;
+  for (const art of ['dunkel', 'mauer']) if (regionOf(run.day, regions)[art]) run[art] = true; else delete run[art];
+  if (run.kapitel > 1 && isRegionStart(run.day, regions)) run.hearts = KAPITEL2.herzen; // im nächsten Gebiet wird man gesund gepflegt
   rollShop(run, items, regions, false, rng);
   for (const s of run.shop) if (s) s.locked = false;
   run.queue = [];
@@ -407,9 +409,9 @@ export const bestandFaktor = (anteil) => GEGNER_KLUG.bestandMin + (1 - GEGNER_KL
 export const GEGNER_KLUG = { abTag: 3, budgetProTag: 0.03, sockelChance: 0.7, sockelProTag: 0.15, bossPlus: 0, endbossPlus: -4, tag1: 0.66, bestandMin: 0.94 };
 
 // frei: freigeschaltete Items des Laufs (run.freieItems) – Gegner nutzen nur diesen Bestand; null = alles (Bosse)
-// Gegenstände aus späteren Kapiteln (kapitel in items.json) haben Gegner erst dort.
+// Gegenstände aus späteren Kapiteln (kapitel in items.json) haben Gegner erst dort (abTag: erst im zweiten Gebiet).
 export function enemyPool(items, compounds, day, frei = null) {
-  const erlaubt = (d) => (d.kapitel || 1) <= kapitelVon(day) && (frei === null || !d.freischaltung || frei.includes(d.id));
+  const erlaubt = (d) => (d.kapitel || 1) <= kapitelVon(day) && day >= (d.abTag || 1) && (frei === null || !d.freischaltung || frei.includes(d.id));
   const ok = (d) => (d.teile ? items.some((x) => x.id === d.teile.kraft && erlaubt(x)) && items.some((x) => x.id === d.teile.traeger && erlaubt(x)) : erlaubt(d));
   const base = items.filter((d) => d.art !== 'siegel' && d.art !== 'rune' && d.art !== 'tasche' && ok(d));
   return day >= COMPOUNDS_FROM_DAY ? base.concat(compounds.filter(ok)) : base;
@@ -424,7 +426,7 @@ export function pickEnemy(day, regions, enemies, rng = Math.random) {
 
 // Kapitel 2: Gegner-Gold = Startgold + Einkommen bis heute + Anteil am Wert der mitgebrachten Lieblingsstücke, mal Kurve je Tag.
 // So bleiben starke Stücke ein Vorteil, aber ein schwacher Rucksack wird nicht abgehängt.
-export const KAPITEL2 = { startGold: 34, herzen: 3, anteil: 0.7, kurve: [0.55, 0.61, 0.59, 0.65, 0.69] };
+export const KAPITEL2 = { startGold: 34, herzen: 3, anteil: 0.7, kurve: [0.55, 0.61, 0.59, 0.65, 0.69, 0.42, 0.4, 0.36, 0.34, 0.39] };
 export function kapitelBudget(day, mitgebracht = 0) {
   const tag1 = (kapitelVon(day) - 1) * KAPITEL_TAGE + 1;
   let gold = KAPITEL2.startGold;

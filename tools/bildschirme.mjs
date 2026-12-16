@@ -87,6 +87,7 @@ const KAP2 = `${KAP2_WAHL} for (const i of [0, 1, 2]) await __klick('[data-nr="'
   const __nein = document.querySelector('#aufgabe [data-nein]'); if (__nein) { __nein.click(); await __s(300); }
   const __st = await import(new URL('js/state.js', location.href).href);
   const __weiter = (...q) => { __G.run.queue = q; document.querySelector('#modal').hidden = true; document.querySelectorAll('.raetseltor, .reise').forEach((x) => x.remove()); __st.save(); document.querySelector('#btn-continue').click(); setTimeout(() => document.querySelectorAll('#tip-bubble').forEach((x) => x.remove()), 300); };`;
+const ALDAMAR = `${KAP2} __G.run.day = 16; delete __G.run.dunkel; __G.run.mauer = true;`;
 
 // Lauf starten (Figur Eadrun) bis zum Spielfeld
 const SATZ = `
@@ -216,6 +217,20 @@ const BILDSCHIRME = [
   { name: 'duramar-buch', profil: PROFIL_K2, ohneScroll: true, schritte: `await __klick('#btn-known'); __G.PROFIL.buch = [...__G.PROFIL.buch, 'stufe:amboss:2', 'stufe:spitzhacke:2', 'schatz:werkzeugtasche']; (await import(new URL('js/buch-ui.js', location.href).href)).zeigeBuch(); await __klick('[data-seite="besondere"]', 400);` },
   { name: 'duramar-anfuehrer', profil: PROFIL_K2, ohneScroll: true, schritte: `${KAP2} __G.run.day = 15; __weiter(); await __s(400); (await import(new URL('js/battle-ui.js', location.href).href)).startNight(() => {}); await __s(900);` },
   { name: 'duramar-stark', profil: PROFIL_K2, ohneScroll: true, schritte: `${KAP2} __G.run.day = 13; __G.run.elite = { tag: 13, falle: true }; __weiter(); await __s(400); (await import(new URL('js/battle-ui.js', location.href).href)).startNight(() => {}); await __s(900);` },
+  // Aldamar (Tage 16 bis 20): Ankunft, Laden mit der Stadtmauer, Karte, Kämpfe
+  { name: 'aldamar-ankunft', profil: PROFIL_K2, schritte: `${ALDAMAR} __weiter('gebiet'); await __s(500);` },
+  { name: 'aldamar-laden', profil: PROFIL_K2, ohneScroll: true, schritte: `${ALDAMAR} __G.run.steine = { tag: 16, zahl: 3 }; __weiter(); await __s(900); if (document.querySelectorAll('.mauer i.an').length !== 3) throw new Error('Steine fehlen');` },
+  { name: 'aldamar-karte', profil: PROFIL_K2, ohneScroll: true, schritte: `${ALDAMAR} __G.run.day = 17; __weiter('weg'); await __s(900);` },
+  { name: 'aldamar-karte-ansehen', profil: PROFIL_K2, ohneScroll: true, schritte: `${ALDAMAR} __weiter(); await __s(400); (await import(new URL('js/reisekarte.js', location.href).href)).zeigeReisekarte(() => {}, { held: __G.HEROES[0] }); await __s(900);` },
+  { name: 'aldamar-kampf', profil: PROFIL_K2, ohneScroll: true, schritte: `${ALDAMAR} __G.run.steine = { tag: 16, zahl: 4 }; __weiter(); await __s(400); (await import(new URL('js/battle-ui.js', location.href).href)).startNight(() => {}); await __s(900);` },
+  { name: 'aldamar-stark', profil: PROFIL_K2, ohneScroll: true, schritte: `${ALDAMAR} __G.run.day = 18; __G.run.elite = { tag: 18, falle: true }; __weiter(); await __s(400); (await import(new URL('js/battle-ui.js', location.href).href)).startNight(() => {}); await __s(900);` },
+  { name: 'aldamar-gegenstaende', profil: PROFIL_K2, ohneScroll: true, schritte: `${ALDAMAR} const L = await import(new URL('js/logic.js', location.href).href); __G.run.gold = 30;
+      while (L.growBag(__G.run)) {} L.attachTasche(__G.run, __G.DEFS.rittertasche);
+      __G.run.items = [['lanze',0,1],['banner',1,0],['fluegelhelm',2,0],['mauerstein',3,0],['mauerstein',5,2],['fluegelhelm',5,3,3]].map(([id,x,y,stern],i)=>({uid:970+i,id,area:'bag',x,y,rot:0,...(stern?{stern}:{})}));
+      __G.run.taschen = {}; __G.run.shop = ['fluegelhelm','lanze','banner','mauerstein','rittertasche'].map((id) => ({ id, locked: false })); __weiter(); await __s(500);` },
+  ...[[1, 'auswahl'], [1, 'sortieren'], [2, 'auswahl'], [2, 'luecke'], [3, 'auswahl'], [3, 'luecke']].map(([s, f]) => ({ name: `rede-${s}-${f}`, profil: { ...PROFIL, lernstand: { rede: { stufe: s, sicher: 0 } } }, ohneScroll: true, schritte: `${LAUF} (await import(new URL('js/aufgaben/spiel.js', location.href).href)).frageImSpiel({ kandidaten: ['rede'], format: '${f}', nein: 'Aufgeben' }); await __s(600); if (!document.querySelector('#aufgabe')) throw new Error('fehlt');` })),
+  { name: 'aldamar-brief', profil: PROFIL_K2, ohneScroll: true, schritte: `${ALDAMAR} __G.PROFIL.lernstand.lesen = { stufe: 3, sicher: 0 }; __G.run.day = 17; __weiter('brief'); await __s(900);` },
+  { name: 'aldamar-anfuehrer', profil: PROFIL_K2, ohneScroll: true, schritte: `${ALDAMAR} __G.run.day = 20; __weiter(); await __s(400); (await import(new URL('js/battle-ui.js', location.href).href)).startNight(() => {}); await __s(900);` },
   ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ name: 'geschichte-' + n, profil: null, ohneScroll: true, schritte: `__G.ohneUebergang = false; await __klick('#btn-first', 1500); for (let i = 1; i < ${n}; i++) await __klick('.ge-weiter', 420); await __s(2600); document.getAnimations().forEach((a) => { try { a.finish(); } catch { /* endlos */ } }); await __s(200);` })),
   { name: 'geschichte-ende', profil: null, ohneScroll: true, schritte: `__G.ohneUebergang = false; await __klick('#btn-first', 800); for (let i = 0; i < 8; i++) await __klick('.ge-weiter', 420); await __s(900); if (document.querySelector('.geschichte') || !__G.run?.tutorial) throw new Error('Tutorial startet nicht nach der Geschichte');` },
   { name: 'geschichte-neu', profil: PROFIL, ohneScroll: true, schritte: `__G.ohneUebergang = false; await __klick('#btn-known'); await __klick('#btn-new', 900); if (!document.querySelector('.geschichte')) throw new Error('Geschichte fehlt'); await __klick('.ge-weg', 900); if (document.querySelector('#heroes').hidden) throw new Error('keine Figurenwahl'); await __klick('[data-held=theron], [data-held=borga]');` },

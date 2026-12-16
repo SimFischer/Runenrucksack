@@ -1332,3 +1332,10 @@ body:has(#zauber) #tip-bubble, body:has(#kampf-ergebnis) #tip-bubble { display: 
 .design-wahl .sam-karte { padding: 8px; min-width: 0; }
 .design-wahl .sam-design { width: 100%; height: auto; aspect-ratio: 4 / 3; }
 .design-wahl .sam-karte p { font-size: 13px; line-height: 1.25; margin: 4px 0 0; }
+
+/* Aldamar: vier Lücken in der Stadtmauer, jede gelöste Aufgabe setzt einen Stein ein */
+.mauer { display: inline-grid; grid-template-columns: 20px 20px; gap: 2px; margin-left: 8px; padding: 2px; vertical-align: middle; background: #4c4a48; border-radius: 4px; }
+.mauer i { height: 11px; border-radius: 2px; background: rgba(0, 0, 0, .45); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
+.mauer i.an { background: linear-gradient(#fbf8f0, #cfc9bb); box-shadow: inset 0 -2px 0 #a39c8c; }
+.mauer i.neu { animation: stein-faellt .6s ease-in; }
+@keyframes stein-faellt { from { transform: translateY(-26px); opacity: 0; } 80% { transform: translateY(1px); opacity: 1; } }

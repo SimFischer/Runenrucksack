@@ -5,7 +5,7 @@ import { herzenMax, laufRng, shopPool } from './logic.js';
 import { HALTE, ELITE, SCHATZ, HAENDLER_AUSWAHL, halberPreis, besondere, glanzFuerAlle } from './wege.js';
 import { GLANZ_BONUS } from './mods.js';
 import { gewinn } from './encounters.js';
-import { frageImSpiel, einstellungen } from './aufgaben/spiel.js';
+import { frageImSpiel, freieThemen, einstellungen } from './aufgaben/spiel.js';
 import { themaAn } from './aufgaben/wahl.js';
 import { openModal, closeModal, bump, fmt, fullName, nameAkk, iconHtml } from './ui.js';
 import { sym, bild, WERT_SYMBOL } from './symbole.js';
@@ -33,8 +33,7 @@ function fenster(art, titel, text, knoepfe) {
 // Eine Aufgabe aus allen Themen, die die Lehrkraft eingeschaltet hat
 function aufgabe(art, zusatz = '') {
   closeModal();
-  const kandidaten = G.THEMEN.themen.filter((t) => !t.spiel && themaAn(einstellungen(), t.id)).map((t) => t.id);
-  return frageImSpiel({ kandidaten, nein: 'Aufgeben', kopf: `<span class="af-wer">${haltBild(art, 'halt-klein')} ${HALTE[art].name}${zusatz}</span>` });
+  return frageImSpiel({ kandidaten: freieThemen(), nein: 'Aufgeben', kopf: `<span class="af-wer">${haltBild(art, 'halt-klein')} ${HALTE[art].name}${zusatz}</span>` });
 }
 
 // art: haendler, feuer, schatz, elite. Ein halb erledigter Halt (App geschlossen) geht dort weiter, wo er war (run.halt).

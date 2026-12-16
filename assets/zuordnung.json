@@ -60,7 +60,10 @@
     "amboss": "items/amboss.webp",
     "edelstein": "items/edelstein.webp",
     "grubenlampe": "items/grubenlampe.webp",
-    "werkzeugtasche": "items/werkzeugtasche.webp"
+    "werkzeugtasche": "items/werkzeugtasche.webp",
+    "fluegelhelm": "items/helm.webp",
+    "lanze": "items/speer.webp",
+    "rittertasche": "items/satteltasche.webp"
   },
   "gegner": {
     "spaeher": "gegner/spaeher.webp",
@@ -68,7 +71,8 @@
     "schamane": "gegner/schamane.webp",
     "wolfsreiter": "gegner/wolfsreiter.webp",
     "strohpuppe": "gegner/strohpuppe.webp",
-    "hoehlenork": "gegner/hoehlenork.webp"
+    "hoehlenork": "gegner/hoehlenork.webp",
+    "rammbock": "gegner/schildork.webp"
   },
   "vorgemerkt": {
     "verb-rufen": {
@@ -2094,13 +2098,15 @@
   "bosse": {
     "pluenderer": "boss-pluenderer.webp",
     "haeuptling": "boss-wolfsreiter.webp",
-    "drachenwurm": "boss-drachenwurm.webp"
+    "drachenwurm": "boss-drachenwurm.webp",
+    "kriegsherr": "boss-wolfsreiter.webp"
   },
   "hintergruende": {
     "kleinwurzel": "hintergrund-kleinwurzel.webp",
     "hrossmark": "hintergrund-hrossmark.webp",
     "titelbild": "titelbild.webp",
-    "duramar": "hintergrund-duramar.webp"
+    "duramar": "hintergrund-duramar.webp",
+    "aldamar": "hintergrund-aldamar.webp"
   },
   "ui": {
     "flaechen": {
@@ -2189,7 +2195,14 @@
       "kampf/drachenwurm": "ui/kampf/drachenwurm.webp",
       "kampf2/hoehlenork": "ui/kampf2/hoehlenork.webp",
       "kampf2/stark-duramar": "ui/kampf2/stark-duramar.webp",
-      "kampf2/drachenwurm": "ui/kampf2/drachenwurm.webp"
+      "kampf2/drachenwurm": "ui/kampf2/drachenwurm.webp",
+      "kampf/rammbock": "ui/kampf/schildork.webp",
+      "kampf2/rammbock": "ui/kampf2/schildork.webp",
+      "kampf/kriegsherr": "ui/kampf/haeuptling.webp",
+      "kampf2/kriegsherr": "ui/kampf2/haeuptling.webp",
+      "kampf/stark-aldamar": "ui/kampf/stark-hrossmark.webp",
+      "kampf2/stark-aldamar": "ui/kampf2/stark-hrossmark.webp",
+      "reisekarte-aldamar": "ui/reisekarte-aldamar.webp"
     },
     "symbole": {
       "gold": "ui/symbole/gold.webp",
@@ -2246,7 +2259,9 @@
       "haeuptling": "ui/besiegt/haeuptling.webp",
       "hoehlenork": "ui/besiegt/hoehlenork.webp",
       "stark-duramar": "ui/besiegt/stark-duramar.webp",
-      "drachenwurm": "ui/besiegt/drachenwurm.webp"
+      "drachenwurm": "ui/besiegt/drachenwurm.webp",
+      "rammbock": "ui/besiegt/schildork.webp",
+      "kriegsherr": "ui/besiegt/haeuptling.webp"
     },
     "fenwick": {
       "erklaert": "ui/fenwick/erklaert.webp",
@@ -2297,7 +2312,8 @@
     "stark": {
       "kleinwurzel": "ui/stark/kleinwurzel.webp",
       "hrossmark": "ui/stark/hrossmark.webp",
-      "duramar": "ui/stark/duramar.webp"
+      "duramar": "ui/stark/duramar.webp",
+      "aldamar": "ui/stark/aldamar.webp"
     },
     "haendler": {
       "ruhig": "ui/haendler/ruhig.webp",

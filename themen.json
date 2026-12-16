@@ -111,6 +111,14 @@
         { "id": "satz-subjekt", "text": "Das Subjekt findest du mit der Frage „Wer oder was?“: Wer schmiedet? – Borga." },
         { "id": "satz-praedikat", "text": "Das Prädikat ist das Verb im Satz. Im Aussagesatz steht es an zweiter Stelle." },
         { "id": "satz-umstellen", "text": "Umstellprobe: Wörter, die beim Umstellen zusammenbleiben, sind ein Satzglied. Das Prädikat bleibt an zweiter Stelle." } ] },
+    { "id": "rede", "name": "Wörtliche Rede", "emoji": "💬", "stufen": [
+        { "text": "Erkennen, was gesprochen wird", "formate": ["auswahl", "sortieren"] },
+        { "text": "Begleitsatz vorn: Doppelpunkt und Anführungszeichen", "formate": ["auswahl", "luecke"] },
+        { "text": "Begleitsatz hinten: Komma", "formate": ["auswahl", "luecke"] } ],
+      "regeln": [
+        { "id": "rede-gesprochen", "text": "Die wörtliche Rede ist genau das, was jemand spricht. Der Begleitsatz sagt, wer spricht." },
+        { "id": "rede-vorn", "text": "Steht der Begleitsatz vorn, folgt ein Doppelpunkt: Die Wache ruft: „Öffnet das Tor!“" },
+        { "id": "rede-hinten", "text": "Steht der Begleitsatz hinten, trennt ihn ein Komma ab. Ein Punkt in der wörtlichen Rede fällt dann weg: „Das Tor ist zu“, sagt die Wache." } ] },
     { "id": "faelle", "name": "Die vier Fälle", "emoji": "🔍", "stufen": [
         { "text": "Fall-Fragen: Wer oder was? Wessen? Wem? Wen oder was?", "formate": ["auswahl", "ordnen"] },
         { "text": "Den Fall im Satz bestimmen", "formate": ["auswahl", "ordnen"] },

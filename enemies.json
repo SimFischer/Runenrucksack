@@ -216,7 +216,11 @@
     },
     {
       "id": "pluenderer",
-      "faehigkeit": { "typ": "stehlen", "nach": 2, "text": "Stiehlt einmal die Wirkung deines stärksten Gegenstands." },
+      "faehigkeit": {
+        "typ": "stehlen",
+        "nach": 2,
+        "text": "Stiehlt einmal die Wirkung deines stärksten Gegenstands."
+      },
       "name": "Ork-Plünderer",
       "emoji": "👿",
       "boss": true,
@@ -280,7 +284,13 @@
     },
     {
       "id": "haeuptling",
-      "faehigkeit": { "typ": "wolf", "schaden": 2, "schadenProTag": 0.8, "abklingzeit": 1.6, "text": "Ruft bei halbem Leben einen Wolf als zweiten Angriff." },
+      "faehigkeit": {
+        "typ": "wolf",
+        "schaden": 2,
+        "schadenProTag": 0.8,
+        "abklingzeit": 1.6,
+        "text": "Ruft bei halbem Leben einen Wolf als zweiten Angriff."
+      },
       "name": "Wolfsreiter-Häuptling",
       "emoji": "🐺👑",
       "boss": true,
@@ -454,6 +464,121 @@
             "das Schwefel"
           ],
           "erklaerung": "Es heißt der Schwefel."
+        }
+      ]
+    },
+    {
+      "id": "rammbock",
+      "staerke": 0.92,
+      "name": "Rammbock-Ork",
+      "emoji": "👹",
+      "vorliebe": {
+        "schaden": 3,
+        "betaeubung": 2,
+        "startblock": 1
+      },
+      "fehler": [
+        {
+          "falsch": "Mauher",
+          "richtig": "Mauer",
+          "optionen": [
+            "Mauer",
+            "Mauher",
+            "Maurer"
+          ],
+          "erklaerung": "Mauer hat zwei Silben: Mau-er. Nach au steht kein h."
+        },
+        {
+          "falsch": "Thurm",
+          "richtig": "Turm",
+          "optionen": [
+            "Turm",
+            "Thurm",
+            "Turrm"
+          ],
+          "erklaerung": "Turm schreibt man heute ohne h."
+        },
+        {
+          "falsch": "Burk",
+          "richtig": "Burg",
+          "optionen": [
+            "Burg",
+            "Burk",
+            "Burck"
+          ],
+          "erklaerung": "Burg schreibt man mit g – das hörst du in die Burgen."
+        },
+        {
+          "falsch": "die Tor",
+          "richtig": "das Tor",
+          "optionen": [
+            "das Tor",
+            "die Tor",
+            "der Tor"
+          ],
+          "erklaerung": "Das große Eingangstor heißt das Tor."
+        }
+      ]
+    },
+    {
+      "id": "kriegsherr",
+      "name": "Ork-Kriegsherr",
+      "emoji": "👑",
+      "boss": true,
+      "faehigkeit": {
+        "typ": "wolf",
+        "schaden": 3,
+        "schadenProTag": 0.4,
+        "abklingzeit": 2,
+        "name": "Angriff der Truppe",
+        "text": "Ruft bei halbem Leben seine Truppe als zweiten Angriff."
+      },
+      "vorliebe": {
+        "schaden": 3,
+        "block": 2,
+        "startblock": 2,
+        "betaeubung": 1
+      },
+      "fehler": [
+        {
+          "falsch": "Kriegsher",
+          "richtig": "Kriegsherr",
+          "optionen": [
+            "Kriegsherr",
+            "Kriegsher",
+            "Krigsherr"
+          ],
+          "erklaerung": "Im Kriegsherrn steckt der Herr. Nach dem kurzen e stehen zwei r."
+        },
+        {
+          "falsch": "Könik",
+          "richtig": "König",
+          "optionen": [
+            "König",
+            "Könik",
+            "Könnig"
+          ],
+          "erklaerung": "König schreibt man mit g – das hörst du in die Könige."
+        },
+        {
+          "falsch": "Belagerunk",
+          "richtig": "Belagerung",
+          "optionen": [
+            "Belagerung",
+            "Belagerunk",
+            "Belahgerung"
+          ],
+          "erklaerung": "Wörter auf -ung schreibt man mit g am Ende: die Belagerungen."
+        },
+        {
+          "falsch": "der Fahne",
+          "richtig": "die Fahne",
+          "optionen": [
+            "die Fahne",
+            "der Fahne",
+            "das Fahne"
+          ],
+          "erklaerung": "Es heißt die Fahne."
         }
       ]
     },

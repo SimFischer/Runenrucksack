@@ -52,7 +52,7 @@ import { zeigeLaufende } from './ende-ui.js';
 import { zeigeCode, zeigeEingabe, uebernehmen, neuBeginnen } from './code-ui.js';
 import { zeigeLehrkraft } from './lehrkraft-ui.js';
 import { zeigeVorgeschichte, vorgeschichteFalls, merkeSeite, zeigeSeite } from './geschichte.js';
-import { kapitelFrei, lieblingsAuswahl, LIEBLINGE, merkeRucksack, wertVon, tageImKapitel, LICHT, lichtHeute } from './kapitel.js';
+import { kapitelFrei, lieblingsAuswahl, LIEBLINGE, merkeRucksack, wertVon, tageImKapitel, LICHT, lichtHeute, MAUER, steineHeute } from './kapitel.js';
 import { initVollbild, vollbildMenueKnopf } from './vollbild.js';
 
 let selected = null;   // { src: 'bag'|'store'|'shop', uid?, slot? }
@@ -457,7 +457,7 @@ function showRegion(next) {
       <p class="region-facts">${sym('buch')} Wortfeld: <b>${reg.wortfeldName}</b><br>
       ${sym('kampf')} Am ${tagHeute(reg.tage[1])}. Tag wartet: <b>${boss.name}</b></p>
       <div class="row"><button class="btn primary big" data-act="go">Los geht's</button></div>
-    </div>`, { go: () => { if (reg.dunkel) emit('tipp', { key: 'licht' }); next(); } }, 'region');
+    </div>`, { go: () => { if (reg.dunkel) emit('tipp', { key: 'licht' }); else if (reg.mauer) emit('tipp', { key: 'mauer' }); next(); } }, 'region');
 }
 
 function showFate(next) {
@@ -554,15 +554,20 @@ function pruefeBuch() {
 let lichtVorher = 0; // die neu angezündete Laterne leuchtet kurz auf
 const lichtHtml = (run) => `<span class="licht" title="Jede richtig gelöste Aufgabe zündet eine Laterne an. Im Licht ist der Gegner schwächer.">${Array.from({ length: LICHT.max }, (_, i) => `<img src="${symbolPfad(i < lichtHeute(run) ? 'laterneAn' : 'laterneAus')}" alt=""${i >= lichtVorher && i < lichtHeute(run) ? ' class="neu"' : ''}>`).join('')}</span>`;
 
+// In Aldamar: ein Stück Stadtmauer mit vier Lücken
+let steineVorher = 0;
+const mauerHtml = (run) => `<span class="mauer" title="Jede richtig gelöste Aufgabe setzt einen Stein in die Mauer. Jeder Stein schützt dich im nächsten Kampf.">${Array.from({ length: MAUER.max }, (_, i) => `<i class="${i < steineHeute(run) ? 'an' : ''}${i >= steineVorher && i < steineHeute(run) ? ' neu' : ''}"></i>`).join('')}</span>`;
+
 function renderTop() {
   const run = G.run, reg = region();
   const c = playerCtx();
   $('stat-hero').innerHTML = `${hero() && figurBild(hero().id) ? `<img class="stat-bild" src="${figurBild(hero().id)}" alt="">` : ''}${hero()?.kurz || ''}`;
   $('stat-hero').title = [c.unterklasse?.name, c.fate?.name].filter(Boolean).join(' · ');
   $('stat-hero').hidden = !hero();
-  $('stat-day').innerHTML = `${sym('karte')}<span class="stat-gebiet">${reg.name}</span> <span class="stat-tag">${sym('tag')}${tagHeute()}/${tageGesamt()}</span>${run.dunkel ? lichtHtml(run) : ''}`;
+  $('stat-day').innerHTML = `${sym('karte')}<span class="stat-gebiet">${reg.name}</span> <span class="stat-tag">${sym('tag')}${tagHeute()}/${tageGesamt()}</span>${run.dunkel ? lichtHtml(run) : run.mauer ? mauerHtml(run) : ''}`;
   $('game').style.setProperty('--dunkel', run.dunkel ? 1 - lichtHeute(run) / LICHT.max : 0);
   lichtVorher = lichtHeute(run);
+  steineVorher = steineHeute(run);
   $('stat-hearts').innerHTML = sym('herz').repeat(Math.max(0, run.hearts)) + sym('herz', 'leer').repeat(herzenMax(run) - Math.max(0, run.hearts));
   $('stat-wins').innerHTML = `${sym('pokal')}${run.wins}`;
   syncGold();
