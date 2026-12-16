@@ -104,7 +104,7 @@ In a half circle BEHIND the book stand exactly FIVE people, all facing us, looki
 1. BORGA, a dwarf WOMAN: red braided hair, NO beard, about two thirds as tall as the others, brown leather apron, holds her battle axe upright, the axe head on the floor. No anvil.
 2. EADRUN, a WOMAN of the horse riders: long blonde hair, helmet, green cloak, spear upright, round shield with the horse.
 3. FAELITH, an elf WOMAN: long dark brown hair, pointed ears, green leaf cloak, bow in her hand. She stands directly behind the book, we see her from the waist up.
-4. THERON, a MAN: black and silver armour, winged helmet, black cloak, sword in its sheath.
+4. THERON, a MAN: black and silver armour, winged helmet, black cloak. His drawn sword stands upright in front of him, the point on the floor, both hands rest on the pommel. No scabbard, nothing hangs from his belt.
 5. YSOLDE, a WOMAN: short brown hair, silver armour, blue cloak, blue shield with the white heron.
 Copy faces, hair, clothes and colours from the sheet. Nobody is covered by another person.
 CHECK: five people, four women and one man? Borga without a beard? All weapons straight and in one piece from end to end? Two arms, two legs, five fingers per visible hand? No book spine visible? If something is wrong, repaint it before you show me the picture.
