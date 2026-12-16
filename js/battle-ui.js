@@ -31,7 +31,7 @@ export const battleControl = {
 };
 
 // Feste Bereiche der Kampfszene (siehe gestaltung.css): Mitte 150 px für VS und „Los!“, je Seite eine Spalte
-// für die Figur und eine für den Rucksack. Der Rucksack passt immer in seinen Bereich: Bei mehr Feldern
+// für den Rucksack (außen) und eine für die Figur (innen, dem Gegner gegenüber). Der Rucksack passt immer in seinen Bereich: Bei mehr Feldern
 // (bis 5×4 und Taschen) werden die Felder kleiner, statt dass der Rucksack wächst.
 export const KAMPF_MITTE = 150, KAMPF_OBEN = 150, LEDER = 26;
 export const figurBreite = (w) => Math.round(Math.min(260, Math.max(140, w * 0.16)));
@@ -103,7 +103,8 @@ export function startNight(done) {
   $('fighter-enemy').classList.toggle('stark', !!enemy.stark);
   const h = hero();
   const hb = h && figurBild(h.id), gb = enemy.stark ? bild('stark', reg.id) : gegnerBild(enemy.id);
-  buildFighter('player', (h && kampfPosen(h.id)) || (hb ? `<img class="f-img" src="${hb}" alt="">` : ''), h?.kurz || 'Dein Rucksack', '', bag, playerGrid, evaluateBag(bag, G.DEFS, ctx));
+  buildFighter('player', kampfPosen(h?.id || 'eadrun') || // im Tutorial ist noch kein Held gewählt: Eadrun springt ein
+    (hb ? `<img class="f-img" src="${hb}" alt="">` : ''), h?.kurz || 'Dein Rucksack', '', bag, playerGrid, evaluateBag(bag, G.DEFS, ctx));
   buildFighter('enemy', kampfPosen(enemy.stark ? 'stark-' + reg.id : enemy.id) || (gb ? `<img class="f-img" src="${gb}" alt="">` : ''), enemy.name, armorHtml(), enemy.items, enemyGrid, analyze(enemy.items, G.DEFS));
   posenStart();
   bindArmor();
@@ -283,23 +284,44 @@ export function effektFuer(def) {
   return null;
 }
 
+// Ein Lichtstreif fliegt vom Gegenstand zur eigenen Figur: So sieht man, welcher Gegenstand gerade wirkt. Danach: dann()
+function streif(side, el, farbe, dann) {
+  const fig = $('fighter-' + side).querySelector('.f-figur')?.getBoundingClientRect();
+  if (!el || !fig || !document.body.animate || document.querySelectorAll('.streif').length > 5) { dann(); return; }
+  const von = el.getBoundingClientRect();
+  const ax = von.left + von.width / 2, ay = von.top + von.height / 2, bx = fig.left + fig.width / 2, by = fig.top + fig.height * 0.62;
+  const s = document.createElement('i');
+  s.className = 'streif';
+  s.style.setProperty('--farbe', farbe);
+  document.body.append(s);
+  const lage = (x, y) => `translate(${x}px, ${y}px) translate(-100%, -50%) rotate(${Math.atan2(by - ay, bx - ax)}rad)`;
+  s.animate([{ transform: lage(ax, ay), opacity: 0.4 }, { opacity: 1, offset: 0.3 }, { transform: lage(bx, by), opacity: 0.9 }],
+    { duration: 240 / Math.sqrt(speed), easing: 'ease-in' }).onfinish = () => { s.remove(); dann(); };
+}
+const STREIF_FARBE = { heilung: '#8dff8a', schildblitz: '#8fdcff', feuer: '#ff9a3c', giftwolke: '#b6f25c', eis: '#a8ecff', blitz: '#fff27a' };
+
 function effektFliegt(side, el, def) {
   const e = effektFuer(def);
   // Schutz und Heilung leuchten direkt um die eigene Figur auf
-  if (e?.ziel === 'selbst') { folgeAuf(side, e.bild === 'heilung' ? 'heilung' : 'schutz', speed); return; }
-  if (!e || !el || !document.body.animate || document.querySelectorAll('.effekt').length > 6) return;
-  const zielSeite = e.ziel === 'selbst' ? side : side === 'player' ? 'enemy' : 'player';
+  if (e?.ziel === 'selbst') { streif(side, el, STREIF_FARBE[e.bild], () => folgeAuf(side, e.bild === 'heilung' ? 'heilung' : 'schutz', speed)); return; }
+  if (e) streif(side, el, STREIF_FARBE[e.bild] || '#ffe9a8', () => angriffFliegt(side, e));
+}
+
+// Der Angriff fliegt von der eigenen Figur zum Gegner
+function angriffFliegt(side, e) {
+  if ($('battle').hidden || !document.body.animate || document.querySelectorAll('.effekt').length > 6) return;
+  const zielSeite = side === 'player' ? 'enemy' : 'player';
   const ziel = $('fighter-' + zielSeite).querySelector('.f-figur')?.getBoundingClientRect();
-  const von = el.getBoundingClientRect();
-  if (!ziel) return;
+  const von = $('fighter-' + side).querySelector('.f-figur')?.getBoundingClientRect();
+  if (!ziel || !von) return;
   const f = document.createElement('img');
   f.className = 'effekt';
   f.src = bild('effekte', e.bild);
   document.body.append(f);
-  const ax = von.left + von.width / 2, ay = von.top + von.height / 2, bx = ziel.left + ziel.width / 2, by = ziel.top + ziel.height * 0.45;
+  const ax = von.left + von.width * (side === 'player' ? 0.9 : 0.1), ay = von.top + von.height * 0.6, bx = ziel.left + ziel.width / 2, by = ziel.top + ziel.height * 0.62;
   const winkel = Math.atan2(by - ay, bx - ax) * 180 / Math.PI;
   const dreh = e.bild === 'pfeil' || e.bild === 'feuer' ? ` rotate(${winkel}deg)` : '';
-  const dauer = Math.max(260, 520 / speed);
+  const dauer = Math.max(180, 360 / speed);
   f.animate([
     { transform: `translate(${ax}px, ${ay}px) translate(-50%, -50%)${dreh} scale(.6)`, opacity: 0 },
     { opacity: 1, offset: .2 },
@@ -469,7 +491,7 @@ export function zeigeKampfErgebnis(opts) {
       <img src="${bild('banner', opts.won ? 'sieg' : 'niederlage')}" alt="">
       <span class="erg-titel">${opts.won ? 'Sieg!' : 'Niederlage'}</span>
     </div>
-    <p class="erg-satz">${opts.won ? `${enemy.name} liegt am Boden.${enemy.wuetend ? ` Er war wütend: ${WUETEND_GOLD} Gold mehr für dich!` : ''}` : 'Kopf hoch – morgen packst du deinen Rucksack noch klüger!'}</p>
+    <p class="erg-satz">${opts.won ? `Der ${enemy.name} liegt am Boden.${enemy.wuetend ? ` Er war wütend: ${WUETEND_GOLD} Gold mehr für dich!` : ''}` : 'Kopf hoch – morgen packst du deinen Rucksack noch klüger!'}</p>
     <div class="erg-werte">
       <span class="erg-wert">${sym('pokal')}<b>${opts.wins}</b></span>
       <span class="erg-wert erg-herzen">${herzen}</span>

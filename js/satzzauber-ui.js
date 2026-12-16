@@ -124,6 +124,7 @@ async function spiele(box, k, satz, d, beimTreffer) {
   await new Promise((r) => { const im = new Image(); im.onload = im.onerror = r; im.src = posen(k.helfer); setTimeout(r, 1500); }); // erst zeigen, wenn die Posen da sind
   box.innerHTML = `<div class="zb-band">${worte.map((w, i) => `<span class="${i === 1 ? 'verb' : ''}" style="animation-delay:${i * 0.16}s">${w}</span>`).join(' ')}</div><div class="zb-szene"></div>`;
   const szene = box.querySelector('.zb-szene');
+  await new Promise((r) => { setTimeout(r, 340); }); // Held und Ork treten zur Seite (gestaltung.css), erst dann messen
   const held = $('fighter-player').querySelector('.f-figur'), ork = $('fighter-enemy').querySelector('.f-figur');
   const H = mitte(held), O = mitte(ork), hoch = Math.min(innerHeight * 0.4, 330);
   const boden = Math.min(innerHeight - 24, Math.max(H.y, O.y) - 6);

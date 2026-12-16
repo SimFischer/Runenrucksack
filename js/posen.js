@@ -66,7 +66,7 @@ export function kampfSchlag(side, tempo = 1, kraft = false) {
   spaeter(side, 160 * d, () => {
     kampfPose(side, kraft ? KRAFT : SCHLAEGT);
     el.parentElement.classList.add('vorn');
-    stoss(el, 17 * vor, 300 * d);
+    stoss(el, (buehne ? 17 : 30) * vor, 300 * d);
     spaeter(side, 290 * d, () => { el.parentElement.classList.remove('vorn'); kampfPose(side, STEHT); });
   });
 }
