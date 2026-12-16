@@ -40,27 +40,117 @@ Dauer etwa eine Minute. Sie läuft bei „Ich bin zum ersten Mal hier“ und son
 - **Nach jedem Anführer** kommt beim ersten Sieg eine gerettete Seite zurück: ein Bild und zwei Sätze. Darüber sieht man, wie viele Seiten schon heil sind.
 - **Vor dem Turm** stehen alle fünf Figuren zusammen.
 
-## Prompt für ChatGPT
+## Prompts für ChatGPT (zweite Fassung, 16.12.2026)
+
+Die erste Lieferung war nicht gut genug: falsche Figuren, Buch von vorn und hinten zugleich, Turm wie ein Leuchtturm, springende Orks,
+Dorfleute mit zu großen Gesichtern. Behalten wird nur Bild 8, dort muss der Turm im Fenster neu.
+
+**So geht es am besten**
+
+1. Neuen Chat öffnen und diese Dateien aus `assets/roh/vorlagen/` anhängen: `vorlage-helden.png`, `vorlage-dorfleute.png`, `vorlage-orks.png`,
+   `vorlage-turm-buch.png`. Dazu `assets/roh/titelbild.png` für den Malstil und das gelungene Bild mit Fenwick.
+2. **Schritt 1** schicken. Erst wenn Turm und Buch gefallen, geht es weiter: Sie kommen in fast jedem Bild vor.
+3. Danach die Bilder **einzeln** bestellen, immer im selben Chat. Gefällt eines nicht, nur dieses wiederholen lassen.
+
+### Schritt 1: Turm und Buch festlegen
 
 ```text
-Create 9 separate PNG images for the illustrated prologue of a fantasy RPG for children aged 10 to 12. The story is told like an old picture book: each picture is shown full screen and moves slowly, a parchment scroll with text covers the bottom. Make them one after another and keep exactly the same style, light and characters in all of them. If you cannot finish all of them in one go, deliver them in the given order.
+We are painting the illustrated prologue of a fantasy RPG for children aged 10 to 12, ONE picture per message. These rules are valid for the whole chat.
 
-STYLE: as in the repository SimFischer/Runenrucksack. Please open these files first: assets/roh/titelbild.png, assets/roh/hintergrund-kleinwurzel.png, assets/roh/hintergrund-hrossmark.png, assets/roh/figur-fenwick.png, assets/roh/figur-borga.png, figur-eadrun.png, figur-faelith.png, figur-theron.png, figur-ysolde.png, assets/roh/gegner-orks.png. Hand-painted storybook gouache, fine dark ink outlines, rich colours, cinematic light, strong depth with a clear foreground, middle ground and background. Epic and mysterious, suitable for children: no blood, no injured or dead people.
+ATTACHED: titelbild.png = the painting style of the game. vorlage-helden.png = the five heroes. vorlage-dorfleute.png = the villagers. vorlage-orks.png = the orcs. vorlage-turm-buch.png = simple sketches that show the correct SHAPE of the tower, the eyes and the book (copy the shapes, not the flat drawing style). The picture with the wizard = already finished, same style and level of detail.
 
-IMAGES 1 TO 8: each 1920 x 1080 pixels, not transparent, painted from edge to edge, no frame. The LOWER 30 PERCENT is calm and unimportant (ground, mist, darkness), because the scroll covers it. Everything important is in the upper 70 percent and at least 120 pixels away from the left and right edge, because the camera moves.
+STYLE: hand-painted storybook gouache, fine dark ink outlines, rich colours, cinematic light, clear foreground, middle ground and background. Natural proportions. No cartoon faces, no oversized heads, no big shiny eyes.
+FORMAT of every story picture: landscape 16:9, 1920 x 1080 pixels, painted from edge to edge, no frame. The lower 30 percent is calm (ground, mist, darkness), because a text scroll covers it. Everything important is in the upper 65 percent and not close to the left and right edge.
+NEVER: letters, numbers, readable text or labels from the reference sheets, real-world or political symbols, blood, figures or buildings from existing films, a burning eye on the tower.
 
-IMAGE 1: vorgeschichte-1.png. Wide golden morning view over the whole land: green hills with round doors, grassland with a golden hall, a forest, a snowy mountain, a white city on rings, the sea on the horizon. Fine golden sparks of light float above trees, houses and animals.
-IMAGE 2: vorgeschichte-2.png. A bright round hall of white stone. In the middle a huge open book on a stone stand, golden light rising from its pages. Around it stand exactly five guardians, seen from the side and from behind: a dwarf, a horse rider in a green cloak, an elf, a city soldier in black and silver, a knight in blue and silver. NOT the five player heroes, but people of the same peoples.
-IMAGE 3: vorgeschichte-3.png. A grey ash plain under a dark violet sky, in the distance a single slender black tower with one pale light. Above it a huge shadow made of smoke and swirling ink rises, with no face, only two faint, sad, pale eyes.
-IMAGE 4: vorgeschichte-4.png. The same hall and the same book as in image 2, now at night, in a storm of ink and smoke. The great book is being torn in two in the air, hundreds of pages and small glowing blue and golden stones fly outwards towards the viewer. No persons.
-IMAGE 5: vorgeschichte-5.png. A village market in the green hills, in grey light, the colours half faded. A signpost with arrows pointing in impossible directions, all its boards EMPTY. A baker and a customer look at each other helplessly, a child looks at an empty book page. Little dull grains of light fall from the things like dust.
-IMAGE 6: vorgeschichte-6.png. Evening in the grassland. A column of orcs with torches (the orcs from gegner-orks.png) marches past, carrying a chest full of glowing stones. In the dark foreground a small fox hides behind a rock and watches.
-IMAGE 7: vorgeschichte-7.png. The black tower seen from far below, enormous, above a river of dull red glow. At the very top, behind a window, the torn half of the book shines like a small golden heart. A narrow path winds up to the gate.
-IMAGE 8: vorgeschichte-8.png. A warm room under the roof by candlelight. The old wizard Fenwick (exactly as in figur-fenwick.png) sits at a table, needle and golden thread beside him, and holds out a brown leather backpack towards the VIEWER, smiling, a soft golden light comes out of it. Through the round window you see the sunrise and, tiny and far away, the black tower.
+TASK NOW: paint ONE design sheet, 1920 x 1080 pixels, with three separate things on a plain grey background:
+LEFT, THE SHADOW TOWER, as tall as the sheet. It must look threatening, ancient and magical. Shape exactly as in the sketch: a needle of black volcanic rock that has grown out of a jagged cliff, sharp edges, deep cracks, slightly twisted. At the top it splits into a broken crown of long, uneven, blade-like spikes. A few very narrow slits glow pale violet from inside, violet mist creeps around the base. High between the spikes hovers one small golden spark.
+It must NOT look like a lighthouse: no roof, no smooth or round walls, no bricks, no big window, no balcony, no lamp, no door that is visible from afar.
+TOP RIGHT, THE BOOK OF WORDS, whole: a very large open book, tilted towards us, so that we look straight onto the two open pages. We see ONLY the two pages and a narrow rim of the brown leather cover with golden corners around them. Spine, clasp and outside of the cover are NOT visible, because they are behind the book. Soft golden light.
+BOTTOM RIGHT, THE SAME BOOK, TORN: two separate halves seen from the same direction. Each half is a stack of pages lying on ONE cover board. The torn edge is on the INNER side of each half, with ragged paper. No spine, no outside of the cover.
 
-IMAGE 9: schriftrolle.png, 1800 x 460 pixels, fully TRANSPARENT background. One wide unrolled parchment scroll, seen straight from the front, perfectly horizontal and symmetrical: at the left and at the right end a rolled-up roll with a wooden rod and golden knobs, each 130 pixels wide, between them an EVEN, completely empty, light parchment surface with slightly worn upper and lower edges. No text, no stains in the middle, no cast shadow.
+Show me only this sheet. Wait for my OK before you paint the first picture.
+```
 
-NOT ALLOWED: no letters, numbers or readable text anywhere (book pages show only soft grey lines), no ornaments that resemble real-world or political symbols, no figures, buildings or costumes from existing films or games, no burning eye on the tower.
+### Bild 2: Die Wächter
 
-BEFORE YOU FINISH: look at every image at 100 %. Exactly two arms, two legs and five fingers per visible hand? Exactly five guardians in image 2? Is it the same book in images 2, 4 and 7, the same tower in images 3, 7 and 8? Does Fenwick look exactly like his reference picture? Nothing melted, doubled or cut off? Is the lower 30 percent really calm? Repaint every fault. Deliver all nine PNG files in one zip, in the folder assets/roh/ui/, with exactly these names.
+```text
+Picture 2: vorgeschichte-2.png. Use the BOOK from our design sheet.
+A bright round hall of white stone with tall windows, warm morning light. In the centre, on a low stone stand, the large open book, tilted towards us: we look onto the two open pages, golden light rises from them.
+In a half circle BEHIND the book stand exactly FIVE people, all facing us, looking down at the book with respect. They are exactly the five heroes from vorlage-helden.png, from left to right:
+1. BORGA, a dwarf WOMAN: red braided hair, NO beard, about two thirds as tall as the others, brown leather apron, holds her battle axe upright, the axe head on the floor. No anvil.
+2. EADRUN, a WOMAN of the horse riders: long blonde hair, helmet, green cloak, spear upright, round shield with the horse.
+3. FAELITH, an elf WOMAN: long dark brown hair, pointed ears, green leaf cloak, bow in her hand. She stands directly behind the book, we see her from the waist up.
+4. THERON, a MAN: black and silver armour, winged helmet, black cloak, sword in its sheath.
+5. YSOLDE, a WOMAN: short brown hair, silver armour, blue cloak, blue shield with the white heron.
+Copy faces, hair, clothes and colours from the sheet. Nobody is covered by another person.
+CHECK: five people, four women and one man? Borga without a beard? All weapons straight and in one piece from end to end? Two arms, two legs, five fingers per visible hand? No book spine visible? If something is wrong, repaint it before you show me the picture.
+```
+
+### Bild 3: Der Schatten erwacht
+
+```text
+Picture 3: vorgeschichte-3.png. Use the TOWER from our design sheet.
+A cracked plain of grey ash under a black-violet sky, cold light, thin violet lightning far away. Low camera. In the right third stands the shadow tower on its cliff, huge and threatening, its spikes cut into the sky.
+From the spikes rises a gigantic shadow of smoke and swirling black ink and fills more than half of the sky. It leans forward over the land, two long smoke arms with claw-like fingers reach towards us. No face and no mouth, only TWO LARGE, pale glowing eyes, clearly visible, narrow and slanted exactly as in the sketch: the INNER corners near the middle are LOW, the OUTER corners are HIGH, like angry eyebrows. He looks furious and dangerous, not sad, not tired.
+In the foreground a few broken signposts and stones without any writing. No persons.
+CHECK: Do the eyes look angry? Is there no roof, no big window, nothing of a lighthouse?
+```
+
+### Bild 4: Das Buch zerreißt
+
+```text
+Picture 4: vorgeschichte-4.png. The same hall as in picture 2, now at night, the windows broken open by a storm. Use the TORN BOOK from our design sheet.
+High above the empty stone stand the book is being torn apart: two separate halves float in the air, about two hand widths apart, both tilted towards us. We look onto the pages of both halves. Each half is a stack of pages on ONE cover board, the ragged torn edge on the inner side. A bright golden flash bursts out between the halves. NO spine, NO clasp, NO outside of the cover is visible.
+Two dark smoke hands of the shadow hold the outer edges of the halves and pull them apart. Dozens of loose pages and small glowing rune stones, smooth flat pebbles in blue and gold, fly outwards and towards us, the closest ones large and slightly blurred. No persons.
+CHECK: Do you see only pages and narrow cover rims, never the back of the book? Exactly two halves?
+```
+
+### Bild 5: Die Wörter zerbrechen
+
+```text
+Picture 5: vorgeschichte-5.png. The village Kleinwurzel: green hills, round doors, small market stalls, old oak. A grey, heavy day, the colours are fading.
+This is a WIDE landscape picture. The people are small: nobody is taller than one quarter of the picture height. No close-ups.
+In the middle distance stand four villagers, exactly the people from vorlage-dorfleute.png: the same natural faces, small eyes, curly hair, pointed ears, bare feet. The miller and the gardener woman talk past each other, he points left, she points right, both shrug. The mayor holds an empty sheet of paper and scratches his head. A child in front of a round door looks at the empty wooden sign above it.
+In the foreground on the right, large, an old crooked signpost with four wooden arrows that point in impossible directions, one into the ground, one into the sky. All boards are EMPTY.
+From the doors, signs and stalls fine golden dust falls off and blows away, the things lose their colour where it leaves them.
+CHECK: Do the people look like vorlage-dorfleute.png, without big heads and without big round eyes? Is there no writing?
+```
+
+### Bild 6: Die Orks ziehen durchs Land
+
+```text
+Picture 6: vorgeschichte-6.png. Evening in the wide grassland, last orange light on the horizon, dark clouds above. Use the TOWER from our design sheet, small and far away on the horizon in the centre.
+We stand behind a column of orcs and see them FROM BEHIND. They march away from us on a muddy road towards the tower, two by two, about ten orcs, getting smaller into the distance. They look like vorlage-orks.png, right side: hooded scouts, orcs with round iron helmets and fur collars, some with torches, one wolf rider at the side. High grass covers their legs up to the knees. They walk calmly and heavily, the weight on the ground, shoulders bent forward. NOBODY jumps, runs or spreads his legs.
+In the middle of the column two orcs pull a simple wooden cart with two wheels. On it stands an open chest full of glowing blue and golden rune stones. A few stones have fallen onto the road and still glow.
+In the dark foreground on the left a small fox hides behind a rock, seen from the side, and watches them.
+CHECK: Are all orcs seen from behind? Do all feet stand on the ground or in the grass? Two arms per orc? Cart with two round, complete wheels?
+```
+
+### Bild 7: Der Schattenturm
+
+```text
+Picture 7: vorgeschichte-7.png. Use the TOWER from our design sheet, this is its big moment.
+Seen from far below, strong perspective: the shadow tower rises above a black gorge with a dull red glow at the bottom, so tall that clouds swirl around its middle. Violet lightning, ash in the air, broken stone arches on the cliffs. A narrow, dangerous path with hundreds of steps and two broken bridges winds up to its foot.
+High between the spikes of the crown shines ONE small, warm golden light, like a star that is held prisoner: it is the heart of the book. We do NOT see a book, only its golden light, and it is tiny compared with the tower.
+At the very bottom of the path stands one tiny hooded figure with a backpack, seen from behind, so that we feel how enormous the tower is.
+CHECK: No roof, no window, no lighthouse, no burning eye, no book? Does the tower look exactly like on the design sheet?
+```
+
+### Bild 8: Fenwick (nur den Turm im Fenster ändern)
+
+```text
+Picture 8: vorgeschichte-8.png. Take the attached finished picture of the wizard with the backpack. Keep EVERYTHING exactly as it is: the wizard, his face, hands, the backpack, the room, the light. Change ONLY the tower outside the round window: replace it with the SHADOW TOWER from our design sheet, small and far away on its jagged cliff, black against the sunrise, with the broken crown of spikes. No roof, no lit window. 1920 x 1080 pixels.
+```
+
+### Bild 1 und die Schriftrolle
+
+Nur nötig, wenn sie dir in der ersten Lieferung nicht gefallen.
+
+```text
+Picture 1: vorgeschichte-1.png. Wide golden morning view from a hill over the whole land, the same landscape as in titelbild.png, but without the wanderer: green hills with round doors in the foreground, behind them grassland with a golden hall, the mountain with the dwarf gate on the left, the white city in the distance. NO tower, the world is still whole. Fine golden sparks of light float above trees, houses and animals, as if every thing had its own small light. No persons.
+```
+
+```text
+Now a game element: schriftrolle.png, 1800 x 460 pixels, fully TRANSPARENT background. One wide unrolled parchment scroll, seen straight from the front, perfectly horizontal and symmetrical: at the left and at the right end a rolled-up roll with a wooden rod and golden knobs, each exactly 130 pixels wide, between them an EVEN, completely empty, light parchment surface with slightly worn upper and lower edges. No text, no stains in the middle, no cast shadow.
 ```
