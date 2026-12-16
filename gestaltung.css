@@ -1292,7 +1292,8 @@ body:has(#zauber) #tip-bubble, body:has(#kampf-ergebnis) #tip-bubble { display: 
 .geschichte { position: fixed; inset: 0; z-index: 300; background: #0d0805; overflow: hidden; cursor: pointer; animation: ge-auf .6s both; user-select: none; -webkit-user-select: none; }
 .geschichte.weg { opacity: 0; transition: opacity .45s; pointer-events: none; }
 @keyframes ge-auf { from { opacity: 0; } }
-.ge-bilder img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: var(--nach); animation: ge-auf .9s both, ge-fahrt 16s cubic-bezier(.3, .1, .4, 1) both; }
+/* Auf dem iPad die ganze Breite zeigen; was unten fehlt, liegt dunkel unter der Schriftrolle */
+.ge-bilder img { position: absolute; left: 0; top: 0; width: 100%; height: min(100%, max(56.25vw, 78%)); object-fit: cover; object-position: 50% 0; transform-origin: 50% 30%; transform: var(--nach); -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); animation: ge-auf .9s both, ge-fahrt 16s cubic-bezier(.3, .1, .4, 1) both; }
 @keyframes ge-fahrt { from { transform: var(--von); } to { transform: var(--nach); } }
 .ge-bilder::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(8, 4, 2, .75)), radial-gradient(ellipse at center, transparent 60%, rgba(8, 4, 2, .55)); }
 .ge-weg { position: absolute; right: 18px; top: 18px; min-height: 48px; }
