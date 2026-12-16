@@ -43,11 +43,29 @@ Die Gebiete verteilen sich auf **Kapitel** (`js/kapitel.js`), jedes etwa eine Sc
 | Kapitel | Gebiete | Stand |
 | --- | --- | --- |
 | 1. Der Aufbruch | Kleinwurzel, Hrossmark (10 Tage) | fertig |
-| 2. Berg und Feste | Duramar (Tage 1–5), danach Aldamar (Tage 6–10) | Duramar spielbar, Bilder: `PROMPTS-KAPITEL2.md` |
+| 2. Berg und Feste | Duramar (Tage 1–5), danach Aldamar (Tage 6–10) | Duramar fertig (Bilder: `PROMPTS-KAPITEL2.md`), Aldamar geplant (siehe unten) |
 | 3. Ins Aschland | zerstörte Flussstadt, Aschland, Schattenturm | geplant |
+
+Es bleibt bei drei Kapiteln (entschieden am 16.12.2026). Offen: Khazrûm könnte in Kapitel 3 die Flussstadt ersetzen, als Weg unter den
+Bergen hindurch ins Aschland. Lindrael, Dornwald und Silberbucht gehören zu keinem Kapitel, sie wären etwas für die freie Welt.
 
 Kapitel 2 ist frei, sobald Kapitel 1 geschafft ist (steht im Heldencode) oder wenn die Lehrkraft es für alle freigibt. Man nimmt drei
 Lieblingsstücke mit, sonst leihen die Zwerge welche, und hat drei Herzen. In der Mine zündet jede gelöste Aufgabe eine Laterne an.
+
+### Aldamar (Entwurf, noch nicht gebaut)
+
+Nach dem Drachenwurm (Tag 5 des Kapitels) führt der Weg aus dem Berg zur Weißen Feste. Die Orks belagern sie.
+
+- **Spielidee:** Die Stadtmauer hat Lücken. Jede richtig gelöste Aufgabe setzt einen Stein ein (höchstens vier am Tag), jeder Stein gibt im
+  nächsten Kampf Startblock. Am nächsten Morgen hat die Mauer wieder Lücken. Gegenstück zu den Laternen in Duramar.
+- **Wortfeld:** Burg und Rittertum (im Wortschatz schon vorhanden).
+- **Neues Grammatikthema:** wörtliche Rede. Stufe 1: Was wird gesprochen? Stufe 2: Begleitsatz vorn mit Doppelpunkt und Anführungszeichen.
+  Stufe 3: Begleitsatz hinten mit Komma. Die Boten und Wachen liefern die Sätze.
+- **Gegner:** Rammbock-Ork und Schild-Ork; Boss ist der Ork-Kriegsherr am letzten Tag des Kapitels.
+- **Gegenstände (nur hier):** der Flügelhelm, die Lanze, das Banner, der Mauerstein, die Rittertasche.
+- **Briefe:** acht, von Wachen, Botinnen und der Köchin der Burg, Schwierigkeit 1 bis 3.
+- **Bildpakete:** 1. Gegner mit Kampfposen, 2. Hintergrund und Karte, 3. Gegenstände.
+- **Technik:** Kapitel 2 wird zehn Tage lang; Herzen und Schwierigkeit neu abstimmen. Alte Heldencodes und laufende Spiele bleiben gültig.
 
 ### Völker
 
