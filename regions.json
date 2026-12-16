@@ -1,5 +1,6 @@
 {
-  "_hinweis": "Die Gebiete eines Laufs. tage: von–bis. stimmung: Hintergrundfarben (oben, unten) und Akzentfarbe. wortfeld: passt zu den Wortfeldern in items.json. gegner und boss: ids aus enemies.json; der Boss kommt am letzten Tag des Gebiets.",
+  "_hinweis": "Die Gebiete eines Laufs. tage: von–bis. stimmung: Hintergrundfarben (oben, unten) und Akzentfarbe. wortfeld: passt zu den Wortfeldern in items.json. gegner und boss: ids aus enemies.json; der Boss kommt am letzten Tag des Gebiets. gebiete: Kapitel 1; kapitel: alle weiteren Kapitel (Tage zählen intern weiter: Kapitel 2 ab Tag 11, js/kapitel.js). dunkel: Laternen gehen mit gelösten Aufgaben an.",
+  "erstes": { "name": "Der Aufbruch", "text": "Von den grünen Hügeln bis vor den dunklen Turm.", "bild": "kleinwurzel" },
   "gebiete": [
     {
       "id": "kleinwurzel",
@@ -24,6 +25,29 @@
       "text": "Weite Graslande, Wind im Gras und Holzhallen mit goldenen Dächern. Hier jagen die Wolfsreiter der Orks – und ihr Häuptling ist der gefährlichste von allen.",
       "gegner": ["spaeher", "wolfsreiter", "schildork", "schamane"],
       "boss": "haeuptling"
+    }
+  ],
+  "kapitel": [
+    {
+      "nr": 2,
+      "name": "Berg und Feste",
+      "text": "In den Zwergenminen von Duramar sind die Lichter erloschen. Bring sie zurück!",
+      "bild": "duramar",
+      "gebiete": [
+        {
+          "id": "duramar",
+          "name": "Duramar",
+          "emoji": "⛏️",
+          "tage": [11, 15],
+          "dunkel": true,
+          "stimmung": { "oben": "#4a3f36", "unten": "#15100c", "akzent": "#ffb454" },
+          "wortfeld": "schmiede",
+          "wortfeldName": "Schmieden und Handwerk",
+          "text": "Säulen aus Stein, Adern aus Gold und uralte Schmieden. Doch tief im Berg ist ein Drachenwurm erwacht – und alle Laternen sind erloschen. Jede richtig gelöste Aufgabe zündet eine wieder an.",
+          "gegner": ["hoehlenork", "schildork", "schamane"],
+          "boss": "drachenwurm"
+        }
+      ]
     }
   ]
 }

@@ -78,6 +78,16 @@ const PROFIL_SATZ = { ...PROFIL, satzschmiedeGesehen: true, lernstand: { satzgli
   sprueche: [{ satz: 'Eadrun schlägt den Ork.', verb: 'schlagen', umgestellt: false, werte: 'Schaden 7,5 · alle 4 s' },
     { satz: 'Sofort schützt die Eule uns.', verb: 'schützen', umgestellt: true, werte: 'Block 11 · alle 4,2 s' }] };
 
+// Kapitel 1 ist geschafft: Kapitel 2 ist frei, der Rucksack ist gemerkt
+const PROFIL_K2 = { ...PROFIL, kapitel: 2, stats: { laeufe: 4, siege: 22, gewonnen: 1 }, rucksack: { hero: 'eadrun', unterklasse: 'sturmreiterin', begleiter: 'igel', items: [
+  { id: 'feuer+schwert', stern: 2 }, { id: 'speer', stern: 2, sockel: { siegel: 'siegel-der', runen: [] } }, { id: 'kettenhemd' }, { id: 'heiltrank' }, { id: 'schild', stern: 2 }, { id: 'brot' }, { id: 'horn' }, { id: 'stiefel', stern: 3 }, { id: 'helm' }] } };
+const KAP2_WAHL = `await __klick('#btn-known'); await __klick('#btn-new', 500); await __klick('[data-kapitel="2"]', 500);`;
+// Kapitel 2 starten und die Schritte am Morgen selbst bestimmen: __weiter('tor') lädt den Lauf mit dieser Warteschlange neu
+const KAP2 = `${KAP2_WAHL} for (const i of [0, 1, 2]) await __klick('[data-nr="' + i + '"]', 60); await __klick('.lieblinge [data-los]', 400); await __klick('#sammlung-layer [data-los]', 1800);
+  const __nein = document.querySelector('#aufgabe [data-nein]'); if (__nein) { __nein.click(); await __s(300); }
+  const __st = await import(new URL('js/state.js', location.href).href);
+  const __weiter = (...q) => { __G.run.queue = q; document.querySelector('#modal').hidden = true; document.querySelectorAll('.raetseltor, .reise').forEach((x) => x.remove()); __st.save(); document.querySelector('#btn-continue').click(); setTimeout(() => document.querySelectorAll('#tip-bubble').forEach((x) => x.remove()), 300); };`;
+
 // Lauf starten (Figur Eadrun) bis zum Spielfeld
 const SATZ = `
       const { zeigeSatzschmiede } = await import(new URL('js/satzschmiede-ui.js', location.href).href);
@@ -188,6 +198,21 @@ const BILDSCHIRME = [
   { name: 'morgen', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.ohneUebergang = false;
       __stimmung.zeigeUebergang('morgen', __stimmung.morgenText('Kleinwurzel', true, 2, 10, 10), 'assets/hintergrund-kleinwurzel.webp', () => {}); await __s(1300);` },
   { name: 'haendler-spricht', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __stimmung.haendlerSagt('morgen'); await __s(600);` },
+  // Kapitel 2 (js/kapitel.js): Wahl des Kapitels, Lieblingsstücke, Duramar
+  { name: 'kapitel-wahl', profil: PROFIL_K2, ohneScroll: true, schritte: `await __klick('#btn-known'); await __klick('#btn-new', 900);` },
+  { name: 'lieblinge', profil: PROFIL_K2, ohneScroll: true, schritte: `await __klick('#btn-known'); await __klick('#btn-new', 500); await __klick('[data-kapitel="2"]', 500); await __klick('[data-nr="0"]', 100); await __klick('[data-nr="2"]', 300);` },
+  { name: 'lieblinge-leihe', profil: { ...PROFIL_K2, rucksack: null }, ohneScroll: true, schritte: `${KAP2_WAHL} await __klick([...document.querySelectorAll('.figur-karte')].find((k) => k.textContent.includes('Eadrun')), 400); await __klick('[data-los]', 400); await __klick('.begleiter-karte[data-begleiter="igel"]', 400); await __klick('#figur-detail [data-los]', 600);` },
+  { name: 'duramar-ankunft', profil: PROFIL_K2, schritte: `${KAP2} __weiter('gebiet'); await __s(500);` },
+  { name: 'duramar-laden', profil: PROFIL_K2, ohneScroll: true, schritte: `${KAP2} __weiter(); await __s(600);` },
+  { name: 'duramar-laden-hell', profil: PROFIL_K2, ohneScroll: true, schritte: `${KAP2} __G.run.licht = { tag: 11, zahl: 3 }; __weiter(); await __s(1500);` },
+  { name: 'duramar-tor', profil: PROFIL_K2, ohneScroll: true, schritte: `${KAP2} __weiter('tor'); await __s(600);` },
+  { name: 'duramar-karte', profil: PROFIL_K2, ohneScroll: true, schritte: `${KAP2} __G.run.day = 12; __weiter('weg'); await __s(900);` },
+  { name: 'duramar-kampf', profil: PROFIL_K2, ohneScroll: true, schritte: `${KAP2} __G.run.licht = { tag: 11, zahl: 4 }; __weiter(); await __s(400); (await import(new URL('js/battle-ui.js', location.href).href)).startNight(() => {}); await __s(900);` },
+  { name: 'duramar-anfuehrer', profil: PROFIL_K2, ohneScroll: true, schritte: `${KAP2} __G.run.day = 15; __weiter(); await __s(400); (await import(new URL('js/battle-ui.js', location.href).href)).startNight(() => {}); await __s(900);` },
+  { name: 'duramar-stark', profil: PROFIL_K2, ohneScroll: true, schritte: `${KAP2} __G.run.day = 13; __G.run.elite = { tag: 13, falle: true }; __weiter(); await __s(400); (await import(new URL('js/battle-ui.js', location.href).href)).startNight(() => {}); await __s(900);` },
+  { name: 'duramar-licht', profil: PROFIL_K2, ohneScroll: true, schritte: `${KAP2} __weiter('gebiet'); await __s(700); await __klick('#modal [data-act="go"]', 900);` },
+  { name: 'duramar-ende', profil: PROFIL_K2, schritte: `${KAP2} const { zeigeLaufende } = await import(new URL('js/ende-ui.js', location.href).href); const { laufAbschluss } = await import(new URL('js/fortschritt.js', location.href).href); Object.assign(__G.run, { day: 15, wins: 4, over: 'won' }); zeigeLaufende(__G.run, laufAbschluss(__G.PROFIL, __G.run, { achievements: __G.ACH }), { neu() {}, home() {} }); await __s(900);` },
+  { name: 'kapitel-frei', profil: PROFIL, schritte: `${LAUF} const { zeigeLaufende } = await import(new URL('js/ende-ui.js', location.href).href); const { laufAbschluss } = await import(new URL('js/fortschritt.js', location.href).href); Object.assign(__G.run, { day: 10, wins: 7, over: 'won' }); zeigeLaufende(__G.run, { ...laufAbschluss(__G.PROFIL, __G.run, { achievements: __G.ACH }), aufgestiegen: false, kapitelNeu: __G.KAPITEL[1] }, { neu() {}, home() {} }); await __s(1500);` },
   { name: 'reisekarte', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.run.day = 7; await __klick('#stat-day', 900);` },
   { name: 'reisekarte-anfang', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} await __klick('#stat-day', 900);` },
   { name: 'reisekarte-wandert', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.ohneUebergang = false; __G.run.day = 5;

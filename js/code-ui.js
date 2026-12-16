@@ -141,6 +141,7 @@ export function uebernehmen(r) {
   const p = alt && alt.xp === r.xp ? alt : { ...neuesProfil(), klasse: alt?.klasse || null };
   p.xp = r.xp;
   p.tutorial = p.tutorial || r.tutorial;
+  if (r.kapitel) p.kapitel = Math.max(p.kapitel || 1, r.kapitel);
   G.PROFIL = p;
   saveProfil();
   if (p.tutorial) setPref('tutorial', 'fertig');

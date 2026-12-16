@@ -1,7 +1,7 @@
 // Heldencode und Klassen-Code (ohne Darstellung, testbar).
 //
 // Heldencode (seit Version 2): genau 6 Zeichen, angezeigt in zwei Dreiergruppen (K7Q-M2X) – kurz genug fürs Heft.
-// 5 Inhaltszeichen (Version 2 Bit, Tutorial geschafft 1 Bit, Erfahrung 21 Bit) und 1 Prüfzeichen, das jeden
+// 5 Inhaltszeichen (Version 2 Bit, Tutorial geschafft 1 Bit, Kapitel 2 Bit, Erfahrung 19 Bit) und 1 Prüfzeichen, das jeden
 // einzelnen Tippfehler und jeden Dreher zweier Nachbarzeichen erkennt. Rang, Figuren und Designs ergeben sich aus
 // der Erfahrung; Buch der Wörter, Erfolge, Regelkarten, Statistik und Lernstand bleiben nur auf dem Gerät.
 //
@@ -19,7 +19,9 @@ import { GROW_ORDER, baseBagCells } from './logic.js';
 export const ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'; // 31 Zeichen
 export const CODE_VERSION = 1; // alte, lange Codes
 export const HELD_VERSION = 1;  // kurzer Heldencode (2 Bit: 1–3)
-export const MAX_XP = 2 ** 21 - 1; // mehr Erfahrung wird gekappt (der höchste Rang beginnt weit darunter)
+// Die 21 Bit: unten 19 Bit Erfahrung, oben 2 Bit, welches Kapitel schon frei ist (0 = nur das erste; so gelten alte Codes weiter)
+const XP_BIT = 2 ** 19;
+export const MAX_XP = XP_BIT - 1; // mehr Erfahrung wird gekappt (der höchste Rang beginnt weit darunter)
 export const TYP = { held: 0, reise: 1 };
 export const STAT_KEYS = ['laeufe', 'siege', 'gewonnen', 'ohneFehler', 'orkFehler', 'saetze', 'komposita', 'sterne4', 'richtig'];
 const REGEL_KEYS = ['artikel', 'mehrzahl', 'personalform', 'praeteritum', 'steigerung', 'rechtschreibung'];
@@ -166,7 +168,8 @@ function zeichenWerte(roh) {
 
 export function heldencode(profil) {
   const xp = Math.min(MAX_XP, Math.max(0, Math.floor(profil.xp || 0)));
-  let n = (xp * 2 + (profil.tutorial ? 1 : 0)) * 4 + HELD_VERSION;
+  const kapitel = Math.max(0, Math.min(3, (profil.kapitel || 1) - 1));
+  let n = ((kapitel * XP_BIT + xp) * 2 + (profil.tutorial ? 1 : 0)) * 4 + HELD_VERSION;
   const werte = [];
   for (let k = 0; k < KURZ - 1; k++) { werte.unshift(n % 31); n = Math.floor(n / 31); }
   werte.push(((31 - pruefsumme(werte)) * INV6) % 31);
@@ -180,8 +183,9 @@ function leseKurz(roh) {
   const n = werte.slice(0, -1).reduce((a, v) => a * 31 + v, 0);
   const version = n % 4, rest = Math.floor(n / 4);
   if (version > HELD_VERSION) throw new CodeFehler('version');
-  if (version === 0 || rest > MAX_XP * 2 + 1) throw new CodeFehler('kaputt');
-  return { typ: 'held', xp: Math.floor(rest / 2), tutorial: rest % 2 === 1, alt: false };
+  if (version === 0 || rest >= XP_BIT * 8) throw new CodeFehler('kaputt');
+  const inhalt = Math.floor(rest / 2);
+  return { typ: 'held', xp: inhalt % XP_BIT, ...(inhalt >= XP_BIT ? { kapitel: Math.floor(inhalt / XP_BIT) + 1 } : {}), tutorial: rest % 2 === 1, alt: false };
 }
 
 function textZuBytes(text) {
@@ -470,7 +474,9 @@ export const istKlassenCode = (text) => saeubern(text).startsWith(KLASSEN_PREFIX
 export function klassenCode(einst, reg) {
   const w = new Schreiber();
   packe(w, reg.teil('thema:').map((t) => einst.themen?.[t] ?? STANDARD_STUFE), 2);
-  if (einst.wege === false) w.uint(1); // Wege auf der Reisekarte aus (fehlt: an, so bleiben alte Codes gültig)
+  // 1: Wege auf der Reisekarte aus, 2: Kapitel 2 ist frei (fehlt: normal, so bleiben alte Codes gültig)
+  const extra = (einst.wege === false ? 1 : 0) + (einst.kapitel >= 2 ? 2 : 0);
+  if (extra) w.uint(extra);
   return `${KLASSEN_PREFIX}-${bytesZuText(w.b)}`;
 }
 
@@ -480,8 +486,8 @@ export function leseKlassenCode(text, reg) {
   if (!roh.startsWith(KLASSEN_PREFIX)) throw new CodeFehler('kaputt');
   const r = new Leser(textZuBytes(roh.slice(KLASSEN_PREFIX.length)));
   const werte = entpacke(r, 2);
-  const ohneWege = r.mehr() && r.uint() === 1;
-  return { ...(ohneWege ? { wege: false } : {}), themen: Object.fromEntries(reg.teil('thema:').map((t, k) => [t, werte[k] ?? 0])) };
+  const extra = r.mehr() ? r.uint() : 0;
+  return { ...(extra & 1 ? { wege: false } : {}), ...(extra & 2 ? { kapitel: 2 } : {}), themen: Object.fromEntries(reg.teil('thema:').map((t, k) => [t, werte[k] ?? 0])) };
 }
 
 // Liest einen Heldencode: 6 Zeichen – oder einen alten, langen Helden- oder Reisecode, aus dem Erfahrung und

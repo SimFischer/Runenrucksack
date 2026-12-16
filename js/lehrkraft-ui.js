@@ -47,6 +47,7 @@ const STUFEN = [['Aus', 0], ['★', 1], ['★★', 2], ['★★★', 3]];
 
 function einstellungen() {
   const themen = { ...standard(), ...(G.PROFIL.klasse?.themen || {}) };
+  let kapitel2 = G.PROFIL.klasse?.kapitel >= 2; // Kapitel 2 für alle frei
   let wege = G.PROFIL.klasse?.wege !== false; // Wege auf der Reisekarte
   const box = ebene(`
     <h2>${sym('eule')} Themen für die Klasse</h2>
@@ -70,23 +71,26 @@ function einstellungen() {
         <span class="lk-wahl">${STUFEN.map(([text, s]) => `<button class="btn small${s === max ? ' primary' : ''}" data-thema="${t.id}" data-stufe="${s}">${text}</button>`).join('')}</span>
       </div>`;
     }).join('') + `<div class="lk-zeile${wege ? '' : ' aus'}"><span class="lk-name"><span><b>Wege auf der Reisekarte</b></span><small>${wege ? 'Die Kinder wählen jeden Morgen selbst den nächsten Halt.' : 'Es gibt nur einen Weg mit Begegnungen und Briefen.'}</small></span>
-        <span class="lk-wahl"><button class="btn small${wege ? '' : ' primary'}" data-wege="0">Aus</button><button class="btn small${wege ? ' primary' : ''}" data-wege="1">An</button></span></div>`;
-    const code = klassenCode({ themen, wege }, reg());
+        <span class="lk-wahl"><button class="btn small${wege ? '' : ' primary'}" data-wege="0">Aus</button><button class="btn small${wege ? ' primary' : ''}" data-wege="1">An</button></span></div>
+      <div class="lk-zeile"><span class="lk-name"><span><b>Kapitel 2: ${G.KAPITEL[1].name}</b></span><small>${kapitel2 ? 'Alle Kinder können die Zwergenminen sofort spielen.' : 'Frei, sobald ein Kind Kapitel 1 geschafft hat.'}</small></span>
+        <span class="lk-wahl"><button class="btn small${kapitel2 ? '' : ' primary'}" data-kap="0">Nach Kapitel 1</button><button class="btn small${kapitel2 ? ' primary' : ''}" data-kap="1">Für alle</button></span></div>`;
+    const code = klassenCode({ themen, wege, ...(kapitel2 ? { kapitel: 2 } : {}) }, reg());
     const an = Object.values(themen).filter(Boolean).length;
     box.querySelector('.lk-code').innerHTML = `<p>Klassen-Code (${an} von ${G.THEMEN.themen.length} Themen an):</p>
       <div class="code-text lk-code-text">${code.split('-').map((g) => `<span>${g}</span>`).join('')}</div>
       <p class="muted">Die Kinder tippen ihn im Startmenü bei „Heldencode“ ein. Er wird auf ihrem iPad gespeichert.</p>`;
+    liste.querySelectorAll('[data-kap]').forEach((b) => { b.onclick = () => { kapitel2 = b.dataset.kap === '1'; zeichne(); }; });
     liste.querySelectorAll('[data-wege]').forEach((b) => { b.onclick = () => { wege = b.dataset.wege === '1'; zeichne(); }; });
     liste.querySelectorAll('[data-thema]').forEach((b) => {
       b.onclick = () => { themen[b.dataset.thema] = +b.dataset.stufe; zeichne(); };
     });
   };
   zeichne();
-  box.querySelector('[data-standard]').onclick = () => { Object.assign(themen, standard()); wege = true; zeichne(); };
+  box.querySelector('[data-standard]').onclick = () => { Object.assign(themen, standard()); wege = true; kapitel2 = false; zeichne(); };
   box.querySelector('[data-woche]').onclick = () => zeigeSiegelPruefung(einstellungen);
   box.querySelector('[data-minispiel]').onclick = () => minispielWahl();
   box.querySelector('[data-uebernehmen]').onclick = () => {
-    G.PROFIL.klasse = { themen: { ...themen }, ...(wege ? {} : { wege: false }) };
+    G.PROFIL.klasse = { themen: { ...themen }, ...(wege ? {} : { wege: false }), ...(kapitel2 ? { kapitel: 2 } : {}) };
     saveProfil();
     toast('Die Themen gelten jetzt auf diesem iPad.');
     box.remove();
@@ -126,13 +130,13 @@ function minispielWahl() {
   box.querySelector('[data-tor]').onclick = () => {
     box.remove();
     const echt = G.run;
-    G.run = newRun(G.ITEMS, G.REGIONS, { hero: G.HEROES[0], fates: G.FATES, freieItems: [] });
+    G.run = newRun(G.ITEMS, G.KAPITEL[0].gebiete, { hero: G.HEROES[0], fates: G.FATES, freieItems: [] });
     zeigeRaetseltor(() => { G.run = echt; minispielWahl(); }, { probe: true });
   };
   box.querySelector('[data-los]').onclick = () => {
     box.remove();
     const echt = G.run;
-    G.run = newRun(G.ITEMS, G.REGIONS, { hero: G.HEROES[0], fates: G.FATES, freieItems: [] });
+    G.run = newRun(G.ITEMS, G.KAPITEL[0].gebiete, { hero: G.HEROES[0], fates: G.FATES, freieItems: [] });
     G.run.begleiter = tier;
     G.run.day = stufe === 1 ? RUNEN_MORGEN[0] : RUNEN_MORGEN[1];
     starteRunen(() => { G.run = echt; minispielWahl(); }, { ort, stufe, probe: true });

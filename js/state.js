@@ -1,5 +1,6 @@
 // Gemeinsamer Zustand: geladene Inhalte (JSON-Dateien) und der laufende Lauf.
 import { bagGrid, STORE_GRID, regionOf } from './logic.js';
+import { tagImKapitel, tageImKapitel } from './kapitel.js';
 import { buildCompounds, buildRuneLevels } from './grammar.js';
 import { playerContext } from './mods.js';
 import { placeWaiting } from './sterne.js';
@@ -18,7 +19,8 @@ export const G = {
   WORTFELDER: {},
   ENEMIES: [],
   RECIPES: null,
-  REGIONS: [],
+  KAPITEL: [],      // { nr, name, text, gebiete } je Kapitel der großen Reise
+  get REGIONS() { return (G.KAPITEL[(G.run?.kapitel || 1) - 1] || G.KAPITEL[0])?.gebiete || []; }, // Gebiete des laufenden Kapitels
   HEROES: [],
   FATES: [],       // Schicksalsrunen
   ENCOUNTERS: null, // encounters.json
@@ -64,7 +66,7 @@ export async function loadData() {
   G.SATZSCHMIEDE = satzschmiede;
   G.DEFS[SPRUCH_DEF.id] = SPRUCH_DEF;
   G.ENEMIES = enemyData.gegner;
-  G.REGIONS = regions.gebiete;
+  G.KAPITEL = [{ ...regions.erstes, nr: 1, gebiete: regions.gebiete }, ...regions.kapitel];
   G.HEROES = heroes.helden;
   G.FATES = heroes.schicksalsrunen;
   G.ENCOUNTERS = encounters;
@@ -86,7 +88,11 @@ const PROFIL_KEY = 'runenrucksack.profil.v1';
 export function loadProfil() {
   try {
     const p = JSON.parse(localStorage.getItem(PROFIL_KEY));
-    if (p && p.v === 1) return { ...neuesProfil(), ...p };
+    if (p && p.v === 1) {
+      const profil = { ...neuesProfil(), ...p };
+      if (profil.stats?.gewonnen && !profil.kapitel) profil.kapitel = 2; // schon vor Kapitel 2 gewonnen
+      return profil;
+    }
   } catch { /* privater Modus o. ä. */ }
   return neuesProfil();
 }
@@ -154,5 +160,8 @@ export const placedOf = (uid) => G.run.items.find((p) => p.uid === uid);
 export const itemsIn = (area, exceptUid) => G.run.items.filter((p) => p.area === area && p.uid !== exceptUid);
 export const gridOf = (area) => (area === 'bag' ? bagGrid(G.run) : STORE_GRID);
 export const region = () => regionOf(G.run.day, G.REGIONS);
+// Tag zum Anzeigen: im Kapitel gezählt (intern beginnt Kapitel 2 mit Tag 11)
+export const tagHeute = (day = G.run.day) => tagImKapitel(day);
+export const tageGesamt = () => tageImKapitel(G.REGIONS);
 export const hero = () => G.HEROES.find((h) => h.id === G.run.hero);
 export const playerCtx = () => playerContext(G.run, { heroes: G.HEROES, fates: G.FATES, begleiter: G.BEGLEITER });

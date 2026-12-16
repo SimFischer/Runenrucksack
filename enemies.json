@@ -344,6 +344,120 @@
       ]
     },
     {
+      "id": "hoehlenork",
+      "staerke": 0.95,
+      "name": "Höhlen-Ork",
+      "emoji": "👺",
+      "vorliebe": {
+        "schaden": 2,
+        "brand": 3,
+        "block": 1
+      },
+      "fehler": [
+        {
+          "falsch": "Fakel",
+          "richtig": "Fackel",
+          "optionen": [
+            "Fackel",
+            "Fakel",
+            "Fagel"
+          ],
+          "erklaerung": "Nach kurzem a steht ck: Fac-kel."
+        },
+        {
+          "falsch": "Höle",
+          "richtig": "Höhle",
+          "optionen": [
+            "Höhle",
+            "Höle",
+            "Hööle"
+          ],
+          "erklaerung": "Höhle schreibt man mit Dehnungs-h: wie hohl."
+        },
+        {
+          "falsch": "Steinschlak",
+          "richtig": "Steinschlag",
+          "optionen": [
+            "Steinschlag",
+            "Steinschlak",
+            "Steinschlack"
+          ],
+          "erklaerung": "Schlag schreibt man mit g – das hörst du in die Schläge."
+        },
+        {
+          "falsch": "das Stollen",
+          "richtig": "der Stollen",
+          "optionen": [
+            "der Stollen",
+            "das Stollen",
+            "die Stollen"
+          ],
+          "erklaerung": "Ein Gang im Berg ist der Stollen."
+        }
+      ]
+    },
+    {
+      "id": "drachenwurm",
+      "name": "Drachenwurm",
+      "emoji": "🐉",
+      "boss": true,
+      "faehigkeit": {
+        "typ": "wolf",
+        "schaden": 3,
+        "schadenProTag": 0.4,
+        "abklingzeit": 2,
+        "name": "Feueratem",
+        "text": "Speit bei halbem Leben Feuer als zweiten Angriff."
+      },
+      "vorliebe": {
+        "schaden": 2,
+        "brand": 4,
+        "block": 2
+      },
+      "fehler": [
+        {
+          "falsch": "Drachenwurrm",
+          "richtig": "Drachenwurm",
+          "optionen": [
+            "Drachenwurm",
+            "Drachenwurrm",
+            "Drachnwurm"
+          ],
+          "erklaerung": "Nach dem u hörst du schon zwei Konsonanten (r und m), darum steht nur ein r."
+        },
+        {
+          "falsch": "Glutt",
+          "richtig": "Glut",
+          "optionen": [
+            "Glut",
+            "Glutt",
+            "Gluht"
+          ],
+          "erklaerung": "Glut hat ein langes u. Darum steht nur ein t."
+        },
+        {
+          "falsch": "Goltschatz",
+          "richtig": "Goldschatz",
+          "optionen": [
+            "Goldschatz",
+            "Goltschatz",
+            "Goldschats"
+          ],
+          "erklaerung": "Gold schreibt man mit d – das hörst du in golden."
+        },
+        {
+          "falsch": "die Schwefel",
+          "richtig": "der Schwefel",
+          "optionen": [
+            "der Schwefel",
+            "die Schwefel",
+            "das Schwefel"
+          ],
+          "erklaerung": "Es heißt der Schwefel."
+        }
+      ]
+    },
+    {
       "id": "strohpuppe",
       "name": "Strohpuppen-Ork",
       "emoji": "🌾",

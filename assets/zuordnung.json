@@ -62,7 +62,8 @@
     "schildork": "gegner/schildork.webp",
     "schamane": "gegner/schamane.webp",
     "wolfsreiter": "gegner/wolfsreiter.webp",
-    "strohpuppe": "gegner/strohpuppe.webp"
+    "strohpuppe": "gegner/strohpuppe.webp",
+    "hoehlenork": "gegner/hoehlenork.webp"
   },
   "vorgemerkt": {
     "verb-rufen": {
@@ -2042,12 +2043,14 @@
   },
   "bosse": {
     "pluenderer": "boss-pluenderer.webp",
-    "haeuptling": "boss-wolfsreiter.webp"
+    "haeuptling": "boss-wolfsreiter.webp",
+    "drachenwurm": "boss-drachenwurm.webp"
   },
   "hintergruende": {
     "kleinwurzel": "hintergrund-kleinwurzel.webp",
     "hrossmark": "hintergrund-hrossmark.webp",
-    "titelbild": "titelbild.webp"
+    "titelbild": "titelbild.webp",
+    "duramar": "hintergrund-duramar.webp"
   },
   "ui": {
     "flaechen": {
@@ -2129,7 +2132,8 @@
       "kampf2/pluenderer": "ui/kampf2/pluenderer.webp",
       "kampf2/haeuptling": "ui/kampf2/haeuptling.webp",
       "kampf2/stark-kleinwurzel": "ui/kampf2/stark-kleinwurzel.webp",
-      "kampf2/stark-hrossmark": "ui/kampf2/stark-hrossmark.webp"
+      "kampf2/stark-hrossmark": "ui/kampf2/stark-hrossmark.webp",
+      "reisekarte-duramar": "ui/reisekarte-duramar.webp"
     },
     "symbole": {
       "gold": "ui/symbole/gold.webp",
@@ -2233,7 +2237,8 @@
     },
     "stark": {
       "kleinwurzel": "ui/stark/kleinwurzel.webp",
-      "hrossmark": "ui/stark/hrossmark.webp"
+      "hrossmark": "ui/stark/hrossmark.webp",
+      "duramar": "ui/stark/duramar.webp"
     },
     "haendler": {
       "ruhig": "ui/haendler/ruhig.webp",

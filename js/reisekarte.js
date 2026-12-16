@@ -1,23 +1,28 @@
 // Reisekarte: der gemalte Weg von Kleinwurzel bis vor den Dunkelturm. Jeden Morgen wandert die Heldenfigur
 // ein Stück weiter; über das Kartensymbol oben lässt sie sich jederzeit ansehen.
-import { G, region, figurBild } from './state.js';
-import { CFG, RUNEN_MORGEN } from './logic.js';
+import { G, region, figurBild, tagHeute, tageGesamt } from './state.js';
+import { RUNEN_MORGEN, KAPITEL_TAGE } from './logic.js';
 import { runenStufe } from './runen.js';
 import { einstellungen } from './aufgaben/spiel.js';
 import { themaAn } from './aufgaben/wahl.js';
 import { sym, bild } from './symbole.js';
-import { zeigeWegkarte } from './wegkarte.js';
+import { PLAETZE, KARTE } from './wege.js';
+import { zeigeWegkarte, ORTE2 } from './wegkarte.js';
 
 // Wegpunkte auf assets/ui/reisekarte.webp in % (x, y) – Tag 1 bis 10, ausgemessen am gemalten Pfad.
 // Tag 5 liegt an der Zwergenmine (erster Anführer), Tag 10 am Fuß des Dunkelturms (zweiter Anführer).
-const WEG = [[20, 93], [26, 86], [22, 72], [28, 52], [24, 38], [43, 61], [56, 61], [67, 47], [79, 38], [86, 24]];
-const ORTE = [
+const WEG1 = [[20, 93], [26, 86], [22, 72], [28, 52], [24, 38], [43, 61], [56, 61], [67, 47], [79, 38], [86, 24]];
+// Kapitel 2: die mittleren Plätze der Wegekarte (js/wege.js)
+const prozent = ([x, y]) => [(x / KARTE[0]) * 100, (y / KARTE[1]) * 100];
+const WEG2 = [11, 12, 13, 14, 15].map((t) => prozent(PLAETZE[t].at(PLAETZE[t].length > 1 ? 1 : 0)));
+const WEG = [...WEG1, ...WEG2];
+const ORTE1 = [
   { name: 'Kleinwurzel', x: 35, y: 91 },
   { name: 'Hrossmark', x: 58, y: 25 },
 ];
 
 // Das Minispiel liegt zwischen zwei Tagen auf dem Weg (nach Tag 4 und nach Tag 7)
-const RUNEN_ORTE = [[31, 41.5], [65, 54]];
+const RUNEN_ORTE = { 5: [31, 41.5], 8: [65, 54], 13: prozent([745, 730]) };
 
 const punkt = (tag) => WEG[Math.max(0, Math.min(WEG.length, tag) - 1)];
 
@@ -31,7 +36,8 @@ const avatar = (held) => {
 // opts: { held, wandern: true → läuft vom Vortag her; auto: ms bis es von selbst weitergeht (0 = Knopf) }
 export function zeigeReisekarte(weiter, opts = {}) {
   if (G.ohneUebergang && opts.auto) { weiter(); return; }
-  const run = G.run, tag = Math.min(run.day, WEG.length);
+  const run = G.run, tag = Math.min(run.day, WEG.length), zwei = run.kapitel === 2;
+  const imKapitel = (t) => (t > KAPITEL_TAGE) === zwei;
   // Das Minispiel kann ausfallen (Themen ausgeschaltet), dann fehlt auch sein Runenstein
   const mitRunen = runenStufe(run.day, (t) => themaAn(einstellungen(), t), () => 1) > 0;
   if (run.wege && !opts.auto) { // mit Wegen: Halte statt Tage
@@ -42,26 +48,27 @@ export function zeigeReisekarte(weiter, opts = {}) {
   const gebiete = G.REGIONS || [];
   const bosse = gebiete.map((g) => ({ tag: g.tage[1], name: G.ENEMIES.find((e) => e.id === g.boss)?.name }));
   const marken = WEG.map(([x, y], i) => {
+    if (!imKapitel(i + 1)) return '';
     const t = i + 1, boss = bosse.find((b) => b.tag === t);
     const art = t < tag ? 'war' : t === tag ? 'heute' : 'kommt';
-    return `<span class="reise-marke ${art}${boss ? ' boss' : ''}" style="left:${x}%;top:${y}%">${boss ? sym('kampf') : `<b>${t}</b>`}</span>`;
+    return `<span class="reise-marke ${art}${boss ? ' boss' : ''}" style="left:${x}%;top:${y}%">${boss ? sym('kampf') : `<b>${tagHeute(t)}</b>`}</span>`;
   }).join('');
   // Besonderes auf dem Weg: ein leuchtender Runenstein
-  const runen = !mitRunen ? '' : RUNEN_MORGEN.map((t, i) => `<span class="reise-rune ${t < tag ? 'war' : t === tag ? 'heute' : 'kommt'}" style="left:${RUNEN_ORTE[i][0]}%;top:${RUNEN_ORTE[i][1]}%"><img src="${bild('satzschmiede', 'wochenrune')}" alt=""></span>`).join('');
-  const naechste = mitRunen && RUNEN_MORGEN.find((t) => t >= tag);
-  const hinweis = !naechste ? '' : naechste === tag ? 'Unterwegs findest du verstreute Runen!' : `Nach Tag ${naechste - 1} wartet etwas Besonderes auf dich.`;
-  const von = opts.wandern && tag > 1 ? punkt(tag - 1) : punkt(tag), nach = punkt(tag);
+  const runen = !mitRunen ? '' : RUNEN_MORGEN.filter(imKapitel).map((t) => `<span class="reise-rune ${t < tag ? 'war' : t === tag ? 'heute' : 'kommt'}" style="left:${RUNEN_ORTE[t][0]}%;top:${RUNEN_ORTE[t][1]}%"><img src="${bild('satzschmiede', 'wochenrune')}" alt=""></span>`).join('');
+  const naechste = mitRunen && RUNEN_MORGEN.find((t) => t >= tag && imKapitel(t));
+  const hinweis = !naechste ? '' : naechste === tag ? 'Unterwegs findest du verstreute Runen!' : `Nach Tag ${tagHeute(naechste) - 1} wartet etwas Besonderes auf dich.`;
+  const von = opts.wandern && tagHeute(tag) > 1 ? punkt(tag - 1) : punkt(tag), nach = punkt(tag);
   const el = document.createElement('div');
   el.className = 'reise';
   el.innerHTML = `
     <div class="reise-karte">
-      <img class="reise-bild" src="assets/ui/reisekarte.webp" alt="">
-      ${ORTE.map((o) => `<span class="reise-ort" style="left:${o.x}%;top:${o.y}%">${o.name}</span>`).join('')}
+      <img class="reise-bild" src="assets/ui/${zwei ? 'reisekarte-duramar' : 'reisekarte'}.webp" alt="">
+      ${(zwei ? ORTE2 : ORTE1).map((o) => `<span class="reise-ort" style="left:${o.x}%;top:${o.y}%">${o.name}</span>`).join('')}
       ${marken}${runen}
       <span class="reise-figur" style="left:${von[0]}%;top:${von[1]}%">${avatar(opts.held)}</span>
     </div>
     <div class="reise-unten">
-      <p><b>Tag ${run.day} von ${CFG.lastDay}</b> · ${region().name}${bosse.find((b) => b.tag === run.day) ? ` · Heute Nacht: ${bosse.find((b) => b.tag === run.day).name}!` : ''}${hinweis ? `<span class="reise-hinweis">${hinweis}</span>` : ''}</p>
+      <p><b>Tag ${tagHeute()} von ${tageGesamt()}</b> · ${region().name}${bosse.find((b) => b.tag === run.day) ? ` · Heute Nacht: ${bosse.find((b) => b.tag === run.day).name}!` : ''}${hinweis ? `<span class="reise-hinweis">${hinweis}</span>` : ''}</p>
       <button class="btn primary" data-act="weiter">${opts.auto ? 'Weiter' : 'Schließen'}</button>
     </div>`;
   document.body.appendChild(el);

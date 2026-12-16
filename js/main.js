@@ -1,6 +1,6 @@
 // Runenrucksack – Ablauf eines Laufs, Laden, Rucksack (Ziehen und Drehen) und Info-Feld.
 import {
-  CFG, income, baseHp, sellValue, newRun, reroll, finishBattle, wuerfelPreis, WUERFEL,
+  CFG, herzenMax, income, baseHp, sellValue, newRun, reroll, finishBattle, wuerfelPreis, WUERFEL,
   HAENDLER, haendlerStufe, vertrauenKosten, vertrauenSperre, vertrauenErhoehen, SCHMIED, laufRng, seededRng, hashText, einstiegFaktor,
   canPlace, overlapping, findSpot, sizeOf, shuffle, attachTasche, ownedCount, MAX_STERN, STERN_FAKTOR, preisVon,
 } from './logic.js';
@@ -13,6 +13,7 @@ import {
 } from './sterne.js';
 import {
   G, loadData, save, loadRun, placedOf, itemsIn, gridOf, region, hero, playerCtx, emit, onEvent, figurBild, hintergrundBild, setPref, saveProfil,
+  tagHeute, tageGesamt,
 } from './state.js';
 import { evaluateBag, GLANZ_BONUS } from './mods.js';
 import { istSockelTeil, kannEinsetzen, einsetzen, herausnehmen, sockelVon, sockelPlaetze } from './sockel.js';
@@ -50,6 +51,7 @@ import { zeigeBuch, meldeNeu, meldeErfolg } from './buch-ui.js';
 import { zeigeLaufende } from './ende-ui.js';
 import { zeigeCode, zeigeEingabe, uebernehmen, neuBeginnen } from './code-ui.js';
 import { zeigeLehrkraft } from './lehrkraft-ui.js';
+import { kapitelFrei, lieblingsAuswahl, LIEBLINGE, merkeRucksack, wertVon, tageImKapitel, LICHT, lichtHeute } from './kapitel.js';
 import { initVollbild, vollbildMenueKnopf } from './vollbild.js';
 
 let selected = null;   // { src: 'bag'|'store'|'shop', uid?, slot? }
@@ -63,7 +65,7 @@ async function boot() {
   await loadData();
   G.run = loadRun();
   $('btn-continue').onclick = continueSaved;
-  $('btn-new').onclick = showHeroes;
+  $('btn-new').onclick = neuerLauf;
   $('heroes').addEventListener('click', (e) => {
     if (e.target.closest('#figur-detail, .figur-karte')) return;
     $('figur-detail').hidden = true;
@@ -191,6 +193,63 @@ function pokalAbzeichen(id) {
   return `<span class="figur-pokal" title="Reise mit dieser Figur geschafft">${sym('pokal')}${n > 1 ? `<b>${n}</b>` : ''}</span>`;
 }
 
+// Neuer Lauf: Ist Kapitel 2 schon frei, wählt man zuerst das Kapitel (js/kapitel.js)
+let zielKapitel = 1;
+function neuerLauf() {
+  zielKapitel = 1;
+  if (!kapitelFrei(G.PROFIL, 2)) { showHeroes(); return; }
+  const box = $('hero-cards');
+  $('figur-detail').hidden = true;
+  document.querySelector('#heroes .figuren-titel').textContent = 'Wohin geht die Reise?';
+  box.innerHTML = G.KAPITEL.map((k) => `<button class="figur-karte kapitel-karte" data-kapitel="${k.nr}">
+      <div class="figur-bild">${hintergrundBild(k.bild) ? `<img src="${hintergrundBild(k.bild)}" alt="">` : ''}</div>
+      <small class="kapitel-nr">Kapitel ${k.nr} · ${tageImKapitel(k.gebiete)} Tage</small>
+      <div class="figur-name">${k.name}</div>
+      <div class="figur-rolle">${k.text}</div>
+    </button>`).join('');
+  box.querySelectorAll('[data-kapitel]').forEach((b) => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      zielKapitel = +b.dataset.kapitel;
+      // Wer Kapitel 1 geschafft hat, zieht gleich mit derselben Figur weiter
+      const r = G.PROFIL.rucksack, held = r && G.HEROES.find((h) => h.id === r.hero);
+      if (zielKapitel > 1 && held) zeigeLieblinge(held, G.BEGLEITER.find((x) => x.id === r.begleiter) || null);
+      else showHeroes();
+    };
+  });
+  showScreen('heroes');
+}
+
+// Vor Kapitel 2: drei Lieblingsstücke mitnehmen, aus dem Rucksack der letzten geschafften Reise oder als Leihgabe der Zwerge
+function zeigeLieblinge(h, b) {
+  const { leihe, stuecke } = lieblingsAuswahl(G.PROFIL, G.DEFS, G.ITEMS), box = $('hero-cards'), an = new Set(), tafel = $('figur-detail');
+  document.querySelector('#heroes .figuren-titel').textContent = 'Nimm drei Stücke mit';
+  tafel.hidden = true;
+  box.innerHTML = `<div class="lieblinge tafel">
+      <p>${leihe ? 'Die Zwerge von Duramar leihen dir drei Gegenstände.' : 'Der Weg in den Berg ist eng. Nur drei deiner Gegenstände passen in den Rucksack.'}</p>
+      <div class="lieblinge-liste">${stuecke.map((p, i) => `<button class="liebling" data-nr="${i}">${iconHtml(G.DEFS[p.id], 'figur-item')}<span><b>${fullName(G.DEFS[p.id])}</b><i>${'★'.repeat(sternVon(p))}</i></span></button>`).join('')}</div>
+      <div class="row"><button class="btn big primary" data-los></button><button class="btn" data-figur>Andere Figur</button></div>
+    </div>`;
+  const los = box.querySelector('[data-los]');
+  const zeichne = () => {
+    box.querySelectorAll('[data-nr]').forEach((k) => { k.classList.toggle('an', an.has(+k.dataset.nr)); k.setAttribute('aria-pressed', an.has(+k.dataset.nr)); });
+    los.disabled = an.size < LIEBLINGE.anzahl;
+    los.textContent = an.size < LIEBLINGE.anzahl ? `Noch ${LIEBLINGE.anzahl - an.size} auswählen` : `Mit ${h.kurz} aufbrechen`;
+  };
+  box.querySelectorAll('[data-nr]').forEach((k) => {
+    k.onclick = () => {
+      const i = +k.dataset.nr;
+      if (an.has(i)) an.delete(i);
+      else { if (an.size >= LIEBLINGE.anzahl) an.delete([...an][0]); an.add(i); } // ein viertes ersetzt das erste
+      zeichne();
+    };
+  });
+  los.onclick = () => zeigeDesignWahl(() => startNewRun(h, b, { lieblinge: [...an].map((i) => stuecke[i]) }));
+  box.querySelector('[data-figur]').onclick = showHeroes;
+  zeichne();
+  showScreen('heroes');
+}
+
 function showHeroes() {
   const box = $('hero-cards');
   box.innerHTML = '';
@@ -276,13 +335,14 @@ function zeigeBegleiter(h, b, frei) {
       <div class="row"><button class="btn" data-zurueck>Andere Figur</button></div>
     </div>`;
   tafel.hidden = false;
-  tafel.querySelector('[data-los]')?.addEventListener('click', () => zeigeDesignWahl(() => startNewRun(h, b)));
+  tafel.querySelector('[data-los]')?.addEventListener('click', () => (zielKapitel > 1 ? zeigeLieblinge(h, b) : zeigeDesignWahl(() => startNewRun(h, b))));
   tafel.querySelector('[data-zurueck]').onclick = showHeroes;
 }
 
 // Rune der Woche: Figur, Begleiter und aller Zufall des Laufs stehen fest (laufRng). Alle Items mit Freischaltung
 // sind im Laden möglich, damit alle Kinder dieselben Angebote bekommen.
 function startWochenrune(l) {
+  zielKapitel = 1;
   startNewRun(l.held, l.begleiter, {
     freieItems: G.ITEMS.filter((d) => d.freischaltung).map((d) => d.id),
     rng: seededRng(hashText(`${l.seed}|start`)),
@@ -294,11 +354,13 @@ function startNewRun(h, b = null, extra = {}) {
   if (!h?.id) { showHeroes(); return; }
   // Bestand: freigeschaltete Gegenstände, dazu das größere Paket eines höheren Pfads (G.PROFIL.pfad)
   const frei = extra.freieItems || [...new Set([...freieItems(G.PROFIL, G.ITEMS, fortschrittCtx()), ...pfadItems(G.PAKETE, G.PROFIL.pfad || 'lehrling')])];
-  G.run = newRun(G.ITEMS, G.REGIONS, { hero: h, fates: G.FATES, freieItems: frei,
+  const kapitel = extra.lieblinge ? zielKapitel : 1, alt = G.PROFIL.rucksack;
+  G.run = newRun(G.ITEMS, G.KAPITEL[kapitel - 1].gebiete, { hero: h, fates: G.FATES, freieItems: frei, defs: G.DEFS,
+    ...(kapitel > 1 ? { lieblinge: extra.lieblinge, mitgebracht: wertVon(extra.lieblinge, G.DEFS), unterklasse: alt?.hero === h.id ? alt.unterklasse : null } : {}),
     begleiter: b ? G.DEFS[BEGLEITER_PREFIX + b.id] : null, rng: extra.rng, neuImLaden: extra.woche ? [] : G.PROFIL.neuImLaden || [],
     // Die ersten Läufe sind leichter (nicht bei der Rune der Woche, die für alle gleich ist)
     // Wege auf der Reisekarte; in den ersten beiden Läufen gabeln sie sich nur einmal je Gebiet
-    wege: einstellungen()?.wege === false ? null : erzeugeWege(extra.woche ? seededRng(hashText(`${extra.woche.seed}|wege`)) : Math.random, !extra.woche && (G.PROFIL.stats?.laeufe || 0) < 2),
+    wege: einstellungen()?.wege === false ? null : erzeugeWege(extra.woche ? seededRng(hashText(`${extra.woche.seed}|wege`)) : Math.random, !extra.woche && (G.PROFIL.stats?.laeufe || 0) < 2, kapitel),
     einstieg: extra.woche ? 1 : einstiegFaktor(G.PROFIL.stats?.laeufe || 0) });
   if (G.PROFIL.neuImLaden?.length && !extra.woche) { delete G.PROFIL.neuImLaden; saveProfil(); }
   if (extra.woche) G.run.woche = extra.woche;
@@ -354,7 +416,7 @@ function zeigeRunenspiel(weiter, ort = null) {
   if (stand?.fertig) { fertig(); return; } // der Lohn ist schon gezahlt
   const stufe = stand?.stufe || runenStufe(run.day, (t) => themaAn(einstellungen(), t), (t) => lernstandVon(G.PROFIL, t).stufe);
   if (run.tutorial || !stufe || !G.WORTSCHATZ) { weiter(); return; }
-  ort ||= stand?.ort || (run.day < 6 ? 'kleinwurzel' : laufRng(run, 'runen')() < 0.5 ? 'hrossmark' : 'zwergenmine');
+  ort ||= stand?.ort || (run.kapitel > 1 ? 'zwergenmine' : run.day < 6 ? 'kleinwurzel' : laufRng(run, 'runen')() < 0.5 ? 'hrossmark' : 'zwergenmine');
   starteRunen(fertig, { ort, stufe, stand, bruecke: themaAn(einstellungen(), 'faelle'), hauptmenue: zumHauptmenue });
 }
 
@@ -370,7 +432,7 @@ function applyTheme() {
 
 function showRegion(next) {
   const reg = region();
-  if (reg.tage[0] > 1) emit('tipp', { key: 'gebiet' });
+  if (reg.tage[0] > 1 && G.run.kapitel !== 2) emit('tipp', { key: 'gebiet' });
   const boss = G.ENEMIES.find((e) => e.id === reg.boss);
   applyTheme();
   modal(`
@@ -380,9 +442,9 @@ function showRegion(next) {
       <h2>${reg.name}</h2>
       <p>${reg.text}</p>
       <p class="region-facts">${sym('buch')} Wortfeld: <b>${reg.wortfeldName}</b><br>
-      ${sym('kampf')} Am ${reg.tage[1]}. Tag wartet: <b>${boss.name}</b></p>
+      ${sym('kampf')} Am ${tagHeute(reg.tage[1])}. Tag wartet: <b>${boss.name}</b></p>
       <div class="row"><button class="btn primary big" data-act="go">Los geht's</button></div>
-    </div>`, { go: next }, 'region');
+    </div>`, { go: () => { if (reg.dunkel) emit('tipp', { key: 'licht' }); next(); } }, 'region');
 }
 
 function showFate(next) {
@@ -405,7 +467,7 @@ function chooseSubclass(next) {
   const card = openModal(`
     <div class="enc-top">${h.name}</div>
     <h2>Wähle deinen Weg</h2>
-    <p>In Hrossmark lernst du dazu. Welche Unterklasse nimmst du?</p>
+    <p>${region().id === 'hrossmark' ? 'In Hrossmark' : `In ${region().name}`} lernst du dazu. Welche Unterklasse nimmst du?</p>
     <div class="enc-choices">${h.unterklassen.map((u) => `
       <button class="enc-choice" data-id="${u.id}">
         <span class="enc-emoji">${sym('kampf', 'gross')}</span><b>${u.name}</b>
@@ -475,14 +537,20 @@ function pruefeBuch() {
   emit('entdeckt', { ids: neu });
 }
 
+// In der Mine: eine Laterne für jede richtig gelöste Aufgabe des Tages
+let lichtVorher = 0; // die neu angezündete Laterne leuchtet kurz auf
+const lichtHtml = (run) => `<span class="licht" title="Jede richtig gelöste Aufgabe zündet eine Laterne an. Im Licht ist der Gegner schwächer.">${Array.from({ length: LICHT.max }, (_, i) => `<img src="${symbolPfad(i < lichtHeute(run) ? 'laterneAn' : 'laterneAus')}" alt=""${i >= lichtVorher && i < lichtHeute(run) ? ' class="neu"' : ''}>`).join('')}</span>`;
+
 function renderTop() {
   const run = G.run, reg = region();
   const c = playerCtx();
   $('stat-hero').innerHTML = `${hero() && figurBild(hero().id) ? `<img class="stat-bild" src="${figurBild(hero().id)}" alt="">` : ''}${hero()?.kurz || ''}`;
   $('stat-hero').title = [c.unterklasse?.name, c.fate?.name].filter(Boolean).join(' · ');
   $('stat-hero').hidden = !hero();
-  $('stat-day').innerHTML = `${sym('karte')}<span class="stat-gebiet">${reg.name}</span> <span class="stat-tag">${sym('tag')}${run.day}/${CFG.lastDay}</span>`;
-  $('stat-hearts').innerHTML = sym('herz').repeat(Math.max(0, run.hearts)) + sym('herz', 'leer').repeat(CFG.hearts - Math.max(0, run.hearts));
+  $('stat-day').innerHTML = `${sym('karte')}<span class="stat-gebiet">${reg.name}</span> <span class="stat-tag">${sym('tag')}${tagHeute()}/${tageGesamt()}</span>${run.dunkel ? lichtHtml(run) : ''}`;
+  $('game').style.setProperty('--dunkel', run.dunkel ? 1 - lichtHeute(run) / LICHT.max : 0);
+  lichtVorher = lichtHeute(run);
+  $('stat-hearts').innerHTML = sym('herz').repeat(Math.max(0, run.hearts)) + sym('herz', 'leer').repeat(herzenMax(run) - Math.max(0, run.hearts));
   $('stat-wins').innerHTML = `${sym('pokal')}${run.wins}`;
   syncGold();
   // Neu würfeln: Der Knopf zeigt immer den aktuellen Preis
@@ -861,8 +929,8 @@ function renderSummary(box) {
     ${ctx.unterklasse ? `<p class="gram"><b>${ctx.unterklasse.name}</b>: ${ctx.unterklasse.text}</p>` : ''}
     ${ctx.fate ? `<p class="gram">${sym('stern')} <b>Schicksalsrune</b>: ${ctx.fate.text}</p>` : ''}
     <ul class="stats">${rows.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('')}</ul>
-    ${run.day === reg.tage[1] ? `<p class="gram bad">${sym('kampf')} <b>Heute Nacht: ${boss.name}!</b></p>` : `<p class="muted">${sym('kampf')} ${boss.name} am ${reg.tage[1]}. Tag</p>`}
-    <p class="muted">${run.day < CFG.lastDay ? `${sym('tag')} Morgen +${income(run.day + 1) + (run.goldBonus || 0)} ${sym('gold')}` : 'Letzter Tag der Reise!'}</p>`;
+    ${run.day === reg.tage[1] ? `<p class="gram bad">${sym('kampf')} <b>Heute Nacht: ${boss.name}!</b></p>` : `<p class="muted">${sym('kampf')} ${boss.name} am ${tagHeute(reg.tage[1])}. Tag</p>`}
+    <p class="muted">${tagHeute() < tageGesamt() ? `${sym('tag')} Morgen +${income(run.day + 1) + (run.goldBonus || 0)} ${sym('gold')}` : 'Letzter Tag der Reise!'}</p>`;
 }
 
 // ---------- Aktionen ----------
@@ -1228,7 +1296,7 @@ function openMenu(imKampf = false) {
   const knopf = (act, symbol, text) => `<button class="btn menue-symbol" data-act="${act}">${sym(symbol, 'gross')}<span>${text}</span></button>`;
   modal(`
     <h2>Menü</h2>
-    <p class="menue-status">${region().name} · Tag ${run.day} · ${run.wins} Siege · ${run.hearts} Herzen${l.richtig + l.falsch ? ` · Aufgaben: ${l.richtig} richtig, ${l.falsch} daneben` : ''}</p>
+    <p class="menue-status">${region().name} · Tag ${tagHeute()} · ${run.wins} Siege · ${run.hearts} Herzen${l.richtig + l.falsch ? ` · Aufgaben: ${l.richtig} richtig, ${l.falsch} daneben` : ''}</p>
     <div class="menue-haupt">
       <button class="btn primary big" data-act="weiter">Weiterspielen</button>
       ${run.tutorial ? '' : '<button class="btn big" data-act="haupt">Zum Hauptmenü</button>'}
@@ -1282,7 +1350,7 @@ function confirmNew() {
     <div class="row">
       <button class="btn" data-act="close">Abbrechen</button>
       <button class="btn danger" data-act="yes">Neuer Lauf</button>
-    </div>`, { yes: showHeroes });
+    </div>`, { yes: neuerLauf });
 }
 
 // ---------- Verbinden: zwei gleiche ergeben sofort die nächste Stufe ----------
@@ -1754,7 +1822,10 @@ function battleOver(won, enemyName) {
   finishBattle(run, G.ITEMS, G.REGIONS, won, enemyName);
   if (run.over && !run.tutorial && !run.abgeschlossen) {
     run.abgeschlossen = true;
+    const war2 = kapitelFrei(G.PROFIL, 2);
+    if (run.over === 'won' && !run.woche) G.PROFIL.rucksack = merkeRucksack(run, G.DEFS); // für die Lieblingsstücke im nächsten Kapitel
     G.abschluss = laufAbschluss(G.PROFIL, run, { achievements: G.ACH });
+    G.abschluss.kapitelNeu = !war2 && kapitelFrei(G.PROFIL, 2) ? G.KAPITEL[1] : null;
     G.abschluss.erfolge = pruefeErfolge(G.PROFIL, fortschrittCtx());
     G.abschluss.frei = pruefeFreischaltungen(G.PROFIL, fortschrittCtx(), G.PROFIL.xp - (G.abschluss.xp?.gesamt || 0));
     // Neu im Laden: Im nächsten Lauf erscheint mindestens einer davon
@@ -1763,7 +1834,7 @@ function battleOver(won, enemyName) {
   }
   save();
   const heartsLeft = Math.max(0, run.hearts);
-  zeigeKampfErgebnis({ won, wins: run.wins, hearts: heartsLeft, maxHearts: CFG.hearts, gold: run.gold, weiter: afterBattle });
+  zeigeKampfErgebnis({ won, wins: run.wins, hearts: heartsLeft, maxHearts: herzenMax(run), gold: run.gold, weiter: afterBattle });
   emit('kampfEnde', { won });
 }
 
@@ -1774,7 +1845,7 @@ function afterBattle() {
   // Der Morgen graut – danach Begegnung, Gebiet usw. und der Händler grüßt
   const reg = region();
   // … dann die Reisekarte: Die Figur wandert ein Stück weiter
-  zeigeUebergang('morgen', morgenText(reg.name, letzteNachtGewonnen, G.run.day, CFG.lastDay, income(G.run.day)), hintergrundBild(reg.id), () => {
+  zeigeUebergang('morgen', morgenText(reg.name, letzteNachtGewonnen, tagHeute(), tageGesamt(), income(G.run.day)), hintergrundBild(reg.id), () => {
     const los = () => { continueFlow(); haendlerSagt('morgen'); };
     if (G.run.queue.includes('weg')) { los(); return; } // die Karte kommt gleich mit der Wahl des Wegs
     zeigeReisekarte(los, { held: hero(), wandern: true, auto: 3400 });
@@ -1785,7 +1856,7 @@ function showRunEnd() {
   // Rune der Woche: zuerst Punkte und Ergebnis-Siegel, danach der normale Abschluss
   if (G.run.woche && !G.run.wocheGezeigt) { G.run.wocheGezeigt = true; zeigeWochenErgebnis(G.run, showRunEnd); return; }
   zeigeLaufende(G.run, G.abschluss, {
-    neu: showHeroes,
+    neu: neuerLauf,
     home: () => {
       G.run = null;
       showStart();

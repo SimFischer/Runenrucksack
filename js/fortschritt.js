@@ -2,6 +2,8 @@
 // Buch der Wörter, Erfahrung und Rang, Freischaltungen, Erfolge, Statistik.
 // Maßgeblich ist der Heldencode (js/code.js); der Browser merkt sich den Stand nur als Komfort.
 
+import { zuendeAn } from './kapitel.js';
+
 export function neuesProfil() {
   return {
     v: 1,
@@ -55,6 +57,7 @@ export function merkeAntwort(run, regel, richtig, ersterVersuch) {
   const p = laufStand(run);
   const r = (p.regeln[regel] ||= [0, 0]);
   if (richtig) {
+    if (run.dunkel) zuendeAn(run); // in der Mine geht eine Laterne an
     r[0]++;
     if (ersterVersuch) p.erster++;
   } else {
@@ -104,7 +107,8 @@ export function laufAbschluss(profil, run, data) {
   const s = profil.stats;
   plus(s, 'laeufe', 1);
   plus(s, 'siege', run.wins);
-  plus(s, 'gewonnen', gewonnen ? 1 : 0);
+  plus(s, (run.kapitel || 1) > 1 ? `gewonnen${run.kapitel}` : 'gewonnen', gewonnen ? 1 : 0); // zählt je Kapitel
+  if (gewonnen && (run.kapitel || 1) === 1) profil.kapitel = Math.max(profil.kapitel || 1, 2); // Kapitel 2 ist frei
   plus(s, 'ohneFehler', gewonnen && !p.fehler ? 1 : 0);
   plus(s, 'orkFehler', p.orkFehler);
   plus(s, 'saetze', p.saetze);

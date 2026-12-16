@@ -7,7 +7,8 @@ import { readFileSync } from 'node:fs';
 const json = (f) => JSON.parse(readFileSync(new URL('../' + f, import.meta.url)));
 const B = json('botschaften.json').briefe;
 const ITEMS = new Set(json('items.json').items.map((d) => d.id));
-const GEBIETE = json('regions.json').gebiete.map((g) => g.id);
+const REGIONEN = [json('regions.json').gebiete, ...json('regions.json').kapitel.map((k) => k.gebiete)].flat();
+const GEBIETE = REGIONEN.map((g) => g.id);
 const woerter = (t) => t.split(/\s+/).filter((w) => /[A-Za-zÄÖÜäöüß0-9]/.test(w)).length;
 
 test('Mindestens 30 Briefe, verteilt auf alle Gebiete und Schwierigkeiten 1–3', () => {
@@ -108,7 +109,7 @@ test('Hinweise: gültige Gegner und Kräfte, wirken nur gegen den genannten Gegn
   const kraefte = new Set(items.filter((d) => d.art === 'kraft').map((d) => d.id));
   const E = json('enemies.json');
   const gegnerListe = (E.gegner || E.enemies || Object.values(E).find(Array.isArray));
-  const regionen = json('regions.json').gebiete;
+  const regionen = REGIONEN;
   const mit = B.filter((b) => b.hinweis);
   assert.ok(mit.length >= 6, `${mit.length} Briefe mit Hinweis`);
   for (const b of mit) {

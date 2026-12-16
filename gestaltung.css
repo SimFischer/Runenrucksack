@@ -1264,3 +1264,26 @@ body:has(#zauber) #tip-bubble, body:has(#kampf-ergebnis) #tip-bubble { display: 
 #battle:has(#kampf-ergebnis) #fighter-player .f-figur { transform: translateX(max(-135%, -340px)); }
 #battle:has(#kampf-ergebnis) #fighter-enemy .f-figur { transform: translateX(min(135%, 340px)); }
 #kampf-ergebnis .erg-satz { max-width: 44vw; text-wrap: balance; }
+
+/* ---------- Kapitel 2: Wahl des Kapitels, Lieblingsstücke, Laternen in der Mine (js/kapitel.js) ---------- */
+.kapitel-karte { max-width: 460px; justify-content: flex-start; padding: 12px 14px 18px; }
+.kapitel-karte .figur-bild { border-radius: 12px; overflow: hidden; }
+.kapitel-karte .figur-bild img { width: 100%; height: 100%; max-width: none; object-fit: cover; filter: none; }
+.kapitel-nr { margin-top: 8px; font-size: 16px; font-weight: 700; color: #ffd98a; }
+.lieblinge { width: min(980px, 100%); align-self: center; display: flex; flex-direction: column; gap: 12px; max-height: 100%; }
+.lieblinge p { margin: 0; font-size: 19px; text-align: center; }
+.rang-feier-card { max-width: min(660px, 94vw); }
+.lieblinge .row { display: flex; justify-content: center; gap: 14px; }
+.reise-unten .vollbild-knopf { min-width: 52px; }
+.lieblinge-liste { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; min-height: 0; overflow-y: auto; padding: 4px; }
+.liebling { display: flex; align-items: center; gap: 8px; min-height: 74px; padding: 6px 8px; border: 3px solid rgba(120, 80, 30, .4); border-radius: 12px; background: rgba(255, 250, 235, .6); color: var(--tinte); font-size: 16px; text-align: left; cursor: pointer; }
+.liebling .figur-item { width: 54px; height: 54px; object-fit: contain; flex: none; }
+.liebling span { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.liebling i { display: block; font-style: normal; color: var(--gold-dunkel); }
+.liebling.an { border-color: var(--moos-dunkel); background: #eaf2cf; box-shadow: 0 0 0 3px rgba(110, 150, 50, .45); }
+.licht { display: inline-flex; gap: 1px; margin-left: 6px; vertical-align: middle; }
+.licht img { height: 24px; width: auto; }
+.licht img.neu { animation: laterne-an 1.2s ease-out; }
+#game::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: #060302; opacity: calc(var(--dunkel, 0) * .5); transition: opacity 1.2s; }
+:where(#game > *) { position: relative; }
+.feier-bild.breit { width: min(440px, 70vw); height: auto; border-radius: 12px; }

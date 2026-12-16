@@ -71,9 +71,9 @@ function maleStein(g, x, y, t, hell) {
   g.fillStyle = '#a9acb3'; g.beginPath(); g.ellipse(x - 6, y - 14, 18, 9, 0, 0, Math.PI * 2); g.fill();
 }
 
-// Schätze passend zum Ort: Vorratsfass der Hobbits, Waffenkiste der Reiter, Truhe der Zwerge mit Edelsteinen
+// Schätze passend zum Ort: Vorratsfass der Kleinwurzler, Waffenkiste der Reiter, Truhe der Zwerge mit Edelsteinen
 const SCHAETZE = {
-  fass: { text: (ding) => `Ein Vorratsfass der Hobbits! Zwischen Äpfeln und Brot liegt: <b>${ding}</b>.` },
+  fass: { text: (ding) => `Ein Vorratsfass der Kleinwurzler! Zwischen Äpfeln und Brot liegt: <b>${ding}</b>.` },
   waffen: { text: (ding) => `Eine Waffenkiste der Reiter! Darin liegt: <b>${ding}</b>.` },
   truhe: { text: (ding) => `Eine Truhe der Zwerge, voller Edelsteine! Ganz unten liegt: <b>${ding}</b>.` },
 };
@@ -707,7 +707,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
         <h2>${alle ? 'Alle Runen sind zurück!' : 'Für heute genug gesucht'}</h2>
         <p>Du hast <b>${fertigZahl} von ${steine.length}</b> Runen an die richtige Station gebracht, <b>${ersterVersuch}</b> davon gleich beim ersten Versuch.</p>
         ${orksBesiegt ? `<p>Du hast ${orksBesiegt === 1 ? 'einen Ork' : `${orksBesiegt} Orks`} in die Flucht geschlagen.</p>` : ''}
-        ${geschafft ? `<div class="rs-fund"><img src="assets/${fund.bild}" alt=""><p>${platz ? `Die Hobbits schenken dir ${fund.artikel === 'der' ? 'den' : fund.artikel} <b>${fund.name}</b>! Ihn gibt es nur in ${karte.name}. Er heilt dich im Kampf und liegt jetzt ${platz.area === 'bag' ? 'in deinem Rucksack' : 'in deinem Lager'}.` : `Dein Rucksack und dein Lager sind voll. Statt des Geschenks bekommst du ${fund.preis} Gold mehr.`}</p></div>` : schwert?.fertig ? '<p>Der Schmied hat dir das <b>Reiterschwert</b> geschmiedet.</p>' : alle && schwertOffen() ? '<p>Das zerbrochene Schwert liegt noch in Hrossmark. Bring dem Schmied beim nächsten Mal alle drei Teile!</p>' : alle && brueckeOffen() ? `<p>Hilf beim nächsten Mal auch dem Müller an der Brücke, dann wartet ein besonderes Geschenk auf dich.</p>` : ''}
+        ${geschafft ? `<div class="rs-fund"><img src="assets/${fund.bild}" alt=""><p>${platz ? `Die Kleinwurzler schenken dir ${fund.artikel === 'der' ? 'den' : fund.artikel} <b>${fund.name}</b>! Ihn gibt es nur in ${karte.name}. Er heilt dich im Kampf und liegt jetzt ${platz.area === 'bag' ? 'in deinem Rucksack' : 'in deinem Lager'}.` : `Dein Rucksack und dein Lager sind voll. Statt des Geschenks bekommst du ${fund.preis} Gold mehr.`}</p></div>` : schwert?.fertig ? '<p>Der Schmied hat dir das <b>Reiterschwert</b> geschmiedet.</p>' : alle && schwertOffen() ? '<p>Das zerbrochene Schwert liegt noch in Hrossmark. Bring dem Schmied beim nächsten Mal alle drei Teile!</p>' : alle && brueckeOffen() ? `<p>Hilf beim nächsten Mal auch dem Müller an der Brücke, dann wartet ein besonderes Geschenk auf dich.</p>` : ''}
         <p class="rs-lohn">${sym('gold')} ${lohn} Gold</p>
         <button class="btn primary rs-weiter">Weiter</button>
       </div>`;

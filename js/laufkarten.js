@@ -43,7 +43,7 @@ function maleHindernis(g, [x, y, b, h, art]) {
       } else baum(g, x + b / 2, y + h / 2, r * 1.05, '#3b6b2f');
       break;
     }
-    case 'haus': // Hobbithöhle: grüner Hügel mit runder Tür
+    case 'haus': // Hügelhaus: grüner Hügel mit runder Tür
       g.fillStyle = 'rgba(0,0,0,.25)'; rund(g, x + 10, y + 16, b, h, h / 2); g.fill();
       g.fillStyle = '#6f9a3c'; rund(g, x, y, b, h, h / 2); g.fill(); umriss();
       g.fillStyle = '#83b04a'; rund(g, x + b * 0.1, y + h * 0.08, b * 0.8, h * 0.4, h / 4); g.fill();
@@ -478,7 +478,7 @@ function landschaft(o) {
   return { b: B, h: H, start, hindernisse, deko, stellen, runen, gegner, schaetze };
 }
 
-// ---------- Kleinwurzel: Hobbit-Dorf im grünen Hügelland ----------
+// ---------- Kleinwurzel: Dorf im grünen Hügelland ----------
 // Der Bühl mit Höhlen in Terrassen und dem großen Haus oben, die Festwiese mit dem alten Baum, der Bach mit Mühle und drei
 // Brücken, ein Weiher, Obstgarten und Felder. Wege schlängeln sich zwischen den runden Türen hindurch.
 const kleinwurzel = {

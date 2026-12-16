@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { ABSCHNITTE, HALTE, KANTEN, PLAETZE, ELITE, erzeugeWege, abschnittGut, wahlAn, erreichbar, geheWeg, eliteFaktor, besondere, glanzFuerAlle, halberPreis } from '../js/wege.js';
-import { newRun, finishBattle, seededRng, shopPool, CFG } from '../js/logic.js';
+import { newRun, finishBattle, seededRng, shopPool, CFG, kapitelVon } from '../js/logic.js';
 import { klassenCode, leseKlassenCode, registryAus } from '../js/code.js';
 import { prepareData, simulateMany, summarize } from '../js/sim.js';
 
@@ -12,9 +12,9 @@ const ITEMS = json('items.json').items, REGIONS = json('regions.json').gebiete;
 const lauf = (seed, einfach = false) => newRun(ITEMS, REGIONS, { wege: erzeugeWege(seededRng(seed), einfach), rng: seededRng(seed) });
 
 test('Jeder Plan hält die Regeln ein: am starken Ork kommt man immer vorbei, vor dem Anführer brennt ein Lagerfeuer', () => {
-  for (let s = 1; s <= 400; s++) {
-    const w = erzeugeWege(seededRng(s));
-    for (const tage of ABSCHNITTE) {
+  for (const kapitel of [1, 2]) for (let s = 1; s <= 400; s++) {
+    const w = erzeugeWege(seededRng(s), false, kapitel);
+    for (const tage of ABSCHNITTE.filter(([t]) => kapitelVon(t) === kapitel)) {
       assert.ok(abschnittGut(tage, w.plan));
       assert.equal(tage.flatMap((t) => w.plan[t]).filter((n) => n.art === 'elite').length, 1);
       for (const t of tage) for (const n of w.plan[t]) {
@@ -29,8 +29,8 @@ test('Jeder Plan hält die Regeln ein: am starken Ork kommt man immer vorbei, vo
 });
 test('Jeder Weg des Plans ist auf der Karte gemalt, auch im einfachen Plan', () => {
   const bahnen = (t) => PLAETZE[t].length;
-  for (const einfach of [false, true]) for (let s = 1; s <= 50; s++) {
-    const { plan } = erzeugeWege(seededRng(s), einfach);
+  for (const kapitel of [1, 2]) for (const einfach of [false, true]) for (let s = 1; s <= 50; s++) {
+    const { plan } = erzeugeWege(seededRng(s), einfach, kapitel);
     for (const [t, l] of Object.entries(plan)) for (const n of l) {
       assert.ok(n.bahn < bahnen(t));
       for (const z of n.zu) assert.ok(KANTEN[t].some(([a, b]) => a === n.bahn && b === (bahnen(+t + 1) > 1 ? z : 0)), `Tag ${t}: ${n.bahn} nach ${z}`);
@@ -42,7 +42,7 @@ test('Gleicher Zufall, gleiche Wege (Rune der Woche)', () => {
 });
 test('Erste Läufe: je Gebiet nur eine Gabelung', () => {
   const w = erzeugeWege(seededRng(3), true);
-  for (const tage of ABSCHNITTE) assert.equal(tage.filter((t) => w.plan[t].length > 1).length, 1);
+  for (const tage of ABSCHNITTE.filter(([t]) => kapitelVon(t) === 1)) assert.equal(tage.filter((t) => w.plan[t].length > 1).length, 1);
   assert.ok(w.plan[7].some((n) => n.art === 'elite') && w.plan[7].some((n) => n.art !== 'elite'));
 });
 

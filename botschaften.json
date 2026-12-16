@@ -2639,6 +2639,328 @@
         }
       ],
       "trost": { "typ": "gold", "menge": 1 }
+    },
+    {
+      "id": "du-tordis-helm",
+      "gebiet": "duramar",
+      "schwierigkeit": 1,
+      "absender": "Tordis, die Schmiedin",
+      "text": "Hallo! Ich bin Tordis und arbeite in der großen Schmiede von Duramar. Gestern ist mir etwas Dummes passiert. Ich habe einen neuen Helm geschmiedet und ihn zum Abkühlen weggestellt. Dann gingen plötzlich alle Laternen aus. Im Dunkeln habe ich lange gesucht. Heute Morgen habe ich den Helm endlich gefunden. Er lag in einem Eimer mit kaltem Wasser! Ich schenke ihn dir. Er ist stabil und glänzt schön. Komm gut durch den Berg! Deine Tordis",
+      "fragen": [
+        {
+          "art": "finden",
+          "frage": "Wo lag der Helm?",
+          "antworten": [
+            "unter dem Amboss",
+            "in einer Lore",
+            "in einem Eimer mit kaltem Wasser",
+            "auf der Treppe"
+          ],
+          "richtig": "in einem Eimer mit kaltem Wasser",
+          "textstelle": "Er lag in einem Eimer mit kaltem Wasser!",
+          "belohnung": {
+            "typ": "item",
+            "id": "helm"
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "du-bodo-brot",
+      "gebiet": "duramar",
+      "schwierigkeit": 1,
+      "absender": "Bodo, der Bäcker",
+      "text": "Guten Tag! Ich heiße Bodo und backe das Brot für alle Zwerge in Duramar. Mein Ofen steht tief im Berg. Er wird von heißen Steinen geheizt. Darum brauche ich kein Holz. Heute habe ich zwanzig Brote gebacken. Neunzehn haben die Bergleute schon gegessen. Sie hatten großen Hunger nach der Arbeit. Das letzte Brot habe ich für dich versteckt. Iss es, bevor die Orks es riechen! Dein Bodo",
+      "fragen": [
+        {
+          "art": "finden",
+          "frage": "Womit wird der Ofen geheizt?",
+          "antworten": [
+            "mit Holz",
+            "mit heißen Steinen",
+            "mit Kohle",
+            "mit Laternen"
+          ],
+          "richtig": "mit heißen Steinen",
+          "textstelle": "Er wird von heißen Steinen geheizt.",
+          "belohnung": {
+            "typ": "item",
+            "id": "brot"
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "du-runa-laternen",
+      "gebiet": "duramar",
+      "schwierigkeit": 1,
+      "absender": "Runa, die Laternenwärterin",
+      "text": "Liebe Heldin, lieber Held! Ich bin Runa und passe auf die Laternen im Berg auf. Es sind genau hundert Stück. Jeden Abend gehe ich durch alle Gänge und zünde sie an. Aber seit der Drachenwurm wach ist, gehen sie immer wieder aus. Sein Atem weht durch die Stollen wie ein Sturm. Allein schaffe ich die Arbeit nicht mehr. Bitte hilf mir und löse viele Aufgaben! Dann wird es wieder hell bei uns. Deine Runa",
+      "fragen": [
+        {
+          "art": "finden",
+          "frage": "Warum gehen die Laternen aus?",
+          "antworten": [
+            "Der Atem des Drachenwurms weht durch die Stollen.",
+            "Runa hat kein Öl mehr.",
+            "Die Orks stehlen die Laternen.",
+            "Es regnet in den Berg."
+          ],
+          "richtig": "Der Atem des Drachenwurms weht durch die Stollen.",
+          "textstelle": "Sein Atem weht durch die Stollen wie ein Sturm.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "du-alrik-lore",
+      "gebiet": "duramar",
+      "schwierigkeit": 2,
+      "absender": "Alrik, der Bergmann",
+      "hinweis": {
+        "gegner": "hoehlenork",
+        "kraft": "stein",
+        "prozent": 20
+      },
+      "text": "Glück auf! So grüßen sich die Bergleute. Ich bin Alrik und schiebe Loren. Eine Lore ist ein kleiner Wagen auf Schienen. Damit bringen wir die Steine aus dem Berg. Letzte Woche rollte eine Lore ganz allein los. Sie wurde immer schneller. Am Ende krachte sie gegen das Versteck der Höhlen-Orks. Seitdem erschrecken die Orks, wenn es irgendwo poltert. Nimm diesen Stein-Kristall mit. Wenn er auf den Boden schlägt, klingt es wie eine rollende Lore! Dein Alrik",
+      "fragen": [
+        {
+          "art": "wort",
+          "frage": "Was ist eine Lore?",
+          "antworten": [
+            "ein Gang im Berg",
+            "ein kleiner Wagen auf Schienen",
+            "ein Gruß der Bergleute",
+            "ein schwerer Hammer"
+          ],
+          "richtig": "ein kleiner Wagen auf Schienen",
+          "textstelle": "Eine Lore ist ein kleiner Wagen auf Schienen.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
+        },
+        {
+          "art": "schliessen",
+          "frage": "Warum hilft der Stein-Kristall gegen die Orks?",
+          "antworten": [
+            "Er leuchtet im Dunkeln.",
+            "Er macht die Gänge zu.",
+            "Sein Poltern erinnert sie an die Lore.",
+            "Er ist sehr wertvoll."
+          ],
+          "richtig": "Sein Poltern erinnert sie an die Lore.",
+          "textstelle": "Seitdem erschrecken die Orks, wenn es irgendwo poltert.",
+          "belohnung": {
+            "typ": "item",
+            "id": "stein"
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "du-ylva-karte",
+      "gebiet": "duramar",
+      "schwierigkeit": 2,
+      "absender": "Ylva, die Kartenzeichnerin",
+      "text": "Sei gegrüßt! Ich bin Ylva und zeichne Karten von allen Gängen in Duramar. Nimm am großen Brunnen nicht die breite Treppe. Sie sieht bequem aus, aber unten warten Schild-Orks. Geh lieber durch den schmalen Gang daneben. Er ist niedrig, also zieh den Kopf ein. Am Ende des Ganges siehst du blaue Kristalle. Dort darfst du dich ausruhen. Erst danach führt dich eine Brücke zur alten Schmiede. Viel Glück auf deinem Weg! Deine Ylva",
+      "fragen": [
+        {
+          "art": "reihenfolge",
+          "frage": "Was kommt direkt nach dem schmalen Gang?",
+          "antworten": [
+            "der Platz mit den blauen Kristallen",
+            "die breite Treppe",
+            "die Brücke",
+            "die alte Schmiede"
+          ],
+          "richtig": "der Platz mit den blauen Kristallen",
+          "textstelle": "Am Ende des Ganges siehst du blaue Kristalle.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
+        },
+        {
+          "art": "schliessen",
+          "frage": "Warum sollst du die breite Treppe meiden?",
+          "antworten": [
+            "Sie ist kaputt.",
+            "Sie ist zu niedrig.",
+            "Sie führt nach draußen.",
+            "Unten lauern Gegner."
+          ],
+          "richtig": "Unten lauern Gegner.",
+          "textstelle": "Sie sieht bequem aus, aber unten warten Schild-Orks.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "du-egil-prahler",
+      "gebiet": "duramar",
+      "schwierigkeit": 2,
+      "absender": "Egil, der Wächter",
+      "text": "Hör zu! Ich bin Egil, der mutigste Wächter von ganz Duramar. Ich fürchte mich vor nichts und niemandem. Gestern Nacht hörte ich in der Schatzkammer ein leises Kratzen. Da bin ich sofort auf einen hohen Schrank geklettert. Natürlich nur, um besser zu sehen! Nach einer Stunde kam ein winziger Käfer aus der Ecke. Ich blieb trotzdem bis zum Morgen oben. Von dort habe ich den Käfer bewacht. Nimm dieses Gold und erzähle allen von meinem Mut! Dein Egil",
+      "fragen": [
+        {
+          "art": "widerspruch",
+          "frage": "Was passt nicht zu Egils Behauptung, er sei mutig?",
+          "antworten": [
+            "Er arbeitet als Wächter.",
+            "Er klettert wegen eines Geräuschs auf einen Schrank.",
+            "Er verschenkt Gold.",
+            "Er schreibt einen Brief."
+          ],
+          "richtig": "Er klettert wegen eines Geräuschs auf einen Schrank.",
+          "textstelle": "Da bin ich sofort auf einen hohen Schrank geklettert.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        },
+        {
+          "art": "finden",
+          "frage": "Was machte das leise Kratzen?",
+          "antworten": [
+            "ein winziger Käfer",
+            "ein Höhlen-Ork",
+            "der Drachenwurm",
+            "eine Maus"
+          ],
+          "richtig": "ein winziger Käfer",
+          "textstelle": "Nach einer Stunde kam ein winziger Käfer aus der Ecke.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 1
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "du-sigrun-drache",
+      "gebiet": "duramar",
+      "schwierigkeit": 3,
+      "absender": "Sigrun, die Älteste",
+      "hinweis": {
+        "gegner": "drachenwurm",
+        "kraft": "eis",
+        "prozent": 30
+      },
+      "text": "Komm näher und lies genau, denn ich schreibe nur einmal davon. Ich bin Sigrun, die älteste Zwergin von Duramar. Als ich ein Kind war, wachte der Drachenwurm schon einmal auf. Damals brannten unsere Hallen drei Tage lang. Unsere Krieger schlugen mit Feuerschwertern auf ihn ein, doch darüber lachte er nur. Dann brach oben am Berg ein harter Winter herein. Schmelzwasser drang durch die Decke und gefror auf seinen Schuppen. Der Drachenwurm wurde langsamer und gähnte. Schließlich rollte er sich zusammen und schlief ein, sechzig Jahre lang. Viele Zwerge glauben bis heute, unsere Krieger hätten ihn besiegt. Ich weiß es besser. Ich lege dir etwas bei, das ich seit damals in meinem Keller aufbewahre. Deine Sigrun",
+      "fragen": [
+        {
+          "art": "schliessen",
+          "frage": "Was machte den Drachenwurm damals müde?",
+          "antworten": [
+            "die Feuerschwerter",
+            "der Rauch",
+            "die Kälte",
+            "das Gold"
+          ],
+          "richtig": "die Kälte",
+          "textstelle": "Schmelzwasser drang durch die Decke und gefror auf seinen Schuppen.",
+          "belohnung": {
+            "typ": "item",
+            "id": "eis"
+          }
+        },
+        {
+          "art": "zusammenhang",
+          "frage": "Was meint Sigrun mit „Ich weiß es besser“?",
+          "antworten": [
+            "Nicht die Krieger haben ihn besiegt.",
+            "Sie kennt den Weg zum Drachen.",
+            "Sie ist klüger als alle Zwerge.",
+            "Der Drachenwurm ist noch wach."
+          ],
+          "richtig": "Nicht die Krieger haben ihn besiegt.",
+          "textstelle": "Viele Zwerge glauben bis heute, unsere Krieger hätten ihn besiegt.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "du-halvar-tagebuch",
+      "gebiet": "duramar",
+      "schwierigkeit": 3,
+      "absender": "aus dem Tagebuch von Halvar",
+      "text": "Erster Tag: Wir suchen im untersten Stollen nach Gold. Meine Laterne brennt hell und wir singen bei der Arbeit. Zweiter Tag: Die Wände sind heute seltsam warm. Mein Freund Ketil sagt, das kommt vom vielen Hämmern. Dritter Tag: Das Wasser in unserer Flasche ist lauwarm geworden, obwohl sie im Schatten stand. Niemand singt mehr. Vierter Tag: Ketil fand eine Schuppe, so groß wie ein Teller. Wir sahen uns an und ließen die Hämmer liegen. Keiner sagte ein Wort, bis wir das Tor erreichten. Fünfter Tag: Ich sitze zu Hause und schreibe alles auf. Das Gold kann von mir aus im Berg bleiben. Wer dieses Buch findet, soll vorsichtig sein und sich gut rüsten.",
+      "fragen": [
+        {
+          "art": "stimmung",
+          "frage": "Wie verändert sich die Stimmung der Bergleute?",
+          "antworten": [
+            "Sie sind erst müde und werden dann fröhlich.",
+            "Sie sind erst fröhlich und bekommen dann Angst.",
+            "Sie sind die ganze Zeit wütend.",
+            "Sie langweilen sich immer mehr."
+          ],
+          "richtig": "Sie sind erst fröhlich und bekommen dann Angst.",
+          "textstelle": "Niemand singt mehr.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        },
+        {
+          "art": "schliessen",
+          "frage": "Woher kam die Wärme in den Wänden?",
+          "antworten": [
+            "vom vielen Hämmern",
+            "von der Laterne",
+            "von der Sonne",
+            "vom Drachenwurm in der Nähe"
+          ],
+          "richtig": "vom Drachenwurm in der Nähe",
+          "textstelle": "Ketil fand eine Schuppe, so groß wie ein Teller.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
     }
   ]
 }

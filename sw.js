@@ -6,22 +6,23 @@
 
 // Stand der Pakete: Name: [Prüfsumme, Bytes] (trägt tools/packen.mjs ein)
 const STAND = {
-  'code': ['9b009f09ad', 1691611],
+  'code': ['6b4913ddaf', 1728845],
   'grund': ['78aa313fc8', 6736285],
   'wege': ['6b106b273f', 2855065],
-  'kampf': ['fcbd4b1ca2', 6890078],
+  'kampf': ['27fa4803ff', 6955863],
   'helfer': ['b4a1ea7814', 1776320],
+  'karte-zwergenmine': ['a94deffac3', 4040010],
   'laufen': ['83c250943e', 3603357],
   'karte-kleinwurzel': ['d7468c3fec', 5615127],
   'karte-hrossmark': ['11caba2793', 6327278],
-  'karte-zwergenmine': ['45af4deefb', 3520267],
-  'gegenstaende': ['7c39cd59ca', 1753210],
+  'gegenstaende': ['ed1083392d', 1808462],
 };
 // Ende des Stands
 
 // Welche Datei steckt in welchem Paket? Der erste passende Anfang gilt.
 const REGELN = [
   ['assets/zuordnung.json', 'code'],
+  ...['assets/ui/reisekarte-duramar', 'assets/hintergrund-duramar', 'assets/boss-drachenwurm'].map((p) => [p, 'karte-zwergenmine']), // Kapitel 2
   ['assets/items/', 'gegenstaende'], ['assets/gegner/', 'gegenstaende'],
   ['assets/ui/kampf', 'kampf'], ['assets/ui/folge/', 'kampf'], ['assets/ui/stark/', 'kampf'], ['assets/ui/besiegt/', 'kampf'], ['assets/ui/effekte/', 'kampf'],
   ['assets/ui/helfer/', 'helfer'],
@@ -107,8 +108,10 @@ const FILES = [
   'assets/ui/halte/schatz-zu.webp',
   'assets/ui/halte/wegweiser.webp',
   'assets/ui/stark/hrossmark.webp',
+  'assets/ui/stark/duramar.webp',
   'assets/ui/stark/kleinwurzel.webp',
   'assets/ui/reisekarte-wege.webp',
+  'assets/ui/reisekarte-duramar.webp',
   'assets/ui/besiegt/schamane.webp',
   'assets/ui/besiegt/schildork.webp',
   'assets/ui/begleiter/eule.webp',
@@ -215,6 +218,7 @@ const FILES = [
   'js/satzzauber-ui.js',
   'js/griff.js',
   'js/halte.js',
+  'js/kapitel.js',
   'js/herausforderung.js',
   'js/wegkarte.js',
   'js/laufkarten.js',
@@ -546,11 +550,14 @@ const FILES = [
   'assets/gegner/spaeher.webp',
   'assets/gegner/schildork.webp',
   'assets/gegner/schamane.webp',
+  'assets/gegner/hoehlenork.webp',
   'assets/gegner/wolfsreiter.webp',
   'assets/boss-pluenderer.webp',
   'assets/boss-wolfsreiter.webp',
+  'assets/boss-drachenwurm.webp',
   'assets/hintergrund-kleinwurzel.webp',
   'assets/hintergrund-hrossmark.webp',
+  'assets/hintergrund-duramar.webp',
   'assets/titelbild.webp',
   'assets/figur-borga.webp',
   'assets/figur-eadrun.webp',

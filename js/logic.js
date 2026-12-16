@@ -2,6 +2,8 @@
 
 import { TOR } from './raetsel.js';
 
+export const herzenMax = (run) => (run?.kapitel > 1 ? KAPITEL2.herzen : CFG.hearts);
+
 export const CFG = {
   bagCols: 4, bagRows: 3,
   storeCols: 4, storeRows: 3,
@@ -11,7 +13,13 @@ export const CFG = {
   lastDay: 10,
 };
 
-export const income = (day) => 8 + day;
+// Kapitel der großen Reise (js/kapitel.js): je zehn Tage, Kapitel 2 beginnt intern mit Tag 11. Seine Tage fühlen sich an
+// wie Kapitel 1 ab Tag 5: kraftTag bestimmt Einkommen, Leben, Seltenheiten im Laden und die Ausrüstung der Gegner.
+export const KAPITEL_TAGE = 10;
+export const kapitelVon = (day) => Math.floor((day - 1) / KAPITEL_TAGE) + 1;
+export const kraftTag = (day) => (day > KAPITEL_TAGE ? day - 6 : day);
+
+export const income = (day) => 8 + kraftTag(day);
 // Botschaften lesen: An manchen Morgen kommt statt der Begegnung ein Brief – frühestens ab abTag, nie an zwei Tagen
 // hintereinander. Mit chance 0,5 und dieser Sperre kommt im Schnitt etwa jeden dritten Tag ein Brief.
 export const BRIEF = { abTag: 2, chance: 0.5 };
@@ -22,7 +30,7 @@ export const WUERFEL = { billig: 3, preis: 1, teuer: 2 };
 // Kostenlose Würfe (Begleiter Fuchs) kommen zuerst und zählen nicht zu den billigen.
 export const wuerfelPreis = (run) => (run.freiWuerfe > 0 ? 0 : (run.wuerfe || 0) < WUERFEL.billig ? WUERFEL.preis : WUERFEL.teuer);
 export const ARMOR_BONUS = 0.15; // Rüstungsfehler richtig verbessert: Gegner startet mit 15 % weniger Leben
-export const baseHp = (day) => Math.round(60 + 14 * (day - 1) + 2.5 * (day - 1) ** 2);
+export const baseHp = (day) => { const d = kraftTag(day) - 1; return Math.round(60 + 14 * d + 2.5 * d ** 2); };
 // Sternstufen: Zwei gleiche Gegenstände verbinden sich sofort zu einem der nächsten Stufe.
 // Jede Stufe ist deutlich stärker als zwei der Stufe darunter (man spart ja auch Platz):
 // ★★ wirkt 2,2-fach, ★★★ 5-fach, ★★★★ (legendär) 11-fach – auch der Verkaufspreis steigt so.
@@ -87,11 +95,11 @@ export const schmiedKosten = (grundpreis, ziel) => SCHMIED.faktor * grundpreis *
 // Gegner kaufen intern bei einem Händler, dem sie mit den Tagen mehr vertrauen – etwa so wie ein Kind im Schnitt.
 // So wie ein Kind im Schnitt (laut Simulation): Tag 1–3 Stufe 1, 4–5 Stufe 2, 6–8 Stufe 3, ab Tag 9 Stufe 4.
 export const GEGNER_HAENDLER_PRO_TAG = 0.4;
-export const gegnerHaendler = (day) => Math.min(HAENDLER.max, 1 + Math.floor((day - 1) * GEGNER_HAENDLER_PRO_TAG));
+export const gegnerHaendler = (day) => Math.min(HAENDLER.max, 1 + Math.floor((kraftTag(day) - 1) * GEGNER_HAENDLER_PRO_TAG));
 
 // Gewichte der Seltenheiten im Laden, abhängig vom Tag und der Händler-Stufe.
 export function rarityWeights(day, stufe = 1) {
-  const d = day - 1;
+  const d = kraftTag(day) - 1;
   const b = HAENDLER.bonus[stufe] || HAENDLER.bonus[1];
   return {
     gewoehnlich: Math.max(5, Math.max(20, 80 - 8 * d) + b.gewoehnlich),
@@ -217,11 +225,13 @@ export const isBossDay = (day, regions) => regionOf(day, regions).tage[1] === da
 
 export function newRun(items, regions, opts = {}) {
   const rng = opts.rng || Math.random;
+  const tag1 = regions[0].tage[0], kapitel = kapitelVon(tag1);
   const run = {
     version: 2,
-    day: 1,
-    gold: CFG.startGold,
-    hearts: CFG.hearts,
+    day: tag1,
+    ...(kapitel > 1 ? { kapitel, mitgebracht: opts.mitgebracht || 0 } : {}), // mitgebracht: Wert der Lieblingsstücke (js/kapitel.js)
+    gold: kapitel > 1 ? KAPITEL2.startGold : CFG.startGold,
+    hearts: kapitel > 1 ? KAPITEL2.herzen : CFG.hearts,
     wins: 0,
     losses: 0,
     nextUid: 1,
@@ -236,12 +246,17 @@ export function newRun(items, regions, opts = {}) {
     haendler: 1, // Händler-Vertrauen (1–5)
     mods: [], // dauerhafte Boni aus Begegnungen
     fate: null, // Schicksalsrune
-    unterklasse: null,
+    unterklasse: opts.unterklasse || null,
     freieItems: opts.freieItems || [], // freigeschaltete Items (Gegenstandspakete, Drachenfeuerschwert …)
     neuImLaden: opts.neuImLaden || [], // gerade freigeschaltet: mindestens eins davon kommt in diesem Lauf in den Laden
     ...(opts.wege ? { wege: opts.wege } : {}), // Wege auf der Reisekarte (js/wege.js); ohne: Begegnung oder Brief
     einstieg: opts.einstieg ?? 1, // leichtere Gegner in den ersten Läufen (EINSTIEG)
   };
+  if (regions[0].dunkel) run.dunkel = true; // Laternen (js/kapitel.js)
+  if (kapitel > 1) {
+    if (!run.unterklasse) run.queue.push('unterklasse');
+    run.queue.push('tor'); // Das Rätseltor öffnet den Eisenberg
+  }
   if (opts.fates?.length) {
     const fate = pickOne(opts.fates, rng);
     run.fate = fate.id;
@@ -251,10 +266,15 @@ export function newRun(items, regions, opts = {}) {
   }
   // Start-Items der Figur
   for (const s of opts.hero?.start || []) run.items.push({ uid: run.nextUid++, id: s.id, area: 'bag', x: s.x, y: s.y, rot: s.rot || 0 });
+  // Lieblingsstücke aus dem vorigen Kapitel
+  if (opts.lieblinge?.length) {
+    const defs = opts.defs || Object.fromEntries(items.map((d) => [d.id, d]));
+    for (const { id, ...extra } of opts.lieblinge) addItem(run, defs, id, structuredClone(extra));
+  }
   // Begleiter (opts.begleiter: Gegenstands-Definition aus js/begleiter.js): 1×1 auf den ersten freien Platz im Rucksack
   if (opts.begleiter) {
     const b = opts.begleiter, w = b.wirkung || {};
-    const defs = Object.fromEntries([...items, b].map((d) => [d.id, d]));
+    const defs = { ...(opts.defs || Object.fromEntries(items.map((d) => [d.id, d]))), [b.id]: b };
     for (const [area, grid] of [['bag', bagGrid(run)], ['store', STORE_GRID]]) {
       const spot = findSpot(run.items.filter((p) => p.area === area), defs, b, grid);
       if (spot) { run.items.push({ uid: run.nextUid++, id: b.id, area, ...spot, rot: 0 }); break; }
@@ -342,17 +362,18 @@ export function finishBattle(run, items, regions, won, enemyName, rng = null) {
   if (won) { run.wins++; run.gold += run.siegGold || 0; } // Begleiter Rabe: Gold je Sieg
   else { run.hearts--; run.losses++; }
   if (run.hearts <= 0) { run.over = 'lost'; return; }
-  if (run.day >= CFG.lastDay) { run.over = 'won'; return; }
+  if (run.day >= regions.at(-1).tage[1]) { run.over = 'won'; return; }
   run.day++;
   run.gold += income(run.day) + (run.goldBonus || 0);
   run.wuerfe = 0;
   run.freiWuerfe = run.freiWuerfeProTag || 0;
+  if (regionOf(run.day, regions).dunkel) run.dunkel = true; else delete run.dunkel;
   rollShop(run, items, regions, false, rng);
   for (const s of run.shop) if (s) s.locked = false;
   run.queue = [];
   if (isRegionStart(run.day, regions)) run.queue.push('gebiet');
   // Ankunft im zweiten Gebiet: Unterklasse wählen
-  if (regions[1] && run.day === regions[1].tage[0]) run.queue.push('unterklasse');
+  if (regions[1] && run.day === regions[1].tage[0] && !run.unterklasse) run.queue.push('unterklasse');
   // Minispiel „Die verstreuten Runen“ am Morgen nach Tag 4 und Tag 7 (MINISPIEL.md)
   if (RUNEN_MORGEN.includes(run.day)) run.queue.push('runen');
   if (run.day === TOR.tag) run.queue.push('tor'); // Rätseltor der Zwergenmine (js/raetseltor.js)
@@ -366,7 +387,7 @@ export function finishBattle(run, items, regions, won, enemyName, rng = null) {
 
 // ---------- Gegner ----------
 
-export const RUNEN_MORGEN = [5, 8]; // nach Tag 4 (vor dem ersten Anführer) und nach Tag 7: selten, damit es etwas Besonderes bleibt
+export const RUNEN_MORGEN = [5, 8, 13]; // 13: Kapitel 2, in der Zwergenmine; nach Tag 4 (vor dem ersten Anführer) und nach Tag 7: selten, damit es etwas Besonderes bleibt
 
 export const COMPOUNDS_FROM_DAY = 4; // ab diesem Tag bringen Orks auch Komposita mit
 // Gegnerstärke als durchgehende Kurve: Faktor auf das Gegner-Gold je Tag (1 = Grundformel). Boss-Tage sind eingerechnet,
@@ -400,6 +421,16 @@ export function pickEnemy(day, regions, enemies, rng = Math.random) {
   return byId(pickOne(region.gegner, rng));
 }
 
+// Kapitel 2: Gegner-Gold = Startgold + Einkommen bis heute + Anteil am Wert der mitgebrachten Lieblingsstücke, mal Kurve je Tag.
+// So bleiben starke Stücke ein Vorteil, aber ein schwacher Rucksack wird nicht abgehängt.
+export const KAPITEL2 = { startGold: 34, herzen: 3, anteil: 0.7, kurve: [0.58, 0.64, 0.62, 0.67, 0.72] };
+export function kapitelBudget(day, mitgebracht = 0) {
+  const tag1 = (kapitelVon(day) - 1) * KAPITEL_TAGE + 1;
+  let gold = KAPITEL2.startGold;
+  for (let d = tag1 + 1; d <= day; d++) gold += income(d);
+  return Math.floor((gold + 8 + mitgebracht * KAPITEL2.anteil) * (KAPITEL2.kurve[day - tag1] ?? 1));
+}
+
 export function enemyBudget(day, boss) {
   // Gegner bekommen anfangs fast so viel Gold wie du (plus Start-Items), später anteilig weniger:
   // Du verbesserst deinen Rucksack mit Grammatik (Komposita, Siegel, Runen), die Orks nicht.
@@ -421,7 +452,8 @@ export const sternPreis = (preis, stern = 1) => preis * 2 ** (stern - 1);
 // items: Angebot des Gegners (freigeschalteter Bestand); bossItems: woraus der Boss sein legendäres Item wählt (alles)
 export function makeEnemy(day, enemy, items, defs, rng = Math.random, bossItems = items) {
   // Kurve je Tag (ohne Sprünge beim Gebietswechsel), Stärke des Gegnertyps (enemies.json) und Bestand des Laufs
-  let budget = Math.floor(enemyBudget(day, enemy.boss) * gegnerKurve(day, enemy.anteil ?? 1) * (enemy.staerke || 1) * (enemy.budgetFaktor || 1) * (enemy.einstieg || 1));
+  const kt = kraftTag(day), grund = kapitelVon(day) > 1 ? kapitelBudget(day, enemy.mitgebracht) : enemyBudget(day, enemy.boss) * gegnerKurve(day, enemy.anteil ?? 1);
+  let budget = Math.floor(grund * (enemy.staerke || 1) * (enemy.budgetFaktor || 1) * (enemy.einstieg || 1));
   const weights = rarityWeights(day, gegnerHaendler(day));
   const grid = rectGrid(CFG.bagCols, CFG.bagRows);
   const placed = [];
@@ -436,13 +468,13 @@ export function makeEnemy(day, enemy, items, defs, rng = Math.random, bossItems 
   const offers = [];
   for (const d of items) {
     offers.push({ d, stern: 1, preis: d.preis });
-    for (const stern of [2, 3]) if (day >= GEGNER_STERNE_AB[stern]) offers.push({ d, stern, preis: sternPreis(d.preis, stern) });
+    for (const stern of [2, 3]) if (kt >= GEGNER_STERNE_AB[stern]) offers.push({ d, stern, preis: sternPreis(d.preis, stern) });
   }
   const priceOf = (p) => sternPreis(defs[p.id].preis, p.stern || 1);
   const add = (o, spot) => placed.push({ uid: uid++, id: o.d.id, ...spot, ...(o.stern > 1 ? { stern: o.stern } : {}) });
 
   // Boss am letzten Tag: zuerst ein legendäres ★★★★-Item
-  if (enemy.boss && day >= GEGNER_LEGENDAER_TAG) {
+  if (enemy.boss && (kt >= GEGNER_LEGENDAER_TAG || day > KAPITEL_TAGE)) {
     const legendaer = bossItems.filter((d) => d.abklingzeit && sternPreis(d.preis, 4) <= budget)
       .map((d) => ({ d, stern: 4, preis: sternPreis(d.preis, 4) }));
     const o = pickWeighted(legendaer.map((x) => [x, score(x.d) || 1]), rng);
@@ -453,7 +485,7 @@ export function makeEnemy(day, enemy, items, defs, rng = Math.random, bossItems 
   for (let tries = 0; tries < 80 && budget > 0; tries++) {
     const cheapest = placed.length ? Math.min(...placed.map(priceOf)) : 0;
     const zahl = (s) => placed.filter((p) => (p.stern || 1) === s).length;
-    const affordable = offers.filter((o) => o.preis <= budget + cheapest && (o.stern === 1 || zahl(o.stern) < gegnerSterneMax(day, o.stern)));
+    const affordable = offers.filter((o) => o.preis <= budget + cheapest && (o.stern === 1 || zahl(o.stern) < gegnerSterneMax(kt, o.stern)));
     if (!affordable.length) break;
     const cand = pickWeighted(affordable.map((o) => [o, score(o.d) / o.stern]), rng);
     if (!cand) break;
@@ -499,7 +531,7 @@ function gegnerSockel(placed, defs, day, rng) {
     const passt = runen.filter((r) => r.adjektiv.passt === 'nomen' || (r.adjektiv.passt === 'abklingzeit' ? d.abklingzeit > 0 : (d[r.adjektiv.passt] || 0) > 0));
     if (passt.length && rng() < chance) {
       const r = pickOne(passt, rng);
-      sockel.runen.push(day >= 7 && defs[`${r.id}@2`] ? `${r.id}@2` : r.id);
+      sockel.runen.push(kraftTag(day) >= 7 && defs[`${r.id}@2`] ? `${r.id}@2` : r.id);
     }
     if (sockel.siegel || sockel.runen.length) p.sockel = sockel;
   }

@@ -1,6 +1,7 @@
 // Boni, die über Siegel und Runen hinausgehen: Figur, Unterklasse, Schicksalsrune, Begegnungen, Taschen.
 // evaluateBag() liefert für jedes Item die wirksamen Werte (wie grammar.analyze) plus eine Liste der Boni.
 import { analyze, EFFECT_KEYS, isNoun } from './grammar.js';
+import { kraftTag } from './logic.js';
 import { begleiterAufNachbarn, begleiterWirkung } from './begleiter.js';
 
 export const GLANZ_BONUS = 10; // Prozent
@@ -48,11 +49,11 @@ export function playerContext(run, data = {}) {
     ctx.hero = hero;
     if (hero.bonus) ctx.mods.push(hero.bonus);
     ctx.unterklasse = hero.unterklassen?.find((u) => u.id === run.unterklasse) || null;
-    if (ctx.unterklasse) applyEffekt(ctx, ctx.unterklasse.effekt, run.day);
+    if (ctx.unterklasse) applyEffekt(ctx, ctx.unterklasse.effekt, kraftTag(run.day));
   }
   Object.assign(ctx, hero?.extra || {}); // besondere Fähigkeit der Figur (fernsicht, siegelStartblock, runenZiele)
   ctx.fate = data.fates?.find((f) => f.id === run?.fate) || null;
-  if (ctx.fate) applyEffekt(ctx, ctx.fate.effekt, run.day);
+  if (ctx.fate) applyEffekt(ctx, ctx.fate.effekt, kraftTag(run.day));
   for (const mod of run?.mods || []) ctx.mods.push(mod);
   // Verfluchte Kobold-Geschenke schaden zu Kampfbeginn.
   ctx.selbstschaden = 2 * (run?.items || []).filter((p) => p.area === 'bag' && p.fluch).length;

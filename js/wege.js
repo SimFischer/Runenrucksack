@@ -2,7 +2,9 @@
 // Fest bleiben Tag 1 und die Tage der Anführer (5 und 10); dazwischen gibt es drei Bahnen (0 oben, 1 Mitte, 2 unten).
 // Der Halt ersetzt die Begegnung am Morgen, der Kampf am Abend bleibt.
 
-export const ABSCHNITTE = [[2, 3, 4], [6, 7, 8, 9]];
+import { kapitelVon } from './logic.js';
+
+export const ABSCHNITTE = [[2, 3, 4], [6, 7, 8, 9], [12, 13, 14]]; // ab Tag 11: Kapitel 2
 
 // name, text: auf der Reisekarte; lohn: was man bekommen kann
 export const HALTE = {
@@ -15,7 +17,7 @@ export const HALTE = {
 };
 
 export const ELITE = { staerke: 1.3, mitFalle: 1.15, auswahl: 3 }; // Faktor auf das Gegner-Gold; mitFalle: die Aufgabe am Morgen ist gelöst
-export const ELITE_NAME = { kleinwurzel: 'Kesselräuber', hrossmark: 'Wolfspelz-Krieger' }; // Bilder: assets/ui/stark/<gebiet>.webp
+export const ELITE_NAME = { kleinwurzel: 'Kesselräuber', hrossmark: 'Wolfspelz-Krieger', duramar: 'Stollen-Hauptmann' }; // Bilder: assets/ui/stark/<gebiet>.webp
 export const SCHATZ = { schloesser: 3, gold: 2 };
 export const HAENDLER_AUSWAHL = 3;
 export const halberPreis = (d) => Math.max(1, Math.floor(d.preis / 2));
@@ -38,12 +40,17 @@ export const PLAETZE = {
   6: [[1140, 310], [1150, 570], [1135, 830]], 7: [[1320, 350], [1330, 600], [1310, 860]],
   8: [[1495, 300], [1510, 555], [1490, 820]], 9: [[1665, 395], [1680, 625], [1660, 855]],
   10: [[1835, 520]],
+  // Kapitel 2 (assets/ui/reisekarte-duramar.webp)
+  11: [[170, 620]],
+  12: [[560, 300], [580, 590], [545, 875]], 13: [[940, 270], [965, 560], [930, 860]], 14: [[1320, 310], [1340, 600], [1310, 880]],
+  15: [[1720, 560]],
 };
 // Feste Verbindungen von einem Tag zum nächsten: [von, nach]. Kein Weg kreuzt einen anderen.
 export const KANTEN = {
   1: [[0, 0], [0, 1], [0, 2]], 2: [[0, 0], [1, 0], [1, 1], [1, 2], [2, 2]], 3: [[0, 0], [0, 1], [1, 1], [2, 1], [2, 2]], 4: [[0, 0], [1, 0], [2, 0]],
   5: [[0, 0], [0, 1], [0, 2]], 6: [[0, 0], [1, 0], [1, 1], [1, 2], [2, 2]], 7: [[0, 0], [0, 1], [1, 1], [2, 1], [2, 2]],
   8: [[0, 0], [1, 0], [1, 1], [1, 2], [2, 2]], 9: [[0, 0], [1, 0], [2, 0]],
+  11: [[0, 0], [0, 1], [0, 2]], 12: [[0, 0], [1, 0], [1, 1], [1, 2], [2, 2]], 13: [[0, 0], [0, 1], [1, 1], [2, 1], [2, 2]], 14: [[0, 0], [1, 0], [2, 0]],
 };
 
 function abschnitt(tage, vorrat, rng) {
@@ -78,9 +85,10 @@ export function abschnittGut(tage, plan) {
 }
 
 // Die ersten Läufe eines Kindes: ein Weg, der sich in jedem Gebiet nur einmal gabelt
-function einfacherPlan(rng) {
+function einfacherPlan(rng, kapitel) {
   const ein = (art, zu) => [{ bahn: 1, art, zu }];
   const gabel = (a, b) => mische([a, b], rng).map((art, i) => ({ bahn: i * 2, art, zu: [1] }));
+  if (kapitel === 2) return { 12: ein('begegnung', [0, 2]), 13: gabel('schatz', 'feuer'), 14: ein('haendler', [1]) };
   return {
     2: ein('begegnung', [0, 2]), 3: gabel('schatz', 'begegnung'), 4: ein('brief', [1]),
     6: ein('begegnung', [0, 2]), 7: gabel('elite', 'feuer'), 8: ein('haendler', [1]), 9: ein('begegnung', [1]),
@@ -88,8 +96,9 @@ function einfacherPlan(rng) {
 }
 
 // Plan für einen ganzen Lauf: { plan: { tag: [{ bahn, art, zu: [Bahnen am nächsten Tag] }] }, gegangen: { tag: bahn } }
-export function erzeugeWege(rng = Math.random, einfach = false) {
-  const plan = einfach ? einfacherPlan(rng) : Object.assign({}, ...ABSCHNITTE.map((t, i) => abschnitt(t, VORRAT[i], rng)));
+export function erzeugeWege(rng = Math.random, einfach = false, kapitel = 1) {
+  const teile = ABSCHNITTE.map((t, i) => [t, VORRAT[i % 2]]).filter(([t]) => kapitelVon(t[0]) === kapitel);
+  const plan = einfach ? einfacherPlan(rng, kapitel) : Object.assign({}, ...teile.map(([t, v]) => abschnitt(t, v, rng)));
   return { plan, gegangen: {} };
 }
 
@@ -104,7 +113,7 @@ export function wahlAn(wege, tag) {
 // Welche Halte sind ab diesem Tag noch erreichbar? Ergebnis: Set aus „tag-bahn“
 export function erreichbar(wege, tag) {
   const aus = new Set();
-  for (const tage of ABSCHNITTE) {
+  for (const tage of ABSCHNITTE.filter(([t]) => wege.plan[t])) {
     let bahnen = null;
     for (const t of tage.filter((x) => x >= tag)) {
       const da = bahnen ? wege.plan[t].filter((n) => bahnen.includes(n.bahn)) : wahlAn(wege, t);

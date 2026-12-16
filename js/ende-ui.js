@@ -1,9 +1,8 @@
 // Ende eines Laufs: Ergebnis, Lernbericht (nur für das Kind), Erfahrung und Rang (mit Feier beim Aufstieg).
-import { CFG } from './logic.js';
-import { G, region } from './state.js';
+import { G, region, tagHeute, tageGesamt } from './state.js';
 import { laufStand, lernbericht } from './fortschritt.js';
 import { modal, iconHtml } from './ui.js';
-import { figurBild } from './state.js';
+import { figurBild, hintergrundBild } from './state.js';
 import { codeKasten, kopierenAn, aktuellerHeldencode } from './code-ui.js';
 import { themenBericht } from './aufgaben/wahl.js';
 import { sym, bild } from './symbole.js';
@@ -19,14 +18,14 @@ const rangBalken = (r) => {
 // abschluss: Ergebnis von laufAbschluss(). aktionen: { neu, home }
 export function zeigeLaufende(run, abschluss, aktionen) {
   const won = run.over === 'won';
-  const stars = sym('stern').repeat(run.wins >= 8 ? 3 : run.wins >= 6 ? 2 : 1);
+  const stars = sym('stern').repeat(run.wins >= tageGesamt() * 0.8 ? 3 : run.wins >= tageGesamt() * 0.6 ? 2 : 1);
   const a = abschluss;
   const p = laufStand(run);
   const kopf = won ? `
       <div class="ende-banner"><img src="${bild('banner', 'sieg')}" alt=""><span>Reise geschafft!</span></div>
-      <p>Du hast Kleinwurzel und Hrossmark durchquert: <b>${run.wins} von ${CFG.lastDay}</b> Kämpfen gewonnen. <span class="stars-inline">${stars}</span></p>` : `
+      <p>Du hast ${G.REGIONS.map((r) => r.name).join(' und ')} durchquert: <b>${run.wins} von ${tageGesamt()}</b> Kämpfen gewonnen. <span class="stars-inline">${stars}</span></p>` : `
       <div class="ende-banner niederlage"><img src="${bild('banner', 'niederlage')}" alt=""><span>Lauf zu Ende</span></div>
-      <p>Alle Herzen sind weg – an Tag ${run.day} in ${region().name}. Du hast <b>${run.wins}</b> Kämpfe gewonnen.</p>`;
+      <p>Alle Herzen sind weg – an Tag ${tagHeute()} in ${region().name}. Du hast <b>${run.wins}</b> Kämpfe gewonnen.</p>`;
   const xp = a ? `
       <div class="xp-box">
         <div class="xp-zeile"><span>${sym('kampf')} ${run.wins} ${run.wins === 1 ? 'Sieg' : 'Siege'}</span><b>+${a.xp.siege}</b></div>
@@ -54,7 +53,8 @@ export function zeigeLaufende(run, abschluss, aktionen) {
   { neu: aktionen.neu, home: aktionen.home }, 'wide ende');
   if (code) kopierenAn(card, code);
   // Feiern nacheinander: neuer Rang, dann jede Freischaltung einzeln
-  const feiern = [...(a?.aufgestiegen ? [() => rangFeier(a.nachher, weiterFeiern)] : []), ...freischaltFeiern(a?.frei)];
+  const feiern = [...(a?.aufgestiegen ? [() => rangFeier(a.nachher, weiterFeiern)] : []), ...freischaltFeiern(a?.frei),
+    ...(a?.kapitelNeu ? [() => feier({ titel: `Kapitel ${a.kapitelNeu.nr} ist frei!`, name: a.kapitelNeu.name, bildHtml: `<img class="feier-bild breit" src="${hintergrundBild(a.kapitelNeu.bild)}" alt="">`, text: `${a.kapitelNeu.text} Du darfst drei Stücke aus deinem Rucksack mitnehmen.` }, weiterFeiern)] : [])];
   const weiterFeiern = () => feiern.shift()?.();
   if (feiern.length) setTimeout(weiterFeiern, 700);
 }

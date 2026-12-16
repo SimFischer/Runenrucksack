@@ -3,7 +3,8 @@ import { CFG, makeEnemy, pickEnemy, rectGrid, pickOne, shuffle, ARMOR_BONUS, ene
 import { Battle, makeFighter, runToEnd } from './battle.js';
 import { orkKraft, WUETEND_AB, WUETEND_GOLD, orkSchwaeche } from './herausforderung.js';
 import { analyze } from './grammar.js';
-import { G, itemsIn, gridOf, region, hero, playerCtx, emit, figurBild, gegnerBild } from './state.js';
+import { G, itemsIn, gridOf, region, hero, playerCtx, emit, figurBild, gegnerBild, tagHeute } from './state.js';
+import { lichtFaktor } from './kapitel.js';
 import { evaluateBag } from './mods.js';
 import { merkeAntwort, laufStand } from './fortschritt.js';
 import { frageImSpiel } from './aufgaben/spiel.js';
@@ -68,7 +69,7 @@ export function startNight(done) {
   const ausgleich = zauber ? ZAUBER.ausgleich : 1;
   enemy = tut
     ? { ...tut, items: tut.ausruestung.map((a, i) => ({ uid: i + 1, rot: 0, ...a })) }
-    : makeEnemy(run.day, { ...foeDef, ...best, ...(stark ? { stark, name: ELITE_NAME[reg.id], budgetFaktor: best.budgetFaktor * eliteFaktor(run) * ausgleich } : { budgetFaktor: best.budgetFaktor * ausgleich }) }, enemyPool(G.ITEMS, G.COMPOUNDS, run.day, run.freieItems || []), G.DEFS, laufRng(run, 'gegner-rucksack'), enemyPool(G.ITEMS, G.COMPOUNDS, run.day));
+    : makeEnemy(run.day, { ...foeDef, ...best, mitgebracht: run.mitgebracht, ...(stark ? { stark, name: ELITE_NAME[reg.id], budgetFaktor: best.budgetFaktor * eliteFaktor(run) * ausgleich } : { budgetFaktor: best.budgetFaktor * ausgleich }) }, enemyPool(G.ITEMS, G.COMPOUNDS, run.day, run.freieItems || []), G.DEFS, laufRng(run, 'gegner-rucksack'), enemyPool(G.ITEMS, G.COMPOUNDS, run.day));
   // Rüstung mit Fehler: im Tutorial ein festes Wort, sonst ein Satz mit einem Fehler (Aufgabenformat „Fehler finden“)
   armor = !foeDef.fehler?.length ? null : tut ? { ...pickOne(foeDef.fehler), status: 'offen' } : { satz: true, status: 'offen' };
 
@@ -88,6 +89,7 @@ export function startNight(done) {
   enemy.kraft = tut || run.woche ? 1 : orkKraft(() => bauSpieler(Math.random), (k) => bauGegner(k, Math.random), enemy.boss ? 'boss' : stark ? 'stark' : 'nacht', run.day);
   enemy.wuetend = enemy.kraft >= WUETEND_AB;
   const foe = bauGegner(enemy.kraft);
+  if (run.dunkel) foe.hp = Math.round(foe.maxHp * lichtFaktor(run)); // Laternen in der Mine (js/kapitel.js)
   battle = new Battle(player, foe);
   itemEls = { player: {}, enemy: {} };
 
@@ -97,7 +99,7 @@ export function startNight(done) {
   const kampfCols = Math.max(playerGrid.cols, enemyGrid.cols, 4);
   bcell = cellSize(kampfCols, Math.max(playerGrid.rows, enemyGrid.rows, 3));
 
-  $('battle-title').innerHTML = `${sym('nacht')} ${enemy.wuetend && !enemy.boss && !enemy.stark ? '' : `${reg.name} · `}Nacht ${run.day}${enemy.boss ? ' · Anführer!' : enemy.stark ? ' · Starker Ork!' : enemy.wuetend ? ' · Wütender Ork!' : ''}`;
+  $('battle-title').innerHTML = `${sym('nacht')} ${enemy.wuetend && !enemy.boss && !enemy.stark ? '' : `${reg.name} · `}Nacht ${tagHeute()}${enemy.boss ? ' · Anführer!' : enemy.stark ? ' · Starker Ork!' : enemy.wuetend ? ' · Wütender Ork!' : ''}`;
   $('fighter-enemy').classList.toggle('wuetend', enemy.wuetend);
   $('battle-gold').innerHTML = `${sym('gold')}${run.gold}`;
   $('fighter-enemy').classList.toggle('stark', !!enemy.stark);
@@ -380,7 +382,7 @@ function showEvent(ev) {
   else if (ev.type === 'stehlen') {
     floater($('fighter-player'), 'Gestohlen!', 'schaden');
     text = 'Der Plünderer stiehlt die Wirkung!'; cls = 'glueck';
-  } else if (ev.type === 'wolf') { text = 'Ein Wolf greift mit an!'; cls = 'schaden'; }
+  } else if (ev.type === 'wolf') { text = enemy.faehigkeit?.name ? `${enemy.faehigkeit.name}!` : 'Ein Wolf greift mit an!'; cls = 'schaden'; }
   else if (ev.type === 'status') {
     const secs = ev.kind === 'kaelte' || ev.kind === 'betaeubung';
     text = `+${secs ? fmt(ev.amount) + ' s' : ev.amount}`;
@@ -421,7 +423,7 @@ function armorErgebnis(ok) {
   if (ok) {
     laufStand(G.run).orkFehler++;
     const f = battle.sides.enemy;
-    f.hp = Math.round(f.maxHp * (1 - ARMOR_BONUS));
+    f.hp = Math.round(f.hp - f.maxHp * ARMOR_BONUS);
     updateBattleUi();
     kampfKurz('enemy', VERWIRRT, 1800);
     floater($('fighter-enemy'), `-${Math.round(f.maxHp * ARMOR_BONUS)} Rüstung kaputt!`, 'schaden');
@@ -553,7 +555,7 @@ export function kurzerKampf(foeId, staerke = 1.2) {
   const foeDef = G.ENEMIES.find((e) => e.id === foeId) || G.ENEMIES[0];
   const best = bestandVon(run);
   const rng = Math.random;
-  const gegner = makeEnemy(run.day, { ...foeDef, ...best, budgetFaktor: best.budgetFaktor * staerke }, enemyPool(G.ITEMS, G.COMPOUNDS, run.day, run.freieItems || []), G.DEFS, rng, enemyPool(G.ITEMS, G.COMPOUNDS, run.day));
+  const gegner = makeEnemy(run.day, { ...foeDef, ...best, mitgebracht: run.mitgebracht, budgetFaktor: best.budgetFaktor * staerke }, enemyPool(G.ITEMS, G.COMPOUNDS, run.day, run.freieItems || []), G.DEFS, rng, enemyPool(G.ITEMS, G.COMPOUNDS, run.day));
   const ctx = playerCtx();
   const bag = itemsIn('bag');
   const info = evaluateBag(bag, G.DEFS, ctx);

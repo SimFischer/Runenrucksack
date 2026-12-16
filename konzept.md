@@ -38,6 +38,17 @@ Die Reise ist die Karte. Jedes Gebiet bringt neue Items, Gegner, Begegnungen und
 | Silberbucht | Hafenstadt der Reiherritter am Meer | Meer und Schiffe | Seeschlange |
 | Schattenturm im Aschland | Endgebiet | gemischt | Der Wirrwarr |
 
+Die Gebiete verteilen sich auf **Kapitel** (`js/kapitel.js`), jedes etwa eine Schulstunde lang:
+
+| Kapitel | Gebiete | Stand |
+| --- | --- | --- |
+| 1. Der Aufbruch | Kleinwurzel, Hrossmark (10 Tage) | fertig |
+| 2. Berg und Feste | Duramar (Tage 1–5), danach Aldamar (Tage 6–10) | Duramar spielbar, Bilder: `PROMPTS-KAPITEL2.md` |
+| 3. Ins Aschland | zerstörte Flussstadt, Aschland, Schattenturm | geplant |
+
+Kapitel 2 ist frei, sobald Kapitel 1 geschafft ist (steht im Heldencode) oder wenn die Lehrkraft es für alle freigibt. Man nimmt drei
+Lieblingsstücke mit, sonst leihen die Zwerge welche, und hat drei Herzen. In der Mine zündet jede gelöste Aufgabe eine Laterne an.
+
 ### Völker
 
 - **Pferdesippen von Hrossmark:** nordisch, Langhäuser, grüne Mäntel, Rundschilde, Speere; Wappen: springendes Pferd und Sonne.

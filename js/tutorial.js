@@ -93,7 +93,7 @@ function drawFenwick() {
 // ---------- Start, Ende, Überspringen ----------
 
 export function startTutorial() {
-  G.run = makeTutorialRun(G.ITEMS, G.REGIONS, G.TUTORIAL);
+  G.run = makeTutorialRun(G.ITEMS, G.KAPITEL[0].gebiete, G.TUTORIAL);
   steps = activeSteps(G.TUTORIAL);
   idx = -1;
   active = true;

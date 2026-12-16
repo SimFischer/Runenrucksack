@@ -1,7 +1,7 @@
 // Die neuen Halte am Morgen (js/wege.js): Händler, Lagerfeuer, Schatztruhe, starker Ork – und seine Beute nach dem Sieg.
 // Überall gibt es eine Aufgabe; der erste Versuch ist kostenlos, jeder weitere kostet 1 Gold (frageImSpiel).
 import { G, save, region } from './state.js';
-import { CFG, laufRng, shopPool } from './logic.js';
+import { herzenMax, laufRng, shopPool } from './logic.js';
 import { HALTE, ELITE, SCHATZ, HAENDLER_AUSWAHL, halberPreis, besondere, glanzFuerAlle } from './wege.js';
 import { GLANZ_BONUS } from './mods.js';
 import { gewinn } from './encounters.js';
@@ -88,7 +88,7 @@ function feuer() {
       } }]);
     return;
   }
-  const herz = run.hearts < CFG.hearts;
+  const herz = run.hearts < herzenMax(run);
   fenster('feuer', 'Was tut dir gut?', `<p>${herz ? 'Ruh dich aus und bekomm ein Herz zurück. Oder poliere deine Sachen: Dann ist heute Nacht' : 'Du hast noch alle Herzen, also polierst du deine Sachen. Dann ist heute Nacht'} alles in deinem Rucksack ${GLANZ_BONUS} % stärker.</p>`, [
     ...(herz ? [{ text: `${sym('herz')} Ausruhen`, haupt: true, tu: () => { run.hearts++; ende(); } }] : []),
     { text: `${sym('stern')} Polieren`, haupt: !herz, tu: () => { glanzFuerAlle(run); ende(); } },
