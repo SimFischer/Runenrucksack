@@ -2133,7 +2133,13 @@
       "kampf2/haeuptling": "ui/kampf2/haeuptling.webp",
       "kampf2/stark-kleinwurzel": "ui/kampf2/stark-kleinwurzel.webp",
       "kampf2/stark-hrossmark": "ui/kampf2/stark-hrossmark.webp",
-      "reisekarte-duramar": "ui/reisekarte-duramar.webp"
+      "reisekarte-duramar": "ui/reisekarte-duramar.webp",
+      "kampf/hoehlenork": "ui/kampf/hoehlenork.webp",
+      "kampf/stark-duramar": "ui/kampf/stark-duramar.webp",
+      "kampf/drachenwurm": "ui/kampf/drachenwurm.webp",
+      "kampf2/hoehlenork": "ui/kampf2/hoehlenork.webp",
+      "kampf2/stark-duramar": "ui/kampf2/stark-duramar.webp",
+      "kampf2/drachenwurm": "ui/kampf2/drachenwurm.webp"
     },
     "symbole": {
       "gold": "ui/symbole/gold.webp",
@@ -2187,7 +2193,10 @@
       "schamane": "ui/besiegt/schamane.webp",
       "wolfsreiter": "ui/besiegt/wolfsreiter.webp",
       "pluenderer": "ui/besiegt/pluenderer.webp",
-      "haeuptling": "ui/besiegt/haeuptling.webp"
+      "haeuptling": "ui/besiegt/haeuptling.webp",
+      "hoehlenork": "ui/besiegt/hoehlenork.webp",
+      "stark-duramar": "ui/besiegt/stark-duramar.webp",
+      "drachenwurm": "ui/besiegt/drachenwurm.webp"
     },
     "fenwick": {
       "erklaert": "ui/fenwick/erklaert.webp",

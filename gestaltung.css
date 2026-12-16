@@ -1029,6 +1029,7 @@ h2 .amboss { width: 40px; height: 26px; margin-right: 6px; }
 .kl-licht { aspect-ratio: 1; margin: 0; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 214, 110, .85), rgba(255, 170, 50, .3) 40%, transparent 68%); animation: kl-flackert 2.3s ease-in-out infinite alternate; }
 .kl-licht.b { animation-duration: 3.1s; animation-delay: -1s; }
 .kl-licht.c { animation-duration: 2.7s; animation-delay: -2s; }
+.kl-licht.blau { background: radial-gradient(circle, rgba(120, 205, 255, .5), rgba(60, 130, 255, .2) 45%, transparent 70%); animation-duration: 3.8s; }
 .kl-licht.rot { background: radial-gradient(circle, rgba(255, 70, 40, .75), rgba(255, 40, 20, .25) 45%, transparent 70%); }
 .kl-licht.glut { background: radial-gradient(circle, rgba(255, 120, 30, .5), rgba(255, 70, 10, .2) 45%, transparent 70%); animation-duration: 4s; }
 @keyframes kl-flackert { 0% { opacity: .35; scale: .85; } 60% { opacity: .8; } 100% { opacity: 1; scale: 1.1; } }
@@ -1139,6 +1140,9 @@ body:has(#zauber.buehne) #battle .f-rucksack { opacity: .12; }
 #battle .f-figur.vorn { z-index: 4; }
 @keyframes f-atmet { 50% { scale: 1 1.018; } }
 .f-figur.faellt .f-pose { animation: pose-faellt .6s ease-in forwards; }
+/* Der Drachenwurm kippt nicht um, er rollt sich ein und schläft */
+.f-figur.faellt .f-pose[data-figur="kampf/drachenwurm"] { animation-name: pose-schlaeft; }
+@keyframes pose-schlaeft { to { scale: 1.05 .7; opacity: .3; } }
 @keyframes pose-faellt { to { rotate: 78deg; opacity: .4; } }
 .f-figur.liegt .f-pose { animation: none; rotate: 78deg; filter: grayscale(.4) drop-shadow(0 10px 8px rgba(0, 0, 0, .6)); }
 @media (prefers-reduced-motion: reduce) { .f-pose { animation: none; } }
@@ -1321,3 +1325,4 @@ body:has(#zauber) #tip-bubble, body:has(#kampf-ergebnis) #tip-bubble { display: 
 @keyframes ge-blatt { from { transform: translate(45vw, -40vh) rotate(320deg) scale(.4); opacity: 0; } }
 .figur-grund { margin: 0; font-style: italic; text-align: left; }
 @media (prefers-reduced-motion: reduce) { .geschichte, .geschichte * { animation: none !important; } }
+#fighter-enemy .f-figur.besiegt img[src*="drachenwurm"] { scale: 1.3; transform-origin: 50% 100%; }

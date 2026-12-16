@@ -15,10 +15,12 @@ const BOGEN2 = {
   spaeher: [1.17, 1.17, 1.07, 1.07], schildork: [1.27, 1.27, 1.27, 1.27], schamane: [1.38, 1.38, 1.36, 1.36], wolfsreiter: [1.19, 1.14, 1.13, 1.15],
   pluenderer: [1.16, 1.16, 1.1, 1.12], haeuptling: [1.07, 1.05, 1.05, 1.05], 'stark-kleinwurzel': [1.18, 1.18, 1.12, 1.14], 'stark-hrossmark': [1.13, 1.13, 1.12, 1.12],
 };
+// Ganze Figur größer zeigen: Anführer und starke Orks überragen den Helden
+const GROESSE = { drachenwurm: 1.3, 'stark-duramar': 1.2, hoehlenork: 1.06 };
 export const posenBild = (name) => { const p = G.BILDER.ui?.flaechen?.[name]; return p ? 'assets/' + p : null; };
 export function setzePose(el, name, nr, um = false) {
   const id = name.split('/')[1], zwei = nr > 3;
-  const [f, dy] = zwei ? [BOGEN2[id]?.[nr - 4] || 1, 0] : KORREKTUR[name]?.[nr] || [1, 0];
+  const [k, dy] = zwei ? [BOGEN2[id]?.[nr - 4] || 1, 0] : KORREKTUR[name]?.[nr] || [1, 0], f = k * (GROESSE[id] || 1);
   if (name.startsWith('kampf/')) el.style.backgroundImage = `url('${posenBild(zwei ? 'kampf2/' + id : name)}')`;
   el.style.backgroundPositionX = `${((nr % 4) / 3) * 100}%`;
   el.style.transform = `translateY(${dy}%) scale(${um ? -f : f}, ${f})`;

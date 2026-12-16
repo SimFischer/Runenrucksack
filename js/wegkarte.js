@@ -13,7 +13,7 @@ import { bild } from './symbole.js';
 const ort = (tag, bahn) => PLAETZE[tag][PLAETZE[tag].length > 1 ? bahn : 0];
 const pro = ([x, y]) => `left:${(x / KARTE[0]) * 100}%;top:${(y / KARTE[1]) * 100}%`;
 const linie = ([x1, y1], [x2, y2]) => { const d = (x2 - x1) * 0.28; return `M${x1} ${y1} C${x1 + d} ${y1} ${x2 - d} ${y2} ${x2} ${y2}`; };
-const RUNEN_PLATZ = { 5: [862, 690], 8: [1478, 430], 13: [745, 730] };
+const RUNEN_PLATZ = { 5: [862, 690], 8: [1478, 430], 13: [640, 755] };
 const NAMEN = [[330, 70], [1330, 52]];
 // Kapitel 2 (assets/ui/reisekarte-duramar.webp), in %
 export const ORTE2 = [{ name: 'Duramar', x: 50, y: 5 }];
@@ -33,7 +33,8 @@ const leben = () => {
 };
 
 // Im Berg: Fackeln, Essen und die Glut beim Drachenwurm
-const glut = () => `<div class="kl">${[[170, 470, 190], [760, 160, 200, 'b'], [1130, 730, 220, 'c'], [1130, 430, 180], [390, 730, 200, 'b'], [1500, 760, 220, 'c']].map(([x, y, b, c = '']) => `<i class="kl-licht ${c}" style="${pro([x, y])};width:${b / 19.2}%"></i>`).join('')}<i class="kl-licht glut" style="${pro([1735, 600])};width:26%"></i></div>`;
+// Esse, Fackeln am Tor, Kristalle, Grubenlampe, Goldschatz und die Augen des Drachenwurms
+const glut = () => `<div class="kl">${[[510, 180, 210, 'glut'], [33, 442, 80], [143, 436, 80, 'b'], [1145, 130, 360, 'blau'], [110, 830, 150, 'blau b'], [1795, 1025, 150, 'blau c'], [1424, 258, 120, 'blau b'], [1628, 978, 100, 'c'], [1690, 262, 250, 'glut b'], [1703, 157, 70, 'c']].map(([x, y, b, c = '']) => `<i class="kl-licht ${c}" style="${pro([x, y])};width:${b / 19.2}%"></i>`).join('')}</div>`;
 
 // opts: { avatar (HTML), runen: Minispiel an?, waehlen: true → Wahl für heute, dann weiter(); sonst nur ansehen }
 export function zeigeWegkarte(weiter, opts = {}) {

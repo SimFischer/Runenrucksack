@@ -393,6 +393,7 @@ function showEvent(ev) {
 }
 
 // ---------- Fehler auf der Ork-Rüstung ----------
+const gegnerArt = () => (enemy.id === 'drachenwurm' ? 'Drachenwurm' : 'Ork');
 
 function armorHtml() {
   if (!armor) return '';
@@ -401,7 +402,7 @@ function armorHtml() {
     if (armor.status === 'richtig') return `Rüstung: <b class="ok">${armor.richtig || 'Fehler'} ✓</b> · geschwächt!`;
     if (armor.status === 'falsch' || armor.status === 'vorbei') return '';
     // Groß und auffällig: Hier kann das Kind den Gegner vor dem Kampf schwächen
-    return `<button class="armor-word btn armor-gross" id="armor-word" data-tut="ruestung"><b>Fehler auf der Rüstung!</b><span>Verbessere ihn und schwäche den Ork</span></button>`;
+    return `<button class="armor-word btn armor-gross" id="armor-word" data-tut="ruestung"><b>Fehler auf der Rüstung!</b><span>Verbessere ihn und schwäche den ${enemy.id === 'drachenwurm' ? 'Drachen' : 'Ork'}</span></button>`;
   }
   if (armor.status === 'falsch' || armor.status === 'vorbei') return `Auf der Rüstung steht: <b>${armor.falsch}</b>`;
   return `Auf der Rüstung steht: <button class="armor-word" id="armor-word" data-tut="ruestung">${armor.falsch}</button>`;
@@ -452,7 +453,7 @@ function openArmor() {
     <p class="enc-hint">Auf der Rüstung steht ein falsches Wort: <b class="bad-word">${armor.falsch}</b></p>
     <h2>Wie schreibt man es richtig?</h2>
     <div class="row wrap">${options.map((o, k) => `<button class="btn opt-btn" data-k="${k}">${o}</button>`).join('')}</div>
-    <p class="cost">Nur ein Versuch! Richtig verbessert: Der Ork startet mit 15 % weniger Leben.</p>
+    <p class="cost">Nur ein Versuch! Richtig verbessert: Der ${gegnerArt()} startet mit 15 % weniger Leben.</p>
     <div class="row"><button class="btn small" data-no>Lieber nicht</button></div>`);
   card.querySelectorAll('[data-k]').forEach((b) => {
     b.onclick = () => {
@@ -469,7 +470,7 @@ function openArmor() {
         <div class="big-emoji">${sym('block', 'gross')}</div>
         <h2>Leider nicht</h2>
         <p class="feedback">Richtig wäre: <b>${armor.richtig}</b>. ${armor.erklaerung}</p>
-        <p class="muted">Der Ork bleibt so stark wie vorher.</p>
+        <p class="muted">Der ${gegnerArt()} bleibt so stark wie vorher.</p>
         <div class="row"><button class="btn primary" data-ok>Weiter</button></div>`);
       res.querySelector('[data-ok]').onclick = () => { closeModal(); refreshArmor(); emit('ruestungFertig', { ok }); };
     };
@@ -521,7 +522,7 @@ function orkFaellt() {
   kampfPose('enemy', 3);
   kampfPose('player', JUBELT);
   fig.classList.add('faellt');
-  const besiegt = !enemy.stark && G.BILDER.ui?.besiegt?.[enemy.id]; // starke Orks haben kein eigenes Bild im Liegen
+  const besiegt = G.BILDER.ui?.besiegt?.[enemy.stark ? 'stark-' + region().id : enemy.id]; // nicht jeder starke Ork hat ein eigenes Bild im Liegen
   setTimeout(() => {
     fig.classList.remove('faellt');
     if (besiegt) { fig.innerHTML = `<img class="f-img" src="assets/${besiegt}" alt="">`; fig.classList.add('besiegt'); } else fig.classList.add('liegt');

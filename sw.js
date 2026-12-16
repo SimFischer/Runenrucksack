@@ -6,17 +6,17 @@
 
 // Stand der Pakete: Name: [Prüfsumme, Bytes] (trägt tools/packen.mjs ein)
 const STAND = {
-  'code': ['447b5a3375', 1741185],
+  'code': ['ab377c80a1', 1742726],
   'grund': ['78aa313fc8', 6736285],
   'geschichte': ['91a688fb69', 3015302],
   'wege': ['6b106b273f', 2855065],
-  'kampf': ['27fa4803ff', 6955863],
+  'kampf': ['fcbd4b1ca2', 6890078],
   'helfer': ['b4a1ea7814', 1776320],
-  'karte-zwergenmine': ['a94deffac3', 4040010],
+  'karte-zwergenmine': ['4e6f1b8ed1', 5051312],
   'laufen': ['83c250943e', 3603357],
   'karte-kleinwurzel': ['d7468c3fec', 5615127],
   'karte-hrossmark': ['11caba2793', 6327278],
-  'gegenstaende': ['ed1083392d', 1808462],
+  'gegenstaende': ['7c39cd59ca', 1753210],
 };
 // Ende des Stands
 
@@ -24,7 +24,9 @@ const STAND = {
 const REGELN = [
   ['assets/ui/geschichte/', 'geschichte'],
   ['assets/zuordnung.json', 'code'],
-  ...['assets/ui/reisekarte-duramar', 'assets/hintergrund-duramar', 'assets/boss-drachenwurm'].map((p) => [p, 'karte-zwergenmine']), // Kapitel 2
+  // Kapitel 2: alles ins Paket der Zwergenmine, damit die großen Pakete gleich bleiben und nicht neu geladen werden
+  ...['ui/reisekarte-duramar', 'hintergrund-duramar', 'boss-drachenwurm', 'gegner/hoehlenork', 'ui/stark/duramar',
+    ...['ui/kampf/', 'ui/kampf2/', 'ui/besiegt/'].flatMap((o) => ['hoehlenork', 'stark-duramar', 'drachenwurm'].map((id) => o + id))].map((p) => ['assets/' + p, 'karte-zwergenmine']),
   ['assets/items/', 'gegenstaende'], ['assets/gegner/', 'gegenstaende'],
   ['assets/ui/kampf', 'kampf'], ['assets/ui/folge/', 'kampf'], ['assets/ui/stark/', 'kampf'], ['assets/ui/besiegt/', 'kampf'], ['assets/ui/effekte/', 'kampf'],
   ['assets/ui/helfer/', 'helfer'],
@@ -179,6 +181,15 @@ const FILES = [
   'assets/ui/kampf/haeuptling.webp',
   'assets/ui/kampf/stark-kleinwurzel.webp',
   'assets/ui/kampf/stark-hrossmark.webp',
+  'assets/ui/kampf/hoehlenork.webp',
+  'assets/ui/kampf/stark-duramar.webp',
+  'assets/ui/kampf/drachenwurm.webp',
+  'assets/ui/kampf2/hoehlenork.webp',
+  'assets/ui/kampf2/stark-duramar.webp',
+  'assets/ui/kampf2/drachenwurm.webp',
+  'assets/ui/besiegt/hoehlenork.webp',
+  'assets/ui/besiegt/stark-duramar.webp',
+  'assets/ui/besiegt/drachenwurm.webp',
   'assets/ui/lager-truhe.webp',
   'assets/ui/raetseltor-offen.webp',
   'assets/ui/raetseltor-zu.webp',

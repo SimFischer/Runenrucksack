@@ -132,6 +132,17 @@ const UI_EINZELN = [
   ...Object.entries({ helden: ['borga', 'eadrun', 'faelith', 'theron', 'ysolde'], orks: ['spaeher', 'schildork', 'schamane', 'wolfsreiter'], anfuehrer: ['pluenderer', 'haeuptling', 'stark-kleinwurzel', 'stark-hrossmark'] }).flatMap(([b, r]) => r.map((id, i) => ({ datei: `kampf-${b}-2.png`, id: 'kampf2/' + id, breite: 1920, qualitaet: 0.8, zeile: [i * 640, 640] }))),
 ];
 
+// Gegner in Duramar (Kapitel 2). Einzeln zu schneiden: node tools/zerschneide.mjs duramar
+const DURAMAR = ['hoehlenork', 'stark-duramar', 'drachenwurm'];
+UI_EINZELN.push(...['', '-2'].flatMap((b) => DURAMAR.map((id, i) => ({ datei: `kampf-duramar${b}.png`, id: `kampf${b ? 2 : ''}/${id}`, breite: 1920, qualitaet: 0.8, zeile: [i * 640, 640] }))));
+// Einzelbilder aus den Feldern der Bögen, eng zugeschnitten und gespiegelt (sie schauen zum Helden nach links)
+const DURAMAR_EINZEL = [
+  ...DURAMAR.map((id, i) => ({ datei: 'besiegt-duramar.png', feld: [i, 0], pfad: `ui/besiegt/${id}.webp`, max: 560, ort: ['ui', 'besiegt', id] })),
+  { datei: 'kampf-duramar.png', feld: [0, 0], pfad: 'gegner/hoehlenork.webp', max: 512, ort: ['gegner', 'hoehlenork'] },
+  { datei: 'kampf-duramar.png', feld: [0, 1], pfad: 'ui/stark/duramar.webp', max: 640, ort: ['ui', 'stark', 'duramar'] },
+  { datei: 'kampf-duramar.png', feld: [0, 2], pfad: 'boss-drachenwurm.webp', max: 640, ort: ['bosse', 'drachenwurm'] },
+];
+
 // Schriftrollen ohne passendes Verb im Spiel – für neue Verben vorgemerkt.
 const VORGEMERKT = { 'verb-rufen': 'rufen (Horn)', 'verb-reiten': 'reiten (Hufeisen)' };
 
@@ -212,6 +223,14 @@ const SEITE = String.raw`async (b64, reihen, groessen, typ) => {
 }`;
 
 const chrome = await openChrome();
+if (process.argv[2] === 'duramar') {
+  const z = JSON.parse(readFileSync('assets/zuordnung.json', 'utf8'));
+  await schneideEinzeln(UI_EINZELN.filter((e) => e.datei.startsWith('kampf-duramar')), z);
+  await schneideDuramar(z);
+  writeFileSync('assets/zuordnung.json', JSON.stringify(z, null, 2) + '\n');
+  chrome.close();
+  process.exit(0);
+}
 if (process.argv[2] === 'ui') {
   await zerschneideUi();
   chrome.close();
@@ -286,35 +305,8 @@ async function zerschneideUi() {
     }
     console.log(`${e.datei}: ${e.reihen.flat().length} Posen`);
   }
-  for (const e of UI_EINZELN) {
-    const b64 = readFileSync(ROH + 'ui/' + e.datei).toString('base64');
-    const r = await chrome.run(`(async () => { const img = new Image(); img.src = 'data:image/png;base64,${b64}'; await img.decode();
-      let sx = 0, sy = 0, sw = img.width, sh = img.height;
-      if (${!!e.zuschneiden}) { // durchsichtigen Rand abschneiden
-        const c = new OffscreenCanvas(sw, sh), cg = c.getContext('2d'); cg.drawImage(img, 0, 0);
-        const a = cg.getImageData(0, 0, sw, sh).data; let x0 = sw, y0 = sh, x1 = 0, y1 = 0;
-        for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) if (a[(y * sw + x) * 4 + 3] > 20) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-        sx = x0; sy = y0; sw = x1 - x0 + 1; sh = y1 - y0 + 1;
-      }
-      if (${!!e.zeile}) { sy = ${e.zeile?.[0] || 0}; sh = ${e.zeile?.[1] || 0}; }
-      const f = Math.min(1, ${e.breite} / img.width), o = document.createElement('canvas');
-      o.width = Math.round(sw * f); o.height = Math.round(sh * f);
-      const g = o.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, sx, sy, sw, sh, 0, 0, o.width, o.height);
-      if (${!!e.saum}) { // weißen Saum vom Rand her abtragen
-        const B = o.width, H = o.height, d = g.getImageData(0, 0, B, H), p = d.data, mn = (i) => Math.min(p[i], p[i + 1], p[i + 2]), mx = (i) => Math.max(p[i], p[i + 1], p[i + 2]);
-        for (let n = 0; n < 7; n++) { const weg = [];
-          for (let y = 1; y < H - 1; y++) for (let x = B / 4; x < B / 2; x++) { const i = (y * B + x) * 4;
-            if (p[i + 3] > 0 && mn(i) > 120 && mx(i) - mn(i) < 60 && [i - 4, i + 4, i - B * 4, i + B * 4].some((j) => p[j + 3] < 30)) weg.push(i); }
-          for (const i of weg) p[i + 3] = 0; }
-        g.putImageData(d, 0, 0); }
-      return { w: o.width, h: o.height, webp: o.toDataURL('image/webp', ${e.qualitaet || 0.82}) }; })()`);
-    const buf = Buffer.from(r.webp.split(',')[1], 'base64');
-    const pfad = `ui/${e.id}.webp`;
-    writeFileSync(`assets/${pfad}`, buf);
-    summe += buf.length;
-    z.ui.flaechen[e.id] = pfad;
-    console.log(`${e.datei}: ${r.w}×${r.h}`);
-  }
+  summe += await schneideEinzeln(UI_EINZELN, z);
+  await schneideDuramar(z);
   // Gemalte Karten des Minispiels (assets/roh/ui/welt-<ort>.png, nach den Skizzen aus tools/kartenvorlage.mjs):
   // in Kacheln zu 1024 px in voller Auflösung (höchstens 6144 breit) plus eine kleine Übersicht. Das Spiel zeichnet nur die
   // sichtbaren Kacheln – so bleibt die Karte auch bei 6144 × 4096 scharf, ohne das iPad zu überlasten.
@@ -359,4 +351,56 @@ async function zerschneideUi() {
   writeFileSync('assets/zuordnung.json', JSON.stringify(z, null, 2) + '\n');
   console.log(`Oberfläche zusammen ${(summe / 1024).toFixed(0)} KB`);
   schreibeVorschau(z);
+}
+
+async function schneideEinzeln(liste, z) {
+  let summe = 0;
+  for (const e of liste) {
+    const b64 = readFileSync(ROH + 'ui/' + e.datei).toString('base64');
+    const r = await chrome.run(`(async () => { const img = new Image(); img.src = 'data:image/png;base64,${b64}'; await img.decode();
+      let sx = 0, sy = 0, sw = img.width, sh = img.height;
+      if (${!!e.zuschneiden}) { // durchsichtigen Rand abschneiden
+        const c = new OffscreenCanvas(sw, sh), cg = c.getContext('2d'); cg.drawImage(img, 0, 0);
+        const a = cg.getImageData(0, 0, sw, sh).data; let x0 = sw, y0 = sh, x1 = 0, y1 = 0;
+        for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) if (a[(y * sw + x) * 4 + 3] > 20) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+        sx = x0; sy = y0; sw = x1 - x0 + 1; sh = y1 - y0 + 1;
+      }
+      if (${!!e.zeile}) { sy = ${e.zeile?.[0] || 0}; sh = ${e.zeile?.[1] || 0}; }
+      const f = Math.min(1, ${e.breite} / img.width), o = document.createElement('canvas');
+      o.width = Math.round(sw * f); o.height = Math.round(sh * f);
+      const g = o.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, sx, sy, sw, sh, 0, 0, o.width, o.height);
+      if (${!!e.saum}) { // weißen Saum vom Rand her abtragen
+        const B = o.width, H = o.height, d = g.getImageData(0, 0, B, H), p = d.data, mn = (i) => Math.min(p[i], p[i + 1], p[i + 2]), mx = (i) => Math.max(p[i], p[i + 1], p[i + 2]);
+        for (let n = 0; n < 7; n++) { const weg = [];
+          for (let y = 1; y < H - 1; y++) for (let x = B / 4; x < B / 2; x++) { const i = (y * B + x) * 4;
+            if (p[i + 3] > 0 && mn(i) > 120 && mx(i) - mn(i) < 60 && [i - 4, i + 4, i - B * 4, i + B * 4].some((j) => p[j + 3] < 30)) weg.push(i); }
+          for (const i of weg) p[i + 3] = 0; }
+        g.putImageData(d, 0, 0); }
+      return { w: o.width, h: o.height, webp: o.toDataURL('image/webp', ${e.qualitaet || 0.82}) }; })()`);
+    const buf = Buffer.from(r.webp.split(',')[1], 'base64');
+    const pfad = `ui/${e.id}.webp`;
+    writeFileSync(`assets/${pfad}`, buf);
+    summe += buf.length;
+    z.ui.flaechen[e.id] = pfad;
+    console.log(`${e.datei}: ${r.w}×${r.h}`);
+  }
+  return summe;
+}
+
+async function schneideDuramar(z) {
+  for (const e of DURAMAR_EINZEL) {
+    const b64 = readFileSync(ROH + 'ui/' + e.datei).toString('base64');
+    const r = await chrome.run(`(async () => { const img = new Image(); img.src = 'data:image/png;base64,${b64}'; await img.decode();
+      const F = 640, c = new OffscreenCanvas(F, F), g = c.getContext('2d'); g.drawImage(img, ${e.feld[0]} * F, ${e.feld[1]} * F, F, F, 0, 0, F, F);
+      const a = g.getImageData(0, 0, F, F).data; let x0 = F, y0 = F, x1 = 0, y1 = 0;
+      for (let y = 0; y < F; y++) for (let x = 0; x < F; x++) if (a[(y * F + x) * 4 + 3] > 20) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+      const sw = x1 - x0 + 1, sh = y1 - y0 + 1, f = Math.min(1, ${e.max} / Math.max(sw, sh)), o = document.createElement('canvas');
+      o.width = Math.round(sw * f); o.height = Math.round(sh * f);
+      const og = o.getContext('2d'); og.imageSmoothingQuality = 'high'; og.scale(-1, 1); og.drawImage(c, x0, y0, sw, sh, -o.width, 0, o.width, o.height);
+      return o.toDataURL('image/webp', 0.84); })()`);
+    writeFileSync('assets/' + e.pfad, Buffer.from(r.split(',')[1], 'base64'));
+    let ziel = z; for (const k of e.ort.slice(0, -1)) ziel = ziel[k] ||= {};
+    ziel[e.ort.at(-1)] = e.pfad;
+    console.log(e.pfad);
+  }
 }

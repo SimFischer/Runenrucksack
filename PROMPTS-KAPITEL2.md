@@ -1,7 +1,7 @@
 # Prompts für Kapitel 2, Gebiet Duramar (Stand 16.12.2026)
 
-Das Gebiet ist spielbar und benutzt bis dahin Platzhalter: den Drachenwurm als Schattenriss, den Höhlen-Ork aus dem Minispiel,
-Karte und Kampfbild aus den Teilen des Baukastens. Die Pakete einzeln bestellen, am besten in dieser Reihenfolge.
+**Pakete 1 und 2 sind fertig und eingebaut.** Auf der gelieferten Karte lag das Wegenetz aus Kapitel 1; die Wege sind von Hand ersetzt
+(Original: `assets/roh/ui/reisekarte-duramar-original.webp`). Es fehlt nur noch Paket 3, dann sind alle Platzhalter in Duramar ersetzt.
 
 | Paket | Wofür | Bilder |
 |---|---|---|
@@ -9,7 +9,7 @@ Karte und Kampfbild aus den Teilen des Baukastens. Die Pakete einzeln bestellen,
 | **2. Orte** | Kampfhintergrund und Reisekarte im Berg | 2 |
 | **3. Gegenstände** | Vier neue Gegenstände und eine Tasche, die es nur in Duramar gibt | 1 |
 
-Zu Paket 2 die Datei `assets/ui/reisekarte-duramar.webp` als Vorlage anhängen: Die Wege müssen genau dort bleiben.
+Zu Paket 2 die Datei `assets/roh/vorlagen/vorlage-wege-duramar.png` als Vorlage anhängen: Die Wege müssen genau dort bleiben.
 
 ## Paket 1: Gegner
 
@@ -51,7 +51,7 @@ Create 2 separate PNG images for a fantasy RPG for children aged 10 to 12. Style
 
 IMAGE 1: hintergrund-duramar.png. The great pillar hall inside the dwarf mountain, seen at eye level. Two rows of mighty square dwarven columns with golden angular bands lead to a glowing forge far in the back. On the far left and far right large blue crystals, a mine cart full of ore, iron lanterns that are NOT lit. The lower third is an EMPTY, calm stone floor, because the fighting figures stand there. The middle of the picture stays calm and rather dark, because game windows lie on top of it. No persons, no creatures.
 
-IMAGE 2: reisekarte-duramar.png. A map of the mountain seen slightly from above: dark cave floor with light paved dwarven paths. Use the attached picture as an EXACT template: every path, every fork and every crossing stays at precisely the same position, no path added, no path missing. Replace the things around the paths with one connected, beautifully painted cave landscape: the great gate at the far left, a deep chasm crossed by three stone bridges at about 42 % of the width, a glowing smithy, a crystal grotto, an old mine with cart rails, and at the far right the treasure cave of the dragon worm with a heap of gold, its dark outline and glowing eyes. Keep the places on the paths free, because the game puts round symbols there. No persons, no frame.
+IMAGE 2: reisekarte-duramar.png. A map of the mountain seen slightly from above: dark cave floor with light paved dwarven paths. Use the attached picture as an EXACT template: every path, every fork and every crossing stays at precisely the same position, no path added, no path missing. The light circles in the template only mark places that must stay free: do not paint the circles. Replace the things around the paths with one connected, beautifully painted cave landscape: the great gate at the far left, a deep chasm at about 42 % of the width, exactly where the template shows it; every path that crosses it becomes a stone bridge (five bridges), a glowing smithy, a crystal grotto, an old mine with cart rails, and at the far right the treasure cave of the dragon worm with a heap of gold, its dark outline and glowing eyes. Keep the places on the paths free, because the game puts round symbols there. No persons, no frame.
 
 NOT ALLOWED in both: no letters, numbers or runes, no text, no ornaments that resemble real-world or political symbols.
 
