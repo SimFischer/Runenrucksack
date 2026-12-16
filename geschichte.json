@@ -3,8 +3,8 @@
   "vorgeschichte": [
     { "bild": "1", "von": [0, 0, 1.18], "nach": [0, 0, 1.0], "text": "Die Wanderlande waren einmal ein Land voller Geschichten. Jedes Ding hatte seinen Namen, und jeder Name hatte Kraft." },
     { "bild": "2", "von": [0, 0, 1.16], "nach": [0, 0, 1.0], "text": "Alle Wörter standen im Buch der Wörter. Fünf Völker bewachten es gemeinsam." },
-    { "bild": "3", "von": [-3, 2, 1.1], "nach": [3, 2, 1.14], "text": "Doch im Aschland erwachte ein Schatten. Er allein hatte keinen Namen. Darum hasste er alle Wörter. Die Leute nannten ihn den Wirrwarr." },
-    { "bild": "4", "von": [0, 3, 1.2], "nach": [0, 0, 1.02], "text": "In einer dunklen Nacht zerriss er das Buch. Seiten und Runen flogen in alle Himmelsrichtungen davon." },
+    { "bild": "3", "von": [-7, 0, 1.2], "nach": [0, 0, 1.0], "text": "Doch im Aschland erwachte ein Schatten. Er allein hatte keinen Namen. Darum hasste er alle Wörter. Die Leute nannten ihn den Wirrwarr." },
+    { "bild": "4", "von": [0, 0, 1.2], "nach": [0, 0, 1.0], "text": "In einer dunklen Nacht zerriss er das Buch. Seiten und Runen flogen in alle Himmelsrichtungen davon." },
     { "bild": "5", "von": [4, 0, 1.12], "nach": [-4, 0, 1.12], "text": "Seitdem zerbrechen die Wörter. Schilder zeigen in die Irre, und Freunde verstehen einander nicht mehr." },
     { "bild": "6", "von": [-4, 0, 1.12], "nach": [4, 0, 1.12], "text": "Die Orks des Wirrwarrs ziehen durch das Land. Sie rauben die letzten Runen, und auf ihren Rüstungen steht nur noch Unsinn." },
     { "bild": "7", "von": [0, -3, 1.14], "nach": [0, 3, 1.14], "text": "Das Herz des Buches liegt im Schattenturm. Nur dort kann man das Buch wieder zusammenfügen." },

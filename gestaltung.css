@@ -1296,7 +1296,7 @@ body:has(#zauber) #tip-bubble, body:has(#kampf-ergebnis) #tip-bubble { display: 
 .ge-bilder img { position: absolute; left: 0; top: 0; width: 100%; height: min(100%, max(56.25vw, 78%)); object-fit: cover; object-position: 50% 0; transform-origin: 50% 30%; transform: var(--nach); -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); animation: ge-auf .9s both, ge-fahrt 16s cubic-bezier(.3, .1, .4, 1) both; }
 @keyframes ge-fahrt { from { transform: var(--von); } to { transform: var(--nach); } }
 .ge-bilder::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(8, 4, 2, .75)), radial-gradient(ellipse at center, transparent 60%, rgba(8, 4, 2, .55)); }
-.ge-weg { position: absolute; right: 18px; top: 18px; min-height: 48px; }
+.ge-weg { position: absolute; right: 18px; bottom: 20px; min-height: 48px; z-index: 1; } /* unten: oben läge er auf dem Bild */
 .ge-rolle {
   position: absolute; left: 50%; bottom: 88px; translate: -50% 0; width: min(94vw, 1060px); min-height: 164px; box-sizing: border-box;
   border: solid transparent; border-width: 22px 76px; border-image: url(assets/ui/geschichte/schriftrolle.webp) 60 130 fill stretch;

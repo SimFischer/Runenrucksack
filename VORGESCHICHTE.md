@@ -1,7 +1,7 @@
 # Vorgeschichte „Das zerrissene Buch“ (Stand 16.12.2026)
 
 Eingebaut sind die acht Bilder mit Schriftrolle, die Gründe der Figuren und die geretteten Seiten. Alle Texte stehen in `geschichte.json`.
-Die Bilder sind noch Platzhalter aus vorhandenen Teilen (`assets/ui/geschichte/`). Geplant: gemeinsamer Auftritt vor dem Turm, Name für den Wirrwarr.
+Fertig sind die Bilder 2, 3 und 4 (Originale: `assets/roh/ui/vorgeschichte-*.webp`), die übrigen sind noch Platzhalter (`assets/ui/geschichte/`). Geplant: gemeinsamer Auftritt vor dem Turm, Name für den Wirrwarr.
 
 Vor der ersten Reise erzählt Meister Fenwick in acht gemalten Bildern, warum das Kind loszieht. Jedes Bild bewegt sich langsam (heranfahren oder
 vorbeiziehen), unten entrollt sich eine Schriftrolle mit zwei bis drei kurzen Sätzen. Tippen blättert weiter, „Überspringen“ ist immer sichtbar.
