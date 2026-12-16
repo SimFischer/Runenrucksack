@@ -407,8 +407,9 @@ export const bestandFaktor = (anteil) => GEGNER_KLUG.bestandMin + (1 - GEGNER_KL
 export const GEGNER_KLUG = { abTag: 3, budgetProTag: 0.03, sockelChance: 0.7, sockelProTag: 0.15, bossPlus: 0, endbossPlus: -4, tag1: 0.66, bestandMin: 0.94 };
 
 // frei: freigeschaltete Items des Laufs (run.freieItems) – Gegner nutzen nur diesen Bestand; null = alles (Bosse)
+// Gegenstände aus späteren Kapiteln (kapitel in items.json) haben Gegner erst dort.
 export function enemyPool(items, compounds, day, frei = null) {
-  const erlaubt = (d) => frei === null || !d.freischaltung || frei.includes(d.id);
+  const erlaubt = (d) => (d.kapitel || 1) <= kapitelVon(day) && (frei === null || !d.freischaltung || frei.includes(d.id));
   const ok = (d) => (d.teile ? items.some((x) => x.id === d.teile.kraft && erlaubt(x)) && items.some((x) => x.id === d.teile.traeger && erlaubt(x)) : erlaubt(d));
   const base = items.filter((d) => d.art !== 'siegel' && d.art !== 'rune' && d.art !== 'tasche' && ok(d));
   return day >= COMPOUNDS_FROM_DAY ? base.concat(compounds.filter(ok)) : base;
@@ -423,7 +424,7 @@ export function pickEnemy(day, regions, enemies, rng = Math.random) {
 
 // Kapitel 2: Gegner-Gold = Startgold + Einkommen bis heute + Anteil am Wert der mitgebrachten Lieblingsstücke, mal Kurve je Tag.
 // So bleiben starke Stücke ein Vorteil, aber ein schwacher Rucksack wird nicht abgehängt.
-export const KAPITEL2 = { startGold: 34, herzen: 3, anteil: 0.7, kurve: [0.58, 0.64, 0.62, 0.67, 0.72] };
+export const KAPITEL2 = { startGold: 34, herzen: 3, anteil: 0.7, kurve: [0.55, 0.61, 0.59, 0.65, 0.69] };
 export function kapitelBudget(day, mitgebracht = 0) {
   const tag1 = (kapitelVon(day) - 1) * KAPITEL_TAGE + 1;
   let gold = KAPITEL2.startGold;

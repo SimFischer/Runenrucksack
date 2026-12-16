@@ -139,6 +139,9 @@ Ring|ge|Der Ring glänzt am Finger der Königin.|Der Zwerg schmiedet einen Ring.
 Feuer|wn|Das Feuer knistert im Kamin.|Wir sitzen am Feuer und singen.|Im Lager brennen viele kleine Feuer.
 Funke|wn|Der Funke springt aus dem Feuer.|Beim Schmieden fliegt ein Funke durch die Luft.|Am Amboss sprühen helle Funken.
 Werkzeug|ge|Das Werkzeug liegt auf der Bank.|Borga braucht gutes Werkzeug.|In der Schmiede hängen viele Werkzeuge.
+Spitzhacke|ge|Die Spitzhacke ist schwer.|Der Bergmann schlägt mit der Spitzhacke gegen den Felsen.|Im Stollen lehnen drei Spitzhacken an der Wand.
+Grubenlampe|ge|Die Grubenlampe leuchtet im Stollen.|Jeder Bergmann trägt eine Grubenlampe.|Im dunklen Gang brennen viele Grubenlampen.
+Werkzeugtasche|ge|Die Werkzeugtasche ist aus Leder.|Borga steckt den Hammer in die Werkzeugtasche.|Am Haken hängen zwei Werkzeugtaschen.
 Griff|ge|Der Griff des Schwertes ist aus Leder.|Ich halte die Tasse am Griff.|Die Schwerter haben goldene Griffe.
 Klinge|ge|Die Klinge ist scharf.|Borga schleift die Klinge.|In der Schmiede glänzen neue Klingen.
 Spitze|ge|Die Spitze des Speers ist scharf.|Der Pfeil hat eine eiserne Spitze.|Die Speere haben scharfe Spitzen.

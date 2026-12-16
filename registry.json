@@ -605,6 +605,24 @@
   "regel:fall-nominativ",
   "regel:fall-genitiv",
   "regel:fall-dativ",
-  "regel:fall-akkusativ"
+  "regel:fall-akkusativ",
+  "item:spitzhacke",
+  "item:amboss",
+  "item:edelstein",
+  "item:grubenlampe",
+  "item:werkzeugtasche",
+  "stufe:spitzhacke:2",
+  "stufe:spitzhacke:3",
+  "stufe:spitzhacke:4",
+  "stufe:amboss:2",
+  "stufe:amboss:3",
+  "stufe:amboss:4",
+  "stufe:edelstein:2",
+  "stufe:edelstein:3",
+  "stufe:edelstein:4",
+  "stufe:grubenlampe:2",
+  "stufe:grubenlampe:3",
+  "stufe:grubenlampe:4",
+  "schatz:werkzeugtasche"
  ]
 }

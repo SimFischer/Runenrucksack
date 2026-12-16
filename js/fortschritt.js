@@ -132,10 +132,10 @@ export function erfuellt(bed, profil, ctx) {
   if (bed.rang) return rangVon(profil.xp, ctx.achievements.raenge).nr >= bed.rang;
   if (bed.gewonnen) return (profil.stats.gewonnen || 0) >= bed.gewonnen;
   if (bed.buch) return profil.buch.length >= bed.buch;
-  if (bed.seite) {
+  if (bed.seite) { // Einträge aus späteren Kapiteln zählen nicht mit: Dorthin kommt nicht jedes Kind
     const s = ctx.buch.seiten.find((x) => x.id === bed.seite);
     const da = new Set(profil.buch);
-    return !!s && s.eintraege.every((e) => da.has(e.id));
+    return !!s && s.eintraege.filter((e) => !e.def?.kapitel).every((e) => da.has(e.id));
   }
   if (bed.erfolg) return profil.erfolge.includes(bed.erfolg);
   return false;

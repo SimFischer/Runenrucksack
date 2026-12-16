@@ -1,7 +1,7 @@
 # Prompts für Kapitel 2, Gebiet Duramar (Stand 16.12.2026)
 
 **Pakete 1 und 2 sind fertig und eingebaut.** Auf der gelieferten Karte lag das Wegenetz aus Kapitel 1; die Wege sind von Hand ersetzt
-(Original: `assets/roh/ui/reisekarte-duramar-original.webp`). Es fehlt nur noch Paket 3, dann sind alle Platzhalter in Duramar ersetzt.
+(Original: `assets/roh/ui/reisekarte-duramar-original.webp`). Auch Paket 3 ist eingebaut (`assets/roh/items-duramar.webp`): Alle Bilder für Duramar sind fertig.
 
 | Paket | Wofür | Bilder |
 |---|---|---|

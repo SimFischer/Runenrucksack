@@ -2,11 +2,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { newRun, finishBattle, seededRng, KAPITEL2, CFG, pickEnemy, income, baseHp } from '../js/logic.js';
+import { enemyPool, shopPool, attachTasche, newRun, finishBattle, seededRng, KAPITEL2, CFG, pickEnemy, income, baseHp } from '../js/logic.js';
 import { kapitelFrei, tagImKapitel, tageImKapitel, lieblingsAuswahl, merkeRucksack, wertVon, zuendeAn, lichtHeute, lichtFaktor, LICHT, LIEBLINGE } from '../js/kapitel.js';
 import { neuesProfil, laufAbschluss, merkeAntwort } from '../js/fortschritt.js';
 import { heldencode, leseCode, klassenCode, leseKlassenCode, registryAus } from '../js/code.js';
 import { erzeugeWege, wahlAn, geheWeg } from '../js/wege.js';
+import { evaluateBag, playerContext } from '../js/mods.js';
 import { prepareData, simulateMany, simulateRun, summarize } from '../js/sim.js';
 
 const json = (f) => JSON.parse(readFileSync(new URL('../' + f, import.meta.url)));
@@ -87,6 +88,24 @@ test('Laternen: jede richtige Antwort eine, höchstens vier, am nächsten Tag wi
   const draussen = { day: 3 };
   merkeAntwort(draussen, 'artikel', true, true);
   assert.equal(draussen.licht, undefined);
+});
+
+test('Gegenstände aus Duramar: im Laden und bei Gegnern nur in Kapitel 2, Werkzeugtasche mit Bonus für Schmiede-Wörter', () => {
+  const neu = ['spitzhacke', 'amboss', 'edelstein', 'grubenlampe', 'werkzeugtasche'];
+  assert.deepEqual(data.items.filter((d) => d.kapitel === 2).map((d) => d.id), neu);
+  for (const d of data.items) assert.equal(!!d.kapitel, !!d.gebiete?.includes('duramar'), d.id);
+  const eins = newRun(data.items, R.gebiete, {}), zwei = newRun(data.items, K2, { hero: H.helden[0] });
+  for (const day of [1, 10]) assert.ok(!shopPool({ ...eins, day }, data.items, R.gebiete).some((d) => d.kapitel), 'Tag ' + day);
+  assert.equal(shopPool(zwei, data.items, K2).filter((d) => neu.includes(d.id)).length, 5);
+  assert.ok(!enemyPool(data.items, [], 10).some((d) => d.kapitel));
+  assert.equal(enemyPool(data.items, [], 11).filter((d) => d.kapitel).length, 4, 'ohne die Tasche');
+  const vorher = zwei.bagCells.length;
+  attachTasche(zwei, data.defs.werkzeugtasche);
+  assert.equal(zwei.bagCells.length, vorher + 2);
+  zwei.items = [{ uid: 1, id: 'grubenlampe', area: 'bag', x: 5, y: 0, rot: 0 }, { uid: 2, id: 'apfel', area: 'bag', x: 5, y: 1, rot: 0 }];
+  const info = evaluateBag(zwei.items, data.defs, playerContext(zwei));
+  assert.ok(info.get(1).def.heilung > data.defs.grubenlampe.heilung);
+  assert.equal(info.get(2).tasche.ok, false);
 });
 
 test('Schwierigkeit von Kapitel 2: mit eigenem Rucksack und mit Leihgaben fair', (t) => {

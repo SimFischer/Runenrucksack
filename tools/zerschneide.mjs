@@ -4,6 +4,7 @@
 // Schreibt außerdem assets/zuordnung.json (Bild → id) und assets/vorschau.html zum Prüfen.
 //
 //   node tools/zerschneide.mjs        Items und Gegner
+//   node tools/zerschneide.mjs items-duramar.webp   nur dieser eine Bogen
 //   node tools/zerschneide.mjs ui     nur die Oberflächen-Bilder aus assets/roh/ui/ → assets/ui/
 //
 // Neue Bilder: Sheet (PNG oder WebP) in assets/roh/ legen und unten in SHEETS eintragen (Zeilen von oben nach unten,
@@ -32,6 +33,7 @@ const SHEETS = [
     ['kuerbis', 'pfanne', 'honig'],
     ['karotte', 'hafer', 'zaumzeug'],
   ] },
+  { datei: 'items-duramar.webp', ziel: 'items', reihen: [['spitzhacke', 'amboss', 'edelstein', 'grubenlampe', 'werkzeugtasche']] }, // Kapitel 2
   { datei: 'kristalle-siegel.png', ziel: 'items', reihen: [
     ['feuer', 'gift', 'eis', 'blitz'],
     ['stein', 'mond', 'gold', 'sturm'],
@@ -236,10 +238,11 @@ if (process.argv[2] === 'ui') {
   chrome.close();
   process.exit(0);
 }
+const NUR = SHEETS.find((s) => s.datei === process.argv[2]); // nur ein Bogen: alle anderen Einträge bleiben
 const zuordnung = { _hinweis: 'Welches Bild gehört zu welcher id. Erzeugt von tools/zerschneide.mjs und tools/bilder.mjs.', items: {}, gegner: {}, vorgemerkt: {}, quelle: {} };
-if (existsSync('assets/zuordnung.json')) Object.assign(zuordnung, JSON.parse(readFileSync('assets/zuordnung.json', 'utf8')), { items: {}, gegner: {}, vorgemerkt: {} });
+if (existsSync('assets/zuordnung.json')) Object.assign(zuordnung, JSON.parse(readFileSync('assets/zuordnung.json', 'utf8')), NUR ? {} : { items: {}, gegner: {}, vorgemerkt: {} });
 let bytes = 0;
-for (const sheet of SHEETS) {
+for (const sheet of NUR ? [NUR] : SHEETS) {
   const ids = sheet.reihen.flat();
   const b64 = readFileSync(ROH + sheet.datei).toString('base64');
   const typ = sheet.datei.endsWith('.webp') ? 'image/webp' : 'image/png';

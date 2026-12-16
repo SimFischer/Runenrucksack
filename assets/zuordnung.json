@@ -55,7 +55,12 @@
     "rune-gut": "items/rune-gut.webp",
     "rune-gross": "items/rune-gross.webp",
     "rune-stark": "items/rune-stark.webp",
-    "rune-hell": "items/rune-hell.webp"
+    "rune-hell": "items/rune-hell.webp",
+    "spitzhacke": "items/spitzhacke.webp",
+    "amboss": "items/amboss.webp",
+    "edelstein": "items/edelstein.webp",
+    "grubenlampe": "items/grubenlampe.webp",
+    "werkzeugtasche": "items/werkzeugtasche.webp"
   },
   "gegner": {
     "spaeher": "gegner/spaeher.webp",
@@ -2031,6 +2036,51 @@
     },
     "ui/fundstuecke/zwergenruestung.webp": {
       "sheet": "ui/fundstuecke.png"
+    },
+    "items/spitzhacke.webp": {
+      "sheet": "items-duramar.webp",
+      "ausschnitt": [
+        32,
+        15,
+        336,
+        369
+      ]
+    },
+    "items/amboss.webp": {
+      "sheet": "items-duramar.webp",
+      "ausschnitt": [
+        416,
+        31,
+        368,
+        338
+      ]
+    },
+    "items/edelstein.webp": {
+      "sheet": "items-duramar.webp",
+      "ausschnitt": [
+        828,
+        29,
+        344,
+        342
+      ]
+    },
+    "items/grubenlampe.webp": {
+      "sheet": "items-duramar.webp",
+      "ausschnitt": [
+        1298,
+        15,
+        204,
+        370
+      ]
+    },
+    "items/werkzeugtasche.webp": {
+      "sheet": "items-duramar.webp",
+      "ausschnitt": [
+        1645,
+        15,
+        310,
+        370
+      ]
     }
   },
   "figuren": {

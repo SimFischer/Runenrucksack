@@ -28,7 +28,7 @@ export function baenderEinpassen(root, versuch = 0) {
     if (l) {
       // schmale, hohe Karten (z. B. ein Bogen) dürfen drei Zeilen haben
       const r = box(it), zeilen = r.height > r.width * 1.5 ? 3 : 2;
-      let px = 13;
+      let px = l.textContent.includes('\u00AD') ? 9 : 13; // getrennte Komposita kleiner, damit das Bild groß bleibt
       l.style.fontSize = px + 'px';
       while (px > 7 && (l.scrollWidth > l.clientWidth + 1 || box(l).height > px * 1.05 * zeilen + 4)) {
         px -= 0.5;
@@ -386,7 +386,8 @@ export function itemEl(def, rot, size, stern = 1) {
   if (size >= 56) {
     const l = document.createElement('span');
     l.className = 'label';
-    namensBand(l, def.name, null);
+    // lange Komposita dürfen auf kleinen Karten an der Wortfuge getrennt werden (fuge in items.json)
+    namensBand(l, def.fuge ? def.fuge.replace('|', '\u00AD') : def.name, null);
     el.append(l);
   }
   return el;
@@ -479,6 +480,7 @@ export function sockelZeichnen(it, p, def, size, extraRunen = 0) {
   const adjs = s.runen.map((id) => G.DEFS[id]).filter((r) => runeFits(r, def));
   const phrase = phraseFor(adjs, def, !!s.siegel);
   const l = it.querySelector('.label');
+  if (l && def.fuge) namensBand(l, def.name, null); // im Rucksack ungetrennt: Sockel und Sterne brauchen den Platz
   if (phrase && l) { namensBand(l, phrase, s.siegel ? def.artikel : null); l.classList.add('phrase'); }
   if (phrase) it.title = phrase;
 }

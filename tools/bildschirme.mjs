@@ -208,6 +208,12 @@ const BILDSCHIRME = [
   { name: 'duramar-tor', profil: PROFIL_K2, ohneScroll: true, schritte: `${KAP2} __weiter('tor'); await __s(600);` },
   { name: 'duramar-karte', profil: PROFIL_K2, ohneScroll: true, schritte: `${KAP2} __G.run.day = 12; __weiter('weg'); await __s(900);` },
   { name: 'duramar-kampf', profil: PROFIL_K2, ohneScroll: true, schritte: `${KAP2} __G.run.licht = { tag: 11, zahl: 4 }; __weiter(); await __s(400); (await import(new URL('js/battle-ui.js', location.href).href)).startNight(() => {}); await __s(900);` },
+  // Gegenstände aus Duramar im Laden, im Rucksack (mit Werkzeugtasche) und im Infofenster
+  { name: 'duramar-gegenstaende', profil: PROFIL_K2, ohneScroll: true, schritte: `${KAP2} const L = await import(new URL('js/logic.js', location.href).href); __G.run.gold = 30;
+      while (L.growBag(__G.run)) {} L.attachTasche(__G.run, __G.DEFS.werkzeugtasche);
+      __G.run.items = [['spitzhacke',0,0],['amboss',2,0],['edelstein',4,0],['grubenlampe',5,0,3],['edelstein',5,1]].map(([id,x,y,stern],i)=>({uid:970+i,id,area:'bag',x,y,rot:0,...(stern?{stern}:{})}));
+      __G.run.taschen = {}; __G.run.shop = ['spitzhacke','amboss','edelstein','grubenlampe','werkzeugtasche'].map((id) => ({ id, locked: false })); __weiter(); await __s(500);` },
+  { name: 'duramar-buch', profil: PROFIL_K2, ohneScroll: true, schritte: `await __klick('#btn-known'); __G.PROFIL.buch = [...__G.PROFIL.buch, 'stufe:amboss:2', 'stufe:spitzhacke:2', 'schatz:werkzeugtasche']; (await import(new URL('js/buch-ui.js', location.href).href)).zeigeBuch(); await __klick('[data-seite="besondere"]', 400);` },
   { name: 'duramar-anfuehrer', profil: PROFIL_K2, ohneScroll: true, schritte: `${KAP2} __G.run.day = 15; __weiter(); await __s(400); (await import(new URL('js/battle-ui.js', location.href).href)).startNight(() => {}); await __s(900);` },
   { name: 'duramar-stark', profil: PROFIL_K2, ohneScroll: true, schritte: `${KAP2} __G.run.day = 13; __G.run.elite = { tag: 13, falle: true }; __weiter(); await __s(400); (await import(new URL('js/battle-ui.js', location.href).href)).startNight(() => {}); await __s(900);` },
   ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ name: 'geschichte-' + n, profil: null, ohneScroll: true, schritte: `__G.ohneUebergang = false; await __klick('#btn-first', 1500); for (let i = 1; i < ${n}; i++) await __klick('.ge-weiter', 420); await __s(2600); document.getAnimations().forEach((a) => { try { a.finish(); } catch { /* endlos */ } }); await __s(200);` })),

@@ -6,13 +6,13 @@
 
 // Stand der Pakete: Name: [Prüfsumme, Bytes] (trägt tools/packen.mjs ein)
 const STAND = {
-  'code': ['ab377c80a1', 1742726],
+  'code': ['b38878badc', 1748502],
   'grund': ['78aa313fc8', 6736285],
   'geschichte': ['91a688fb69', 3015302],
   'wege': ['6b106b273f', 2855065],
   'kampf': ['fcbd4b1ca2', 6890078],
   'helfer': ['b4a1ea7814', 1776320],
-  'karte-zwergenmine': ['4e6f1b8ed1', 5051312],
+  'karte-zwergenmine': ['1304ee4fcc', 5142734],
   'laufen': ['83c250943e', 3603357],
   'karte-kleinwurzel': ['d7468c3fec', 5615127],
   'karte-hrossmark': ['11caba2793', 6327278],
@@ -26,6 +26,7 @@ const REGELN = [
   ['assets/zuordnung.json', 'code'],
   // Kapitel 2: alles ins Paket der Zwergenmine, damit die großen Pakete gleich bleiben und nicht neu geladen werden
   ...['ui/reisekarte-duramar', 'hintergrund-duramar', 'boss-drachenwurm', 'gegner/hoehlenork', 'ui/stark/duramar',
+    ...['spitzhacke', 'amboss', 'edelstein', 'grubenlampe', 'werkzeugtasche'].map((id) => `items/${id}.webp`),
     ...['ui/kampf/', 'ui/kampf2/', 'ui/besiegt/'].flatMap((o) => ['hoehlenork', 'stark-duramar', 'drachenwurm'].map((id) => o + id))].map((p) => ['assets/' + p, 'karte-zwergenmine']),
   ['assets/items/', 'gegenstaende'], ['assets/gegner/', 'gegenstaende'],
   ['assets/ui/kampf', 'kampf'], ['assets/ui/folge/', 'kampf'], ['assets/ui/stark/', 'kampf'], ['assets/ui/besiegt/', 'kampf'], ['assets/ui/effekte/', 'kampf'],
@@ -541,6 +542,11 @@ const FILES = [
   'assets/items/drachenfeuerschwert.webp',
   'assets/items/gartentasche.webp',
   'assets/items/satteltasche.webp',
+  'assets/items/spitzhacke.webp',
+  'assets/items/amboss.webp',
+  'assets/items/edelstein.webp',
+  'assets/items/grubenlampe.webp',
+  'assets/items/werkzeugtasche.webp',
   'assets/items/schwert.webp',
   'assets/items/axt.webp',
   'assets/items/bogen.webp',
