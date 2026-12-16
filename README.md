@@ -324,7 +324,7 @@ Aktuelle Balance (200 Läufe, einfache Kaufstrategie, Aufgaben zu 75 % richtig):
 | `js/sterne.js` | Sofortiges Verbinden: zwei gleiche und Kristall + Träger finden, Frage bauen, verbinden (auch als Kette) |
 | `js/mods.js` | Boni von Figur, Unterklasse, Schicksalsrune, Begegnungen und Taschen |
 | `js/battle.js` | Kampfsimulation |
-| `js/herausforderung.js` | Wütende Orks: Bei einem sehr starken Rucksack wird der Kampf knapp, Grammatik entscheidet |
+| `js/herausforderung.js` | Wütende Orks: Bei einem sehr starken Rucksack wird der Kampf knapp, Grammatik entscheidet. Unterwegs schwächt eine richtig gelöste Aufgabe den Ork (`js/minispiel.js`) |
 | `js/sim.js` | Simulation ganzer Läufe (und vieler Läufe hintereinander) für die Balance |
 | `js/buch.js`, `js/buch-ui.js` | Buch der Wörter: Einträge erzeugen, Entdeckungen finden; Bildschirm und Einblendung |
 | `js/fortschritt.js` | Fortschritt ohne Darstellung: Antworten merken, Erfahrung, Rang, Freischaltungen, Erfolge, Lernbericht |

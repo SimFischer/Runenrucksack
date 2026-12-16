@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { makeFighter, Battle, runToEnd } from '../js/battle.js';
-import { orkKraft, kraftMax, VORSPRUNG } from '../js/herausforderung.js';
+import { orkKraft, orkSchwaeche, kraftMax, VORSPRUNG } from '../js/herausforderung.js';
 import { checkStep } from '../js/tutorial-logic.js';
 
 const json = (f) => JSON.parse(readFileSync(new URL('../' + f, import.meta.url)));
@@ -37,4 +37,12 @@ test('Tutorial: Was im Lager landet, kommt zurück in den Laden (das Lager ist i
   for (const s of json('tutorial.json').schritte) for (const f of s.falsch || []) {
     if (f.wenn.bereich === 'store' && !s.ziel.includes('lager')) assert.ok(f.zuruecksetzen, s.id);
   }
+});
+
+test('Unterwegs hilft eine richtige Aufgabe immer: starke Rucksäcke brauchen weniger, bei ganz schwachen flieht der Ork', () => {
+  const ork = () => bau(['schwert', 'schild']);
+  const s = orkSchwaeche(stark, ork), w = orkSchwaeche(schwach, ork);
+  assert.equal(s, 0.35);
+  assert.ok(w > s && w <= 1, `schwach: ${w}`);
+  assert.equal(orkSchwaeche(schwach, () => bau(['axt', 'axt', 'schwert', 'schwert', 'schild', 'schild'], { kraft: 4 })), 1);
 });

@@ -1,7 +1,7 @@
 // Nacht: Kampfanzeige mit Lebensbalken, Abklingzeiten und Schadenszahlen.
 import { CFG, makeEnemy, pickEnemy, rectGrid, pickOne, shuffle, ARMOR_BONUS, enemyPool, seededRng, laufRng, bestandFaktor } from './logic.js';
 import { Battle, makeFighter, runToEnd } from './battle.js';
-import { orkKraft, WUETEND_AB, WUETEND_GOLD } from './herausforderung.js';
+import { orkKraft, WUETEND_AB, WUETEND_GOLD, orkSchwaeche } from './herausforderung.js';
 import { analyze } from './grammar.js';
 import { G, itemsIn, gridOf, region, hero, playerCtx, emit, figurBild, gegnerBild } from './state.js';
 import { evaluateBag } from './mods.js';
@@ -269,7 +269,7 @@ export function floater(box, text, cls) {
 }
 
 // Welcher Effekt fliegt? Nach der stärksten Wirkung des Gegenstands (Bögen schießen Pfeile).
-function effektFuer(def) {
+export function effektFuer(def) {
   if (!def) return null;
   const basis = def.teile?.traeger || def.id;
   if (def.heilung || def.regeneration) return { bild: 'heilung', ziel: 'selbst' };
@@ -540,5 +540,5 @@ export function kurzerKampf(foeId, staerke = 1.2) {
   });
   const bauGegner = (kraft) => makeFighter(gegner.name, gegner.items, G.DEFS, run.day, { rng, klug: gegner.klug, kraft });
   const kraft = orkKraft(bauSpieler, bauGegner, 'minispiel', run.day);
-  return { battle: new Battle(bauSpieler(), bauGegner(kraft)), wuetend: kraft >= WUETEND_AB, name: foeDef.name, bild: gegnerBild(foeDef.id), heldBild: hero() && figurBild(hero().id) };
+  return { battle: new Battle(bauSpieler(), bauGegner(kraft)), schwaeche: () => orkSchwaeche(bauSpieler, () => bauGegner(kraft)), heldId: hero()?.id, foeId: foeDef.id, wuetend: kraft >= WUETEND_AB, name: foeDef.name, bild: gegnerBild(foeDef.id), heldBild: hero() && figurBild(hero().id) };
 }

@@ -1,6 +1,6 @@
 // Minispiel „Die verstreuten Runen“ (Konzept: MINISPIEL.md). Die Figur läuft über eine große Karte, sammelt
 // Runensteine mit Wörtern ein und bringt sie zur passenden Station. Orks laufen Runden – wer in einen hineinläuft,
-// muss kurz mit dem eigenen Rucksack gegen einen starken Ork kämpfen (ohne Herzverlust, aber ohne Gold).
+// kann ihn mit einer Aufgabe schwächen und kämpft dann kurz mit dem eigenen Rucksack gegen ihn (ohne Herzverlust).
 import { G, hero, figurBild, save } from './state.js';
 import { erstelleWelt, bildLaden } from './laufwelt.js';
 import { KARTEN } from './laufkarten.js';
@@ -9,7 +9,10 @@ import { STATIONEN, stationenFuer, runenWoerter, falschText, runenLohn, RUNEN_AN
 import { brueckeVon, runduebers, waehlePlanken, zeigeBruecke, PLANKEN } from './bruecke.js';
 import { schwertVon, zeigeSchwertaufgabe, zeigeSchmieden, SCHMIED, SCHWERT_HINDERNISSE } from './schwert.js';
 import { fundstueckVon } from './fundstuecke.js';
-import { kurzerKampf } from './battle-ui.js';
+import { kurzerKampf, effektFuer } from './battle-ui.js';
+import { kampfPosen, nutzeBuehne, posenStart, kampfPose, kampfSchlag, kampfTreffer, kampfKurz, folgeAuf, GETROFFEN, SCHUETZT, JUBELT, ERSCHOEPFT, VERWIRRT } from './posen.js';
+import { frageImSpiel, einstellungen } from './aufgaben/spiel.js';
+import { themaAn } from './aufgaben/wahl.js';
 import { shopPool, rarityWeights, randomShopItem, addItem } from './logic.js';
 import { sym } from './symbole.js';
 import { fullName, nameAkk, modal } from './ui.js';
@@ -247,6 +250,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   window.addEventListener('pagehide', merke);
   function abbauen() {
     vorbei = true;
+    nutzeBuehne(null);
     document.removeEventListener('visibilitychange', beimVerlassen);
     window.removeEventListener('pagehide', merke);
     clearTimeout(nachrichtTimer);
@@ -569,52 +573,104 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
       return;
     }
     welt.pause();
+    $q('.rs-nachricht').hidden = true;
     const k = kurzerKampf(q.foeId);
+    const figur = (id, bild) => (id && kampfPosen(id)) || (bild ? `<img src="${bild}" alt="">` : '');
     const box = document.createElement('div');
-    box.className = 'rs-kampf';
+    box.className = 'rs-kampf rs-ork-kampf';
     box.innerHTML = `
       <div class="rs-kampf-karte">
-        <h2>${k.wuetend ? `${k.name} hat dich entdeckt und ist wütend!` : `${k.name} stellt sich dir in den Weg!`}</h2>
+        <h2>${k.wuetend ? `Der ${k.name} hat dich entdeckt und ist wütend!` : `Der ${k.name} stellt sich dir in den Weg!`}</h2>
         <div class="rs-kampf-buehne">
-          <div class="rs-kaempfer held">${k.heldBild ? `<img src="${k.heldBild}" alt="">` : ''}<div class="hpbar"><div class="fill"></div></div></div>
+          <div class="rs-kaempfer held" data-seite="player"><div class="rs-figur">${figur(k.heldId, k.heldBild)}</div><div class="hpbar"><div class="fill"></div></div></div>
           <div class="rs-gegen">${sym('kampf')}</div>
-          <div class="rs-kaempfer ork">${k.bild ? `<img src="${k.bild}" alt="">` : ''}<div class="hpbar"><div class="fill"></div></div></div>
+          <div class="rs-kaempfer ork" data-seite="enemy"><div class="rs-figur">${figur(k.foeId, k.bild)}</div><div class="hpbar"><div class="fill"></div></div></div>
         </div>
-        <p class="rs-kampf-text">Dein Rucksack kämpft …</p>
+        <p class="rs-kampf-text">Löse schnell eine Aufgabe: Ist sie richtig, verliert der Ork sofort Kraft.</p>
+        <div class="row rs-kampf-wahl"><button class="btn primary big" data-aufgabe>Aufgabe lösen</button><button class="btn" data-los>Gleich kämpfen</button></div>
       </div>`;
     el.appendChild(box);
+    nutzeBuehne(box);
+    posenStart();
     const fills = box.querySelectorAll('.fill');
-    const kaempfer = box.querySelectorAll('.rs-kaempfer');
+    const kaempfer = { player: box.querySelector('.held'), enemy: box.querySelector('.ork') };
+    const text = box.querySelector('.rs-kampf-text'), wahl = box.querySelector('.rs-kampf-wahl');
     const { battle } = k;
-    let t0 = 0, raf = 0, alt = { p: battle.sides.player.hp, e: battle.sides.enemy.hp };
-    const schritt = (t) => {
+    const balken = () => ['player', 'enemy'].forEach((s, n) => { const f = battle.sides[s]; fills[n].style.width = Math.max(0, (f.hp / f.maxHp) * 100) + '%'; });
+    const zahl = (seite, inhalt, cls) => {
+      if (kaempfer[seite].querySelectorAll('.rs-zahl').length > 3) return;
+      const z = document.createElement('span');
+      z.className = 'rs-zahl ' + cls; z.textContent = inhalt; z.style.left = 25 + Math.random() * 40 + '%';
+      kaempfer[seite].append(z);
+      setTimeout(() => z.remove(), 900);
+    };
+    balken();
+    wahl.querySelector('[data-los]').onclick = () => los();
+    wahl.querySelector('[data-aufgabe]').onclick = async () => {
+      wahl.hidden = true;
+      const kandidaten = G.THEMEN.themen.filter((t) => !t.spiel && themaAn(einstellungen(), t.id)).map((t) => t.id);
+      const r = await frageImSpiel({ kandidaten, format: mische(['auswahl', 'auswahl', 'luecke'])[0], einVersuch: true, kopf: `<span class="af-wer">${k.name} · nur ein Versuch!</span>` });
+      if (vorbei || !box.isConnected) return;
+      if (r.richtig) {
+        const f = battle.sides.enemy, anteil = k.schwaeche(), weg = Math.round(f.maxHp * anteil);
+        f.hp -= weg;
+        kampfKurz('enemy', VERWIRRT, 1500);
+        folgeAuf('enemy', 'blitz');
+        zahl('enemy', `-${weg}`, 'gross');
+        balken();
+        if (anteil >= 1) battle.result = 'win';
+        text.innerHTML = `<b>Richtig!</b> ${anteil >= 1 ? 'Der Ork bekommt einen großen Schreck.' : 'Der Ork ist geschwächt. Jetzt kämpft dein Rucksack!'}`;
+      } else text.innerHTML = 'Der Ork bleibt so stark wie vorher. Jetzt kämpft dein Rucksack!';
+      setTimeout(() => los(true), G.ohneUebergang ? 300 : 1600);
+    };
+
+    let t0 = 0, raf = 0;
+    const TEMPO = 3; // dreimal so schnell wie der Nachtkampf
+    function los(mitText = false) {
+      if (vorbei) return;
+      wahl.hidden = true;
+      if (!mitText) text.textContent = 'Dein Rucksack kämpft …';
+      raf = requestAnimationFrame(schritt);
+    }
+    function zeige(ev) {
+      const gegen = ev.side === 'player' ? 'enemy' : 'player';
+      if (ev.type === 'trigger') {
+        const def = battle.sides[ev.side].items.find((x) => x.uid === ev.uid)?.def, w = effektFuer(def);
+        if (w?.ziel === 'gegner') {
+          kampfSchlag(ev.side, TEMPO, def.art === 'kraft');
+          folgeAuf(gegen, { treffer: 'hieb', pfeil: 'einschlag', blitz: 'blitz', feuer: 'feuer', giftwolke: 'gift', eis: 'eis' }[w.bild], TEMPO);
+        } else if (w) folgeAuf(ev.side, w.bild === 'heilung' ? 'heilung' : 'schutz', TEMPO);
+      } else if (ev.type === 'damage' && ev.amount > 0) {
+        zahl(ev.side, `-${ev.amount}`, '');
+        if (ev.kind === 'schaden') kampfTreffer(ev.side, TEMPO);
+      } else if (ev.type === 'damage' && ev.blocked > 0) kampfKurz(ev.side, SCHUETZT, 450, TEMPO);
+    }
+    function schritt(t) {
+      if (vorbei) return;
       const dt = t0 ? Math.min(0.05, (t - t0) / 1000) : 0;
       t0 = t;
       if (!battle.result) {
-        battle.advance(dt * 4); // viermal so schnell wie der Nachtkampf
+        for (const ev of battle.advance(dt * TEMPO)) zeige(ev);
         if (battle.time > 40 && !battle.result) battle.result = battle.sides.player.hp / battle.sides.player.maxHp >= battle.sides.enemy.hp / battle.sides.enemy.maxHp ? 'win' : 'lose';
       }
-      const p = battle.sides.player, e = battle.sides.enemy;
-      fills[0].style.width = Math.max(0, (p.hp / p.maxHp) * 100) + '%';
-      fills[1].style.width = Math.max(0, (e.hp / e.maxHp) * 100) + '%';
-      if (p.hp < alt.p) kaempfer[0].classList.add('getroffen'); else kaempfer[0].classList.remove('getroffen');
-      if (e.hp < alt.e) kaempfer[1].classList.add('getroffen'); else kaempfer[1].classList.remove('getroffen');
-      alt = { p: p.hp, e: e.hp };
+      balken();
       if (battle.result) { aus(battle.result === 'win'); return; }
       raf = requestAnimationFrame(schritt);
-    };
-    raf = requestAnimationFrame(schritt);
+    }
     function aus(sieg) {
       cancelAnimationFrame(raf);
-      const text = box.querySelector('.rs-kampf-text');
-      kaempfer[sieg ? 1 : 0].classList.add('besiegt');
+      posenStart(); // laufende Posen beenden
+      kampfPose('player', sieg ? JUBELT : ERSCHOEPFT);
+      kampfPose('enemy', sieg ? GETROFFEN : JUBELT);
+      kaempfer[sieg ? 'enemy' : 'player'].classList.add('besiegt');
       if (sieg) {
         orksBesiegt++;
-        text.innerHTML = `Gewonnen! ${k.name} rennt davon, der Weg ist frei.`;
+        text.innerHTML = `Gewonnen! Der ${k.name} rennt davon, der Weg ist frei.`;
       } else {
-        text.innerHTML = `${k.name} war stärker. Du kehrst zum Startplatz zurück${getragen ? ', und dein Stein fliegt an seinen Fundort zurück' : ''}.`;
+        text.innerHTML = `Der ${k.name} war stärker. Du kehrst zum Startplatz zurück${getragen ? ', und dein Stein fliegt an seinen Fundort zurück' : ''}.`;
       }
       setTimeout(() => {
+        nutzeBuehne(null);
         box.remove();
         if (sieg) q.weg = true;
         else {
@@ -624,7 +680,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
         welt.schutz(2.2);
         zaehler();
         if (!vorbei) welt.weiter();
-      }, G.ohneUebergang ? 0 : 1900);
+      }, G.ohneUebergang ? 0 : 2300);
     }
   }
 
@@ -633,6 +689,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
     if (vorbei) return;
     const alle = runenFertig();
     vorbei = true;
+    nutzeBuehne(null);
     welt.pause();
     $q('.rs-nachricht').hidden = true;
     let lohn = goldJetzt();

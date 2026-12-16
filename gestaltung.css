@@ -1227,3 +1227,20 @@ body:has(#zauber.buehne) #battle .f-rucksack { opacity: .12; }
 .rs-mini.links { right: auto; left: 12px; }
 /* Wütender Ork (js/herausforderung.js): roter Schein um die Figur */
 .fighter.wuetend .f-figur { filter: drop-shadow(0 0 14px rgba(255, 60, 30, .85)); }
+
+/* ---------- Version 52: Ork-Kampf unterwegs mit gemalten Posen ---------- */
+.rs-ork-kampf .rs-kampf-karte { width: min(780px, 94vw); padding: 14px 26px; }
+.rs-ork-kampf .rs-kampf-buehne { height: min(300px, 42vh); }
+.rs-ork-kampf .rs-kaempfer { position: relative; min-width: 0; }
+.rs-figur { flex: 1; min-height: 0; width: 100%; display: flex; justify-content: center; align-items: flex-end; position: relative; }
+.rs-figur.vorn { z-index: 3; }
+.rs-figur .f-pose { height: 100%; }
+.rs-kaempfer.ork .rs-figur img { transform: scaleX(-1); max-height: 100%; }
+.rs-ork-kampf .rs-kaempfer.besiegt { transform: none; opacity: 1; }
+.rs-ork-kampf .rs-kaempfer.ork.besiegt .rs-figur { opacity: .35; translate: 30% 0; transition: opacity .6s .5s, translate .8s .4s ease-in; }
+.rs-kampf-wahl { display: flex; justify-content: center; align-items: center; gap: 18px; }
+.rs-kampf-wahl[hidden] { display: none; }
+.rs-ork-kampf .rs-kampf-text { min-height: 1.5em; font-family: Andika, sans-serif; }
+.rs-zahl { position: absolute; top: 22%; z-index: 4; font: 700 24px Andika, sans-serif; color: #c0271a; text-shadow: 0 0 4px #fff, 0 0 4px #fff, 0 0 4px #fff; pointer-events: none; animation: rs-zahl .9s ease-out forwards; }
+.rs-zahl.gross { font-size: 40px; }
+@keyframes rs-zahl { to { transform: translateY(-60px); opacity: 0; } }

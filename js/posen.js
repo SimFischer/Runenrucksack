@@ -26,13 +26,17 @@ export function setzePose(el, name, nr, um = false) {
 }
 
 // ---------- Held und Gegner im Kampf: stehen, ausholen, zuschlagen, getroffen ----------
-const STEHT = 0, HOLT_AUS = 1, SCHLAEGT = 2, GETROFFEN = 3;
+const STEHT = 0, HOLT_AUS = 1, SCHLAEGT = 2;
+export const GETROFFEN = 3;
 // Zweiter Bogen. ERSCHOEPFT gilt für Helden, bei den Orks ist dieselbe Pose „verwirrt“
 export const SCHUETZT = 4, KRAFT = 5, JUBELT = 6, ERSCHOEPFT = 7, VERWIRRT = 7;
 const geladen = {}; // zweiter Bogen wird vor dem Kampf geladen, damit beim ersten Wechsel nichts flackert
 const ruhig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const kampfPosen = (id) => (posenBild('kampf/' + id) ? `<b class="f-pose" data-figur="kampf/${id}" style="background-image:url('${posenBild('kampf/' + id)}')"></b>` : '');
-const figur = (side) => document.querySelector(`#fighter-${side} .f-pose`);
+// Kämpfe im Minispiel haben ihre eigene Bühne (Figuren in [data-seite]); null: wieder der Nachtkampf
+let buehne = null;
+export const nutzeBuehne = (el) => { buehne = el; };
+const figur = (side) => (buehne ? buehne.querySelector(`[data-seite="${side}"] .f-pose`) : document.querySelector(`#fighter-${side} .f-pose`));
 const zustand = { player: {}, enemy: {} };
 export function kampfPose(side, nr) {
   const el = figur(side);
@@ -99,7 +103,7 @@ export function folge(name, x, y, groesse, { ms = 520, um = false, ort = documen
 const zuletzt = {};
 // Effekt auf einer Figur im Kampf; derselbe Effekt auf derselben Seite höchstens alle 0,3 s
 export function folgeAuf(side, name, tempo = 1) {
-  const el = document.querySelector(`#fighter-${side} .f-figur`), jetzt = performance.now(), key = side + name;
+  const el = buehne ? figur(side)?.parentElement : document.querySelector(`#fighter-${side} .f-figur`), jetzt = performance.now(), key = side + name;
   if (!el || jetzt - (zuletzt[key] || 0) < 300) return;
   zuletzt[key] = jetzt;
   const r = (el.querySelector('.f-pose') || el).getBoundingClientRect(), g = r.height * { schutz: 1.15, heilung: 1, hieb: 0.85, einschlag: 0.6, blitz: 0.9, feuer: 1.15, eis: 1.05, gift: 1.1, tempo: 1.25, glueck: 0.8 }[name];
