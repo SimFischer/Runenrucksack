@@ -6,8 +6,9 @@
 
 // Stand der Pakete: Name: [Prüfsumme, Bytes] (trägt tools/packen.mjs ein)
 const STAND = {
-  'code': ['6b4913ddaf', 1728845],
+  'code': ['edf58be95f', 1740779],
   'grund': ['78aa313fc8', 6736285],
+  'geschichte': ['4e028d6d93', 1092957],
   'wege': ['6b106b273f', 2855065],
   'kampf': ['27fa4803ff', 6955863],
   'helfer': ['b4a1ea7814', 1776320],
@@ -21,6 +22,7 @@ const STAND = {
 
 // Welche Datei steckt in welchem Paket? Der erste passende Anfang gilt.
 const REGELN = [
+  ['assets/ui/geschichte/', 'geschichte'],
   ['assets/zuordnung.json', 'code'],
   ...['assets/ui/reisekarte-duramar', 'assets/hintergrund-duramar', 'assets/boss-drachenwurm'].map((p) => [p, 'karte-zwergenmine']), // Kapitel 2
   ['assets/items/', 'gegenstaende'], ['assets/gegner/', 'gegenstaende'],
@@ -45,6 +47,15 @@ const FILES = [
   'schrift/andika-700.woff2',
   'schrift/cinzel-700.woff2',
   'schrift/cinzel-900.woff2',
+  'assets/ui/geschichte/1.webp',
+  'assets/ui/geschichte/2.webp',
+  'assets/ui/geschichte/3.webp',
+  'assets/ui/geschichte/4.webp',
+  'assets/ui/geschichte/5.webp',
+  'assets/ui/geschichte/6.webp',
+  'assets/ui/geschichte/7.webp',
+  'assets/ui/geschichte/8.webp',
+  'assets/ui/geschichte/schriftrolle.webp',
   'assets/ui/banner/holzschild.webp',
   'assets/ui/banner/namensband.webp',
   'assets/ui/banner/niederlage.webp',
@@ -219,6 +230,7 @@ const FILES = [
   'js/griff.js',
   'js/halte.js',
   'js/kapitel.js',
+  'js/geschichte.js',
   'js/herausforderung.js',
   'js/wegkarte.js',
   'js/laufkarten.js',
@@ -473,6 +485,7 @@ const FILES = [
   'enemies.json',
   'regions.json',
   'heroes.json',
+  'geschichte.json',
   'encounters.json',
   'exercises.json',
   'tutorial.json',

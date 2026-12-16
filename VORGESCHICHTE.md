@@ -1,8 +1,11 @@
-# Vorgeschichte „Das zerrissene Buch“ (Entwurf, 16.12.2026)
+# Vorgeschichte „Das zerrissene Buch“ (Stand 16.12.2026)
+
+Eingebaut sind die acht Bilder mit Schriftrolle, die Gründe der Figuren und die geretteten Seiten. Alle Texte stehen in `geschichte.json`.
+Die Bilder sind noch Platzhalter aus vorhandenen Teilen (`assets/ui/geschichte/`). Geplant: gemeinsamer Auftritt vor dem Turm, Name für den Wirrwarr.
 
 Vor der ersten Reise erzählt Meister Fenwick in acht gemalten Bildern, warum das Kind loszieht. Jedes Bild bewegt sich langsam (heranfahren oder
 vorbeiziehen), unten entrollt sich eine Schriftrolle mit zwei bis drei kurzen Sätzen. Tippen blättert weiter, „Überspringen“ ist immer sichtbar.
-Dauer etwa eine Minute. Sie läuft nur beim ersten Mal und lässt sich im Startmenü wieder ansehen. Keine Musik, keine Geräusche.
+Dauer etwa eine Minute. Sie läuft bei „Ich bin zum ersten Mal hier“ und sonst einmal je iPad vor einem neuen Lauf. Im Startmenü lässt sie sich wieder ansehen. Keine Musik, keine Geräusche.
 
 ## Der rote Faden
 
@@ -34,8 +37,7 @@ Dauer etwa eine Minute. Sie läuft nur beim ersten Mal und lässt sich im Startm
   - Faelith: „Der Wald hat seine Lieder vergessen. Ich habe sie nicht vergessen.“
   - Theron: „Ich hatte Wache in der Nacht, als das Buch zerriss. Das mache ich wieder gut.“
   - Ysolde: „Mein Vater kann meinen Namen nicht mehr aussprechen. Ich reite, bis er es wieder kann.“
-- **Nach jedem Anführer** kommt eine gerettete Seite zurück: ein Bild und zwei Sätze.
-- **Am Ende jedes Kapitels** sieht man, wie viel vom Buch wieder heil ist.
+- **Nach jedem Anführer** kommt beim ersten Sieg eine gerettete Seite zurück: ein Bild und zwei Sätze. Darüber sieht man, wie viele Seiten schon heil sind.
 - **Vor dem Turm** stehen alle fünf Figuren zusammen.
 
 ## Prompt für ChatGPT

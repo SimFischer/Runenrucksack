@@ -138,7 +138,7 @@ function bestaetigen(r, ok) {
 // sonst beginnt der Fortschritt, der nur auf dem Gerät liegt, neu. Klassen-Einstellungen bleiben immer.
 export function uebernehmen(r) {
   const alt = G.PROFIL;
-  const p = alt && alt.xp === r.xp ? alt : { ...neuesProfil(), klasse: alt?.klasse || null };
+  const p = alt && alt.xp === r.xp ? alt : { ...neuesProfil(), klasse: alt?.klasse || null, geschichte: alt?.geschichte };
   p.xp = r.xp;
   p.tutorial = p.tutorial || r.tutorial;
   if (r.kapitel) p.kapitel = Math.max(p.kapitel || 1, r.kapitel);

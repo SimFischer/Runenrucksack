@@ -51,6 +51,7 @@ import { zeigeBuch, meldeNeu, meldeErfolg } from './buch-ui.js';
 import { zeigeLaufende } from './ende-ui.js';
 import { zeigeCode, zeigeEingabe, uebernehmen, neuBeginnen } from './code-ui.js';
 import { zeigeLehrkraft } from './lehrkraft-ui.js';
+import { zeigeVorgeschichte, vorgeschichteFalls, merkeSeite, zeigeSeite } from './geschichte.js';
 import { kapitelFrei, lieblingsAuswahl, LIEBLINGE, merkeRucksack, wertVon, tageImKapitel, LICHT, lichtHeute } from './kapitel.js';
 import { initVollbild, vollbildMenueKnopf } from './vollbild.js';
 
@@ -65,14 +66,15 @@ async function boot() {
   await loadData();
   G.run = loadRun();
   $('btn-continue').onclick = continueSaved;
-  $('btn-new').onclick = neuerLauf;
+  $('btn-new').onclick = () => vorgeschichteFalls(neuerLauf);
   $('heroes').addEventListener('click', (e) => {
     if (e.target.closest('#figur-detail, .figur-karte')) return;
     $('figur-detail').hidden = true;
     document.querySelectorAll('.figur-karte.gewaehlt').forEach((k) => k.classList.remove('gewaehlt'));
   });
   $('btn-tutorial').onclick = startTutorial;
-  $('btn-first').onclick = startTutorial;
+  $('btn-first').onclick = () => (G.GESCHICHTE && !G.ohneUebergang ? zeigeVorgeschichte(startTutorial) : startTutorial());
+  $('btn-geschichte').onclick = () => zeigeVorgeschichte();
   $('btn-known').onclick = showStart;
   $('btn-help').onclick = () => showHelp();
   $('btn-buch').onclick = () => zeigeBuch();
@@ -280,6 +282,7 @@ function zeigeFigur(h, frei) {
     <div class="figur-detail-text">
       <h2 class="titel">${h.name}</h2>
       <p class="figur-herkunft">${h.volk}</p>
+      ${G.GESCHICHTE?.gruende[h.id] ? `<p class="figur-grund">„${G.GESCHICHTE.gruende[h.id]}“</p>` : ''}
       <p class="figur-faehigkeit">${h.faehigkeit || h.staerke}</p>
       <div class="figur-start">${h.start.map((s) => `<span>${iconHtml(G.DEFS[s.id], 'figur-item')}<small>${fullName(G.DEFS[s.id])}</small></span>`).join('')}</div>
       <button class="btn big primary" data-los>Mit ${h.kurz} aufbrechen</button>
@@ -387,7 +390,17 @@ function showGame() {
 
 // ---------- Ablauf: Schritte am Morgen, dann Laden ----------
 
+// Eine gerettete Seite (js/geschichte.js) kommt gleich nach dem Kampf – oder beim Weiterspielen, wenn das Spiel dazwischen geschlossen wurde
+function seiteDann(weiter) {
+  const id = G.run.seite;
+  if (!id) { weiter(); return; }
+  delete G.run.seite;
+  save();
+  zeigeSeite(id, weiter);
+}
+
 function continueFlow() {
+  if (G.run.seite) { seiteDann(continueFlow); return; }
   save();
   render();
   const step = G.run.queue?.[0];
@@ -1819,6 +1832,8 @@ let letzteNachtGewonnen = true;
 function battleOver(won, enemyName) {
   const run = G.run;
   letzteNachtGewonnen = won;
+  const seite = won && !run.tutorial && run.day === region().tage[1] && merkeSeite(G.PROFIL, region().id);
+  if (seite) { run.seite = seite; saveProfil(); }
   finishBattle(run, G.ITEMS, G.REGIONS, won, enemyName);
   if (run.over && !run.tutorial && !run.abgeschlossen) {
     run.abgeschlossen = true;
@@ -1840,6 +1855,7 @@ function battleOver(won, enemyName) {
 
 function afterBattle() {
   if (G.run.tutorial) { showGame(); render(); emit('nachKampf'); return; } // das Tutorial führt weiter
+  if (G.run.seite) { seiteDann(afterBattle); return; }
   if (G.run.over) { showRunEnd(); return; }
   showGame();
   // Der Morgen graut – danach Begegnung, Gebiet usw. und der Händler grüßt
