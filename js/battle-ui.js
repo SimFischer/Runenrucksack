@@ -1,6 +1,7 @@
 // Nacht: Kampfanzeige mit Lebensbalken, Abklingzeiten und Schadenszahlen.
 import { CFG, makeEnemy, pickEnemy, rectGrid, pickOne, shuffle, ARMOR_BONUS, enemyPool, seededRng, laufRng, bestandFaktor } from './logic.js';
 import { Battle, makeFighter, runToEnd } from './battle.js';
+import { orkKraft, WUETEND_AB, WUETEND_GOLD } from './herausforderung.js';
 import { analyze } from './grammar.js';
 import { G, itemsIn, gridOf, region, hero, playerCtx, emit, figurBild, gegnerBild } from './state.js';
 import { evaluateBag } from './mods.js';
@@ -75,12 +76,18 @@ export function startNight(done) {
   // Hinweise aus Briefen: Schwächen dieses Gegners (nur mit passenden Gegenständen im Rucksack)
   if (!run.tutorial) ctx.mods = [...ctx.mods, ...hinweisMods(run, foeDef.id)];
   const bag = itemsIn('bag');
-  const player = makeFighter(hero()?.name || 'Dein Rucksack', bag, G.DEFS, run.day, {
-    info: evaluateBag(bag, G.DEFS, ctx), leben: ctx.leben, tempo: ctx.tempo, selbstschaden: ctx.selbstschaden, rng,
+  const info = evaluateBag(bag, G.DEFS, ctx);
+  const bauSpieler = (zufall = rng) => makeFighter(hero()?.name || 'Dein Rucksack', bag, G.DEFS, run.day, {
+    info, leben: ctx.leben, tempo: ctx.tempo, selbstschaden: ctx.selbstschaden, rng: zufall,
     ersterAngriffDoppelt: ctx.ersterAngriffDoppelt,
   });
+  const player = bauSpieler();
   selfHit = ctx.selbstschaden;
-  const foe = makeFighter(enemy.name, enemy.items, G.DEFS, run.day, { rng, klug: enemy.klug, faehigkeit: bossFaehigkeit(enemy, run.day) });
+  const bauGegner = (kraft = 1, zufall = rng) => makeFighter(enemy.name, enemy.items, G.DEFS, run.day, { rng: zufall, klug: enemy.klug, kraft, faehigkeit: bossFaehigkeit(enemy, run.day) });
+  // Wäre der Kampf schon entschieden, wird der Ork wütend (js/herausforderung.js)
+  enemy.kraft = tut || run.woche ? 1 : orkKraft(() => bauSpieler(Math.random), (k) => bauGegner(k, Math.random), enemy.boss ? 'boss' : stark ? 'stark' : 'nacht', run.day);
+  enemy.wuetend = enemy.kraft >= WUETEND_AB;
+  const foe = bauGegner(enemy.kraft);
   battle = new Battle(player, foe);
   itemEls = { player: {}, enemy: {} };
 
@@ -90,7 +97,8 @@ export function startNight(done) {
   const kampfCols = Math.max(playerGrid.cols, enemyGrid.cols, 4);
   bcell = cellSize(kampfCols, Math.max(playerGrid.rows, enemyGrid.rows, 3));
 
-  $('battle-title').innerHTML = `${sym('nacht')} ${reg.name} · Nacht ${run.day}${enemy.boss ? ' · Anführer!' : enemy.stark ? ' · Starker Ork!' : ''}`;
+  $('battle-title').innerHTML = `${sym('nacht')} ${enemy.wuetend && !enemy.boss && !enemy.stark ? '' : `${reg.name} · `}Nacht ${run.day}${enemy.boss ? ' · Anführer!' : enemy.stark ? ' · Starker Ork!' : enemy.wuetend ? ' · Wütender Ork!' : ''}`;
+  $('fighter-enemy').classList.toggle('wuetend', enemy.wuetend);
   $('battle-gold').innerHTML = `${sym('gold')}${run.gold}`;
   $('fighter-enemy').classList.toggle('stark', !!enemy.stark);
   const h = hero();
@@ -113,6 +121,7 @@ export function startNight(done) {
   schwebelicht('nacht');
   if (!run.tutorial) meldeHinweise(run, foeDef, bag);
   if (enemy.boss) emit('tipp', { key: 'boss' });
+  else if (enemy.wuetend && !run.tippsGezeigt?.includes('wuetend')) emit('tipp', { key: 'wuetend' });
   else if (armor) emit('tipp', { key: 'ruestung' });
 }
 
@@ -217,6 +226,7 @@ function skipBattle() {
 }
 
 function finish() {
+  if (battle.result === 'win' && enemy.wuetend) G.run.gold += WUETEND_GOLD;
   onDone(battle.result === 'win', enemy.name);
 }
 
@@ -459,7 +469,7 @@ export function zeigeKampfErgebnis(opts) {
       <img src="${bild('banner', opts.won ? 'sieg' : 'niederlage')}" alt="">
       <span class="erg-titel">${opts.won ? 'Sieg!' : 'Niederlage'}</span>
     </div>
-    <p class="erg-satz">${opts.won ? `${enemy.name} liegt am Boden.` : 'Kopf hoch – morgen packst du deinen Rucksack noch klüger!'}</p>
+    <p class="erg-satz">${opts.won ? `${enemy.name} liegt am Boden.${enemy.wuetend ? ` Er war wütend: ${WUETEND_GOLD} Gold mehr für dich!` : ''}` : 'Kopf hoch – morgen packst du deinen Rucksack noch klüger!'}</p>
     <div class="erg-werte">
       <span class="erg-wert">${sym('pokal')}<b>${opts.wins}</b></span>
       <span class="erg-wert erg-herzen">${herzen}</span>
@@ -514,7 +524,7 @@ function muenzenFliegen(box) {
 }
 
 // Kurzer Kampf im Minispiel „Die verstreuten Runen“: echter Rucksack gegen einen Ork, der etwas stärker ist als der Gegner der Nacht
-// (in Orks hineinzulaufen soll sich nicht lohnen), ohne Rüstungsfehler,
+// (in Orks hineinzulaufen soll sich nicht lohnen) und bei einem starken Rucksack wütend wird, ohne Rüstungsfehler,
 // ohne Herzverlust. Liefert den Kampf; abspielen und anzeigen übernimmt das Minispiel.
 export function kurzerKampf(foeId, staerke = 1.2) {
   const run = G.run;
@@ -524,9 +534,11 @@ export function kurzerKampf(foeId, staerke = 1.2) {
   const gegner = makeEnemy(run.day, { ...foeDef, ...best, budgetFaktor: best.budgetFaktor * staerke }, enemyPool(G.ITEMS, G.COMPOUNDS, run.day, run.freieItems || []), G.DEFS, rng, enemyPool(G.ITEMS, G.COMPOUNDS, run.day));
   const ctx = playerCtx();
   const bag = itemsIn('bag');
-  const player = makeFighter(hero()?.name || 'Dein Rucksack', bag, G.DEFS, run.day, {
-    info: evaluateBag(bag, G.DEFS, ctx), leben: ctx.leben, tempo: ctx.tempo, selbstschaden: ctx.selbstschaden, rng, ersterAngriffDoppelt: ctx.ersterAngriffDoppelt,
+  const info = evaluateBag(bag, G.DEFS, ctx);
+  const bauSpieler = () => makeFighter(hero()?.name || 'Dein Rucksack', bag, G.DEFS, run.day, {
+    info, leben: ctx.leben, tempo: ctx.tempo, selbstschaden: ctx.selbstschaden, rng, ersterAngriffDoppelt: ctx.ersterAngriffDoppelt,
   });
-  const foe = makeFighter(gegner.name, gegner.items, G.DEFS, run.day, { rng, klug: gegner.klug });
-  return { battle: new Battle(player, foe), name: foeDef.name, bild: gegnerBild(foeDef.id), heldBild: hero() && figurBild(hero().id) };
+  const bauGegner = (kraft) => makeFighter(gegner.name, gegner.items, G.DEFS, run.day, { rng, klug: gegner.klug, kraft });
+  const kraft = orkKraft(bauSpieler, bauGegner, 'minispiel', run.day);
+  return { battle: new Battle(bauSpieler(), bauGegner(kraft)), wuetend: kraft >= WUETEND_AB, name: foeDef.name, bild: gegnerBild(foeDef.id), heldBild: hero() && figurBild(hero().id) };
 }

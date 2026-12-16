@@ -342,6 +342,7 @@ export function erstelleWelt(o) {
     pause: () => { pause = true; route = null; tasten.clear(); },
     weiter: () => { pause = false; zuletzt = 0; },
     oeffneWeg: (h) => { k.hindernisse = k.hindernisse.filter((x) => x !== h); messeFrei(); }, // z. B. die reparierte Brücke
+    gehe: (x, y) => { if (pause) return; route = weg(P, x, y); marke = { x, y, t: 0.6 }; },
     setze: (x, y) => { P.x = x; P.y = y; route = null; tier?.setze(); },
     schutz: (s) => { P.schutz = s; },
     zerstoere: () => { lebt = false; cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener('keydown', runter); window.removeEventListener('keyup', hoch); box.remove(); },

@@ -1680,6 +1680,8 @@ function evaluate(area, x, y, s) {
   // Felder müssen trotzdem zum Rucksack gehören.
   if (!canPlace([], G.DEFS, drag.def, x, y, drag.rot, grid)) return { status: 'bad' };
 
+  // Im Tutorial wird nichts ins Lager geschoben: Der Gegenstand rutscht auf den nächsten freien Platz
+  if (G.run.tutorial) { const frei = findSpot(list, G.DEFS, drag.def, grid); return frei ? { status: 'ok', ...frei } : { status: 'bad' }; }
   const store = itemsIn('store', selfUid);
   const moves = [];
   for (const o of hit) {
@@ -1704,6 +1706,8 @@ function endDrag() {
 
 function drop(d) {
   const t = d.target;
+  // Im Tutorial bleibt alles, wo es liegt (sonst fehlt es in einem späteren Schritt): Verschieben zählt dort wie Antippen
+  if (G.run.tutorial && d.ref.src !== 'shop') { render(); tap(d.ref); return; }
   if (!t) { render(); return; }
   if (t.sell) { sell(d.ref.uid); return; }
   if (t.schmied) { render(); zeigeSchmied(d.ref.uid); return; }
@@ -1725,7 +1729,7 @@ function drop(d) {
   }
   for (const m of t.moves || []) Object.assign(placedOf(m.uid), { area: 'store', x: m.x, y: m.y });
   if (t.moves?.length) toast(t.moves.length === 1 ? '1 Item ins Lager geschoben' : `${t.moves.length} Items ins Lager geschoben`);
-  const spot = { x: t.x, y: t.y, rot: d.rot };
+  const spot = { x: t.x, y: t.y, rot: t.rot ?? d.rot };
   if (d.ref.src === 'shop') { buy(d.ref.slot, t.area, spot); return; }
   Object.assign(placedOf(d.ref.uid), { area: t.area, ...spot });
   selected = { src: t.area, uid: d.ref.uid };

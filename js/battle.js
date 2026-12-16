@@ -13,13 +13,18 @@ const blockMax = (me) => Math.round(me.maxHp * BLOCK.max);
 
 // placed: Items im Rucksack; Siegel und Runen werden über analyze() eingerechnet.
 // opts: info (fertige Auswertung, z. B. mit Boni der Figur), leben, tempo (in %), startHp (Anteil 0–1),
-// selbstschaden (zu Kampfbeginn), ersterAngriffDoppelt (Begleiter Falke), rng.
+// selbstschaden (zu Kampfbeginn), ersterAngriffDoppelt (Begleiter Falke), rng, kraft (wütender Ork, js/herausforderung.js).
+function wuetend(def, kraft) {
+  const f = 1 + (kraft - 1) * 0.5, aus = { ...def };
+  for (const k of ['schaden', 'block', 'heilung', 'gift', 'brand']) if (def[k]) aus[k] = Math.round(def[k] * f);
+  return aus;
+}
 export function makeFighter(name, placed, defs, day, opts = {}) {
   const rng = opts.rng || Math.random;
   const info = opts.info || analyze(placed, defs, { verbVoll: !!opts.klug });
   // Spruchrolle: „sofort“ löst gleich aus, „in der dritten Runde“ / „am Ende des Kampfes“ beginnt später
   const items = placed.map((p) => {
-    const def = info.get(p.uid).def;
+    const def = opts.kraft > 1 ? wuetend(info.get(p.uid).def, opts.kraft) : info.get(p.uid).def;
     return { uid: p.uid, def, t: def.sofort ? def.abklingzeit : -(def.verzoegerung || 0) };
   });
   let maxHp = baseHp(day) + (opts.leben || 0), block = 0, tempo = opts.tempo || 0, glueck = 0;
@@ -35,6 +40,7 @@ export function makeFighter(name, placed, defs, day, opts = {}) {
     tempo += def.aura?.tempo || 0;
     glueck += def.aura?.glueck || 0;
   }
+  if (opts.kraft > 1) maxHp = Math.round(maxHp * opts.kraft);
   const hp = Math.round(maxHp * (opts.startHp ?? 1)) - (opts.selbstschaden || 0);
   block = Math.min(block, Math.round(maxHp * BLOCK.max));
   return {

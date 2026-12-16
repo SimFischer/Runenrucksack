@@ -208,6 +208,14 @@ const BILDSCHIRME = [
       window.__rs = __m.starteRunen(() => {}, { ort: 'hrossmark', stufe: 1, probe: true }); await __s(1200); window.__rs.welt.setze(3150, 1250); window.__rs.welt.gegner.forEach((q) => { q.weg = true; }); await __s(1500);` },
   { name: 'runen-hrossmark-furt', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);
       window.__rs = __m.starteRunen(() => {}, { ort: 'hrossmark', stufe: 1, probe: true }); await __s(1200); window.__rs.welt.setze(1150, 680); window.__rs.welt.gegner.forEach((q) => { q.weg = true; }); await __s(1500);` },
+  // Ecke unten rechts: Die kleine Karte weicht aus, der Stein darunter lässt sich antippen; Tippen auf die Karte lässt die Figur laufen
+  { name: 'runen-ecke-karte', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);
+      window.__rs = __m.starteRunen(() => {}, { ort: 'hrossmark', stufe: 1, probe: true }); await __s(1200); const __st = window.__rs.steine[0]; __st.x = 4600; __st.y = 3040; window.__rs.welt.gegner.forEach((q) => { q.weg = true; }); window.__rs.welt.setze(4150, 2900); await __s(1500); const __k = document.querySelector('.rs-mini');
+      if (!__k.classList.contains('links')) throw new Error('kleine Karte weicht nicht aus');
+      const __r = __k.getBoundingClientRect(), __x0 = window.__rs.welt.held.x; __k.dispatchEvent(new PointerEvent('pointerdown', { clientX: __r.left + __r.width * 0.5, clientY: __r.top + __r.height * 0.9, bubbles: true })); await __s(600);
+      if (window.__rs.welt.held.x > __x0 - 60) throw new Error('Tippen auf die kleine Karte wirkt nicht'); window.__rs.welt.setze(4150, 2900); await __s(900);` },
+  { name: 'kampf-wuetend', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.run.day = 2; __G.run.items = [['feuer+schwert',0,0],['feuer+axt',1,0],['gift+dolch',2,0]].filter(([id]) => __G.DEFS[id]).map(([id,x,y],i)=>({uid:970+i,id,area:'bag',x,y,rot:0,stern:3}));
+      await __klick('#btn-fight', 900); if (!document.querySelector('#fighter-enemy.wuetend')) throw new Error('Ork ist nicht wütend');` },
   { name: 'runen-hrossmark-tor', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);
       window.__rs = __m.starteRunen(() => {}, { ort: 'hrossmark', stufe: 1, probe: true }); await __s(1200); window.__rs.welt.setze(3080, 2480); window.__rs.welt.gegner.forEach((q) => { q.weg = true; }); await __s(1500);` },
   { name: 'runen-hrossmark-koppel', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);

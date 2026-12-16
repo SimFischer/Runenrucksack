@@ -228,7 +228,8 @@
             "item": "siegel-das",
             "bereich": "store"
           },
-          "text": "Fast! Das Siegel liegt im Lager. Zieh es von dort auf dein Feuerschwert."
+          "text": "Fast! Zieh das Siegel direkt auf dein Feuerschwert, nicht ins Lager.",
+          "zuruecksetzen": true
         }
       ],
       "hilfe": {
@@ -265,7 +266,8 @@
             "item": "rune-scharf",
             "bereich": "store"
           },
-          "text": "Fast! Die Rune liegt im Lager. Zieh sie von dort auf dein Feuerschwert."
+          "text": "Fast! Zieh die Rune direkt auf dein Feuerschwert, nicht ins Lager.",
+          "zuruecksetzen": true
         }
       ],
       "hilfe": {
@@ -443,7 +445,7 @@
     {
       "id": "verb",
       "text": "Schriftrollen sind Verben – sie sagen, was passiert. Dreh die Rolle „schlagen“, bis ihr Pfeil auf dein Feuerschwert zeigt.",
-      "tipp": "Tipp die Rolle zweimal an, dann dreht sich ihr Pfeil. Du kannst sie auch verschieben.",
+      "tipp": "Tipp die Rolle mehrmals an: Nach jedem Tipp dreht sich ihr Pfeil weiter.",
       "ziel": [
         "rucksack"
       ],
@@ -618,6 +620,7 @@
         "menue",
         "fenster"
       ],
+      "nur": "#btn-menu, [data-act=code]",
       "aktion": {
         "typ": "ereignis",
         "name": "codeZeigen"
@@ -661,6 +664,7 @@
     "unterklasse": "Jetzt wählst du eine Unterklasse. Sie macht deine Figur in einer Sache besonders stark.",
     "sterne": "Zwei gleiche Gegenstände werden sofort zu einem stärkeren – egal, ob sie im Rucksack oder im Lager liegen!",
     "verben": "Eine Schriftrolle braucht ein Subjekt: Dreh ihren Pfeil auf ein Nomen, dann wirkt sie voll.",
+    "wuetend": "Dein Rucksack ist so stark, dass der Ork wütend wird! Verbessere den Fehler auf seiner Rüstung und nutze den Satzzauber. Besiegst du ihn, bekommst du 2 Gold mehr.",
     "ruestung": "Auf der Rüstung des Orks steht ein Satz mit einem Fehler. Tipp ihn an – richtig verbessert startet der Ork geschwächt.",
     "schmied": "Der Schmied macht einen Gegenstand eine Stufe stärker – ganz ohne zweites Exemplar. Das kostet viel Gold und geht nur einmal am Tag.",
     "brief": "Ein Brief! Lies ihn in Ruhe. Die Antworten stehen im Text – such die passende Stelle.",

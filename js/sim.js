@@ -17,6 +17,7 @@ import { playerContext, evaluateBag } from './mods.js';
 import { baueBuch, entdeckungenIn } from './buch.js';
 import { neuesProfil, entdecke, merkeAntwort, laufStand, laufAbschluss, rangVon } from './fortschritt.js';
 import { Battle, makeFighter, runToEnd } from './battle.js';
+import { orkKraft, WUETEND_AB, WUETEND_GOLD } from './herausforderung.js';
 import { ZAUBER, zauberAn, wirke } from './satzzauber.js';
 import { begleiterDefs } from './begleiter.js';
 import { erzeugeWege, wahlAn, geheWeg, eliteFaktor, eliteHeute, besondere, halberPreis, glanzFuerAlle, ELITE, SCHATZ, HAENDLER_AUSWAHL } from './wege.js';
@@ -346,10 +347,12 @@ export function simulateRun(data, rng, opts = {}) {
     const ctx = playerContext(run, ctxData);
     ctx.mods.push(...hinweisMods(run, foeDef.id)); // Hinweise aus gelesenen Briefen
     const bag = run.items.filter((p) => p.area === 'bag');
-    const player = makeFighter('p', bag, data.defs, run.day, {
-      info: evaluateBag(bag, data.defs, ctx), leben: ctx.leben, tempo: ctx.tempo, selbstschaden: ctx.selbstschaden, rng,
+    const auswertung = evaluateBag(bag, data.defs, ctx);
+    const spieler = () => makeFighter('p', bag, data.defs, run.day, {
+      info: auswertung, leben: ctx.leben, tempo: ctx.tempo, selbstschaden: ctx.selbstschaden, rng,
       ersterAngriffDoppelt: ctx.ersterAngriffDoppelt,
     });
+    const player = spieler();
     const zauber = opts.zauber && zauberAn(run, null); // Satzzauber: einmal pro Kampf (js/satzzauber.js)
     const anteil = run.freieItems.length / Math.max(1, data.items.filter((d) => d.freischaltung).length);
     const enemy = makeEnemy(run.day, { ...foeDef, anteil: Math.min(1, anteil), budgetFaktor: bestandFaktor(Math.min(1, anteil)) * (foeDef.boss ? 1 : eliteFaktor(run)) * (zauber ? ZAUBER.ausgleich : 1), einstieg: run.einstieg }, enemyPool(data.items, data.compounds, run.day, run.freieItems), data.defs, rng, enemyPool(data.items, data.compounds, run.day));
@@ -359,7 +362,10 @@ export function simulateRun(data, rng, opts = {}) {
     if (opts.profil) laufStand(run).neu.push(...entdecke(opts.profil, entdeckungenIn(run, data.defs, data.buch)));
     const f = enemy.faehigkeit;
     const faehigkeit = f ? (f.typ === 'wolf' ? { ...f, schaden: Math.round(f.schaden + (f.schadenProTag || 0) * run.day) } : { ...f }) : null;
-    const foe = makeFighter('e', enemy.items, data.defs, run.day, { startHp: armor ? 1 - ARMOR_BONUS : 1, rng, klug: enemy.klug, faehigkeit });
+    // opts.wuetend: starke Rucksäcke treffen auf wütende Orks, wie im Spiel (js/herausforderung.js)
+    const bauGegner = (kraft, startHp = 1) => makeFighter('e', enemy.items, data.defs, run.day, { startHp, rng, klug: enemy.klug, kraft, faehigkeit: faehigkeit && { ...faehigkeit } });
+    const kraft = opts.wuetend ? orkKraft(spieler, bauGegner, foeDef.boss ? 'boss' : eliteHeute(run) ? 'stark' : 'nacht', run.day, rng) : 1;
+    const foe = bauGegner(kraft, armor ? 1 - ARMOR_BONUS : 1);
     const battle = new Battle(player, foe);
     if (zauber) {
       battle.advance(ZAUBER.laden);
@@ -367,7 +373,8 @@ export function simulateRun(data, rng, opts = {}) {
       if (!battle.result && faktor) wirke(battle, rng() < 0.5 ? 'schaden' : pickOne(['betaeubung', 'block', 'heilung'], rng), faktor);
     }
     const won = runToEnd(battle) === 'win';
-    days.push({ day: run.day, won, time: battle.time, boss: !!foeDef.boss, gegner: foeDef.id, stark: eliteHeute(run), halt: run.wege?.plan[run.day]?.find((n) => n.bahn === run.wege.gegangen[run.day])?.art,
+    if (won && kraft >= WUETEND_AB) run.gold += WUETEND_GOLD;
+    days.push({ day: run.day, won, time: battle.time, kraft, rest: Math.max(0, player.hp) / player.maxHp, boss: !!foeDef.boss, gegner: foeDef.id, stark: eliteHeute(run), halt: run.wege?.plan[run.day]?.find((n) => n.bahn === run.wege.gegangen[run.day])?.art,
       gold: run.gold, haendler: haendlerStufe(run), schmied: run.schmiedTag === run.day ? 1 : 0, wuerfe: run.wuerfeTag || 0 });
     finishBattle(run, data.items, data.regions, won, enemy.name, rng);
   }

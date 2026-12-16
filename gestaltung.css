@@ -252,7 +252,11 @@ button, input, select, textarea { font-family: inherit; }
 .figur-schloss .sym { filter: drop-shadow(0 2px 4px #000); }
 .figur-bild img { width: 100%; height: 100%; max-width: none; object-fit: contain; object-position: center bottom; }
 /* Tutorial überspringen: kleiner Link oben rechts, verdeckt keine Schließen-Knöpfe */
-#tut-skip { min-height: 38px; padding: 4px 12px 6px; font-size: 14px; top: max(4px, env(safe-area-inset-top)); right: 8px; }
+/* Überspringen steht klein in der ersten Sprechblase: Oben rechts lag es über „Zum Kampf“ */
+.tut-kopf .tut-name { white-space: nowrap; }
+#tut-skip[hidden] { display: none; }
+.tut-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+#tut-skip { position: static; opacity: 1; min-height: 40px; margin: -10px 0 -8px; padding: 0; border: 0; background: none; color: #7a5a34; font: 400 14px Andika, sans-serif; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; cursor: pointer; }
 
 /* ---------- Spielfeld: Gebietshintergrund bleibt sichtbar, Materialien statt Kästen ---------- */
 #game .board { gap: 10px; }
@@ -907,7 +911,9 @@ h2 .amboss { width: 40px; height: 26px; margin-right: 6px; }
 .runenspiel .laufwelt { position: absolute; inset: 0 }
 .runenspiel .laufwelt canvas { display: block; width: 100%; height: 100% }
 .rs-oben { position: absolute; top: 10px; left: 12px; right: 12px; display: flex; gap: 10px; align-items: center; pointer-events: none }
-.rs-oben > * { pointer-events: auto }
+.rs-oben .btn { pointer-events: auto }
+.rs-trage { pointer-events: none }
+.rs-trage .btn { pointer-events: auto }
 .rs-titel, .rs-zaehler { background: rgba(43, 26, 14, .86); color: #f6e8c6; border: 2px solid #c9a24e; border-radius: 12px; padding: 6px 14px; font-weight: 700; display: flex; gap: 8px; align-items: center; white-space: nowrap }
 .rs-titel { font-family: var(--font-titel, inherit) }
 .rs-zaehler { margin-left: auto; font-family: Andika, "Andika New Basic", sans-serif }
@@ -1215,3 +1221,9 @@ body:has(#zauber.buehne) #battle .f-rucksack { opacity: .12; }
 @keyframes enc-da { from { transform: translateY(14px) scale(.94); opacity: 0; } }
 @keyframes enc-huepft { 40% { transform: translateY(-8px); } }
 @media (prefers-reduced-motion: reduce) { .enc-pose { animation: none !important; } }
+
+/* ---------- Version 51 ---------- */
+.rs-mini { cursor: pointer; touch-action: none; }
+.rs-mini.links { right: auto; left: 12px; }
+/* Wütender Ork (js/herausforderung.js): roter Schein um die Figur */
+.fighter.wuetend .f-figur { filter: drop-shadow(0 0 14px rgba(255, 60, 30, .85)); }

@@ -516,9 +516,28 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
 
   // ---------- Übersichtskarte ----------
   const mc = $q('.rs-mini'), mg = mc.getContext('2d');
+  // Antippen: Die Figur läuft an diese Stelle der Welt
+  mc.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    const r = mc.getBoundingClientRect();
+    welt.gehe(((e.clientX - r.left) / r.width) * karte.b, ((e.clientY - r.top) / r.height) * karte.h);
+  });
+  // In den unteren Ecken der Welt bleibt die Kamera stehen. Liegt dort etwas unter der kleinen Karte (oder steht die
+  // Figur darunter), wechselt sie auf die andere Seite – sonst käme man nicht heran.
+  function miniAusweichen(kamera, sichtB, sichtH) {
+    const links = mc.classList.contains('links'), w = el.clientWidth, hh = el.clientHeight;
+    if (!w || kamera.y < karte.h - sichtH / 2 - 60) return;
+    if (links ? kamera.x > sichtB / 2 + 60 : kamera.x < karte.b - sichtB / 2 - 60) return;
+    const breit = ((mc.offsetWidth + 40) / w) * sichtB, oben = kamera.y + sichtH / 2 - ((mc.offsetHeight + 40) / hh) * sichtH;
+    const drunter = (p) => p.y > oben && (links ? p.x < kamera.x - sichtB / 2 + breit : p.x > kamera.x + sichtB / 2 - breit);
+    const dinge = [welt.held, ...stationen, ...steine.filter((s) => s.zustand === 'liegt'), ...truhen.filter((t) => !t.offen), ...muenzen.filter((m) => m.da),
+      ...(brueckeOffen() ? [bruecke] : []), ...(schwertOffen() ? [SCHMIED, ...schwert.teile.filter((t) => !t.da)] : [])];
+    if (dinge.some(drunter)) mc.classList.toggle('links', !links);
+  }
   function mini(kamera, sichtB, sichtH) {
     const b = mc.clientWidth, hh = mc.clientHeight;
     if (!b) return;
+    miniAusweichen(kamera, sichtB, sichtH);
     if (mc.width !== b * 2) { mc.width = b * 2; mc.height = hh * 2; }
     const f = mc.width / karte.b;
     mg.clearRect(0, 0, mc.width, mc.height);
@@ -555,7 +574,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
     box.className = 'rs-kampf';
     box.innerHTML = `
       <div class="rs-kampf-karte">
-        <h2>${k.name} stellt sich dir in den Weg!</h2>
+        <h2>${k.wuetend ? `${k.name} hat dich entdeckt und ist wütend!` : `${k.name} stellt sich dir in den Weg!`}</h2>
         <div class="rs-kampf-buehne">
           <div class="rs-kaempfer held">${k.heldBild ? `<img src="${k.heldBild}" alt="">` : ''}<div class="hpbar"><div class="fill"></div></div></div>
           <div class="rs-gegen">${sym('kampf')}</div>
@@ -674,8 +693,8 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   const tierText = tier && G.BEGLEITER?.find((b) => b.id === tierId)?.minispiel;
   const liste = stationen.map((s) => `<b>${s.art}</b>`).join(', ').replace(/, ([^,]*)$/, ' und $1');
   nachricht(stufe === 3
-    ? `Auf den Runensteinen stehen Nomen. Bring jedes zu seinem Fall: ${liste}. Tippe dorthin, wo du hinlaufen willst, und weiche den Orks aus!${extra}`
-    : `Die Runensteine tragen Wörter. Bring jedes zu seiner Station: ${liste}. Tippe dorthin, wo du hinlaufen willst, und weiche den Orks aus!${extra}`, getragen ? '' : 'oben', 14000);
+    ? `Auf den Runensteinen stehen Nomen. Bring jedes zu seinem Fall: ${liste}. Tippe dorthin, wo du hinlaufen willst. Weiche den Orks aus: Sie sind hier stärker als sonst!${extra}`
+    : `Die Runensteine tragen Wörter. Bring jedes zu seiner Station: ${liste}. Tippe dorthin, wo du hinlaufen willst. Weiche den Orks aus: Sie sind hier stärker als sonst!${extra}`, getragen ? '' : 'oben', 14000);
   // Was das Tier kann, steht danach – außer es ist inzwischen etwas anderes zu lesen
   const start = $q('.rs-nachricht').innerHTML;
   if (tierText) setTimeout(() => { const n = $q('.rs-nachricht'); if (n && !vorbei && n.innerHTML === start) nachricht(tierText, 'gut', 6000); }, 13500);

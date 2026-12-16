@@ -60,7 +60,7 @@ export function initTutorial(mainApi) {
     <div id="tut-bubble" role="dialog" aria-live="polite">
       <div class="tut-fenwick" id="tut-fenwick"></div>
       <div class="tut-body">
-        <div class="tut-name">${G.TUTORIAL.begleiter.name}</div>
+        <div class="tut-kopf"><span class="tut-name">${G.TUTORIAL.begleiter.name}</span><button id="tut-skip">Tutorial überspringen</button></div>
         <p class="tut-text" id="tut-text"></p>
         <p class="tut-tip" id="tut-tip" hidden></p>
         <div class="tut-foot">
@@ -68,8 +68,7 @@ export function initTutorial(mainApi) {
           <button class="btn primary" id="tut-next" hidden>Weiter</button>
         </div>
       </div>
-    </div>
-    <button class="btn small" id="tut-skip">Tutorial überspringen ✕</button>`;
+    </div>`;
   document.body.append(layer);
   for (const id of ['tut-layer', 'tut-shade', 'tut-holes', 'tut-rings', 'tut-hand', 'tut-bubble', 'tut-fenwick', 'tut-text', 'tut-tip', 'tut-dots', 'tut-next', 'tut-skip']) {
     el[id] = document.getElementById(id);
@@ -212,10 +211,10 @@ function draw() {
   if (!s) return;
   el['tut-layer'].classList.toggle('waiting', !shown);
   el['tut-bubble'].hidden = !shown;
-  el['tut-skip'].hidden = false;
   if (!shown) { clearHand(); layout(); return; }
   drawFenwick();
   el['tut-text'].textContent = s.text;
+  el['tut-skip'].hidden = idx > 0; // nur ganz am Anfang, damit man nicht aus Versehen darauftippt
   const tip = [warnText, extraTip, s.hinweis].filter(Boolean)[0] || '';
   el['tut-tip'].textContent = tip;
   el['tut-tip'].hidden = !tip;
@@ -372,14 +371,23 @@ function resetIdle() {
 
 // ---------- Nur das Ziel ist bedienbar ----------
 
+// Leuchten heißt nicht immer bedienen: Solange Fenwick nur etwas zeigt („Weiter“), geht im Spiel nichts außer dem Tempo.
+// Die Info rechts ist nur zum Lesen (dort stehen „Verkaufen“ und „Ins Lager“). schritt.nur: nur diese Knöpfe.
+function bedienbar(s, ziel) {
+  if (!s) return [];
+  if (s.aktion.typ === 'weiter') return [...document.querySelectorAll('[data-speed]')];
+  if (s.nur && !ziel.closest?.(s.nur)) return [];
+  return targetsOf({ ziel: s.ziel.filter((z) => z !== 'info') });
+}
+
 function blocker(e) {
   if (!active) return;
-  if (e.target.closest?.('#tut-bubble, #tut-skip, #tut-confirm, #tut-finale')) return;
+  if (e.target.closest?.('#tut-bubble, #tut-confirm, #tut-finale')) return;
   // Frage- und Aufgabenfenster sind immer bedienbar: antworten oder abbrechen darf man immer
   if (e.target.closest?.('#quick, #aufgabe')) return;
-  if (!shown) return; // während Fenwick wartet (z. B. im Kampf), ist alles bedienbar
+  if (!shown && !e.target.closest?.('.menue-knopf')) return; // während Fenwick wartet (z. B. im Kampf), ist alles bedienbar
   const griff = griffZiel(e); // knapp daneben gegriffen zählt auch
-  if (targetsOf(step()).some((t) => t.contains(e.target) || (griff && t.contains(griff)))) return;
+  if (bedienbar(step(), e.target).some((t) => t.contains(e.target) || (griff && t.contains(griff)))) return;
   e.preventDefault();
   e.stopPropagation();
   if (e.type === 'pointerdown') {
@@ -399,7 +407,6 @@ function finale() {
   clearHand();
   layout();
   el['tut-bubble'].hidden = true;
-  el['tut-skip'].hidden = true;
   el['tut-layer'].classList.add('finale');
   const box = document.createElement('div');
   box.id = 'tut-finale';

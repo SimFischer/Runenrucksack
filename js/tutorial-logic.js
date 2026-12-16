@@ -168,7 +168,8 @@ export function checkStep(step, run, defs, recipes, ev = null) {
       ok = !!find(run, a.item, a.bereich);
       break;
     case 'antippen':
-      ok = ev?.typ === 'auswahl' && baseId(ev.id, defs) === a.item;
+      // War der Gegenstand schon ausgewählt (verschoben, zu früh getippt), dreht ihn das Antippen: Das zählt auch
+      ok = ['auswahl', 'drehen'].includes(ev?.typ) && baseId(ev.id, defs) === a.item;
       break;
     case 'drehen':
       ok = ev?.typ === 'drehen' && baseId(ev.id, defs) === a.item;

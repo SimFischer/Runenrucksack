@@ -108,7 +108,7 @@ export function toast(text) {
   t.textContent = text;
   t.hidden = false;
   clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => { t.hidden = true; }, 2200);
+  toast.timer = setTimeout(() => { t.hidden = true; }, Math.max(2200, text.length * 55)); // lange Hinweise bleiben länger stehen
 }
 
 // ---------- Gold: Zahl zählt hoch/runter, Münzen fliegen ----------
