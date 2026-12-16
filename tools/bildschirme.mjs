@@ -66,7 +66,7 @@ async function laden(profil = null) {
   for (let i = 0; i < 50; i++) { await sleep(150); if (await ev(`return location.href.startsWith('http') && document.readyState !== 'loading';`)) break; }
   await ev(`localStorage.clear(); ${profil ? `localStorage.setItem('runenrucksack.profil.v1', ${JSON.stringify(JSON.stringify(profil))}); localStorage.setItem('runenrucksack.tutorial', 'fertig');` : ''} return 1;`);
   await send('Page.reload');
-  for (let i = 0; i < 40; i++) { await sleep(150); if (await ev(`return !!document.querySelector('#btn-known')?.onclick; /* erst nach dem Laden der Spieldaten */`)) break; }
+  for (let i = 0; i < 600; i++) { await sleep(150); if (await ev(`return !!document.querySelector('#btn-known')?.onclick; /* erst nach dem Laden der Spieldaten */`)) break; }
   await sleep(400);
   await ev(HILFEN + 'return 1;');
 }

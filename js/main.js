@@ -108,7 +108,6 @@ async function boot() {
   setInterval(syncGold, 200); // Gold ändert sich auch in Fenstern (Versuche, Belohnungen)
   // Belohnungen aus Begegnungen verbinden sich sofort mit gleichen Items.
   onEvent((ev) => { if (ev.typ === 'neuesItem') pruefe({ uid: ev.uid, paar: true }); });
-  registerServiceWorker();
 }
 
 // Schnelles Tippen: Knöpfe reagieren schon, wenn der Finger losgelassen wird. Manche Browser verschlucken
@@ -1792,14 +1791,6 @@ function showRunEnd() {
       showStart();
     },
   });
-}
-
-// ---------- Offline ----------
-
-function registerServiceWorker() {
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
-  }
 }
 
 boot();

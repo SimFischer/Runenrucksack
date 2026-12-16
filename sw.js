@@ -1,6 +1,39 @@
-// Offline-Unterstützung: zuerst aus dem Netz laden (damit Änderungen an items.json sofort ankommen),
-// ohne Netz aus dem Zwischenspeicher. Bei neuen Dateien die Versionsnummer erhöhen.
-const CACHE = 'runenrucksack-v53';
+// Laden in Paketen: Eine ganze Klasse kommt über dieselbe Internetadresse ins Netz. Holt jedes iPad jede Datei einzeln (über 500),
+// sperrt GitHub die Schule für einige Minuten („Rate limit exceeded“). Deshalb stecken alle Dateien in wenigen Paketen
+// (pakete/, gebaut von tools/packen.mjs). Der Service Worker packt sie aus und liefert danach alles vom Gerät.
+// Nach jeder Änderung an Spieldateien: node tools/packen.mjs (tests/offline.test.mjs prüft das).
+// Der Dateiname eines Pakets enthält seine Prüfsumme: Nach einem Update wird nur geladen, was sich geändert hat.
+
+// Stand der Pakete: Name: [Prüfsumme, Bytes] (trägt tools/packen.mjs ein)
+const STAND = {
+  'code': ['9b009f09ad', 1691611],
+  'grund': ['78aa313fc8', 6736285],
+  'wege': ['6b106b273f', 2855065],
+  'kampf': ['fcbd4b1ca2', 6890078],
+  'helfer': ['b4a1ea7814', 1776320],
+  'laufen': ['83c250943e', 3603357],
+  'karte-kleinwurzel': ['d7468c3fec', 5615127],
+  'karte-hrossmark': ['11caba2793', 6327278],
+  'karte-zwergenmine': ['45af4deefb', 3520267],
+  'gegenstaende': ['7c39cd59ca', 1753210],
+};
+// Ende des Stands
+
+// Welche Datei steckt in welchem Paket? Der erste passende Anfang gilt.
+const REGELN = [
+  ['assets/zuordnung.json', 'code'],
+  ['assets/items/', 'gegenstaende'], ['assets/gegner/', 'gegenstaende'],
+  ['assets/ui/kampf', 'kampf'], ['assets/ui/folge/', 'kampf'], ['assets/ui/stark/', 'kampf'], ['assets/ui/besiegt/', 'kampf'], ['assets/ui/effekte/', 'kampf'],
+  ['assets/ui/helfer/', 'helfer'],
+  ['assets/ui/laufen/', 'laufen'], ['assets/ui/runen/', 'laufen'],
+  ...['kleinwurzel', 'hrossmark', 'zwergenmine'].flatMap((o) => [`assets/ui/bau-${o}/`, `assets/ui/runen-${o}/`, `assets/ui/welt/${o}/`].map((p) => [p, 'karte-' + o])),
+  ...['begegnung', 'begleiter', 'fundstuecke', 'haendler/', 'halte', 'satzschmiede', 'wege', 'zustand'].map((p) => ['assets/ui/' + p, 'wege']),
+  ['assets/', 'grund'], ['icons/', 'grund'], ['schrift/', 'grund'],
+  ['', 'code'],
+];
+const KERN = ['code', 'grund']; // ohne sie startet das Spiel nicht; die anderen kommen im Hintergrund
+const paketVon = (datei) => REGELN.find(([anfang]) => datei.startsWith(anfang))[1];
+
 const FILES = [
   './',
   'index.html',
@@ -527,30 +560,99 @@ const FILES = [
   'assets/figur-ysolde.webp',
 ];
 
+const IN_LISTE = new Set(FILES);
+const speicher = (paket) => `rr-${paket}-${STAND[paket][0]}`;
+const adresse = (datei) => new URL(datei, self.registration.scope).href;
+const ART = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json; charset=utf-8',
+  webmanifest: 'application/manifest+json', webp: 'image/webp', png: 'image/png', woff2: 'font/woff2' };
+const antwort = (datei, inhalt) => new Response(inhalt, { headers: { 'Content-Type': ART[datei.split('.').pop()] || 'application/octet-stream' } });
+const warte = (ms) => new Promise((r) => setTimeout(r, ms));
+async function melde(nachricht) {
+  for (const c of await self.clients.matchAll({ includeUncontrolled: true, type: 'window' })) c.postMessage(nachricht);
+}
+
+// Ein Paket herunterladen. Ist GitHub überlastet (429) oder das Netz kurz weg: immer länger warten und noch einmal versuchen.
+async function lade(paket) {
+  const [summe, bytes] = STAND[paket];
+  for (let versuch = 0; ; versuch++) {
+    try {
+      const res = await fetch(adresse(`pakete/${paket}-${summe}.${paket === 'code' ? 'json' : 'bin'}`), { cache: 'no-store' });
+      if (!res.ok) throw new Error('Status ' + res.status);
+      if (!res.body?.getReader) return new Uint8Array(await res.arrayBuffer());
+      const leser = res.body.getReader(), teile = [];
+      let n = 0, gemeldet = 0;
+      for (;;) {
+        const { done, value } = await leser.read();
+        if (done) break;
+        teile.push(value);
+        n += value.length;
+        if (n - gemeldet > 200000) { gemeldet = n; melde({ typ: 'paket', paket, anteil: Math.min(1, n / bytes) }); }
+      }
+      const alles = new Uint8Array(n);
+      let ab = 0;
+      for (const t of teile) { alles.set(t, ab); ab += t.length; }
+      return alles;
+    } catch (e) {
+      if (versuch >= 6) throw e;
+      melde({ typ: 'warten', paket });
+      await warte(Math.min(60000, 2000 * 2 ** versuch) * (0.7 + Math.random() * 0.6)); // nicht alle iPads im selben Moment
+    }
+  }
+}
+
+// Paket auspacken und jede Datei einzeln in den Speicher legen; die Marke „fertig“ kommt zuletzt.
+const laeuft = {};
+function hole(paket) {
+  return (laeuft[paket] ||= (async () => {
+    const c = await caches.open(speicher(paket));
+    if (await c.match(adresse('fertig'))) return;
+    const daten = await lade(paket);
+    if (paket === 'code') {
+      const dateien = JSON.parse(new TextDecoder().decode(daten));
+      for (const [datei, text] of Object.entries(dateien)) await c.put(adresse(datei), antwort(datei, text));
+    } else {
+      // 4 Bytes Länge des Verzeichnisses, Verzeichnis [[Datei, Bytes], …], dann die Dateien hintereinander
+      const laenge = new DataView(daten.buffer).getUint32(0);
+      let ab = 4 + laenge;
+      for (const [datei, n] of JSON.parse(new TextDecoder().decode(daten.subarray(4, 4 + laenge)))) {
+        await c.put(adresse(datei), antwort(datei, daten.slice(ab, ab + n)));
+        ab += n;
+      }
+    }
+    await c.put(adresse('fertig'), new Response('ja'));
+    melde({ typ: 'paket', paket, anteil: 1 });
+  })().finally(() => { delete laeuft[paket]; }));
+}
+
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(Promise.all(KERN.map(hole)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
+  const behalten = new Set(Object.keys(STAND).map(speicher));
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => !behalten.has(k)).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
 
+self.addEventListener('message', (e) => {
+  if (e.data === 'bereit?') e.source?.postMessage({ typ: 'bereit' });
+  // Das Spiel läuft: die übrigen Pakete nacheinander holen. Bricht es ab, geht es beim nächsten Start dort weiter.
+  if (e.data === 'rest') e.waitUntil((async () => { for (const p of Object.keys(STAND)) await hole(p).catch(() => {}); })());
+});
+
+async function liefere(req, datei) {
+  const paket = paketVon(datei), c = await caches.open(speicher(paket));
+  let res = await c.match(adresse(datei));
+  if (!res) { await hole(paket).catch(() => {}); res = await c.match(adresse(datei)); } // das Paket ist noch unterwegs: darauf warten
+  return res || fetch(req);
+}
+
 self.addEventListener('fetch', (e) => {
-  const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  e.respondWith(
-    fetch(req)
-      .then((res) => {
-        if (res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy));
-        }
-        return res;
-      })
-      .catch(() => caches.match(req, { ignoreSearch: true })),
-  );
+  const req = e.request, url = new URL(req.url), basis = self.registration.scope;
+  if (req.method !== 'GET' || !url.href.startsWith(basis)) return;
+  const datei = decodeURIComponent(url.origin + url.pathname).slice(basis.length) || 'index.html';
+  if (IN_LISTE.has(datei)) e.respondWith(liefere(req, datei));
 });

@@ -13,11 +13,19 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <!-- Stile und Spiel liegen in Vorlagen: Der Lader unten holt zuerst die Pakete (sw.js) und setzt sie dann ein. So lädt das iPad nichts einzeln. -->
+  <template id="stile">
   <link rel="stylesheet" href="schrift/schrift.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="gestaltung.css">
+  </template>
 </head>
-<body>
+<body style="margin:0;background:#2b1d14">
+  <div id="lader" style="position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#fff3d6;font:700 24px/1.4 sans-serif;text-align:center;padding:20px">
+    <p id="lader-text" style="margin:0">Dein Rucksack wird gepackt …</p>
+    <div style="width:min(420px,70vw);height:22px;border:3px solid #e8b23a;border-radius:14px;overflow:hidden;background:#1a0e07"><div id="lader-balken" style="width:2%;height:100%;background:#e8b23a;transition:width .3s"></div></div>
+  </div>
+  <template id="spiel">
   <!-- Startbildschirm: Das Titelbild ist der Bildschirm, darauf nur Schriftzug, Untertitel und wenige große Knöpfe -->
   <section id="start" class="screen">
     <img class="start-bild" src="assets/titelbild.webp" alt="" onerror="this.remove()">
@@ -138,5 +146,67 @@
   </div>
 
   <script type="module" src="js/main.js"></script>
+  </template>
+  <script>
+    // Lader: wartet, bis der Service Worker die wichtigsten Pakete ausgepackt hat, und setzt dann das Spiel ein.
+    (() => {
+      const $ = (id) => document.getElementById(id), lader = $('lader'), sw = navigator.serviceWorker;
+      let da = false, meldung = 0;
+      const zeige = setTimeout(() => { lader.style.display = 'flex'; }, 500);
+      async function starte() {
+        if (da) return;
+        da = true;
+        const stile = $('stile').content.cloneNode(true), links = [...stile.querySelectorAll('link')];
+        const geladen = Promise.all(links.map((l) => new Promise((r) => { l.onload = l.onerror = r; })));
+        document.head.append(stile);
+        await geladen;
+        clearTimeout(zeige);
+        lader.remove();
+        document.body.removeAttribute('style');
+        document.body.append($('spiel').content.cloneNode(true));
+        sw?.controller?.postMessage('rest');
+      }
+      // Beim Entwickeln (localhost) ohne Pakete, sonst sähe man Änderungen nicht; mit ?paket lässt es sich ausprobieren
+      const lokal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !/[?&]paket/.test(location.search);
+      if (!sw || lokal || !/^http/.test(location.protocol)) {
+        if (sw && lokal) sw.getRegistrations().then((l) => l.forEach((r) => r.unregister())).catch(() => {});
+        starte();
+        return;
+      }
+      const hatte = !!sw.controller;
+      const warten = () => { if ($('lader-text')) $('lader-text').textContent = 'Gerade laden sehr viele Geräte gleichzeitig. Es geht gleich weiter …'; };
+      sw.addEventListener('message', ({ data }) => {
+        meldung = Date.now();
+        if (data?.typ === 'bereit') starte();
+        if (data?.typ === 'warten') warten();
+        if (data?.typ === 'paket' && data.paket === 'grund' && $('lader-balken')) {
+          $('lader-balken').style.width = Math.max(2, data.anteil * 100) + '%';
+          $('lader-text').textContent = 'Dein Rucksack wird gepackt …';
+        }
+      });
+      sw.addEventListener('controllerchange', () => {
+        if (!da) { if (hatte) location.reload(); else starte(); return; } // diese Seite kann noch vom alten Stand sein
+        // Neue Version ist da: nur auf dem ruhigen Startbildschirm gleich neu laden, nie mitten im Spiel
+        const ruhig = $('start') && !$('start').hidden && $('modal')?.hidden !== false && !document.querySelector('input:focus') && !$('tut-bubble')?.getClientRects().length;
+        if (hatte && ruhig) location.reload(); else sw.controller?.postMessage('rest');
+      });
+      sw.startMessages?.();
+      sw.controller?.postMessage('bereit?');
+      const anmelden = () => sw.register('sw.js').then((reg) => {
+        // Kein Service Worker in Arbeit und keine Antwort (z. B. Speicher gesperrt): ohne Pakete starten
+        const uhr = setInterval(() => {
+          if (da) { clearInterval(uhr); return; }
+          const neu = reg.installing || reg.waiting;
+          if (neu || Date.now() - meldung < 6000) return;
+          clearInterval(uhr);
+          if (reg.active && !sw.controller) location.reload(); else if (reg.active) starte(); else nochmal();
+        }, 4000);
+      }).catch((e) => { if (sw.controller || e?.name === 'SecurityError') starte(); else nochmal(); });
+      // Netz weg oder GitHub überlastet: noch zweimal versuchen, erst dann alles einzeln laden
+      let runde = 0;
+      const nochmal = () => { if (++runde > 2) starte(); else { warten(); setTimeout(anmelden, 8000 + Math.random() * 8000); } };
+      anmelden();
+    })();
+  </script>
 </body>
 </html>

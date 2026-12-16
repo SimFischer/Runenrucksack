@@ -170,7 +170,7 @@ Die Aufgaben entstehen aus `wortschatz.json` (508 Nomen, 137 Verben, 93 Adjektiv
 
 **Werte für Gold und Laden** stehen zentral in `js/logic.js`: `income` (Gold pro Tag), `WUERFEL` (Würfelpreise), `HAENDLER` (Kosten, Gewichte und Texte der Vertrauens-Stufen), `SCHMIED` (Faktor, höchste Zielstufe), `GEGNER_HAENDLER_PRO_TAG` (Händler-Stufe der Gegner). `node --test tests/balance.test.mjs` zeigt danach pro Tag Siegquote, Gold am Tagesende, Händler-Stufe, Schmied-Nutzung und Würfe.
 
-Alle Inhalte stehen in JSON-Dateien. Jede Datei hat oben ein Feld `_hinweis`, das ihre Felder erklärt. Nach dem Ändern `CACHE` in `sw.js` um eins erhöhen, damit installierte Apps die neue Version laden.
+Alle Inhalte stehen in JSON-Dateien. Jede Datei hat oben ein Feld `_hinweis`, das ihre Felder erklärt. **Nach jeder Änderung `node tools/packen.mjs` aufrufen und die Dateien in `pakete/` mit hochladen** – die iPads laden nur die Pakete, nicht die Einzeldateien.
 
 | Datei | Inhalt |
 | --- | --- |
@@ -242,7 +242,7 @@ Fehlt zu einem Item ein Bild, zeigt das Spiel automatisch das Emoji aus `items.j
    Danach `assets/vorschau.html` öffnen und prüfen, ob jedes Item das richtige Bild hat. Das Werkzeug schneidet an den leersten Linien zwischen den Objekten; liegen Objekte sehr dicht beieinander, hilft ein etwas größerer Abstand im Sheet.
 2. **Einzelbild** (Figur, Boss, Hintergrund): Datei nach `assets/roh/` legen, in `tools/bilder.mjs` unter `BILDER` eintragen (`figuren`/`bosse` werden 512 px hoch, `hintergruende` 1536 px breit) und `node tools/bilder.mjs` ausführen. Figuren und Gegner werden über ihre id gefunden (Figur = id aus `heroes.json`, Boss/Gegner = id aus `enemies.json`, Hintergrund = Gebiets-id aus `regions.json`).
 3. **App-Symbol:** `assets/roh/app-symbol.png` ersetzen und `node tools/bilder.mjs` ausführen – das erzeugt `icons/icon-192.png`, `icons/icon-512.png` und `icons/apple-touch-icon.png`.
-4. Neue Bilddateien in `sw.js` in die Liste `FILES` eintragen und `CACHE` um eins erhöhen, damit sie auch offline da sind.
+4. Neue Bilddateien in `sw.js` in die Liste `FILES` eintragen und `node tools/packen.mjs` aufrufen, damit sie auch offline da sind.
 
 Beide Werkzeuge rechnen mit einem unsichtbar gestarteten Chrome oder Edge (keine zusätzlichen Pakete nötig). Wird kein Browser gefunden, den Pfad in der Umgebungsvariable `CHROME` angeben.
 
@@ -333,7 +333,8 @@ Aktuelle Balance (200 Läufe, einfache Kaufstrategie, Aufgaben zu 75 % richtig):
 | `js/code.js`, `js/code-ui.js` | Heldencode (6 Zeichen) und Klassen-Code: kodieren, prüfen, lesen, alte lange Codes umrechnen; anzeigen und eingeben |
 | `js/aufgaben/saetze.js` | Sätze je Wort: Lücken, Satzrahmen der Verben in Präsens, Präteritum und Perfekt |
 | `tools/saetze.mjs`, `tools/saetze/*.txt` | Sätze zu allen Wörtern: prüfen und in `wortschatz.json` eintragen |
-| `sw.js`, `manifest.webmanifest`, `icons/` | PWA (offline, Home-Bildschirm) |
+| `sw.js`, `manifest.webmanifest`, `icons/` | PWA (offline, Home-Bildschirm); lädt das Spiel in Paketen |
+| `pakete/`, `tools/packen.mjs` | Alle Spieldateien in 10 Paketen: Ein iPad braucht rund 15 Anfragen statt über 500. Sonst sperrt GitHub eine ganze Klasse, weil alle iPads dieselbe Internetadresse haben („Rate limit exceeded“). Lokal mit `?paket` ausprobieren |
 | `tools/serve.mjs` | lokaler Testserver |
 | `tools/zerschneide.mjs` | zerlegt Sprite-Sheets in Einzelbilder (WebP), schreibt Zuordnung und Vorschau |
 | `tools/bilder.mjs` | verkleinert Figuren, Bosse, Hintergründe, Titelbild; erzeugt die App-Symbole |
