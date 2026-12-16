@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { neuesProfil, merkeAntwort, laufStand, erfahrungFuer, rangVon, laufAbschluss } from '../js/fortschritt.js';
+import { neuesProfil, merkeAntwort, laufStand, erfahrungFuer, rangVon, laufAbschluss, verstecktesDesign, bedingungText, pruefeFreischaltungen } from '../js/fortschritt.js';
 
 const json = (f) => JSON.parse(readFileSync(new URL('../' + f, import.meta.url)));
 const ACH = json('achievements.json');
@@ -79,4 +79,21 @@ test('Lernbericht: Das sitzt schon / Das üben wir noch – ohne Prozentzahlen',
   assert.match(b.ueben[0].tipp, /das letzte Wort den Artikel/);
   const text = JSON.stringify(b);
   assert.ok(!/%|Note/.test(text), 'keine Prozentzahlen und keine Noten');
+});
+
+test('Rucksack-Designs: geheime Truhen und Drachenwurm', () => {
+  const ach = JSON.parse(readFileSync(new URL('../achievements.json', import.meta.url))), p = neuesProfil();
+  for (const ort of ['kleinwurzel', 'hrossmark', 'zwergenmine']) {
+    const d = verstecktesDesign(p, ach, ort);
+    assert.ok(d, ort);
+    assert.match(bedingungText(d.freischaltung, { achievements: ach }), /geheimen Truhe/);
+    p.designs.push(d.id);
+    assert.equal(verstecktesDesign(p, ach, ort), null, 'nur einmal');
+  }
+  const ctx = { heroes: [], achievements: ach };
+  assert.deepEqual(pruefeFreischaltungen(p, ctx).designs, []);
+  laufAbschluss(p, { wins: 1, over: 'lost', history: [{ day: 15, won: false, enemy: 'Drachenwurm' }] }, ctx);
+  assert.ok(!pruefeFreischaltungen(p, ctx).designs.includes('drachenleder'));
+  laufAbschluss(p, { wins: 5, over: 'won', kapitel: 2, history: [{ day: 15, won: true, enemy: 'Drachenwurm' }] }, ctx);
+  assert.ok(pruefeFreischaltungen(p, ctx).designs.includes('drachenleder'));
 });

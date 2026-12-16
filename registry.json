@@ -623,6 +623,10 @@
   "stufe:grubenlampe:2",
   "stufe:grubenlampe:3",
   "stufe:grubenlampe:4",
-  "schatz:werkzeugtasche"
+  "schatz:werkzeugtasche",
+  "design:festtuch",
+  "design:nachtleder",
+  "design:kristallglanz",
+  "design:drachenleder"
  ]
 }

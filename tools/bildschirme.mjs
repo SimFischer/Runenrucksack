@@ -245,6 +245,25 @@ const BILDSCHIRME = [
   { name: 'runen-hrossmark-furt', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);
       window.__rs = __m.starteRunen(() => {}, { ort: 'hrossmark', stufe: 1, probe: true }); await __s(1200); window.__rs.welt.setze(1150, 680); window.__rs.welt.gegner.forEach((q) => { q.weg = true; }); await __s(1500);` },
   // Ecke unten rechts: Die kleine Karte weicht aus, der Stein darunter lässt sich antippen; Tippen auf die Karte lässt die Figur laufen
+  // Geheime Truhen mit Rucksack-Designs
+  { name: 'geheim-kleinwurzel', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href); window.__rs = __m.starteRunen(() => {}, { ort: 'kleinwurzel', stufe: 1, probe: true }); await __s(1200);
+      window.__rs.welt.gegner.forEach((q) => { q.weg = true; }); const __t = window.__rs.geheim; window.__rs.welt.setze(__t.x - 190, __t.y + 60); await __s(2600);` },
+  { name: 'geheim-hrossmark', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href); window.__rs = __m.starteRunen(() => {}, { ort: 'hrossmark', stufe: 1, probe: true }); await __s(1200);
+      window.__rs.welt.gegner.forEach((q) => { q.weg = true; }); const __t = window.__rs.geheim; window.__rs.welt.setze(__t.x - 190, __t.y + 60); await __s(2600);` },
+  { name: 'geheim-zwergenmine', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href); window.__rs = __m.starteRunen(() => {}, { ort: 'zwergenmine', stufe: 1, probe: true }); await __s(1200);
+      window.__rs.welt.gegner.forEach((q) => { q.weg = true; }); const __t = window.__rs.geheim; window.__rs.welt.setze(__t.x - 190, __t.y + 60); await __s(2600);` },
+  { name: 'geheim-frage', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href); window.__rs = __m.starteRunen(() => {}, { ort: 'kleinwurzel', stufe: 1, probe: true }); await __s(1200);
+      window.__rs.welt.gegner.forEach((q) => { q.weg = true; }); const __t = window.__rs.geheim; window.__rs.welt.setze(__t.x - 60, __t.y + 30); await __s(1500); if (!document.querySelector('#aufgabe')) throw new Error('keine Aufgabe');` },
+  { name: 'geheim-fund', profil: { ...PROFIL, designs: [], klasse: { themen: {"artikel":1,"mehrzahl":0,"wortarten":0,"grossklein":0,"personalformen":0,"zeitformen":0,"steigerung":0,"verlaengerung":0,"ableitung":0,"doppel":0,"ie":0,"tzck":0,"komposita":0,"satzglieder":0,"faelle":0,"wortfelder":0,"lesen":0} } }, ohneScroll: true, schritte: `${LAUF} __G.run.gold = 50; const __m = await import(new URL('js/minispiel.js', location.href).href); const rs = window.__rs = __m.starteRunen(() => {}, { ort: 'kleinwurzel', stufe: 1 }); await __s(1200);
+      rs.welt.gegner.forEach((q) => { q.weg = true; }); rs.welt.setze(rs.geheim.x - 60, rs.geheim.y + 30); await __s(1500);
+      for (let i = 0; i < 40 && !document.querySelector('#aufgabe [data-weiter]'); i++) { const k = [...document.querySelectorAll('#aufgabe .af-inhalt button')];
+        if (k.length) { k[i % k.length].click(); await __s(300); continue; } // Sortieren: weggehen und wiederkommen, bis eine Auswahlaufgabe kommt
+        document.querySelector('#aufgabe [data-nein]').click(); await __s(200); rs.welt.setze(rs.geheim.x - 600, rs.geheim.y + 60); await __s(400); rs.welt.setze(rs.geheim.x - 60, rs.geheim.y + 30); await __s(600); }
+      document.querySelector('#aufgabe [data-weiter]').click(); await __s(700);
+      if (!__G.PROFIL.designs.includes('festtuch')) throw new Error('nicht gefunden');
+      if (!document.querySelector('[data-act="an"]')) throw new Error('kein Fenster');` },
+  { name: 'design-wahl', profil: { ...PROFIL, design: 'zwergenstahl', designs: ['zwergenstahl', 'elbenseide', 'reiterleder', 'silberbanner', 'festtuch', 'nachtleder', 'kristallglanz', 'drachenleder'] }, ohneScroll: true, schritte: `(await import(new URL('js/sammlung-ui.js', location.href).href)).zeigeDesignWahl(() => {}); await __s(500);
+      const b = [...document.querySelectorAll('.sam-design')].map((x) => getComputedStyle(x).backgroundImage); if (new Set(b).size !== 9) throw new Error('gleiche Bilder');` },
   { name: 'runen-ecke-karte', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);
       window.__rs = __m.starteRunen(() => {}, { ort: 'hrossmark', stufe: 1, probe: true }); await __s(1200); const __st = window.__rs.steine[0]; __st.x = 4600; __st.y = 3040; window.__rs.welt.gegner.forEach((q) => { q.weg = true; }); window.__rs.welt.setze(4150, 2900); await __s(1500); const __k = document.querySelector('.rs-mini');
       if (!__k.classList.contains('links')) throw new Error('kleine Karte weicht nicht aus');

@@ -329,7 +329,10 @@ function dorf(o) {
   }
   // drei Schatzkisten auf Kreuzungen, weit weg vom Start, von Runen und Stationen
   const schaetze = verteilt(kandidaten.filter((p) => frei(...p, 60) && [...stellen, ...runen].every((q) => weit(p, q, 250))), 3, 1100);
-  return { b: B, h: H, start, hindernisse, deko, stellen, runen, gegner, schaetze };
+  // Geheime Truhe mit einem Rucksack-Design: weit weg vom Start und von allem anderen, nicht auf der kleinen Karte
+  const geheim = kandidaten.filter((p) => frei(...p, 60) && [...stellen, ...runen, ...schaetze, ...(o.belegt || [])].every((q) => weit(p, q, 240)))
+    .sort((a, b) => Math.hypot(b[0] - start.x, b[1] - start.y) - Math.hypot(a[0] - start.x, a[1] - start.y))[0] || null;
+  return { b: B, h: H, start, hindernisse, deko, stellen, runen, gegner, schaetze, geheim };
 }
 
 // Bäume, Häuser usw. in einem Block: ein großes Hindernis, bei Bedarf in Teile zerlegt
@@ -475,7 +478,10 @@ function landschaft(o) {
   }
   // drei Schatzkisten: weit weg vom Start, von Runen und Stationen
   const schaetze = verteilt(kandidaten.filter((p) => frei(...p, 60) && !verdeckt(p) && [...stellen, ...runen].every((q) => weit(p, q, 250))), 3, 1100);
-  return { b: B, h: H, start, hindernisse, deko, stellen, runen, gegner, schaetze };
+  // Geheime Truhe mit einem Rucksack-Design: weit weg vom Start und von allem anderen, nicht auf der kleinen Karte
+  const geheim = kandidaten.filter((p) => frei(...p, 60) && !verdeckt(p) && [...stellen, ...runen, ...schaetze, ...(o.belegt || [])].every((q) => weit(p, q, 240)))
+    .sort((a, b) => Math.hypot(b[0] - start.x, b[1] - start.y) - Math.hypot(a[0] - start.x, a[1] - start.y))[0] || null;
+  return { b: B, h: H, start, hindernisse, deko, stellen, runen, gegner, schaetze, geheim };
 }
 
 // ---------- Kleinwurzel: Dorf im grünen Hügelland ----------

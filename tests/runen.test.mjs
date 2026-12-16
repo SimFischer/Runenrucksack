@@ -37,6 +37,8 @@ test('Runen-Karten: Start, alle Fundorte, Stationen und Ork-Runden sind erreichb
     for (const [x, y] of k.stellen) assert.ok(ok(x, y), `${k.id}: Station bei ${x}, ${y} nicht erreichbar`);
     assert.equal(k.schaetze.length, 3, `${k.id}: drei Schatzkisten`);
     for (const [x, y] of k.schaetze) assert.ok(ok(x, y), `${k.id}: Schatzkiste bei ${x}, ${y} nicht erreichbar`);
+    assert.ok(k.geheim && ok(...k.geheim), `${k.id}: geheime Truhe nicht erreichbar`);
+    assert.ok(Math.hypot(k.geheim[0] - k.start.x, k.geheim[1] - k.start.y) > 2000, `${k.id}: geheime Truhe zu nah am Start`);
     for (const g of k.gegner) for (const [x, y] of g.pfad) assert.ok(ok(x, y), `${k.id}: Ork-Wegpunkt ${x}, ${y} liegt im Hindernis`);
     // Die Karte ist größer als der Bildschirm (die Kamera folgt)
     assert.ok(k.b >= 2400 && k.h >= 1600);

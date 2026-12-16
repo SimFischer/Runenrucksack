@@ -79,6 +79,42 @@
       "freischaltung": {
         "xp": 3400
       }
+    },
+    {
+      "id": "festtuch",
+      "name": "Festtuch",
+      "emoji": "🎪",
+      "text": "Oranges Tuch vom Erntefest in Kleinwurzel.",
+      "freischaltung": {
+        "fund": "kleinwurzel"
+      }
+    },
+    {
+      "id": "nachtleder",
+      "name": "Nachtleder",
+      "emoji": "🌑",
+      "text": "Dunkles Leder der Nachtreiter von Hrossmark.",
+      "freischaltung": {
+        "fund": "hrossmark"
+      }
+    },
+    {
+      "id": "kristallglanz",
+      "name": "Kristallglanz",
+      "emoji": "🔷",
+      "text": "Stahl, in dem die blauen Kristalle aus der Zwergenmine leuchten.",
+      "freischaltung": {
+        "fund": "zwergenmine"
+      }
+    },
+    {
+      "id": "drachenleder",
+      "name": "Drachenleder",
+      "emoji": "🐲",
+      "text": "Rotes Leder für alle, die den Drachenwurm in den Schlaf geschickt haben.",
+      "freischaltung": {
+        "besiegt": "Drachenwurm"
+      }
     }
   ],
   "erfolge": [

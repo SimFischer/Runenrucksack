@@ -6,13 +6,14 @@
 
 // Stand der Pakete: Name: [Prüfsumme, Bytes] (trägt tools/packen.mjs ein)
 const STAND = {
-  'code': ['b38878badc', 1748502],
+  'code': ['fc47819cc9', 1755751],
   'grund': ['78aa313fc8', 6736285],
   'geschichte': ['91a688fb69', 3015302],
   'wege': ['6b106b273f', 2855065],
   'kampf': ['fcbd4b1ca2', 6890078],
   'helfer': ['b4a1ea7814', 1776320],
   'karte-zwergenmine': ['1304ee4fcc', 5142734],
+  'extra': ['38ff5cad2f', 304007],
   'laufen': ['83c250943e', 3603357],
   'karte-kleinwurzel': ['d7468c3fec', 5615127],
   'karte-hrossmark': ['11caba2793', 6327278],
@@ -24,6 +25,9 @@ const STAND = {
 const REGELN = [
   ['assets/ui/geschichte/', 'geschichte'],
   ['assets/zuordnung.json', 'code'],
+  // Später Dazugekommenes (Rucksäcke zum Finden, Aldamar): eigenes kleines Paket
+  ...['festtuch', 'nachtleder', 'kristallglanz', 'drachenleder'].map((id) => [`assets/ui/rucksack-${id}`, 'extra']),
+  ...['ui/reisekarte-aldamar', 'hintergrund-aldamar'].map((p) => ['assets/' + p, 'extra']),
   // Kapitel 2: alles ins Paket der Zwergenmine, damit die großen Pakete gleich bleiben und nicht neu geladen werden
   ...['ui/reisekarte-duramar', 'hintergrund-duramar', 'boss-drachenwurm', 'gegner/hoehlenork', 'ui/stark/duramar',
     ...['spitzhacke', 'amboss', 'edelstein', 'grubenlampe', 'werkzeugtasche'].map((id) => `items/${id}.webp`),
@@ -199,6 +203,10 @@ const FILES = [
   'assets/ui/rucksack-elbenseide.webp',
   'assets/ui/rucksack-reiterleder.webp',
   'assets/ui/rucksack-silberbanner.webp',
+  'assets/ui/rucksack-festtuch.webp',
+  'assets/ui/rucksack-nachtleder.webp',
+  'assets/ui/rucksack-kristallglanz.webp',
+  'assets/ui/rucksack-drachenleder.webp',
   'assets/ui/symbole/buch.webp',
   'assets/ui/symbole/eule.webp',
   'assets/ui/symbole/gold.webp',

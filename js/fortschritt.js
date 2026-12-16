@@ -109,6 +109,7 @@ export function laufAbschluss(profil, run, data) {
   plus(s, 'siege', run.wins);
   plus(s, (run.kapitel || 1) > 1 ? `gewonnen${run.kapitel}` : 'gewonnen', gewonnen ? 1 : 0); // zählt je Kapitel
   if (gewonnen && (run.kapitel || 1) === 1) profil.kapitel = Math.max(profil.kapitel || 1, 2); // Kapitel 2 ist frei
+  for (const h of run.history || []) if (h.won && (ach.designs || []).some((d) => d.freischaltung?.besiegt === h.enemy) && !profil.besiegt?.includes(h.enemy)) (profil.besiegt ||= []).push(h.enemy);
   plus(s, 'ohneFehler', gewonnen && !p.fehler ? 1 : 0);
   plus(s, 'orkFehler', p.orkFehler);
   plus(s, 'saetze', p.saetze);
@@ -138,8 +139,12 @@ export function erfuellt(bed, profil, ctx) {
     return !!s && s.eintraege.filter((e) => !e.def?.kapitel).every((e) => da.has(e.id));
   }
   if (bed.erfolg) return profil.erfolge.includes(bed.erfolg);
+  if (bed.besiegt) return !!profil.besiegt?.includes(bed.besiegt);
+  // bed.fund: geheime Truhe im Minispiel (findeDesign)
   return false;
 }
+
+const FUNDORT = { kleinwurzel: 'Kleinwurzel', hrossmark: 'Hrossmark', zwergenmine: 'der Zwergenmine' };
 
 // Kindgerechter Hinweis, wie man etwas bekommt.
 export function bedingungText(bed, ctx) {
@@ -148,6 +153,8 @@ export function bedingungText(bed, ctx) {
   if (bed.gewonnen) return `Gewinne ${bed.gewonnen} ${bed.gewonnen === 1 ? 'Lauf' : 'Läufe'} (alle zehn Tage geschafft).`;
   if (bed.buch) return `Entdecke ${bed.buch} Einträge im Buch der Wörter.`;
   if (bed.seite) return `Fülle die Seite „${ctx.buch.seiten.find((s) => s.id === bed.seite)?.titel}“ im Buch der Wörter.`;
+  if (bed.fund) return `Liegt in einer geheimen Truhe in ${FUNDORT[bed.fund]}. Such bei den verstreuten Runen danach!`;
+  if (bed.besiegt) return `Besiege den Boss „${bed.besiegt}“.`;
   if (bed.erfolg) return `Schaffe den Erfolg „${ctx.achievements.erfolge?.find((e) => e.id === bed.erfolg)?.name || bed.erfolg}“.`;
   return '';
 }
@@ -170,6 +177,9 @@ export function pruefeFreischaltungen(profil, data, xpVorher = null) {
   }
   return neu;
 }
+
+// Geheime Truhe im Minispiel: das Rucksack-Design dieses Ortes, solange es noch nicht gefunden ist
+export const verstecktesDesign = (profil, ach, ort) => (ach?.designs || []).find((d) => d.freischaltung?.fund === ort && !profil.designs.includes(d.id)) || null;
 
 export const figurFrei = (profil, h) => !h.freischaltung || profil.figuren.includes(h.id);
 export const designFrei = (profil, d) => !d.freischaltung || profil.designs.includes(d.id);

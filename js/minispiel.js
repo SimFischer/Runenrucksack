@@ -1,7 +1,9 @@
 // Minispiel „Die verstreuten Runen“ (Konzept: MINISPIEL.md). Die Figur läuft über eine große Karte, sammelt
 // Runensteine mit Wörtern ein und bringt sie zur passenden Station. Orks laufen Runden – wer in einen hineinläuft,
 // kann ihn mit einer Aufgabe schwächen und kämpft dann kurz mit dem eigenen Rucksack gegen ihn (ohne Herzverlust).
-import { G, hero, figurBild, save } from './state.js';
+import { G, hero, figurBild, save, saveProfil } from './state.js';
+import { verstecktesDesign } from './fortschritt.js';
+import { wendeDesignAn } from './sammlung-ui.js';
 import { erstelleWelt, bildLaden } from './laufwelt.js';
 import { KARTEN } from './laufkarten.js';
 import { baukastenVollstaendig, baukastenHindernisse, erstelleBaukasten } from './baukasten.js';
@@ -77,6 +79,21 @@ const SCHAETZE = {
   waffen: { text: (ding) => `Eine Waffenkiste der Reiter! Darin liegt: <b>${ding}</b>.` },
   truhe: { text: (ding) => `Eine Truhe der Zwerge, voller Edelsteine! Ganz unten liegt: <b>${ding}</b>.` },
 };
+// Geheime Truhe: goldener Schein und Funken, die man schon von weitem sieht
+function maleGeheim(g, x, y, offen, t) {
+  if (!offen) {
+    const gl = g.createRadialGradient(x, y - 50, 10, x, y - 50, 210);
+    gl.addColorStop(0, `rgba(255,225,130,${0.5 + Math.sin(t * 3) * 0.15})`); gl.addColorStop(1, 'rgba(255,200,90,0)');
+    g.fillStyle = gl; g.fillRect(x - 210, y - 260, 420, 420);
+  }
+  maleSchatz(g, 'truhe', x, y, offen, t);
+  if (offen) return;
+  g.fillStyle = '#fff3c0';
+  for (let i = 0; i < 7; i++) {
+    const p = (t * 0.45 + i / 7) % 1, r = 5 * Math.sin(p * Math.PI), fx = x + Math.sin(i * 2.4) * 85, fy = y - 20 - p * 150;
+    g.beginPath(); g.moveTo(fx, fy - r * 2); g.lineTo(fx + r * 0.6, fy); g.lineTo(fx, fy + r * 2); g.lineTo(fx - r * 0.6, fy); g.fill();
+  }
+}
 // gemaltes Bild aus dem Bogen der Welt, sonst eine Zeichnung
 function maleSchatz(g, art, x, y, offen, t) {
   g.fillStyle = 'rgba(0,0,0,.3)'; g.beginPath(); g.ellipse(x + 4, y + 4, 62, 16, 0, 0, Math.PI * 2); g.fill();
@@ -196,6 +213,9 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   const woerter = stand ? [] : runenWoerter(stufe, G.WORTSCHATZ ? { ...G.WORTSCHATZ } : null, Math.random, RUNEN_ANZAHL);
   const steine = stand?.steine || mische(karte.runen).slice(0, woerter.length).map(([x, y], i) => ({ x, y, ox: x, oy: y, rune: woerter[i], zustand: 'liegt', fehler: 0 }));
   const truhen = stand?.truhen || (karte.schaetze || []).map(([x, y]) => ({ x, y, offen: false }));
+  // Geheime Truhe: steht nicht auf der kleinen Karte. Wer sie findet und das Rätselschloss löst, bekommt ein Rucksack-Design
+  const design = karte.geheim && verstecktesDesign(G.PROFIL, G.ACH, ort);
+  const geheim = design ? { x: karte.geheim[0], y: karte.geheim[1], offen: false, gesehen: false, gefragt: false } : null;
   // Fundorte, an denen kein Stein liegt: Dort gräbt der Fuchs einen Schatz aus, und der Rabe entdeckt Münzen
   const freiePlaetze = mische(karte.runen).filter(([x, y]) => !steine.some((s) => s.ox === x && s.oy === y));
   if (!stand && kann('fuchs') && freiePlaetze.length) { const [x, y] = freiePlaetze.pop(); truhen.push({ x, y, offen: false, fuchs: true }); }
@@ -291,6 +311,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
       } })),
       ...(brueckeOffen() && teile.mueller ? [{ y: bruecke.y - 70, male: (g) => { const im = bildLaden('assets/' + teile.mueller); if (im) { const hh = 130, b = (hh * im.width) / im.height; g.drawImage(im, bruecke.x - 200 - b / 2, bruecke.y - 70 - hh, b, hh); } } }] : []),
       ...truhen.map((t) => ({ y: t.y, male: (g) => maleSchatz(g, karte.schatz || 'truhe', t.x, t.y, t.offen, zeit) })),
+      ...(geheim ? [{ y: geheim.y, male: (g) => maleGeheim(g, geheim.x, geheim.y, geheim.offen, zeit) }] : []),
       ...steine.filter((s) => s.zustand === 'liegt').map((s) => ({ y: s.y, male: (g) => maleStein(g, s.x, s.y, zeit, false) })),
     ],
     ueberHeld: (g, P) => {
@@ -325,6 +346,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
       for (const s of stationen) if (s.wackel > 0) s.wackel -= dt;
       const truhe = truhen.find((t) => !t.offen && Math.hypot(t.x - P.x, t.y - P.y) < 90);
       if (truhe) oeffne(truhe);
+      if (geheim && !geheim.offen && beimGeheimnis(P)) return;
       if (brueckeOffen()) {
         const d = Math.hypot(bruecke.x - P.x, bruecke.y - P.y);
         if (d > 260) bruecke.gefragt = false;
@@ -361,6 +383,36 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
     const ding = ['verb', 'siegel', 'rune'].includes(def.art) ? nameAkk(def) : fullName(def); // Schriftrolle, Siegel, Rune: gleiche Form
     const wo = p.area === 'bag' ? 'in deinen Rucksack' : 'in dein Lager';
     nachricht(`${sym('truhe')} ${(SCHAETZE[karte.schatz] || SCHAETZE.truhe).text(ding)} Das kommt sofort ${wo} – damit bist du stärker gegen die Orks.`, 'gut', 5600);
+  }
+
+  // Geheime Truhe: in der Nähe ein Hinweis, direkt davor das Rätselschloss (eine Aufgabe wie im Laden)
+  function beimGeheimnis(P) {
+    const d = Math.hypot(geheim.x - P.x, geheim.y - P.y);
+    if (d > 260) geheim.gefragt = false;
+    if (d < 620 && !geheim.gesehen) { geheim.gesehen = true; nachricht('Hier in der Nähe glitzert etwas. Was mag das sein?', 'gut', 4200); }
+    if (d > 105 || geheim.gefragt) return false;
+    geheim.gefragt = true;
+    raetselschloss();
+    return true;
+  }
+  async function raetselschloss() {
+    welt.pause();
+    $q('.rs-nachricht').hidden = true;
+    const r = await frageImSpiel({ kandidaten: G.THEMEN.themen.filter((t) => !t.spiel && themaAn(einstellungen(), t.id)).map((t) => t.id), kopf: 'Geheime Truhe mit Rätselschloss', nein: 'Später' });
+    if (vorbei) return;
+    if (r?.richtig) {
+      geheim.offen = true;
+      if (!probe && !G.PROFIL.designs.includes(design.id)) { G.PROFIL.designs.push(design.id); saveProfil(); }
+      merke();
+      modal(`<h2>Neuer Rucksack gefunden!</h2><div class="sam-design feier-design" data-design-vorschau="${design.id}"></div>
+        <p><b>${design.name}</b><br>${design.text}</p><button class="btn primary big" data-act="an">Gleich tragen</button> <button class="btn big" data-act="weiter">Später</button>`, {
+        an: () => { if (!probe) { G.PROFIL.design = design.id; saveProfil(); wendeDesignAn(); } welt.weiter(); },
+        weiter: () => welt.weiter(),
+      });
+      return;
+    }
+    welt.weiter();
+    nachricht('Das Schloss bleibt zu. Geh ein Stück weg und komm wieder, dann kannst du es noch einmal versuchen.', '', 4600);
   }
 
   function abgeben(st) {
@@ -756,5 +808,5 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   const start = $q('.rs-nachricht').innerHTML;
   if (tierText) setTimeout(() => { const n = $q('.rs-nachricht'); if (n && !vorbei && n.innerHTML === start) nachricht(tierText, 'gut', 6000); }, 13500);
   bildLaden(held.bogen);
-  return { welt, steine, stationen, truhen, ende, bruecke, schwert, muenzen, merke };
+  return { welt, steine, stationen, truhen, geheim, ende, bruecke, schwert, muenzen, merke };
 }

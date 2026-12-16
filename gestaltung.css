@@ -1326,3 +1326,9 @@ body:has(#zauber) #tip-bubble, body:has(#kampf-ergebnis) #tip-bubble { display: 
 .figur-grund { margin: 0; font-style: italic; text-align: left; }
 @media (prefers-reduced-motion: reduce) { .geschichte, .geschichte * { animation: none !important; } }
 #fighter-enemy .f-figur.besiegt img[src*="drachenwurm"] { scale: 1.3; transform-origin: 50% 100%; }
+
+/* Auswahl der Rucksäcke: alle neun auf einen Blick, auch auf kleinen iPads */
+.design-wahl .sam-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.design-wahl .sam-karte { padding: 8px; min-width: 0; }
+.design-wahl .sam-design { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+.design-wahl .sam-karte p { font-size: 13px; line-height: 1.25; margin: 4px 0 0; }
