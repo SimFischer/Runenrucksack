@@ -8,7 +8,7 @@
     { "bild": "5", "von": [3, -9, 1.08], "nach": [-3, -9, 1.08], "text": "Seitdem zerbrechen die Wörter. Schilder zeigen in die Irre, und Freunde verstehen einander nicht mehr." },
     { "bild": "6", "von": [0, -6, 1.0], "nach": [0, -3, 1.12], "text": "Die Orks des Wirrwarrs ziehen durch das Land. Sie rauben die letzten Runen, und auf ihren Rüstungen steht nur noch Unsinn." },
     { "bild": "7", "von": [0, -21, 1.0], "nach": [0, 0, 1.0], "text": "Das Herz des Buches liegt im Schattenturm. Nur dort kann man das Buch wieder zusammenfügen." },
-    { "bild": "8", "von": [0, 0, 1.02], "nach": [0, 2, 1.14], "text": "Ich, Meister Fenwick, habe einen Rucksack genäht, in dem Wörter heil bleiben. Nun suche ich jemanden, der ihn trägt. Dich!" }
+    { "bild": "8", "von": [-4, 0, 1.12], "nach": [0, 0, 1.0], "text": "Ich, Meister Fenwick, habe einen Rucksack genäht, in dem Wörter heil bleiben. Nun suche ich jemanden, der ihn trägt. Dich!" }
   ],
   "gruende": {
     "borga": "In meinem Berg sind die Schmieden still. Ohne das richtige Wort brennt kein Feuer.",
