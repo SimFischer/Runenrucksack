@@ -6,9 +6,9 @@
 
 // Stand der Pakete: Name: [Prüfsumme, Bytes] (trägt tools/packen.mjs ein)
 const STAND = {
-  'code': ['de4d5b15a6', 1741123],
+  'code': ['a3569f3d8f', 1741125],
   'grund': ['78aa313fc8', 6736285],
-  'geschichte': ['44b8ce95be', 1839332],
+  'geschichte': ['53f7724d97', 2143754],
   'wege': ['6b106b273f', 2855065],
   'kampf': ['27fa4803ff', 6955863],
   'helfer': ['b4a1ea7814', 1776320],
