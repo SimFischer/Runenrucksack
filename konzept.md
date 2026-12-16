@@ -43,7 +43,7 @@ Die Gebiete verteilen sich auf **Kapitel** (`js/kapitel.js`), jedes etwa eine Sc
 | Kapitel | Gebiete | Stand |
 | --- | --- | --- |
 | 1. Der Aufbruch | Kleinwurzel, Hrossmark (10 Tage) | fertig |
-| 2. Berg und Feste | Duramar (Tage 1–5), danach Aldamar (Tage 6–10) | Duramar fertig (Bilder: `PROMPTS-KAPITEL2.md`), Aldamar geplant (siehe unten) |
+| 2. Berg und Feste | Duramar (Tage 1–5), danach Aldamar (Tage 6–10) | Duramar fertig (Bilder: `PROMPTS-KAPITEL2.md`), Aldamar spielbar, Bilder sind Platzhalter (`PROMPTS-ALDAMAR.md`) |
 | 3. Ins Aschland | zerstörte Flussstadt, Aschland, Schattenturm | geplant |
 
 Es bleibt bei drei Kapiteln (entschieden am 16.12.2026). Offen: Khazrûm könnte in Kapitel 3 die Flussstadt ersetzen, als Weg unter den
@@ -52,7 +52,7 @@ Bergen hindurch ins Aschland. Lindrael, Dornwald und Silberbucht gehören zu kei
 Kapitel 2 ist frei, sobald Kapitel 1 geschafft ist (steht im Heldencode) oder wenn die Lehrkraft es für alle freigibt. Man nimmt drei
 Lieblingsstücke mit, sonst leihen die Zwerge welche, und hat drei Herzen. In der Mine zündet jede gelöste Aufgabe eine Laterne an.
 
-### Aldamar (Entwurf, noch nicht gebaut)
+### Aldamar (gebaut, Bilder fehlen noch)
 
 Nach dem Drachenwurm (Tag 5 des Kapitels) führt der Weg aus dem Berg zur Weißen Feste. Die Orks belagern sie.
 
@@ -61,11 +61,18 @@ Nach dem Drachenwurm (Tag 5 des Kapitels) führt der Weg aus dem Berg zur Weiße
 - **Wortfeld:** Burg und Rittertum (im Wortschatz schon vorhanden).
 - **Neues Grammatikthema:** wörtliche Rede. Stufe 1: Was wird gesprochen? Stufe 2: Begleitsatz vorn mit Doppelpunkt und Anführungszeichen.
   Stufe 3: Begleitsatz hinten mit Komma. Die Boten und Wachen liefern die Sätze.
-- **Gegner:** Rammbock-Ork und Schild-Ork; Boss ist der Ork-Kriegsherr am letzten Tag des Kapitels.
+- **Gegner:** Rammbock-Ork, Schild-Ork und Schamane, starker Ork ist der Belagerer; Boss ist der Ork-Kriegsherr am letzten Tag des Kapitels.
 - **Gegenstände (nur hier):** der Flügelhelm, die Lanze, das Banner, der Mauerstein, die Rittertasche.
 - **Briefe:** acht, von Wachen, Botinnen und der Köchin der Burg, Schwierigkeit 1 bis 3.
 - **Bildpakete:** 1. Gegner mit Kampfposen, 2. Hintergrund und Karte, 3. Gegenstände.
-- **Technik:** Kapitel 2 wird zehn Tage lang; Herzen und Schwierigkeit neu abstimmen. Alte Heldencodes und laufende Spiele bleiben gültig.
+- **Technik:** Kapitel 2 ist zehn Tage lang. Bei der Ankunft in Aldamar sind alle drei Herzen wieder da. Gute Läufe schaffen das Kapitel zu
+  gut 60 %. Alte Heldencodes und laufende Spiele bleiben gültig. Klassencodes von vorher lassen die wörtliche Rede aus.
+
+### Rucksäcke zum Finden
+
+Auf jeder Karte der verstreuten Runen liegt eine geheime Truhe, die nicht auf der kleinen Karte steht. Wer sie findet und eine Aufgabe löst,
+bekommt ein Rucksack-Design: Festtuch (Kleinwurzel), Nachtleder (Hrossmark), Kristallglanz (Zwergenmine). Drachenleder gibt es für den Sieg über
+den Drachenwurm. Gefundene Designs bleiben auf dem Gerät, der kurze Heldencode hat dafür keinen Platz.
 
 ### Völker
 
