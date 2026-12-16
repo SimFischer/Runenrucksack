@@ -93,6 +93,8 @@ CHECK before you show me the sheet: no light at the top of the tower? Five gems 
 Show me only this sheet and wait for my OK.
 ```
 
+**Stand:** Turm und Buch sind festgelegt, siehe `assets/roh/vorlagen/entwurf-turm-buch.webp`. In einem neuen Chat dieses Blatt mit anhängen.
+
 ### Bild 2: Die Wächter
 
 ```text
@@ -112,7 +114,7 @@ CHECK: five people, four women and one man? Borga without a beard? All weapons s
 
 ```text
 Picture 3: vorgeschichte-3.png. Use the TOWER from our design sheet.
-A cracked plain of grey ash under a black-violet sky, cold light, thin violet lightning far away. Low camera. In the right third stands the shadow tower on its cliff, huge and threatening, its spikes cut into the sky.
+A cracked plain of grey ash under a black-violet sky, cold light, thin violet lightning far away. Low camera. In the right third stands the shadow tower on its cliff, huge and threatening. Directly behind it the sky is lighter, pale violet, so that its black broken crown is clearly visible as a silhouette.
 From the spikes rises a gigantic shadow of smoke and swirling black ink and fills more than half of the sky. It leans forward over the land, two long smoke arms with claw-like fingers reach towards us. No face and no mouth, only TWO LARGE, pale glowing eyes, clearly visible, narrow and slanted exactly as in the sketch: the INNER corners near the middle are LOW, the OUTER corners are HIGH, like angry eyebrows. He looks furious and dangerous, not sad, not tired.
 In the foreground a few broken signposts and stones without any writing. No persons.
 CHECK: Do the eyes look angry? Is there no roof, no big window, nothing of a lighthouse?
@@ -122,7 +124,7 @@ CHECK: Do the eyes look angry? Is there no roof, no big window, nothing of a lig
 
 ```text
 Picture 4: vorgeschichte-4.png. The same hall as in picture 2, now at night, the windows broken open by a storm. Use the TORN BOOK from our design sheet.
-High above the empty stone stand the book is being torn apart: two separate halves float in the air, about two hand widths apart, both tilted towards us. We look onto the pages of both halves. Each half is a stack of pages on ONE cover board, the ragged torn edge on the inner side. The tear goes through the painted pictures, a last golden flash bursts out between the halves, the gems go dark. NO spine, NO clasp, NO outside of the cover is visible.
+High above the empty stone stand the book is being torn apart: two separate halves float in the air, about two hand widths apart, both tilted towards us. We look onto the pages of both halves. Each half is a stack of pages on ONE cover board, the ragged torn edge on the inner side. IMPORTANT, different from the design sheet: the tear cuts right THROUGH the paintings. On the left half a part of the great tree is missing, on the right half the back part of the running horse is missing. There is NO golden border along the torn edge, the border exists only on the other three sides. The gems are almost dark. A last golden flash bursts out between the halves. NO spine, NO clasp, NO outside of the cover is visible.
 Two dark smoke hands of the shadow hold the outer edges of the halves and pull them apart. Dozens of loose pages and small glowing rune stones, smooth flat pebbles in blue and gold, fly outwards and towards us, the closest ones large and slightly blurred. No persons.
 CHECK: Do you see only pages and narrow cover rims, never the back of the book? Exactly two halves?
 ```
@@ -152,7 +154,7 @@ CHECK: Are all orcs seen from behind? Do all feet stand on the ground or in the 
 
 ```text
 Picture 7: vorgeschichte-7.png. Use the TOWER from our design sheet, this is its big moment.
-Seen from far below, strong perspective: the shadow tower rises above a black gorge with a dull red glow at the bottom, so tall that clouds swirl around its middle. Violet lightning, ash in the air, broken stone arches on the cliffs. A narrow, dangerous path with hundreds of steps and two broken bridges winds up to its foot.
+Seen from far below, strong perspective: the shadow tower rises above a black gorge with a dull red glow at the bottom, so tall that clouds swirl around its middle. Behind its crown the sky is torn open and pale violet, so that the black spikes stand out clearly. Violet lightning, ash in the air, broken stone arches on the cliffs. A narrow, dangerous path with hundreds of steps and two broken bridges winds up to its foot.
 The tower itself is completely dark and cold, no golden light on it. But from the whole land thin threads of golden light, the stolen words, are pulled through the air towards the tower. They become weaker and weaker and disappear in a narrow black cleft in its middle. There the heart of the book is held prisoner. We do NOT see a book.
 At the very bottom of the path stands one tiny hooded figure with a backpack, seen from behind, so that we feel how enormous the tower is.
 CHECK: No roof, no window, no lighthouse, no lamp, no light at the top, no burning eye, no book? Does the tower look exactly like on the design sheet?
