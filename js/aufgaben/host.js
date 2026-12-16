@@ -55,6 +55,7 @@ export function stelleAufgabe(a, opts = {}) {
       karte.querySelector('[data-nein]')?.addEventListener('click', () => schliessen({ abgebrochen: true, versuche }));
       karte.querySelector('[data-eule]')?.addEventListener('click', () => { euleText = opts.eule.text; opts.eule.nutzen(); zeichne(); });
       karte.querySelector('[data-trotzdem]')?.addEventListener('click', () => schliessen({ richtig: false, trotzdem: true, versuche }));
+      karte.dataset.lage = versuche ? 'falsch' : 'offen'; // wer die Aufgabe stellt, reagiert darauf (Pose im Kopf)
       platziere();
     };
 
@@ -104,6 +105,7 @@ export function stelleAufgabe(a, opts = {}) {
 
     // Nur ein Versuch (Ork-Rüstung): Erklärung zeigen, dann weiter.
     const leiderNicht = () => {
+      karte.dataset.lage = 'falsch';
       karte.innerHTML = `
         <div class="af-kopf">${opts.kopf || ''}<span class="af-titel">${opts.titel || ''}</span></div>
         <p class="af-rueck falsch">✗ Leider nicht.</p>
@@ -114,6 +116,7 @@ export function stelleAufgabe(a, opts = {}) {
     };
 
     const geschafft = () => {
+      karte.dataset.lage = 'richtig';
       karte.innerHTML = `
         <div class="af-kopf">${opts.kopf || ''}<span class="af-titel">${opts.titel || ''}</span></div>
         <p class="af-rueck richtig">✓ ${versuche === 1 ? 'Richtig – gleich beim ersten Versuch!' : 'Richtig!'}</p>

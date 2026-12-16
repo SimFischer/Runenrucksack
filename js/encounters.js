@@ -25,6 +25,13 @@ const figur = (id, cls) => {
   const pfad = G.BILDER.ui?.begegnung?.[id];
   return pfad ? `<img class="${cls}" src="assets/${pfad}" alt="">` : sym('karte', 'gross');
 };
+// Dieselbe Figur in vier Posen: grüßt (0), wartet (1), freut sich (2), macht Mut (3). In Aufgaben wechselt die Pose von selbst
+// mit der Antwort (data-lage am Fenster, js/aufgaben/host.js)
+const GRUSS = 0, FREUT = 2, MUT = 3;
+const pose = (id, cls, nr) => {
+  const pfad = G.BILDER.ui?.flaechen?.['begegnung-posen/' + id];
+  return pfad ? `<i class="enc-pose ${cls}" ${nr === undefined ? '' : `data-pose="${nr}"`} style="background-image:url('assets/${pfad}')"></i>` : figur(id, cls === 'klein' ? 'af-wer-bild' : 'enc-figur gross');
+};
 const findEnc = (id) => G.ENCOUNTERS.begegnungen.find((b) => b.id === id);
 
 // Zeigt die Auswahl der Begegnungen. fertig() wird danach aufgerufen, neuZeichnen() nach Änderungen am Rucksack.
@@ -83,7 +90,7 @@ function finish(id) {
 
 function intro(enc, los = null) {
   const card = openModal(`
-    <div class="big-emoji">${figur(enc.id, 'enc-figur gross')}</div>
+    <div class="big-emoji">${pose(enc.id, 'gross', GRUSS)}</div>
     <h2>${enc.name}</h2>
     <p class="enc-text">${enc.text}</p>
     <p class="enc-reward-line">${sym('truhe')} Belohnung: <b>${enc.belohnung.text}</b></p>
@@ -105,7 +112,7 @@ function startTask(enc) {
   const n = a.anzahl || 1;
   (async () => {
     for (let i = 0; i < n; i++) {
-      const kopf = `<span class="af-wer">${figur(enc.id, 'af-wer-bild')}${enc.name}${n > 1 ? ` · ${i + 1}/${n}` : ''}</span>`;
+      const kopf = `<span class="af-wer">${pose(enc.id, 'klein')}${enc.name}${n > 1 ? ` · ${i + 1}/${n}` : ''}</span>`;
       const inhalt = a.typ === 'speisekarte' ? speisekarteInhalt(ctx) : a.typ === 'satzordnen' ? satzOrdnenInhalt(ctx) : null;
       const r = await frageImSpiel(inhalt ? { inhalt, kopf, nein: 'Aufgeben' }
         : a.typ === 'thema' ? { kandidaten: [a.thema], kopf, nein: 'Aufgeben' } : { format: a.format, kopf, nein: 'Aufgeben' });
@@ -130,7 +137,7 @@ function runTasks(enc, tasks, end) {
     const broke = paid && run.gold < 1 && !solved;
     const body = drawChoice(q, wrong, solved, broke);
     const card = openModal(`
-      <div class="enc-mini">${enc.name}</div>
+      <div class="enc-mini">${pose(enc.id, 'klein', solved ? FREUT : wrong.size ? MUT : 1)}${enc.name}</div>
       ${tasks.length > 1 ? `<p class="enc-progress">Aufgabe ${qi + 1} von ${tasks.length}</p>` : ''}
       ${body}
       <p class="cost">${solved ? '' : paid ? `Jeder weitere Versuch kostet 1 ${sym('gold')} · du hast ${run.gold} ${sym('gold')}` : 'Erster Versuch kostenlos'}</p>
@@ -189,7 +196,7 @@ function drawChoice(q, wrong, solved, broke) {
 
 function giveUp(enc) {
   const card = openModal(`
-    <div class="big-emoji">${figur(enc.id, 'enc-figur gross')}</div>
+    <div class="big-emoji">${pose(enc.id, 'gross', MUT)}</div>
     <h2>Schade!</h2>
     <p>Diesmal gibt es keine Belohnung. Morgen triffst du wieder jemanden.</p>
     <div class="row"><button class="btn primary" data-ok>Weiter</button></div>`);
@@ -237,9 +244,9 @@ function showReward(enc, text) {
   save();
   rerender();
   const card = openModal(`
-    <div class="big-emoji">${sym('truhe', 'gross')}</div>
+    <div class="big-emoji">${pose(enc.id, 'gross', FREUT)}</div>
     <h2>Geschafft!</h2>
-    <p>${text}</p>
+    <p>${sym('truhe')} ${text}</p>
     <p class="muted">${enc.name} winkt dir zum Abschied.</p>
     <div class="row"><button class="btn primary big" data-ok>Weiter</button></div>`);
   card.querySelector('[data-ok]').onclick = () => finish(enc.id);
@@ -254,7 +261,7 @@ function kobold(enc) {
   const entry = entries.find((e) => e.item === run.begegnung.kobold) || entries[0];
   const def = G.DEFS[entry.item];
   closeModal();
-  const kopf = `<span class="af-wer">${figur(enc.id, 'af-wer-bild')}${enc.name}</span><span class="glowing" style="--glow:#a259d9">${iconHtml(def, 'ic small')}</span>`;
+  const kopf = `<span class="af-wer">${pose(enc.id, 'klein')}${enc.name}</span><span class="glowing" style="--glow:#a259d9">${iconHtml(def, 'ic small')}</span>`;
   const inhalt = koboldInhalt(entry, { rng: Math.random });
   frageImSpiel({ inhalt, kopf, nein: 'Ich finde ihn nicht', einVersuch: true }).then((r) => {
     const ok = !!r.richtig && r.ersterVersuch !== false;

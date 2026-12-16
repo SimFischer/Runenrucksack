@@ -20,6 +20,7 @@ import { sym, symbolPfad } from './symbole.js';
 import { zeigeReisekarte } from './reisekarte.js';
 import { erzeugeWege } from './wege.js';
 import { griffZiel } from './griff.js';
+import { folge } from './posen.js';
 import { zeigeRaetseltor } from './raetseltor.js';
 import { zeigeHalt, zeigeBeute } from './halte.js';
 import { zeigeUebergang, nachtText, morgenText, schwebelicht, haendlerAufstellen, haendlerSagt } from './stimmung.js';
@@ -1446,6 +1447,8 @@ function doMerge(a, glanz = false) {
   const gross = st >= 4;
   if (a.typ === 'kompositum') laufStand(run).komposita++;
   if (gross) laufStand(run).sterne4++;
+  const ziel = itemNode(p.uid)?.getBoundingClientRect();
+  if (ziel) setTimeout(() => folge('verschmelzen', ziel.left + ziel.width / 2, ziel.top + ziel.height / 2, Math.max(ziel.width, ziel.height) * (gross ? 2.6 : 2), { ms: 800 }), 260);
   mergeAnimation(from, itemNode(p.uid), { icon, sterne: a.typ === 'kompositum' ? 0 : st, gewinn: gewinnText(a, p), gross });
   if (gross) toast(isRune(nd) ? `${nd.name}! Die Rune trägt jetzt die Krone.` : `★★★★ ${nd.name} – legendär!`);
   if (gross) { /* Feier-Toast steht oben */ } else if (a.typ === 'kompositum') toast(`${fullName(nd)} ist entstanden!`);

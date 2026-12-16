@@ -8,7 +8,7 @@ import { merkeAntwort } from './fortschritt.js';
 import { laufRng } from './logic.js';
 import { $, toast } from './ui.js';
 import { sym, bild, FENWICK } from './symbole.js';
-import { posenBild, setzePose, kampfPose, folge } from './posen.js';
+import { posenBild, setzePose, kampfPose, folge, KRAFT, VERWIRRT } from './posen.js';
 
 const WIRKUNG = { schaden: ['kampf', 'Angriff'], betaeubung: ['betaeubung', 'Betäubung'], block: ['block', 'Schutz'], heilung: ['heilung', 'Heilung'] };
 const EFFEKT = { schaden: 'einschlag', betaeubung: 'blitz', block: 'schutz', heilung: 'heilung' };
@@ -143,6 +143,7 @@ async function spiele(box, k, satz, d, beimTreffer) {
     folge('portal', start + (i - (anzahl - 1) / 2) * g * 0.56, boden - (i % 2) * 26 - g * 0.06, g * 1.35, { ms: 900, ort: szene });
     lauf(el.querySelector('.zb-pose'), [{ opacity: 0, translate: '0 -60px', filter: 'brightness(4)' }, { opacity: 1, translate: '0 0', filter: 'brightness(1)' }], 520, { delay: i * 120, fill: 'both' });
   }
+  if (helfer.length) kampfPose('player', KRAFT); // die Heldin ruft die Helfer herbei
   await warte(braucht ? 900 : 650);
 
   if (!d.gueltig) { // Der Satz ergibt keinen Sinn: Der Zauber verraucht
@@ -184,7 +185,7 @@ async function spiele(box, k, satz, d, beimTreffer) {
     if (w === 'schaden' && !k.helfer.fern) folge('hieb', ex, ey, hoch, { ms: 400, um: Z.x < A.x, ort: szene });
     if (w === 'schaden') splitter(szene, Z.x, Z.y - Z.h * 0.5);
     if (zielEl !== held && zielEl !== ork && !beiMir) pose(zielEl, 'getroffen');
-    if (!beiMir && zielEl === ork && !taeterOrk) kampfPose('enemy', 3);
+    if (!beiMir && zielEl === ork && !taeterOrk) kampfPose('enemy', w === 'betaeubung' ? VERWIRRT : 3);
     if (!beiMir && zielEl === held) kampfPose('player', 3);
     if (w === 'schaden' || w === 'betaeubung') stoss(zielEl, Math.sign(dx || 1));
   }));

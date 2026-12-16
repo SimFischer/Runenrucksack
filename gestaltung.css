@@ -1204,3 +1204,14 @@ body:has(#zauber.buehne) #battle .f-rucksack { opacity: .12; }
 .rs-nachricht { pointer-events: none; }
 .rs-nachricht button { pointer-events: auto; }
 .rs-nachricht.oben { top: 72px; bottom: auto; }
+/* ---------- Begegnungen in vier Posen (grüßt, wartet, freut sich, macht Mut): Streifen mit vier Bildern ---------- */
+.enc-pose { display: inline-block; aspect-ratio: 1; background: 0 0 / 400% 100% no-repeat; flex: none; }
+.enc-pose.gross { display: block; height: min(250px, 32vh); margin: -14px auto -6px; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .35)); animation: enc-da .35s ease-out; }
+.enc-pose.klein { height: min(112px, 15vh); margin: -14px 0 -6px; vertical-align: middle; }
+.enc-pose[data-pose="1"], .af-fenster .enc-pose.klein { background-position-x: 33.333%; }
+.enc-pose[data-pose="2"], .af-fenster[data-lage="richtig"] .enc-pose.klein { background-position-x: 66.667%; }
+.enc-pose[data-pose="3"], .af-fenster[data-lage="falsch"] .enc-pose.klein { background-position-x: 100%; }
+.af-fenster[data-lage="richtig"] .enc-pose.klein { animation: enc-huepft .5s ease-out 2; }
+@keyframes enc-da { from { transform: translateY(14px) scale(.94); opacity: 0; } }
+@keyframes enc-huepft { 40% { transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .enc-pose { animation: none !important; } }

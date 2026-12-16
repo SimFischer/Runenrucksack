@@ -9,33 +9,49 @@ const KORREKTUR = {
   'kampf/schamane': { 2: [1.3, 0] },
   'kampf/stark-kleinwurzel': { 2: [1.15, 0] },
 };
+// Der zweite Bogen (Posen 4 bis 7, assets/ui/kampf2) ist kleiner gemalt: Vergrößerung je Pose, damit die Figur gleich groß bleibt
+const BOGEN2 = {
+  borga: [1.25, 1.25, 1.25, 1.25], eadrun: [1.17, 1.17, 1.17, 1.16], faelith: [1.1, 1.17, 1, 1.12], theron: [1.33, 1.33, 1.31, 1.31], ysolde: [1.31, 1.31, 1.28, 1.3],
+  spaeher: [1.17, 1.17, 1.07, 1.07], schildork: [1.27, 1.27, 1.27, 1.27], schamane: [1.38, 1.38, 1.36, 1.36], wolfsreiter: [1.19, 1.14, 1.13, 1.15],
+  pluenderer: [1.16, 1.16, 1.1, 1.12], haeuptling: [1.07, 1.05, 1.05, 1.05], 'stark-kleinwurzel': [1.18, 1.18, 1.12, 1.14], 'stark-hrossmark': [1.13, 1.13, 1.12, 1.12],
+};
 export const posenBild = (name) => { const p = G.BILDER.ui?.flaechen?.[name]; return p ? 'assets/' + p : null; };
 export function setzePose(el, name, nr, um = false) {
-  const [f, dy] = KORREKTUR[name]?.[nr] || [1, 0];
-  el.style.backgroundPositionX = `${(nr / 3) * 100}%`;
+  const id = name.split('/')[1], zwei = nr > 3;
+  const [f, dy] = zwei ? [BOGEN2[id]?.[nr - 4] || 1, 0] : KORREKTUR[name]?.[nr] || [1, 0];
+  if (name.startsWith('kampf/')) el.style.backgroundImage = `url('${posenBild(zwei ? 'kampf2/' + id : name)}')`;
+  el.style.backgroundPositionX = `${((nr % 4) / 3) * 100}%`;
   el.style.transform = `translateY(${dy}%) scale(${um ? -f : f}, ${f})`;
   el.dataset.pose = nr;
 }
 
 // ---------- Held und Gegner im Kampf: stehen, ausholen, zuschlagen, getroffen ----------
 const STEHT = 0, HOLT_AUS = 1, SCHLAEGT = 2, GETROFFEN = 3;
+// Zweiter Bogen. ERSCHOEPFT gilt für Helden, bei den Orks ist dieselbe Pose „verwirrt“
+export const SCHUETZT = 4, KRAFT = 5, JUBELT = 6, ERSCHOEPFT = 7, VERWIRRT = 7;
+const geladen = {}; // zweiter Bogen wird vor dem Kampf geladen, damit beim ersten Wechsel nichts flackert
 const ruhig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const kampfPosen = (id) => (posenBild('kampf/' + id) ? `<b class="f-pose" data-figur="kampf/${id}" style="background-image:url('${posenBild('kampf/' + id)}')"></b>` : '');
 const figur = (side) => document.querySelector(`#fighter-${side} .f-pose`);
 const zustand = { player: {}, enemy: {} };
 export function kampfPose(side, nr) {
   const el = figur(side);
+  if (el && nr > 3 && !posenBild(el.dataset.figur.replace('kampf/', 'kampf2/'))) return el;
   if (el) setzePose(el, el.dataset.figur, nr, side === 'enemy');
   return el;
 }
 export function posenStart() {
-  for (const side of ['player', 'enemy']) { clearTimeout(zustand[side].uhr); zustand[side] = {}; kampfPose(side, STEHT); }
+  for (const side of ['player', 'enemy']) { clearTimeout(zustand[side].uhr); zustand[side] = {}; kampfPose(side, STEHT);
+    const zwei = figur(side) && posenBild(figur(side).dataset.figur.replace('kampf/', 'kampf2/'));
+    if (zwei && !geladen[zwei]) { geladen[zwei] = new Image(); geladen[zwei].src = zwei; }
+  }
 }
 const spaeter = (side, ms, f) => { clearTimeout(zustand[side].uhr); zustand[side].uhr = setTimeout(f, ms); };
 const stoss = (el, weite, ms) => { if (!ruhig()) el.animate?.([{ translate: '0 0' }, { translate: `${weite}% 0`, offset: 0.3 }, { translate: '0 0' }], { duration: ms, easing: 'ease-out' }); };
 
 // Ein Gegenstand greift an: ausholen, dann zuschlagen. Läuft schon ein Schlag, bleibt es bei dem (viele Waffen schlagen oft)
-export function kampfSchlag(side, tempo = 1) {
+// kraft: ein Zauber (Feuer, Gift, Eis ohne Waffe) – die Figur streckt die Hand oder Waffe aus
+export function kampfSchlag(side, tempo = 1, kraft = false) {
   const el = figur(side), z = zustand[side], jetzt = performance.now(), d = 1 / Math.sqrt(tempo);
   if (!el || jetzt < (z.bis || 0)) return;
   z.bis = jetzt + 620 * d;
@@ -44,7 +60,7 @@ export function kampfSchlag(side, tempo = 1) {
   kampfPose(side, HOLT_AUS);
   stoss(el, -4 * vor, 170 * d);
   spaeter(side, 160 * d, () => {
-    kampfPose(side, SCHLAEGT);
+    kampfPose(side, kraft ? KRAFT : SCHLAEGT);
     el.parentElement.classList.add('vorn');
     stoss(el, 17 * vor, 300 * d);
     spaeter(side, 290 * d, () => { el.parentElement.classList.remove('vorn'); kampfPose(side, STEHT); });
@@ -60,8 +76,17 @@ export function kampfTreffer(side, tempo = 1) {
   spaeter(side, 280 * d, () => kampfPose(side, STEHT));
 }
 
+// Kurze Pose zwischendurch (schützt sich, ist verwirrt); bricht keinen eigenen Schlag ab
+export function kampfKurz(side, nr, ms = 600, tempo = 1) {
+  const el = figur(side), z = zustand[side], jetzt = performance.now(), d = 1 / Math.sqrt(tempo);
+  if (!el || jetzt < (z.bis || 0)) return;
+  z.zuckt = jetzt + ms * d;
+  kampfPose(side, nr);
+  spaeter(side, ms * d, () => kampfPose(side, STEHT));
+}
+
 // ---------- Effekte als Bildfolgen (assets/ui/folge/<name>.webp, sechs Bilder nebeneinander) ----------
-// name: hieb, einschlag, schutz, heilung, blitz, portal; (x, y): Mitte auf dem Bildschirm; ort: wohin das Element kommt
+// name: hieb, einschlag, schutz, heilung, blitz, portal, feuer, eis, gift, tempo, verschmelzen, glueck; (x, y): Mitte auf dem Bildschirm; ort: wohin das Element kommt
 export function folge(name, x, y, groesse, { ms = 520, um = false, ort = document.body } = {}) {
   const pfad = posenBild('folge/' + name);
   if (!pfad || !document.body.animate || ort.querySelectorAll('.folge').length > 7) return;
@@ -77,6 +102,6 @@ export function folgeAuf(side, name, tempo = 1) {
   const el = document.querySelector(`#fighter-${side} .f-figur`), jetzt = performance.now(), key = side + name;
   if (!el || jetzt - (zuletzt[key] || 0) < 300) return;
   zuletzt[key] = jetzt;
-  const r = (el.querySelector('.f-pose') || el).getBoundingClientRect(), g = r.height * { schutz: 1.15, heilung: 1, hieb: 0.85, einschlag: 0.6, blitz: 0.9 }[name];
-  folge(name, r.left + r.width / 2, r.top + r.height * 0.52, g, { ms: ({ schutz: 800, heilung: 800 }[name] || 420) / Math.sqrt(tempo), um: side === 'player' });
+  const r = (el.querySelector('.f-pose') || el).getBoundingClientRect(), g = r.height * { schutz: 1.15, heilung: 1, hieb: 0.85, einschlag: 0.6, blitz: 0.9, feuer: 1.15, eis: 1.05, gift: 1.1, tempo: 1.25, glueck: 0.8 }[name];
+  folge(name, r.left + r.width / 2, r.top + r.height * 0.52, g, { ms: ({ schutz: 800, heilung: 800, feuer: 680, eis: 640, gift: 760, tempo: 900, glueck: 700 }[name] || 420) / Math.sqrt(tempo), um: side === 'player' });
 }

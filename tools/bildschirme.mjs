@@ -404,6 +404,15 @@ const BILDSCHIRME = [
       await __klick('#btn-fight', 800);
       const ok = document.querySelector('#modal:not([hidden]) [data-ok]'); if (ok) { ok.click(); await __s(400); }` },
   { name: 'kampf-laeuft', profil: PROFIL, ohneScroll: true, frei: ['#btn-start-battle', '#armor-word', '#fighter-player .f-figur', '#fighter-enemy .f-figur', '#fighter-player .f-rucksack', '#fighter-enemy .f-rucksack', '#fighter-player .f-band', '#fighter-enemy .f-band', '#battle .vs'], schritte: `${KAMPF(true)} await __klick('#btn-start-battle', 2600);` },
+  { name: 'pose-schutz', profil: PROFIL, ohneScroll: true, schritte: `${KAMPF(true)} const __p = await import(new URL('js/posen.js', location.href).href); __p.kampfPose('player', 4); __p.kampfPose('enemy', 4); __p.folgeAuf('player', 'tempo', 0.1); __p.folgeAuf('enemy', 'feuer', 0.1); await __s(900);` },
+  { name: 'pose-kraft', profil: PROFIL, ohneScroll: true, schritte: `${KAMPF(true)} const __p = await import(new URL('js/posen.js', location.href).href); __p.kampfPose('player', 5); __p.kampfPose('enemy', 7); __p.folgeAuf('player', 'glueck', 0.1); __p.folgeAuf('enemy', 'eis', 0.1); await __s(900);` },
+  { name: 'pose-gift', profil: PROFIL, ohneScroll: true, schritte: `${KAMPF(true)} const __p = await import(new URL('js/posen.js', location.href).href); __p.kampfPose('player', 6); __p.kampfPose('enemy', 5); __p.folgeAuf('enemy', 'gift', 0.1); await __s(1000);` },
+  { name: 'begegnung-reaktion', profil: PROFIL, ohneScroll: false, schritte: `${LAUF}
+      const { runEncounter } = await import(new URL('js/encounters.js', location.href).href);
+      __G.run.begegnung = { tag: __G.run.day, ids: ['zwerg', 'eule', 'haendler'] };
+      runEncounter(() => {}, () => {}); await __s(400); await __klick('[data-id="haendler"]', 300); await __klick('#modal [data-go]', 600);
+      for (let i = 0; i < 4; i++) { const f = document.querySelector('.af-fenster'); if (f.dataset.lage !== 'offen') break; const b = [...f.querySelectorAll('.af-inhalt button')]; b[i].click(); await __s(300); }
+      if (!document.querySelector('.enc-pose.klein')) throw new Error('Pose fehlt');` },
   { name: 'sieg', profil: PROFIL, ohneScroll: true, schritte: `${KAMPF(true)} await __klick('#btn-start-battle', 200); await __klick('#btn-skip', 3200);` },
   { name: 'niederlage', profil: PROFIL, ohneScroll: true, schritte: `${KAMPF(false)} await __klick('#btn-start-battle', 200); await __klick('#btn-skip', 3200);` },
   { name: 'buch', profil: PROFIL, ohneScroll: false, schritte: `await __klick('#btn-known'); await __klick('#btn-buch', 500);` },

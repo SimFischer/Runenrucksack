@@ -123,8 +123,13 @@ const UI_EINZELN = [
   ...[['fuchs', 'igel', 'zauberer', 'zwerg'], ['rabe', 'falke', 'eule', 'pony'], ['adler', 'baer', 'elfe', 'baumriese']].flatMap((r, b) => r.map((id, i) => ({ datei: `helfer-${b + 1}.png`, id: 'helfer/' + id, breite: 1600, qualitaet: 0.82, zeile: [i * 512, 512] }))),
   // Effekte als Bildfolgen: je Effekt ein Streifen mit sechs Bildern
   ...['hieb', 'einschlag', 'schutz', 'heilung', 'blitz', 'portal'].map((id, i) => ({ datei: 'effekte-folgen.png', id: 'folge/' + id, breite: 1920, qualitaet: 0.8, zeile: [i * 512, 512] })),
+  ...['feuer', 'eis', 'gift', 'tempo', 'verschmelzen', 'glueck'].map((id, i) => ({ datei: 'effekte-folgen-2.png', id: 'folge/' + id, breite: 1920, qualitaet: 0.8, zeile: [i * 512, 512] })),
+  // Begegnungen: je Figur ein Streifen (begrüßt, wartet, freut sich, ermutigt)
+  ...[['eule', 'zwerg', 'wirtin', 'haendler'], ['hirtin', 'fundbuero', 'kobold']].flatMap((r, b) => r.map((id, i) => ({ datei: `begegnung-posen-${b + 1}.png`, id: 'begegnung-posen/' + id, breite: 1600, qualitaet: 0.82, zeile: [i * 640, 640] }))),
   // Kampfposen: je Figur ein Streifen (steht, holt aus, schlägt, wird getroffen). saum: heller Rand wird entfernt
   ...Object.entries({helden: ['borga', 'eadrun', 'faelith', 'theron', 'ysolde'], orks: ['spaeher', 'schildork', 'schamane', 'wolfsreiter'], anfuehrer: ['pluenderer', 'haeuptling', 'stark-kleinwurzel', 'stark-hrossmark']}).flatMap(([b, r]) => r.map((id, i) => ({ datei: `kampf-${b}.png`, id: 'kampf/' + id, breite: 1920, qualitaet: 0.8, zeile: [i * 640, 640], saum: id === 'borga' }))),
+  // Kampfposen 2: schützt, setzt Kraft ein, jubelt, erschöpft (Helden) oder verwirrt (Orks)
+  ...Object.entries({ helden: ['borga', 'eadrun', 'faelith', 'theron', 'ysolde'], orks: ['spaeher', 'schildork', 'schamane', 'wolfsreiter'], anfuehrer: ['pluenderer', 'haeuptling', 'stark-kleinwurzel', 'stark-hrossmark'] }).flatMap(([b, r]) => r.map((id, i) => ({ datei: `kampf-${b}-2.png`, id: 'kampf2/' + id, breite: 1920, qualitaet: 0.8, zeile: [i * 640, 640] }))),
 ];
 
 // Schriftrollen ohne passendes Verb im Spiel – für neue Verben vorgemerkt.

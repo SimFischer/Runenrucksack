@@ -14,7 +14,7 @@ import { $, fmt, buildGrid, drawItems, openModal, closeModal, toast } from './ui
 import { hinweisMods, hinweiseImKampf } from './botschaften.js';
 import { sym, bild, symbolPfad } from './symbole.js';
 import { schwebelicht } from './stimmung.js';
-import { kampfPosen, posenStart, kampfSchlag, kampfTreffer, kampfPose, folgeAuf } from './posen.js';
+import { kampfPosen, posenStart, kampfSchlag, kampfTreffer, kampfPose, kampfKurz, folgeAuf, SCHUETZT, JUBELT, ERSCHOEPFT, VERWIRRT } from './posen.js';
 
 let battle = null, enemy = null, speed = 1, rafId = 0, lastFrame = 0, itemEls = {}, onDone = null;
 let bcell = 100, selfHit = 0, armor = null, paused = false;
@@ -156,6 +156,8 @@ function beginBattle() {
   $('btn-start-battle').hidden = true;
   if (armor?.status === 'offen') { armor.status = 'vorbei'; refreshArmor(); }
   if (selfHit) floater($('fighter-player'), `-${selfHit} Fluch`, 'gift');
+  // Stiefel, Feder und andere Tempo-Gegenstände haben keine eigene Aktion: Der Wirbel zeigt zu Beginn, dass sie wirken
+  for (const side of ['player', 'enemy']) if (battle.sides[side].tempo > 0) folgeAuf(side, 'tempo');
   lastFrame = performance.now();
   rafId = requestAnimationFrame(frame);
 }
@@ -295,7 +297,7 @@ function effektFliegt(side, el, def) {
     { transform: `translate(${bx}px, ${by}px) translate(-50%, -50%)${dreh} scale(1.4)`, opacity: 0 },
   ], { duration: dauer, easing: 'ease-in' }).onfinish = () => {
     f.remove();
-    if (['treffer', 'pfeil', 'blitz'].includes(e.bild)) folgeAuf(zielSeite, { treffer: 'hieb', pfeil: 'einschlag', blitz: 'blitz' }[e.bild], speed);
+    folgeAuf(zielSeite, { treffer: 'hieb', pfeil: 'einschlag', blitz: 'blitz', feuer: 'feuer', giftwolke: 'gift', eis: 'eis' }[e.bild], speed);
   };
 }
 
@@ -326,8 +328,11 @@ function showEvent(ev) {
     if (el) { el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); }
     const def = battle.sides[ev.side].items.find((x) => x.uid === ev.uid)?.def;
     effektFliegt(ev.side, el, def);
-    if (effektFuer(def)?.ziel === 'gegner') kampfSchlag(ev.side, speed);
+    const wirkung = effektFuer(def);
+    if (wirkung?.ziel === 'gegner') kampfSchlag(ev.side, speed, def.art === 'kraft' || def.id === 'brennen');
+    else if (wirkung?.bild === 'schildblitz') kampfKurz(ev.side, SCHUETZT, 700, speed);
     if (!ev.crit) return;
+    folgeAuf(ev.side, 'glueck', speed);
     text = 'Glück! ×2';
     cls = 'glueck';
   } else if (ev.type === 'damage') {
@@ -336,7 +341,7 @@ function showEvent(ev) {
       cls = ev.kind;
       if (ev.kind === 'schaden') kampfTreffer(ev.side, speed);
       wackeln(ev.side);
-    } else if (ev.blocked > 0) { text = 'geblockt'; cls = 'block'; }
+    } else if (ev.blocked > 0) { text = 'geblockt'; cls = 'block'; kampfKurz(ev.side, SCHUETZT, 450, speed); }
   } else if (ev.type === 'block') { text = `+${ev.amount} Block`; cls = 'block'; }
   else if (ev.type === 'heal') { text = `+${ev.amount}`; cls = 'heal'; }
   else if (ev.type === 'falke') { text = 'Falke: doppelter Treffer!'; cls = 'glueck'; }
@@ -348,6 +353,7 @@ function showEvent(ev) {
     const secs = ev.kind === 'kaelte' || ev.kind === 'betaeubung';
     text = `+${secs ? fmt(ev.amount) + ' s' : ev.amount}`;
     cls = ev.kind;
+    if (ev.kind === 'betaeubung' && ev.side === 'enemy') kampfKurz('enemy', VERWIRRT, 900, speed);
   }
   if (text) floater(box, text, cls);
 }
@@ -385,6 +391,7 @@ function armorErgebnis(ok) {
     const f = battle.sides.enemy;
     f.hp = Math.round(f.maxHp * (1 - ARMOR_BONUS));
     updateBattleUi();
+    kampfKurz('enemy', VERWIRRT, 1800);
     floater($('fighter-enemy'), `-${Math.round(f.maxHp * ARMOR_BONUS)} Rüstung kaputt!`, 'schaden');
   }
 }
@@ -463,7 +470,8 @@ export function zeigeKampfErgebnis(opts) {
   if (opts.won) orkFaellt();
   else {
     posenStart();
-    kampfPose('player', 3);
+    kampfPose('player', ERSCHOEPFT);
+    kampfPose('enemy', JUBELT);
     // das zuletzt verlorene Herz zerbricht
     const h = box.querySelector('.erg-herz.bricht');
     if (h) setTimeout(() => h.classList.add('zerbrochen'), 900);
@@ -477,6 +485,7 @@ function orkFaellt() {
   const img = fig?.querySelector('img, .f-pose');
   if (!img) return;
   kampfPose('enemy', 3);
+  kampfPose('player', JUBELT);
   fig.classList.add('faellt');
   const besiegt = !enemy.stark && G.BILDER.ui?.besiegt?.[enemy.id]; // starke Orks haben kein eigenes Bild im Liegen
   setTimeout(() => {

@@ -1,6 +1,6 @@
 # Prompts für Animationen (Stand 15.12.2026)
 
-Sieben Pakete; 1 bis 4 sind eingebaut, 5 bis 7 sind offen und nach Wichtigkeit geordnet. Jedes Paket ist ein eigener Prompt zum Kopieren. Am besten einzeln bestellen und erst das
+Sieben Pakete; alle sind eingebaut. Jedes Paket ist ein eigener Prompt zum Kopieren. Am besten einzeln bestellen und erst das
 nächste beginnen, wenn das vorige gut aussieht.
 
 | Paket | Wofür | Bilder |
@@ -9,9 +9,9 @@ nächste beginnen, wenn das vorige gut aussieht.
 | 2. Kämpfer | Wuchtige Kämpfe: Helden und Orks holen aus, schlagen zu, zucken zurück. Die Helden sind zugleich die **Gefährten** | 3 |
 | 3. Effekte | Hiebe, Einschläge, Schutzkuppel, Heilung als kleine Bildfolgen | 1 |
 | 4. Rätseltor | Tor der Zwergenmine, zu und offen | 2 |
-| **5. Effekte 2 (offen)** | Feuer, Eis, Gift, Tempo und Verschmelzen: Man sieht, was ein Gegenstand bewirkt | 1 |
-| **6. Kämpfer 2 (offen)** | Schützen, Kraft einsetzen, jubeln, erschöpft sein: passend zum Kampfverlauf | 3 |
-| **7. Begegnungen (offen)** | Rätselzwerg, Eule, Wirtin und andere reagieren auf die Antwort des Kindes | 2 |
+| **5. Effekte 2 (eingebaut)** | Feuer, Eis, Gift, Tempo und Verschmelzen: Man sieht, was ein Gegenstand bewirkt | 1 |
+| **6. Kämpfer 2 (eingebaut)** | Schützen, Kraft einsetzen, jubeln, erschöpft sein: passend zum Kampfverlauf | 3 |
+| **7. Begegnungen (eingebaut)** | Rätselzwerg, Eule, Wirtin und andere reagieren auf die Antwort des Kindes | 2 |
 
 **Idee für die Gefährten:** Die vier Helden, die das Kind nicht gewählt hat, schließen sich unterwegs an und stehen am letzten Tag neben ihm.
 Dafür braucht es keine neuen Figuren, nur die Posen aus Paket 2.
@@ -107,7 +107,7 @@ NOT ALLOWED: no letters, numbers or runes anywhere, no ornaments that resemble r
 BEFORE YOU FINISH: place both pictures on top of each other. Are trees, pond, guardians, arch and tablet in exactly the same position? Is the tablet empty? If not, repaint it. Deliver both PNG files in one zip, in the folder assets/roh/ui/, with exactly these names.
 ```
 
-## Paket 5: Effekte 2 – Feuer, Eis, Gift, Tempo, Verschmelzen (offen)
+## Paket 5: Effekte 2 – Feuer, Eis, Gift, Tempo, Verschmelzen (geliefert und eingebaut am 16.12.2026)
 
 Bisher sind Feuer, Eis und Gift nur kleine Standbilder, die zum Gegner fliegen. Mit diesem Paket sieht man den Einschlag.
 
@@ -128,7 +128,7 @@ NOT ALLOWED: no letters, numbers, runes or symbols inside the effects, no figure
 BEFORE YOU FINISH: look at every cell at 100 %. Do the 6 frames of each row look like one fluent movement? Is every effect centred and not cut off? Is the background really transparent, without a dark or white halo? Deliver the PNG as assets/roh/ui/effekte-folgen-2.png.
 ```
 
-## Paket 6: Kampfposen 2 – schützen, Kraft einsetzen, jubeln, erschöpft (offen)
+## Paket 6: Kampfposen 2 – schützen, Kraft einsetzen, jubeln, erschöpft (geliefert und eingebaut am 16.12.2026)
 
 ```text
 Create 3 separate PNG pose sheets for the battles of a fantasy RPG for children aged 10 to 12. They CONTINUE three existing sheets. The game swaps quickly between old and new poses, so each figure must be the SAME individual as before: same face, colours, clothes, weapon, proportions and size.
@@ -170,7 +170,7 @@ If one answer is "no", repaint the WHOLE figure in this cell in a simpler, clear
 BEFORE YOU FINISH: put every new figure next to the old one. Is it clearly the same individual, at the same size? Is every figure complete, also its weapon? Two arms, two legs, five fingers per hand? Does every figure face right? Is the background really transparent? Repaint every faulty cell. Deliver the three PNG files in one zip, in the folder assets/roh/ui/, with exactly these names.
 ```
 
-## Paket 7: Begegnungen reagieren auf die Antwort (offen)
+## Paket 7: Begegnungen reagieren auf die Antwort (geliefert und eingebaut am 16.12.2026)
 
 ```text
 Create 2 separate PNG pose sheets for a fantasy RPG for children aged 10 to 12. The figures give the child a language task and react to the answer. Each figure must look like the SAME individual in all of its poses: same face, colours, clothes, proportions and size.
