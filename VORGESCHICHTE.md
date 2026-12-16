@@ -64,7 +64,7 @@ FORMAT of every story picture: landscape 16:9, 1920 x 1080 pixels, painted from 
 NEVER: letters, numbers, readable text or labels from the reference sheets, real-world or political symbols, blood, figures or buildings from existing films, a burning eye on the tower.
 
 TASK NOW: paint ONE design sheet, 1920 x 1080 pixels, with three separate things on a plain grey background:
-LEFT, THE SHADOW TOWER, as tall as the sheet. It must look threatening, ancient and magical. Shape exactly as in the sketch: a needle of black volcanic rock that has grown out of a jagged cliff, sharp edges, deep cracks, slightly twisted. At the top it splits into a broken crown of long, uneven, blade-like spikes. A few very narrow slits glow pale violet from inside, violet mist creeps around the base. High between the spikes hovers one small golden spark.
+LEFT, THE SHADOW TOWER, as tall as the sheet. It must look threatening, ancient and magical. Shape exactly as in the sketch: a needle of black volcanic rock that has grown out of a jagged cliff, sharp edges, deep cracks, slightly twisted. At the top it splits into a broken crown of long, uneven, blade-like spikes. A few very narrow slits glow pale violet from inside, violet mist creeps around the base. No golden or warm light anywhere on it.
 It must NOT look like a lighthouse: no roof, no smooth or round walls, no bricks, no big window, no balcony, no lamp, no door that is visible from afar.
 TOP RIGHT, THE BOOK OF WORDS, whole: a very large open book, tilted towards us, so that we look straight onto the two open pages. We see ONLY the two pages and a narrow rim of the brown leather cover with golden corners around them. Spine, clasp and outside of the cover are NOT visible, because they are behind the book. Soft golden light.
 BOTTOM RIGHT, THE SAME BOOK, TORN: two separate halves seen from the same direction. Each half is a stack of pages lying on ONE cover board. The torn edge is on the INNER side of each half, with ragged paper. No spine, no outside of the cover.
@@ -72,11 +72,32 @@ BOTTOM RIGHT, THE SAME BOOK, TORN: two separate halves seen from the same direct
 Show me only this sheet. Wait for my OK before you paint the first picture.
 ```
 
+### Schritt 1b: Turm und Buch verbessern
+
+```text
+Good start: the view of the book is correct now (we look onto the pages, no spine), and the tower no longer looks like a lighthouse. Keep both of these. But the book is still an ordinary book and the tower is not dark enough. Paint the design sheet again, same layout, 1920 x 1080 pixels, plain grey background. The flat sketch was only for the viewing angle, NOT for the design.
+
+THE SHADOW TOWER: remove the golden light at the top completely. No gold and no warm light anywhere on the tower, also no golden edges on the rock. It swallows light: black volcanic rock, cold blue-violet reflections only on the sharpest edges. The crown is too neat and symmetrical, like a candlestick: make the spikes broken, uneven, massive, two of them snapped off, some bent inwards like claws. The whole tower leans a little and looks as if it had been torn out of the earth. Black smoke flows slowly down from the crown. The violet glow comes only from a few thin cracks, weak, like embers. Add tiny details that show its enormous size: narrow stairs cut into the cliff, broken stone bridges, thin chains between the rocks.
+
+THE BOOK OF WORDS: the most powerful magical object of this world, a thousand years old, as big as a table and as thick as a treasure chest. Same viewing angle as before, but:
+- PAGES: hundreds of thick, old parchment pages, uneven, slightly wavy edges with gold leaf. Both open pages are richly painted like a medieval illuminated manuscript: wide borders of golden leaves and vines, and in the middle small painted scenes, on the left a mountain with a gate and a great tree, on the right a running horse and a white city. Between the pictures only fine glowing golden ornamental lines, no letters.
+- MAGIC: the painted things come alive. Directly above the pages they rise as small figures of golden light: a bird, a horse, a tree, a star. Warm light streams out of the fold in the middle, sparks float upwards.
+- COVER: only its rim is visible, but it is magnificent: dark red-brown dragon leather, a broad rim of worked dark gold with leaf and knot patterns, heavy corner pieces like small dragon claws. FIVE large gems are set into the rim, one for each people of this world: red, green, amber, white, blue.
+- Two broad ribbons as bookmarks, dark red and dark blue, hang over the lower edge.
+The spine and the outside of the cover are still NOT visible.
+
+THE TORN BOOK: exactly the same magnificent book in two halves, same angle as before. The tear goes right through the painted pictures. Three gems are on the left half, two on the right half, their light is almost out. The golden lines break off at the torn edge and crumble into sparks, single pages come loose. The gold rim is bent and broken at the tear.
+
+NEVER: letters, numbers or runes, real-world religious or political symbols, hooked crosses in the knot patterns.
+CHECK before you show me the sheet: no light at the top of the tower? Five gems on the whole book, three plus two on the torn one, in the same colours? Is it clearly the same book both times? Would a child immediately say "this is a magic book"?
+Show me only this sheet and wait for my OK.
+```
+
 ### Bild 2: Die Wächter
 
 ```text
 Picture 2: vorgeschichte-2.png. Use the BOOK from our design sheet.
-A bright round hall of white stone with tall windows, warm morning light. In the centre, on a low stone stand, the large open book, tilted towards us: we look onto the two open pages, golden light rises from them.
+A bright round hall of white stone with tall windows, warm morning light. In the centre, on a low stone stand, the large open book, tilted towards us: we look onto the two open pages, golden light and small figures of light (bird, horse, tree, star) rise from them.
 In a half circle BEHIND the book stand exactly FIVE people, all facing us, looking down at the book with respect. They are exactly the five heroes from vorlage-helden.png, from left to right:
 1. BORGA, a dwarf WOMAN: red braided hair, NO beard, about two thirds as tall as the others, brown leather apron, holds her battle axe upright, the axe head on the floor. No anvil.
 2. EADRUN, a WOMAN of the horse riders: long blonde hair, helmet, green cloak, spear upright, round shield with the horse.
@@ -101,7 +122,7 @@ CHECK: Do the eyes look angry? Is there no roof, no big window, nothing of a lig
 
 ```text
 Picture 4: vorgeschichte-4.png. The same hall as in picture 2, now at night, the windows broken open by a storm. Use the TORN BOOK from our design sheet.
-High above the empty stone stand the book is being torn apart: two separate halves float in the air, about two hand widths apart, both tilted towards us. We look onto the pages of both halves. Each half is a stack of pages on ONE cover board, the ragged torn edge on the inner side. A bright golden flash bursts out between the halves. NO spine, NO clasp, NO outside of the cover is visible.
+High above the empty stone stand the book is being torn apart: two separate halves float in the air, about two hand widths apart, both tilted towards us. We look onto the pages of both halves. Each half is a stack of pages on ONE cover board, the ragged torn edge on the inner side. The tear goes through the painted pictures, a last golden flash bursts out between the halves, the gems go dark. NO spine, NO clasp, NO outside of the cover is visible.
 Two dark smoke hands of the shadow hold the outer edges of the halves and pull them apart. Dozens of loose pages and small glowing rune stones, smooth flat pebbles in blue and gold, fly outwards and towards us, the closest ones large and slightly blurred. No persons.
 CHECK: Do you see only pages and narrow cover rims, never the back of the book? Exactly two halves?
 ```
@@ -132,9 +153,9 @@ CHECK: Are all orcs seen from behind? Do all feet stand on the ground or in the 
 ```text
 Picture 7: vorgeschichte-7.png. Use the TOWER from our design sheet, this is its big moment.
 Seen from far below, strong perspective: the shadow tower rises above a black gorge with a dull red glow at the bottom, so tall that clouds swirl around its middle. Violet lightning, ash in the air, broken stone arches on the cliffs. A narrow, dangerous path with hundreds of steps and two broken bridges winds up to its foot.
-High between the spikes of the crown shines ONE small, warm golden light, like a star that is held prisoner: it is the heart of the book. We do NOT see a book, only its golden light, and it is tiny compared with the tower.
+The tower itself is completely dark and cold, no golden light on it. But from the whole land thin threads of golden light, the stolen words, are pulled through the air towards the tower. They become weaker and weaker and disappear in a narrow black cleft in its middle. There the heart of the book is held prisoner. We do NOT see a book.
 At the very bottom of the path stands one tiny hooded figure with a backpack, seen from behind, so that we feel how enormous the tower is.
-CHECK: No roof, no window, no lighthouse, no burning eye, no book? Does the tower look exactly like on the design sheet?
+CHECK: No roof, no window, no lighthouse, no lamp, no light at the top, no burning eye, no book? Does the tower look exactly like on the design sheet?
 ```
 
 ### Bild 8: Fenwick (nur den Turm im Fenster ändern)
