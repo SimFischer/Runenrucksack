@@ -52,6 +52,8 @@ Nach Änderungen: `node --test` prüft, dass jeder Schritt erreichbar ist und h�
    Danach wählt man ein **Begleiter-Tier** (siehe „Begleiter-Tiere“).
 2. **Schicksalsrune:** Eine von sechs zufälligen Regeln gilt für den ganzen Lauf, z. B. „Feuer-Komposita doppelt so stark“ oder „Laden hat 6 Plätze“.
 3. **Zehn Tage, zwei Gebiete:** Kleinwurzel (Tag 1–5, Boss: Ork-Plünderer) und Hrossmark (Tag 6–10, Boss: Wolfsreiter-Häuptling). Beim Gebietswechsel gibt es einen Übergangsbildschirm, in Hrossmark wählt man eine **Unterklasse**.
+   **Kapitel 2, die Zwergenminen von Duramar** (fünf eigene Tage, Boss: Drachenwurm), ist frei, sobald man Kapitel 1 geschafft hat, oder für alle über den Klassen-Code. Die Karten und Regeln stehen in `konzept.md`.
+   Davor und dazwischen erzählt **„Das zerrissene Buch“**, worum es geht (Texte und Bilder: `VORGESCHICHTE.md`, `geschichte.json`).
 4. **Jeder Tag:**
    - **Morgen:** Auf der **Reisekarte** den nächsten Halt wählen: Begegnung am Wegesrand, Brief, Händler, Lagerfeuer, Schatztruhe oder starker Ork (Regeln: `WEGE.md`; die Lehrkraft kann die Wege ausschalten, dann gibt es wie früher Begegnungen und Briefe). Danach hat ab Tag 2 die **Satzschmiede** geöffnet (freiwillig).
    - **Tag:** Laden mit 5 Items, Neu würfeln (3 Würfe am Tag zu 1 Gold, danach 2 Gold), Reservieren, Verkaufen, Verschieben, Drehen. **Händler-Vertrauen** (Laternen am Laden, 5 Stufen, 6/9/12/15 Gold, eine Stufe pro Tag) macht seltenere Gegenstände häufiger. **Schmied** (Amboss am Laden): einen Gegenstand für 3 × Grundpreis × Zielstufe um eine Sternstufe aufwerten, einmal am Tag, bis ★★★, nach einer Aufgabe; Abbrechen kostet nichts. Alles Verbinden passiert sofort: zwei gleiche werden zur nächsten Sternstufe, ein Kristall neben einem Träger zum Kompositum. Das Abzeichen „1/2“ mit „= sofort ★★“ zeigt Items, von denen man schon eins hat.
@@ -182,7 +184,8 @@ Alle Inhalte stehen in JSON-Dateien. Jede Datei hat oben ein Feld `_hinweis`, da
 | `exercises.json` | Verdrehte Namen für den Zwielichtigen Kobold |
 | `encounters.json` | Die Begegnungen: Figur, Text, Aufgabenformat, Belohnung, Gebiet |
 | `enemies.json` | Die Orks: Vorlieben beim Packen und die falschen Wörter auf ihren Rüstungen |
-| `regions.json` | Die Gebiete: Tage, Farben, Wortfeld, Gegner, Boss |
+| `regions.json` | Die Gebiete: Tage, Farben, Wortfeld, Gegner, Boss; die Kapitel |
+| `geschichte.json` | Vorgeschichte: Bilder, Kamerafahrt und Texte; Gründe der Figuren; Texte zu den geretteten Seiten |
 | `heroes.json` | Startfiguren mit Bonus, Start-Items und Unterklassen; die sechs Schicksalsrunen |
 | `begleiter.json` | Begleiter-Tiere: Name, Artikel, Rolle, Text, Freischaltung (Rang), Wirkung |
 | `botschaften.json` | Briefe: Gebiet, Schwierigkeit, Absender, Text, Fragen mit Antworten, Textstelle und Belohnung |
@@ -322,6 +325,8 @@ Aktuelle Balance (200 Läufe, einfache Kaufstrategie, Aufgaben zu 75 % richtig):
 | `js/logic.js` | Regeln: Raster, Laden, Gold, Gebiete, Lauf, Gegner, Begegnungen |
 | `js/grammar.js` | Grammatik-Regeln: Komposita, Siegel, Runen, Steigerung, Verben mit Subjekt, Mehrzahl |
 | `js/sterne.js` | Sofortiges Verbinden: zwei gleiche und Kristall + Träger finden, Frage bauen, verbinden (auch als Kette) |
+| `js/geschichte.js` | Vorgeschichte und gerettete Seiten anzeigen |
+| `js/kapitel.js` | Kapitel: Freischaltung, Lieblingsstücke zum Mitnehmen |
 | `js/mods.js` | Boni von Figur, Unterklasse, Schicksalsrune, Begegnungen und Taschen |
 | `js/battle.js` | Kampfsimulation |
 | `js/herausforderung.js` | Wütende Orks: Bei einem sehr starken Rucksack wird der Kampf knapp, Grammatik entscheidet. Unterwegs schwächt eine richtig gelöste Aufgabe den Ork (`js/minispiel.js`) |
@@ -334,7 +339,7 @@ Aktuelle Balance (200 Läufe, einfache Kaufstrategie, Aufgaben zu 75 % richtig):
 | `js/aufgaben/saetze.js` | Sätze je Wort: Lücken, Satzrahmen der Verben in Präsens, Präteritum und Perfekt |
 | `tools/saetze.mjs`, `tools/saetze/*.txt` | Sätze zu allen Wörtern: prüfen und in `wortschatz.json` eintragen |
 | `sw.js`, `manifest.webmanifest`, `icons/` | PWA (offline, Home-Bildschirm); lädt das Spiel in Paketen |
-| `pakete/`, `tools/packen.mjs` | Alle Spieldateien in 10 Paketen: Ein iPad braucht rund 15 Anfragen statt über 500. Sonst sperrt GitHub eine ganze Klasse, weil alle iPads dieselbe Internetadresse haben („Rate limit exceeded“). Lokal mit `?paket` ausprobieren |
+| `pakete/`, `tools/packen.mjs` | Alle Spieldateien in 11 Paketen: Ein iPad braucht rund 15 Anfragen statt über 500. Sonst sperrt GitHub eine ganze Klasse, weil alle iPads dieselbe Internetadresse haben („Rate limit exceeded“). Lokal mit `?paket` ausprobieren |
 | `tools/serve.mjs` | lokaler Testserver |
 | `tools/zerschneide.mjs` | zerlegt Sprite-Sheets in Einzelbilder (WebP), schreibt Zuordnung und Vorschau |
 | `tools/bilder.mjs` | verkleinert Figuren, Bosse, Hintergründe, Titelbild; erzeugt die App-Symbole |

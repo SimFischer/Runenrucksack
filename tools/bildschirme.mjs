@@ -367,6 +367,15 @@ const BILDSCHIRME = [
       window.__rs = __m.starteRunen(() => {}, { ort: 'kleinwurzel', stufe: 1 }); await __s(1500); __G.ohneUebergang = false; const __o = window.__rs.welt.gegner[0]; window.__rs.welt.setze(__o.x + 40, __o.y); await __s(1100);` },
   { name: 'lehrkraft-themen', profil: PROFIL, ohneScroll: true, schritte: `await __klick('#btn-lehrkraft', 300);
       document.querySelector('#lk-layer .code-input').value = __G.LEHRKRAFT.code; await __klick('#lk-layer [data-ok]', 500); await __klick('#lk-layer [data-wege="0"]', 200);` },
+  { name: 'lehrkraft-kapitel2', profil: PROFIL, ohneScroll: true, schritte: `await __klick('#btn-lehrkraft', 300);
+      document.querySelector('#lk-layer .code-input').value = __G.LEHRKRAFT.code; await __klick('#lk-layer [data-ok]', 500); await __klick('#lk-layer [data-kap="1"]', 200); document.querySelector('#lk-layer [data-kap="1"]').scrollIntoView({ block: 'center' }); await __s(200);` },
+  // Klassen-Code mit Kapitel 2 auf einem frischen iPad eintippen: Danach steht Kapitel 2 zur Wahl
+  { name: 'klassencode-kapitel2', profil: PROFIL, ohneScroll: true, schritte: `await __klick('#btn-lehrkraft', 300);
+      document.querySelector('#lk-layer .code-input').value = __G.LEHRKRAFT.code; await __klick('#lk-layer [data-ok]', 500); await __klick('#lk-layer [data-kap="1"]', 200);
+      const code = document.querySelector('#lk-layer .lk-code-text').textContent.trim(); document.querySelector('#lk-layer').remove(); if (__G.PROFIL.klasse) throw new Error('schon gesetzt');
+      await __klick('#btn-known'); await __klick('#btn-code-ein', 400); const i = document.querySelector('#code-layer .code-input'); i.value = code.replace(/^THEMEN-?/, 'THEMEN-'); i.dispatchEvent(new Event('input')); await __klick('#code-layer [data-lesen]', 500);
+      await __klick('[data-ja]', 300); if (__G.PROFIL.klasse?.kapitel !== 2) throw new Error('Kapitel 2 nicht frei: ' + code + ' ' + document.querySelector('#code-layer')?.innerText.slice(0, 160));
+      document.querySelector('#code-layer')?.remove(); await __klick('#btn-new', 700); if (!document.querySelector('[data-kapitel="2"]')) throw new Error('keine Wahl');` },
   { name: 'lehrkraft-minispiel', profil: PROFIL, ohneScroll: true, schritte: `await __klick('#btn-lehrkraft', 300);
       document.querySelector('#lk-layer .code-input').value = __G.LEHRKRAFT.code; await __klick('#lk-layer [data-ok]', 300);
       await __klick('#lk-layer [data-minispiel]', 300); await __klick('#lk-layer [data-wert="hrossmark"]', 100); await __klick('#lk-layer [data-wert="3"]', 200);` },
