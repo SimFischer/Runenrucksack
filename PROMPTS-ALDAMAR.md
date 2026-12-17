@@ -1,11 +1,11 @@
 # Prompts für Aldamar und die Rucksäcke (Stand 16.12.2026)
 
-Aldamar ist spielbar. Die Gegner sind fertig und eingebaut, die übrigen Bilder sind noch Platzhalter. Jedes Paket ist ein eigener Auftrag und lässt sich einzeln einbauen.
+Aldamar ist spielbar. Die Gegner und der Kampfhintergrund sind fertig und eingebaut, die übrigen Bilder sind noch Platzhalter. Jedes Paket ist ein eigener Auftrag und lässt sich einzeln einbauen.
 
 | Paket | Wofür | Bilder |
 |---|---|---|
 | **1. Gegner** (fertig, eingebaut) | Rammbock-Ork, Belagerer (starker Ork) und Ork-Kriegsherr mit acht Kampfposen, dazu besiegt | 3 |
-| **2. Orte** | Kampfhintergrund und Reisekarte. **Dazu `assets/roh/vorlagen/vorlage-wege-aldamar.png` anhängen!** | 2 |
+| **2. Orte** (Kampfhintergrund fertig, Karte fehlt) | Kampfhintergrund und Reisekarte. **Dazu `assets/roh/vorlagen/vorlage-wege-aldamar.png` anhängen!** | 2 |
 | **3. Gegenstände** | Flügelhelm, Lanze, Banner, Mauerstein, Rittertasche | 1 |
 | **4. Rucksäcke** | Festtuch, Nachtleder, Kristallglanz, Drachenleder (jetzt nur umgefärbte alte Bilder) | 4 |
 

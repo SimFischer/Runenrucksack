@@ -13,7 +13,7 @@ const STAND = {
   'kampf': ['fcbd4b1ca2', 6890078],
   'helfer': ['b4a1ea7814', 1776320],
   'karte-zwergenmine': ['1304ee4fcc', 5142734],
-  'extra': ['35d03e7260', 1375002],
+  'extra': ['5b9bf08f38', 1573017],
   'laufen': ['83c250943e', 3603357],
   'karte-kleinwurzel': ['d7468c3fec', 5615127],
   'karte-hrossmark': ['11caba2793', 6327278],
