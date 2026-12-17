@@ -8,17 +8,18 @@ import { laufRng } from './logic.js';
 import { placeNew } from './sterne.js';
 import { merkeAntwort } from './fortschritt.js';
 import { aufgabenStand } from './aufgaben/wahl.js';
-import { lernStufe } from './aufgaben/spiel.js';
+import { lernStufe, einstellungen } from './aufgaben/spiel.js';
 import {
   karten, pruefeSatz, spruchWerte, istUmstellung, verbucheSatz, schmiedeVerben, schmiedeStern, THEMA_SATZ, GLIED_NAME, GLIED_FRAGE,
-  waehleBestellung, erfuellt, zieheKarten,
+  waehleBestellung, erfuellt, zieheKarten, stufeVon, bloecke, kommaNach,
 } from './satzschmiede.js';
 import { applyMod } from './mods.js';
 import { toast, bump } from './ui.js';
 import { sym } from './symbole.js';
 
 const BILD = 'assets/ui/satzschmiede/';
-const GLIEDER = ['subjekt', 'praedikat', 'objekt', 'zeit', 'art', 'ort'];
+const GLIEDER = ['subjekt', 'praedikat', 'objekt', 'zeit', 'art', 'ort', 'konj', 'neben'];
+const KURZ = { zeit: 'Zeit', art: 'Art und Weise', neben: 'Nebensatz' }; // neben den Karten ist wenig Platz
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const mische = (liste) => liste.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
 const fmt = (n) => String(Math.round(n * 10) / 10).replace('.', ',');
@@ -77,20 +78,20 @@ export function zeigeSatzschmiede(fertig, render = () => {}, zurueck = fertig) {
 
 function schmiede(box, daten, fertig, render) {
   const run = G.run;
-  const stufe = lernStufe(THEMA_SATZ);
+  const stufe = lernStufe(THEMA_SATZ), { klassenstufe: klasse, min } = einstellungen();
   const h = hero();
   const bDef = G.BEGLEITER?.find((b) => b.id === run.begleiter) || null;
   const rng = laufRng(run, 'satzschmiede');
-  const bestellung = waehleBestellung(daten, stufe, run, rng);
+  const bestellung = waehleBestellung(daten, stufe, run, rng, klasse);
   run.bestellungen = [...(run.bestellungen || []), bestellung.id];
   // Verben: die Rollen aus dem Rucksack, dazu wechselnde andere – die Bestellung muss erfüllbar sein
   const alle = Object.keys(daten.verben);
   const schutz = ['schützen', 'heilen'];
-  let verben = [...new Set([...schmiedeVerben(run, G.DEFS, daten), ...mische(alle)])].slice(0, 3);
+  let verben = [...new Set([...schmiedeVerben(run, G.DEFS, daten), ...mische(alle)])].slice(0, klasse >= 7 ? 2 : 3); // Satzgefüge brauchen Platz für die Nebensätze
   const b = bestellung.bedingung;
   if (b.wirkung === 'schutz' || b.objektText === 'uns') verben = [mische(schutz)[0], ...verben.filter((v) => !schutz.includes(v))].slice(0, 3);
   if (b.wirkung === 'schaden' || b.objektPlural) verben = [mische(alle.filter((v) => !schutz.includes(v)))[0], ...verben].filter((v, i, l) => l.indexOf(v) === i).slice(0, 3);
-  const pool = zieheKarten(karten({ daten, ws: G.WORTSCHATZ, figur: { kurz: h?.kurz || h?.name || 'Ich' }, begleiter: bDef, verben, stufe, weitere: true }), bestellung, rng);
+  const pool = zieheKarten(karten({ daten, ws: G.WORTSCHATZ, figur: { kurz: h?.kurz || h?.name || 'Ich' }, begleiter: bDef, verben, stufe, weitere: true, klasse }), bestellung, rng);
   const reihe = Object.fromEntries(GLIEDER.map((g) => [g, mische(pool.filter((k) => k.glied === g))]));
   const ctx = { daten, ws: G.WORTSCHATZ };
   let leiste = [];
@@ -100,28 +101,29 @@ function schmiede(box, daten, fertig, render) {
   let umstellen = false;
 
   const zeichne = () => {
+    const komma = kommaNach(leiste);
     const inLeiste = new Set(leiste.map((k) => k.id));
     const gruppen = GLIEDER.filter((g) => reihe[g].length).map((g) => `
       <div class="satz-gruppe g-${g}">
-        <span class="satz-gruppe-name"><i class="glied-zeichen"></i>${GLIED_NAME[g]} <small>${GLIED_FRAGE[g]}</small></span>
+        <span class="satz-gruppe-name"><i class="glied-zeichen"></i>${klasse >= 7 ? KURZ[g] || GLIED_NAME[g] : GLIED_NAME[g]} <small>${GLIED_FRAGE[g]}</small></span>
         <div class="satz-gruppe-karten">${reihe[g].map((k) => karteHtml(k, inLeiste.has(k.id) ? ' benutzt' : '')).join('')}</div>
       </div>`).join('');
     const satzKarten = leiste.length
-      ? leiste.map((k) => karteHtml(k)).join('') + '<span class="satz-punkt">.</span>'
+      ? leiste.map((k) => karteHtml(k) + (komma.has(k) ? '<span class="satz-punkt">,</span>' : '')).join('') + '<span class="satz-punkt">.</span>'
       : `<span class="satz-leer">${umstellen ? '' : 'Tippe Karten an oder zieh sie hierher.'}</span>`;
     box.innerHTML = `
-      <div class="satz-card tafel">
+      <div class="satz-card tafel${klasse >= 7 ? ' eng' : ''}">
         <header class="satz-kopf">
           <img src="${BILD}amboss.webp" alt="">
           <div><h2>Die Satzschmiede</h2>
-            <p class="satz-stufe">Stufe ${'★'.repeat(stufe)}${'☆'.repeat(3 - stufe)}: ${daten.stufen[stufe].text}</p></div>
+            <p class="satz-stufe">Stufe ${'★'.repeat(stufe)}${'☆'.repeat(3 - stufe)}: ${stufeVon(daten, stufe, klasse).text}</p></div>
           ${ergebnis ? '' : `<button class="btn" data-leeren ${leiste.length ? '' : 'disabled'}>Leeren</button>
           <button class="btn primary big" data-schmieden ${leiste.length >= 2 ? '' : 'disabled'}>Schmieden</button>
           <button class="btn" data-nein>Gehen</button>`}
         </header>
-        <p class="satz-bestellung"><b>Bestellung:</b> ${esc(bestellung.text)} <small>Lohn: +${bestellung.belohnung.gold} ${sym('gold', 'klein')}</small></p>
+        ${klasse >= 7 && meldung && !ergebnis ? '' : `<p class="satz-bestellung"><b>Bestellung:</b> ${esc(bestellung.text)} <small>Lohn: +${bestellung.belohnung.gold} ${sym('gold', 'klein')}</small></p>`}
         ${umstellen ? `<p class="satz-hinweis"><b>Umstellprobe:</b> Satzglieder kann man umstellen – das Prädikat bleibt an zweiter Stelle.
-          Tippe eine Karte an, dann rückt sie eine Stelle nach vorn. Oder zieh sie an ihren neuen Platz.</p>` : ''}
+          Tippe eine Karte an, dann rückt sie eine Stelle nach vorn. ${klasse >= 7 ? 'Ein Nebensatz wandert als Ganzes.' : 'Oder zieh sie an ihren neuen Platz.'}</p>` : ''}
         <div class="satz-leiste${ergebnis && !umstellen ? ' fertig' : ''}" data-leiste data-tut="satz-leiste">${satzKarten}</div>
         ${meldung}
         ${ergebnis ? ergebnisHtml() : `<div class="satz-pool" data-tut="satz-karten">${gruppen}</div>`}
@@ -164,7 +166,10 @@ function schmiede(box, daten, fertig, render) {
   const tippe = (id) => {
     const k = pool.find((x) => x.id === id);
     const i = leiste.findIndex((x) => x.id === id);
-    if (umstellen) { if (i > 0) leiste = [...leiste.slice(0, i - 1), leiste[i], leiste[i - 1], ...leiste.slice(i + 1)]; }
+    if (umstellen) { // das ganze Satzglied (ein Nebensatz hat zwei Karten) eine Stelle nach vorn
+      const b = bloecke(leiste), n = b.findIndex((x) => x.some((y) => y.id === id));
+      if (n > 0) { [b[n - 1], b[n]] = [b[n], b[n - 1]]; leiste = b.flat(); }
+    }
     else if (ergebnis) return;
     else if (i >= 0) leiste = leiste.filter((x) => x.id !== id);
     else leiste = [...leiste, k];
@@ -239,7 +244,7 @@ function schmiede(box, daten, fertig, render) {
     merkeAntwort(run, THEMA_SATZ, true, gleich);
     const e = (aufgabenStand(run).ergebnis[THEMA_SATZ] ||= [0, 0]);
     e[gleich ? 0 : 1]++;
-    const v = verbucheSatz(G.PROFIL, gleich);
+    const v = verbucheSatz(G.PROFIL, gleich, min[THEMA_SATZ]);
     saveProfil();
     if (v.aufgestiegen) toast(`Satzglieder: Jetzt kommen Karten der Stufe ${'★'.repeat(v.stufe)}!`);
     ergebnis = { r, leiste: [...leiste], umgestellt: false, bestellt: !bestellung.bedingung.umstellung };

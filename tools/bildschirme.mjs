@@ -243,6 +243,16 @@ const BILDSCHIRME = [
   { name: 'reisekarte-anfang', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} await __klick('#stat-day', 900);` },
   { name: 'reisekarte-wandert', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.ohneUebergang = false; __G.run.day = 5;
       (await import(new URL('js/reisekarte.js', location.href).href)).zeigeReisekarte(() => {}, { held: __G.HEROES?.[0], wandern: true, auto: 9000 }); await __s(700);` },
+  // Runenspiel der höheren Klassen: den längsten Stein tragen, falsch und richtig abgeben
+  ...[[7, 'adv', 'kleinwurzel'], [7, 'attr', 'hrossmark'], [11, 'advsatz', 'kleinwurzel'], [11, 'mittel', 'hrossmark'], [11, 'gliedsatz', 'zwergenmine']].map(([k, stufe, ort]) => ({ name: 'runen-oben-' + stufe, profil: { ...PROFIL, klassenstufe: k }, ohneScroll: true, schritte: `${LAUF} __G.run.begleiter = 'eule'; const __m = await import(new URL('js/minispiel.js', location.href).href);
+      const rs = window.__rs = __m.starteRunen(() => {}, { ort: '${ort}', stufe: '${stufe}' }); await __s(1200); rs.welt.gegner.forEach((q) => { q.weg = true; });
+      const st = [...rs.steine].sort((a, b) => b.rune.wort.length - a.rune.wort.length)[0], nimm = async () => { rs.welt.setze(st.x, st.y + 20); await __s(700); };
+      const gib = async (z) => { rs.welt.setze(z.x, z.y + 20); await __s(500); };
+      await nimm(); if (document.querySelector('.rs-trage').hidden) throw new Error('Stein nicht genommen');
+      await gib(rs.stationen.find((x) => x.key !== st.rune.ziel)); if (st.fehler !== 1 || !/gehört nicht/.test(document.querySelector('.rs-nachricht').textContent)) throw new Error('falsche Station');
+      await __s(1300); await nimm(); document.querySelector('.rs-eule-frage').click(); await __s(200); if (!/Stationen/.test(document.querySelector('.rs-eule').textContent)) throw new Error('Eule');
+      const z = rs.stationen.find((x) => x.key === st.rune.ziel); await gib(z); if (st.zustand !== 'fertig') throw new Error('richtige Station');
+      const naechster = rs.steine.find((x) => x.zustand === 'liegt' && x !== st); rs.welt.setze(naechster.x, naechster.y + 20); await __s(700); rs.welt.setze(z.x - 260, z.y + 60); await __s(500);` })),
   { name: 'runen-markt', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);
       window.__rs = __m.starteRunen(() => {}, { ort: 'kleinwurzel', stufe: 1 }); await __s(1500);` },
   { name: 'runen-tragen', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __m = await import(new URL('js/minispiel.js', location.href).href);
@@ -471,6 +481,28 @@ const BILDSCHIRME = [
       eng('Frage 1'); tippe(B.fragen[0].richtig); await __s(150); eng('Beleg 1');
       const s = [...document.querySelectorAll('[data-satz]')].find((x) => B.fragen[0].textstelle.includes(x.textContent)); s.click(); await __s(150); eng('Antwort 1'); if (!document.querySelector('.af-rueck.richtig')) throw new Error('Beleg nicht angenommen');
       await __klick('#brief-layer [data-weiter]', 150); eng('Frage 2'); tippe(B.fragen[1].antworten.find((x) => x !== B.fragen[1].richtig)); await __s(300); eng('Falsch 2');` })),
+  // Satzschmiede der höheren Klassen: Karten passen auf den Bildschirm, Fehler, Spruchrolle, Umstellprobe
+  ...[[7, 2], [7, 3], [11, 3]].flatMap(([k, stufe]) => ['karten', 'fehler', 'fertig', 'umgestellt'].slice(0, stufe === 2 ? 3 : 4).map((was) => ({ name: `satz-oben-${k}-${stufe}-${was}`, profil: { ...PROFIL_SATZ, klasse: undefined, klassenstufe: k, lernstand: { satzglieder: { stufe, sicher: 0 } } }, ohneScroll: true, frei: ['.satz-card'], schritte: `${LAUF}
+      const { zeigeSatzschmiede } = await import(new URL('js/satzschmiede-ui.js', location.href).href), { pruefeSatz, erfuellt } = await import(new URL('js/satzschmiede.js', location.href).href);
+      __G.run.day = 3; __G.run.gold = 10; __G.run.bestellungen = __G.SATZSCHMIEDE.bestellungenOben.filter((b) => b.klasse === ${k} && b.id !== '${was === 'umgestellt' ? (k === 7 ? 'gefuege-umstellen' : 'gefuege-meister') : k === 7 ? (stufe === 2 ? 'absicht' : 'gefuege-lang') : 'zwei-nebensaetze'}').map((b) => b.id);
+      zeigeSatzschmiede(() => {}); await __s(300); await __klick('#satz-layer [data-rein]', 400);
+      const passt = () => { const c = document.querySelector('.satz-card'); if (c.scrollHeight > c.clientHeight + 2) throw new Error('zu hoch: ' + c.scrollHeight + '/' + c.clientHeight); if (c.getBoundingClientRect().bottom > innerHeight) throw new Error('ragt hinaus'); }; passt();
+      const daten = __G.SATZSCHMIEDE, ws = __G.WORTSCHATZ, B = daten.bestellungenOben.find((b) => b.id === __G.run.bestellungen.at(-1)), texte = (g) => [...document.querySelectorAll('.satz-pool .satz-karte.g-' + g)].map((e) => e.textContent);
+      const tippe = async (t, g, wo = '.satz-pool') => { const e = [...document.querySelectorAll(wo + ' .satz-karte.g-' + g)].find((x) => x.textContent === t), r = e.getBoundingClientRect(), o = { bubbles: true, clientX: r.left + 5, clientY: r.top + 5 }; e.dispatchEvent(new PointerEvent('pointerdown', o)); window.dispatchEvent(new PointerEvent('pointerup', o)); await __s(40); };
+      const { karten } = await import(new URL('js/satzschmiede.js', location.href).href), alle = karten({ daten, ws, figur: { kurz: 'Eadrun' }, verben: Object.keys(daten.verben), stufe: ${stufe}, weitere: true, klasse: ${k} });
+      const K = (g) => texte(g).flatMap((t) => alle.filter((x) => x.glied === g && x.text === t).slice(0, 1)), s = K('subjekt').find((x) => x.text === 'Eadrun');
+      const ns = K('konj').filter((x) => x.text !== 'sodass').flatMap((a) => K('neben').map((b) => [a, b])), art = B.bedingung.mindestens ? K('art') : [null]; let loes = null;
+      for (const p of K('praedikat')) for (const o of K('objekt')) for (const a of art) for (const n of ns) for (const m of B.bedingung.zwei ? ns : [[]]) { if (loes) break; const l = m.length ? [...n, p, s, o, ...m] : [s, p, o, ...(a ? [a] : []), ...n]; if (new Set(l).size < l.length) continue; const r = pruefeSatz(l, { daten, ws }); if (r.gueltig && erfuellt(B, r, l, true)) loes = l; }
+      if (!loes) throw new Error('unlösbar: ' + B.id);
+      const was = '${was}';
+      if (was === 'fehler') { const i = loes.findIndex((x) => x.glied === 'neben'), f = K('neben').find((x) => x.falsch); loes[i] = f; }
+      for (const x of loes) await tippe(x.text, x.glied); passt();
+      if (was !== 'karten') { await __klick('[data-schmieden]', 300); passt(); if (!!document.querySelector('.satz-ergebnis') !== (was !== 'fehler')) throw new Error('Prüfung: ' + document.querySelector('.satz-meldung').textContent); }
+      if (was === 'umgestellt') { await __klick('[data-umstellen]', 200); passt(); const n = loes.at(-1); for (let i = 0; i < 2; i++) await tippe(n.text, 'neben', '.satz-leiste');
+        // Nebensatz und Prädikat stehen vorn, jetzt das Subjekt hinter das Prädikat
+        for (let i = 0; i < 4 && document.querySelector('.satz-leiste .satz-karte').className.includes('g-konj') === false; i++) await tippe(n.text, 'neben', '.satz-leiste');
+        if (![...document.querySelectorAll('.satz-leiste .satz-karte')][2].className.includes('g-praedikat')) await tippe(loes[1].text, 'praedikat', '.satz-leiste');
+        await __klick('[data-pruefen]', 300); passt(); if (!/bestanden/.test(document.querySelector('.satz-meldung').textContent)) throw new Error(document.querySelector('.satz-meldung').textContent); }` }))),
   { name: 'satz-tuer', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}${SATZ}` },
   { name: 'satz-stufe1', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}${SATZ}
       await __klick('#satz-layer [data-rein]', 400); await satzKarte('Eadrun'); await satzKarte('schlägt');` },

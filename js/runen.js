@@ -1,6 +1,8 @@
 // „Die verstreuten Runen“ – Spielregeln ohne Bildschirm (testbar): welche Stationen es gibt, welche Wörter auf den
 // Runensteinen stehen und was eine Station sagt, wenn ein Stein nicht zu ihr gehört.
 import { fallSatz } from './aufgaben/themen.js';
+import { ADV, ADV_KARTEN, ATTR, ATTR_SAETZE, ATTR_WIE } from './aufgaben/klasse7-saetze.js';
+import { ADVERBIAL, ADV_SINN, GLIEDSATZ } from './aufgaben/oberstufe-saetze.js';
 
 import { RUNEN_MORGEN } from './logic.js';
 export const RUNEN_TAGE = RUNEN_MORGEN; // am Morgen von Tag 5 und Tag 8
@@ -17,11 +19,83 @@ export const STATIONEN = {
   G: { name: 'Zweiter Fall', art: 'Genitiv', figur: 'siegel', frage: 'Wessen?', eins: 'der Genitiv', hin: 'zum zweiten Fall' },
   D: { name: 'Dritter Fall', art: 'Dativ', figur: 'schmiede', frage: 'Wem?', eins: 'der Dativ', hin: 'zum dritten Fall' },
   A: { name: 'Vierter Fall', art: 'Akkusativ', figur: 'farben', frage: 'Wen oder was?', eins: 'der Akkusativ', hin: 'zum vierten Fall' },
+  // Klasse 7 und 8: adverbiale Bestimmungen und Attribute
+  advT: { art: 'Zeit', figur: 'siegel', frage: ADV.T.frage, eins: 'eine adverbiale Bestimmung der Zeit', hin: 'zur Zeit' },
+  advL: { art: 'Ort', figur: 'wegweiser', frage: ADV.L.frage, eins: 'eine adverbiale Bestimmung des Ortes', hin: 'zum Ort' },
+  advM: { art: 'Art und Weise', figur: 'farben', frage: 'Wie? Womit?', eins: 'eine adverbiale Bestimmung der Art und Weise', hin: 'zur Art und Weise' },
+  advK: { art: 'Grund', figur: 'schmiede', frage: ADV.K.frage, eins: 'eine adverbiale Bestimmung des Grundes', hin: 'zum Grund' },
+  attrA: { art: ATTR.A, figur: 'farben', frage: 'der alte Turm', eins: 'ein Adjektivattribut', hin: 'zum Adjektivattribut' },
+  attrG: { art: ATTR.G, figur: 'truhe', frage: 'der Turm des Königs', eins: 'ein Genitivattribut', hin: 'zum Genitivattribut' },
+  attrP: { art: 'Präpositionales Attribut', figur: 'wegweiser', frage: 'der Turm am Fluss', eins: 'ein präpositionales Attribut', hin: 'zum präpositionalen Attribut' },
+  attrR: { art: ATTR.R, figur: 'schmiede', frage: 'der Turm, der brennt', eins: 'ein Relativsatz', hin: 'zum Relativsatz' },
+  attrX: { art: ATTR.X, figur: 'siegel', frage: 'Borga, die Schmiedin, …', eins: 'eine Apposition', hin: 'zur Apposition' },
+  // Oberstufe: Adverbialsätze, Gliedsätze und rhetorische Mittel
+  Kausalsatz: { art: 'Kausalsatz', figur: 'schmiede', frage: 'Grund', eins: 'ein Kausalsatz', hin: 'zum Kausalsatz' },
+  Konditionalsatz: { art: 'Konditionalsatz', figur: 'siegel', frage: 'Bedingung', eins: 'ein Konditionalsatz', hin: 'zum Konditionalsatz' },
+  Konzessivsatz: { art: 'Konzessivsatz', figur: 'truhe', frage: 'Gegengrund', eins: 'ein Konzessivsatz', hin: 'zum Konzessivsatz' },
+  Finalsatz: { art: 'Finalsatz', figur: 'wegweiser', frage: 'Absicht', eins: 'ein Finalsatz', hin: 'zum Finalsatz' },
+  Temporalsatz: { art: 'Temporalsatz', figur: 'farben', frage: 'Zeit', eins: 'ein Temporalsatz', hin: 'zum Temporalsatz' },
+  Subjektsatz: { art: 'Subjektsatz', figur: 'truhe', frage: 'Wer oder was?', eins: 'ein Subjektsatz', hin: 'zum Subjektsatz' },
+  Objektsatz: { art: 'Objektsatz', figur: 'farben', frage: 'Wen oder was?', eins: 'ein Objektsatz', hin: 'zum Objektsatz' },
+  Attributsatz: { art: 'Attributsatz', figur: 'siegel', frage: 'Was für ein …?', eins: 'ein Attributsatz', hin: 'zum Attributsatz' },
+  Adverbialsatz: { art: 'Adverbialsatz', figur: 'schmiede', frage: 'Wann? Warum? Wie?', eins: 'ein Adverbialsatz', hin: 'zum Adverbialsatz' },
+  Metapher: { art: 'Metapher', figur: 'farben', frage: 'Bild ohne „wie“', eins: 'eine Metapher', hin: 'zur Metapher' },
+  Vergleich: { art: 'Vergleich', figur: 'siegel', frage: 'Bild mit „wie“', eins: 'ein Vergleich', hin: 'zum Vergleich' },
+  Alliteration: { art: 'Alliteration', figur: 'schmiede', frage: 'gleicher Anlaut', eins: 'eine Alliteration', hin: 'zur Alliteration' },
+  Oxymoron: { art: 'Oxymoron', figur: 'truhe', frage: 'Widerspruch', eins: 'ein Oxymoron', hin: 'zum Oxymoron' },
+  Pleonasmus: { art: 'Pleonasmus', figur: 'wegweiser', frage: 'doppelt gesagt', eins: 'ein Pleonasmus', hin: 'zum Pleonasmus' },
 };
+
+// Stufen der höheren Klassen, in der Reihenfolge der Besuche. thema: muss eingeschaltet sein; satz: der Stein zeigt seinen Satz
+export const OBERE_STUFEN = {
+  7: [{ stufe: 'adv', thema: 'adverbiale' }, { stufe: 'attr', thema: 'attribute' }, { stufe: 3, thema: 'faelle' }],
+  11: [{ stufe: 'advsatz', thema: 'satzgefuege' }, { stufe: 'mittel', thema: 'stilmittel' }, { stufe: 'gliedsatz', thema: 'satzgefuege' }],
+};
+// Namen für die Lehrkraft und die Einleitung im Spiel
+export const STUFEN_NAMEN = {
+  1: 'Stufe 1: Nomen, Verben, Adjektive', 2: 'Stufe 2: dazu Artikel und Pronomen', 3: 'Die vier Fälle',
+  adv: 'Adverbiale Bestimmungen', attr: 'Arten von Attributen', advsatz: 'Arten von Adverbialsätzen', mittel: 'Rhetorische Mittel', gliedsatz: 'Arten von Gliedsätzen',
+};
+export const STUFEN_TEXT = {
+  1: 'Die Runensteine tragen Wörter. Bring jedes zu seiner Station', 2: 'Die Runensteine tragen Wörter. Bring jedes zu seiner Station', 3: 'Auf den Runensteinen stehen Nomen. Bring jedes zu seinem Fall',
+  adv: 'Die Runensteine tragen adverbiale Bestimmungen. Was geben sie an? Bring sie zur passenden Station', attr: 'Die Runensteine tragen Attribute. Welche Art ist es? Bring sie zur passenden Station',
+  advsatz: 'Die Runensteine tragen Adverbialsätze. Bring jeden zur passenden Station', gliedsatz: 'Die Runensteine tragen Nebensätze. Welches Satzglied ersetzen sie? Bring jeden zur passenden Station',
+  mittel: 'Die Runensteine tragen rhetorische Mittel. Bring jedes zur passenden Station',
+};
+export const stufenDer = (klasse) => (OBERE_STUFEN[klasse] ? OBERE_STUFEN[klasse].map((s) => s.stufe) : [1, 2, 3]);
+const MITTEL_RUNEN = {
+  Metapher: ['Herz aus Stein', 'Strom der Zeit', 'Berg von Sorgen', 'Meer aus Fackeln', 'Mauer des Schweigens'],
+  Vergleich: ['hart wie Stein', 'kalt wie Eis', 'stark wie ein Bär', 'rot wie Blut', 'schlau wie ein Fuchs'],
+  Alliteration: ['Nacht und Nebel', 'Haus und Hof', 'Wind und Wetter', 'Kind und Kegel', 'Mann und Maus'],
+  Oxymoron: ['beredtes Schweigen', 'bittersüß', 'offenes Geheimnis', 'Hassliebe'],
+  Pleonasmus: ['weißer Schimmel', 'alter Greis', 'nasser Regen', 'runde Kugel', 'schwarzer Rabe'],
+};
+const MITTEL_WIE = {
+  Metapher: 'Ein Bild ersetzt die eigentliche Aussage, ohne das Wort „wie“.', Vergleich: 'Zwei Dinge werden mit „wie“ verglichen.',
+  Alliteration: 'Die betonten Wörter beginnen mit demselben Laut.', Oxymoron: 'Zwei Begriffe widersprechen sich und stehen doch zusammen.',
+  Pleonasmus: 'Das Adjektiv sagt etwas, das im Nomen schon steckt.',
+};
+const STATIONEN_OBEN = {
+  adv: ['advT', 'advL', 'advM', 'advK'], attr: ['attrA', 'attrG', 'attrP', 'attrR', 'attrX'],
+  advsatz: ['Kausalsatz', 'Konditionalsatz', 'Konzessivsatz', 'Finalsatz', 'Temporalsatz'], gliedsatz: ['Subjektsatz', 'Objektsatz', 'Attributsatz', 'Adverbialsatz'],
+  mittel: ['Metapher', 'Vergleich', 'Alliteration', 'Oxymoron', 'Pleonasmus'],
+};
+// Steine der höheren Klassen. {…} im Satz ist der Text auf dem Stein
+function obereSteine(stufe) {
+  const ausSatz = (s, ziel, hilfe) => ({ wort: s.match(/\{(.+)\}/)[1], ziel, satz: s.replace(/[{}]/g, ''), hilfe });
+  if (stufe === 'adv') return Object.entries(ADV_KARTEN).flatMap(([a, l]) => l.map((wort) => ({ wort, ziel: 'adv' + a, hilfe: `Man fragt danach: „${ADV[a].frage}“` })));
+  if (stufe === 'attr') return ATTR_SAETZE.map((z) => ausSatz(z.satz, 'attr' + z.art, `Es gehört zu „${z.nomen}“. ${ATTR_WIE[z.art].replace(/: [^:]+$/, '.')}`));
+  if (stufe === 'advsatz') return ADVERBIAL.filter((z) => STATIONEN_OBEN.advsatz.includes(z.art)).map((z) => ausSatz(z.satz, z.art, `Der Nebensatz nennt ${ADV_SINN[z.art]}.`));
+  if (stufe === 'gliedsatz') return GLIEDSATZ.map((z) => ausSatz(z.satz, z.art, `Frag so: „${z.probe}“`));
+  return Object.entries(MITTEL_RUNEN).flatMap(([ziel, l]) => l.map((wort) => ({ wort, ziel, hilfe: MITTEL_WIE[ziel] })));
+}
 
 // Welche Stufe? 1: Nomen, Verben, Adjektive · 2: dazu Artikel und Pronomen · 3: die vier Fälle
 // an(thema) – hat die Lehrkraft das Thema eingeschaltet; stufeVon(thema) – Lernstand 1–3
-export function runenStufe(tag, an, stufeVon) {
+// klasse 7 und 11: eigene Stufen (OBERE_STUFEN), bei jedem Besuch die nächste, deren Thema eingeschaltet ist
+export function runenStufe(tag, an, stufeVon, klasse = 5) {
+  const oben = (OBERE_STUFEN[klasse] || []).filter((s) => an(s.thema));
+  if (oben.length) return oben[RUNEN_TAGE.filter((t) => t < tag).length % oben.length].stufe;
   const wort = an('wortarten'), fall = an('faelle');
   if (!wort && !fall) return 0;
   if (tag >= RUNEN_TAGE[1] && fall && (stufeVon('faelle') >= 2 || !wort)) return 3;
@@ -30,6 +104,7 @@ export function runenStufe(tag, an, stufeVon) {
 }
 
 export function stationenFuer(stufe) {
+  if (STATIONEN_OBEN[stufe]) return STATIONEN_OBEN[stufe];
   if (stufe === 3) return ['N', 'G', 'D', 'A'];
   return stufe === 2 ? ['nomen', 'verb', 'adjektiv', 'artikel', 'pronomen'] : ['nomen', 'verb', 'adjektiv'];
 }
@@ -41,6 +116,14 @@ const leicht = (x) => (x.schwierigkeit || 1) <= 2;
 export function runenWoerter(stufe, ws, rng = Math.random, anzahl = RUNEN_ANZAHL) {
   if (stufe === 3) return fallRunen(ws, rng, anzahl);
   const arten = stationenFuer(stufe);
+  if (STATIONEN_OBEN[stufe]) { // reihum aus jeder Art, jeder Satz nur einmal
+    const alle = mische(obereSteine(stufe), rng), reihe = mische(arten, rng), aus = [];
+    for (let i = 0; aus.length < anzahl && i < 60; i++) {
+      const j = alle.findIndex((r) => r.ziel === reihe[i % reihe.length]);
+      if (j >= 0) aus.push(alle.splice(j, 1)[0]);
+    }
+    return mische(aus, rng);
+  }
   const quelle = {
     nomen: () => mische(ws.nomen.filter(leicht), rng).map((n) => ({ wort: n.wort, ziel: 'nomen', hilfe: `Man kann „${n.artikel}“ davorsetzen: ${n.artikel} ${n.wort}.` })),
     verb: () => mische(ws.verben.filter((v) => leicht(v) && v.infinitiv !== 'sein'), rng).map((v) => ({ wort: v.infinitiv, ziel: 'verb', hilfe: `Es sagt, was jemand tut: ich ${v.praesens.ich}.` })),

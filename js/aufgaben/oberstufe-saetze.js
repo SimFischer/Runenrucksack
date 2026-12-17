@@ -94,6 +94,11 @@ export const ADVERBIAL = tabelle(`
   1|Finalsatz|Sie löschen das Licht, {damit niemand sie sieht}.
   1|Temporalsatz|{Nachdem der Rat getagt hatte}, öffnete man die Tore.
   1|Temporalsatz|{Sobald der Mond aufgeht}, beginnt der Angriff.
+  1|Kausalsatz|{Weil der Proviant fehlt}, kehrt das Heer um.
+  1|Konditionalsatz|{Falls der Damm bricht}, läutet die Glocke.
+  1|Konzessivsatz|Der Bote reitet los, {obwohl es stürmt}.
+  1|Finalsatz|Theron versiegelt den Brief, {damit ihn niemand liest}.
+  1|Temporalsatz|Die Stadt feiert, {seit der Krieg vorbei ist}.
   3|Konsekutivsatz|Der Nebel war so dicht, {dass niemand den Turm sah}.
   3|Konsekutivsatz|Es regnete tagelang, {sodass der Fluss über die Ufer trat}.
   3|Modalsatz|Sie öffnete das Schloss, {indem sie die Rune berührte}.
@@ -112,6 +117,8 @@ export const GLIEDSATZ = tabelle(`
   Subjektsatz|{Dass der König schweigt}, beunruhigt alle.|Wer oder was beunruhigt alle?
   Subjektsatz|{Wer die Rune berührt}, vergisst seinen Namen.|Wer oder was vergisst seinen Namen?
   Subjektsatz|{Ob Hilfe kommt}, ist ungewiss.|Wer oder was ist ungewiss?
+  Subjektsatz|{Dass der Bote lebt}, ist ein Wunder.|Wer oder was ist ein Wunder?
+  Objektsatz|{Wie der Kampf ausgeht}, weiß niemand.|Wen oder was weiß niemand?
   Objektsatz|Eadrun bemerkt, {dass jemand ihr folgt}.|Wen oder was bemerkt Eadrun?
   Objektsatz|Der Bote fragt, {wo der Rat tagt}.|Was fragt der Bote?
   Objektsatz|{Was sie gesehen hat}, verschweigt sie.|Wen oder was verschweigt sie?
@@ -119,6 +126,7 @@ export const GLIEDSATZ = tabelle(`
   Attributsatz|Die Hoffnung, {dass Hilfe kommt}, bleibt.|Welche Hoffnung?
   Attributsatz|Die Frage, {ob der Krieg nötig war}, blieb offen.|Welche Frage?
   Adverbialsatz|{Als der Mond aufging}, brach das Heer auf.|Wann brach das Heer auf?
+  Adverbialsatz|Die Glocke läutet, {falls der Damm bricht}.|Unter welcher Bedingung läutet die Glocke?
   Adverbialsatz|Sie schweigt, {weil sie ihr Wort gab}.|Warum schweigt sie?`, ['art', 'satz', 'probe']);
 
 // Verbalstil und Nominalstil: verbaler Satz, nominaler Satz, zwei falsche nominale Anfänge, zwei falsche Konjunktionen

@@ -430,7 +430,7 @@ function zeigeRunenspiel(weiter, ort = null) {
   const stand = run.runenStand?.tag === run.day ? run.runenStand : null; // mittendrin gespeichert (Anhalten, App geschlossen)
   const fertig = () => { delete run.runenStand; render(); weiter(); };
   if (stand?.fertig) { fertig(); return; } // der Lohn ist schon gezahlt
-  const stufe = stand?.stufe || runenStufe(run.day, (t) => themaAn(einstellungen(), t), lernStufe);
+  const stufe = stand?.stufe || runenStufe(run.day, (t) => themaAn(einstellungen(), t), lernStufe, einstellungen().klassenstufe);
   if (run.tutorial || !stufe || !G.WORTSCHATZ) { weiter(); return; }
   ort ||= stand?.ort || (run.kapitel > 1 ? 'zwergenmine' : run.day < 6 ? 'kleinwurzel' : laufRng(run, 'runen')() < 0.5 ? 'hrossmark' : 'zwergenmine');
   starteRunen(fertig, { ort, stufe, stand, bruecke: themaAn(einstellungen(), 'faelle'), hauptmenue: zumHauptmenue });

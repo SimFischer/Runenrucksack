@@ -135,6 +135,8 @@ Nach Begegnung oder Brief hat die Satzschmiede geöffnet – freiwillig, einmal 
 
 Auf Stufe 3 folgt die **Umstellprobe**: Wer den Satz umstellt und das Prädikat an zweiter Stelle lässt, macht die Spruchrolle stärker – „Satzglieder kann man umstellen, das Prädikat bleibt an zweiter Stelle.“ Ein falscher Satz ist nie stärker als ein richtiger: Er ergibt gar keine Rolle, nur eine Erklärung.
 
+Klasse 7 und 8 und die Oberstufe bauen hier Satzgefüge: passende Konjunktion, Verb am Ende des Nebensatzes, in der Oberstufe nach Fachbegriffen bestellt. Das Minispiel „Die verstreuten Runen“ hat dort ebenfalls eigenen Stoff: adverbiale Bestimmungen, Attribute und Fälle (7/8), Adverbialsätze, rhetorische Mittel und Gliedsätze (Oberstufe).
+
 ## Rucksack und Items
 
 Jede Wortart ist eine Item-Sorte mit eigener Form und Rolle, und die Stern-Felder der Items sind grammatische Beziehungen. Ein Adjektiv-Stern muss auf ein Nomen zeigen, ein Artikel wirkt nur beim passenden Genus.

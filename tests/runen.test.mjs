@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { KARTEN } from '../js/laufkarten.js';
-import { runenWoerter, runenStufe, stationenFuer, falschText, STATIONEN, RUNEN_ANZAHL } from '../js/runen.js';
+import { runenWoerter, runenStufe, stationenFuer, falschText, STATIONEN, RUNEN_ANZAHL, STUFEN_NAMEN, STUFEN_TEXT } from '../js/runen.js';
 
 const ws = JSON.parse(readFileSync('wortschatz.json', 'utf8'));
 const ZELLE = 40, R = 20;
@@ -46,8 +46,9 @@ test('Runen-Karten: Start, alle Fundorte, Stationen und Ork-Runden sind erreichb
 });
 
 test('Runen-Wörter: acht Steine, jede Station kommt vor, keine doppelten Wörter', () => {
-  for (const stufe of [1, 2, 3]) {
-    for (let i = 0; i < 20; i++) {
+  for (const stufe of [1, 2, 3, 'adv', 'attr', 'advsatz', 'gliedsatz', 'mittel']) {
+    assert.ok(STUFEN_NAMEN[stufe] && STUFEN_TEXT[stufe]);
+    for (let i = 0; i < 40; i++) {
       const r = runenWoerter(stufe, ws);
       assert.equal(r.length, RUNEN_ANZAHL);
       assert.equal(new Set(r.map((x) => x.wort.toLowerCase())).size, r.length);
@@ -55,7 +56,9 @@ test('Runen-Wörter: acht Steine, jede Station kommt vor, keine doppelten Wörte
       for (const s of stationenFuer(stufe)) assert.ok(ziele.has(s), `Stufe ${stufe}: keine Rune für ${s}`);
       for (const x of r) {
         assert.ok(STATIONEN[x.ziel] && x.hilfe);
-        if (stufe === 3) assert.ok(x.satz.includes(x.wort), 'Satzglied steht im Satz');
+        if ([3, 'attr', 'advsatz', 'gliedsatz'].includes(stufe)) assert.ok(x.satz.includes(x.wort), 'Satzglied steht im Satz');
+        assert.ok(stufe !== 'attr' || new RegExp(`(^|[ ,])${x.wort}[ ,]`).exec(x.satz).index <= x.satz.indexOf(x.wort), x.satz);
+        assert.ok(x.wort.length <= 34 && !/[{}|]|undefined/.test(x.wort + (x.satz || '') + x.hilfe), JSON.stringify(x));
       }
     }
   }

@@ -176,3 +176,63 @@ test('Die Spruchrolle ist kein Nomen: kein Subjekt für Verb-Rollen, keine Siege
   const { isNoun } = await import('../js/grammar.js');
   assert.equal(isNoun(SPRUCH_DEF), false);
 });
+
+// ---------- Satzgefüge (Klasse 7 und 8, Oberstufe) ----------
+const oben = (verben, klasse = 7, stufe = 3) => karten({ daten: DATEN, ws: WS, figur: FIGUR, begleiter: EULE, verben, stufe, klasse, weitere: true });
+
+test('Satzgefüge: Verbstellung, Sinn der Konjunktion, Kommas und Stelle des Nebensatzes', () => {
+  const p = [...oben(['schlagen', 'heilen']), ...oben(['schlagen'], 11).filter((k) => k.glied === 'konj')];
+  const ok = (...t) => pruefeSatz(leiste(p, ...t), ctx);
+  const gut = ok('weil', 'ein Feind das Dorf bedroht', 'schlägt', 'Borga', 'den Ork');
+  assert.ok(gut.gueltig);
+  assert.equal(gut.satz, 'Weil ein Feind das Dorf bedroht, schlägt Borga den Ork.');
+  assert.equal(ok('Borga', 'schlägt', 'den Ork', 'damit', 'das Dorf sicher bleibt').satz, 'Borga schlägt den Ork, damit das Dorf sicher bleibt.');
+  assert.equal(ok('da', 'ein Feind das Dorf bedroht', 'schlägt', 'Borga', 'den Ork', 'sodass', 'niemand verletzt wird').satz, 'Da ein Feind das Dorf bedroht, schlägt Borga den Ork, sodass niemand verletzt wird.');
+  assert.match(ok('Borga', 'schlägt', 'den Ork', 'weil', 'ein Feind bedroht das Dorf').fehler, /am Ende: „… ein Feind das Dorf bedroht“/);
+  assert.match(ok('Borga', 'schlägt', 'den Ork', 'weil', 'kein Dank zu erwarten ist').fehler, /nennt einen Grund/);
+  assert.match(ok('weil', 'ein Feind das Dorf bedroht', 'Borga', 'schlägt', 'den Ork').fehler, /erste Satzglied/);
+  assert.match(ok('Borga', 'schlägt', 'weil', 'ein Feind das Dorf bedroht', 'den Ork').fehler, /Anfang oder ganz ans Ende/);
+  assert.match(ok('Borga', 'schlägt', 'ein Feind das Dorf bedroht').fehler, /fehlt die Konjunktion/);
+  assert.match(ok('Borga', 'schlägt', 'den Ork', 'weil').fehler, /Rest des Nebensatzes/);
+  assert.match(ok('sodass', 'niemand verletzt wird', 'schlägt', 'Borga', 'den Ork').fehler, /sodass/);
+  assert.match(ok('Borga', 'schlägt', 'sofort', 'sobald', 'das Horn zum Kampf ruft').fehler, /zwei Zeitangaben/);
+  // Umstellprobe: der Nebensatz wandert nach vorn
+  const a = leiste(p, 'Borga', 'schlägt', 'den Ork', 'obwohl', 'alle vom Kampf abraten');
+  assert.ok(istUmstellung(a, [a[3], a[4], a[1], a[0], a[2]], ctx));
+  const ohne = spruchWerte(ok('Borga', 'schlägt', 'den Ork'), { daten: DATEN, verbDef: ITEMS.schlagen, applyMod });
+  const mit = spruchWerte(gut, { daten: DATEN, verbDef: ITEMS.schlagen, applyMod });
+  assert.ok(mit.werte.schaden > ohne.werte.schaden && mit.zeilen.some((z) => z.startsWith('Kausalsatz')));
+});
+
+test('Satzgefüge: Jede Konjunktion passt zu genug Nebensätzen, jede Bestellung ist mit den gezogenen Karten erfüllbar', async () => {
+  const { waehleBestellung, zieheKarten, erfuellt } = await import('../js/satzschmiede.js');
+  const { seededRng } = await import('../js/logic.js');
+  const N = DATEN.nebensatz;
+  for (const k of N.konjunktionen) assert.ok(N.sinn[k.sinn] && N.saetze.filter((s) => s.sinn.includes(k.sinn)).length >= 3, k.text);
+  for (const s of N.saetze) assert.ok(s.text !== s.falsch && s.text.split(' ').length >= 3, s.text);
+  assert.ok(DATEN.bestellungen.includes(waehleBestellung(DATEN, 3, {}, () => 0.5)), 'Klasse 5 und 6: wie bisher');
+  assert.equal(waehleBestellung(DATEN, 2, {}, () => 0.9, 7).klasse, 7);
+  const verben = Object.keys(DATEN.verben);
+  for (const b of DATEN.bestellungenOben) for (let seed = 1; seed <= 40; seed++) {
+    const rng = seededRng(seed), v = [verben[seed % 6], verben[(seed * 5 + 1) % 6]].filter((x, i, l) => l.indexOf(x) === i);
+    const p = zieheKarten(oben(v, b.klasse, b.stufe), b, rng), von = (g) => p.filter((k) => k.glied === g);
+    assert.ok(p.length <= 34, `${b.id}: ${p.length} Karten`);
+    assert.equal(new Set(p.map((k) => k.id)).size, p.length, b.id);
+    const ns = von('konj').flatMap((k) => von('neben').map((n) => [k, n]));
+    const s = von('subjekt').find((k) => k.wer === 'figur');
+    const lang = b.bedingung.mindestens ? [von('art')] : [[null]];
+    let gefunden = false;
+    for (const pr of von('praedikat')) for (const o of von('objekt')) for (const x of lang[0]) for (const n of ns) for (const m of b.bedingung.zwei ? ns : [[]]) {
+      if (gefunden) break;
+      for (const l of [[...n, pr, s, o, ...(x ? [x] : []), ...m], ...(m.length ? [] : [[s, pr, o, ...(x ? [x] : []), ...n]])]) {
+        if (new Set(l).size !== l.length) continue;
+        const r = pruefeSatz(l, ctx);
+        if (r.gueltig && erfuellt(b, r, l, true)) gefunden = true;
+      }
+    }
+    assert.ok(gefunden, `${b.id} ${v}: ${p.map((k) => k.text)}`);
+  }
+  const profil = {};
+  verbucheSatz(profil, true, 2);
+  assert.equal(profil.lernstand.satzglieder.stufe, 2, 'Klasse 7 beginnt auf Stufe 2');
+});

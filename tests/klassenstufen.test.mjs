@@ -78,8 +78,12 @@ test('Rätseltor und Runenspiel finden in jeder Klassenstufe genug Stoff', () =>
     for (const x of w) assert.ok(ids(k).includes(RAETSEL.find((r) => r.id === x.id).t));
   }
   const e7 = einstellungenFuer(THEMEN, null, 7);
-  assert.equal(runenStufe(5, (t) => e7.themen[t] > 0, (t) => stufeFuer({}, e7, t, [1, 3])), 2);
-  assert.equal(runenStufe(8, (t) => e7.themen[t] > 0, (t) => stufeFuer({}, e7, t, [1, 3])), 3);
+  const an = (t) => e7.themen[t] > 0, e11 = einstellungenFuer(THEMEN, null, 11);
+  assert.deepEqual([5, 8, 13].map((t) => runenStufe(t, an, () => 1, 7)), ['adv', 'attr', 3]);
+  assert.deepEqual([5, 8, 13].map((t) => runenStufe(t, (x) => e11.themen[x] > 0, () => 1, 11)), ['advsatz', 'mittel', 'gliedsatz']);
+  assert.equal(runenStufe(5, (t) => t === 'attribute', () => 1, 7), 'attr', 'nur eingeschaltete Themen');
+  assert.equal(runenStufe(5, (t) => t === 'wortarten', () => 1, 7), 1, 'sonst wie in Klasse 5');
+  assert.equal(runenStufe(5, () => false, () => 1, 11), 0);
 });
 
 test('Sätze für Klasse 7 und 8 sind vollständig', () => {

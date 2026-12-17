@@ -65,5 +65,66 @@
     "1": { "glieder": ["subjekt", "praedikat"], "text": "Subjekt und Prädikat" },
     "2": { "glieder": ["subjekt", "praedikat", "objekt"], "text": "dazu ein Objekt" },
     "3": { "glieder": ["subjekt", "praedikat", "objekt", "zeit", "art", "ort"], "text": "dazu Adverbiale und die Umstellprobe" }
-  }
+  },
+  "_oben": "Klasse 7 und 8 und Oberstufe: Satzgefüge. Ein Nebensatz besteht aus zwei Karten (Konjunktion, dann der Rest mit dem Verb am Ende) und zählt als ein Satzglied. saetze: sinn nennt, welche Konjunktionen dazu passen; sinnHeilen: zusätzlich beim Verb heilen; falsch: dieselben Wörter mit dem Verb an der falschen Stelle.",
+  "stufenOben": {
+    "7": {
+      "2": { "glieder": ["subjekt", "praedikat", "objekt", "konj", "neben"], "text": "ein Satzgefüge mit Nebensatz" },
+      "3": { "glieder": ["subjekt", "praedikat", "objekt", "zeit", "art", "konj", "neben"], "text": "Satzgefüge und Umstellprobe" }
+    },
+    "11": {
+      "3": { "glieder": ["subjekt", "praedikat", "objekt", "zeit", "art", "konj", "neben"], "text": "Adverbialsätze und Umstellprobe" }
+    }
+  },
+  "nebensatz": {
+    "konjunktionen": [
+      { "text": "weil", "sinn": "kausal", "klasse": 7 },
+      { "text": "obwohl", "sinn": "konzessiv", "klasse": 7 },
+      { "text": "damit", "sinn": "final", "klasse": 7 },
+      { "text": "falls", "sinn": "konditional", "klasse": 7 },
+      { "text": "sobald", "sinn": "temporal", "klasse": 7 },
+      { "text": "da", "sinn": "kausal", "klasse": 11 },
+      { "text": "wenngleich", "sinn": "konzessiv", "klasse": 11 },
+      { "text": "damit", "sinn": "final", "klasse": 11 },
+      { "text": "sofern", "sinn": "konditional", "klasse": 11 },
+      { "text": "sobald", "sinn": "temporal", "klasse": 11 },
+      { "text": "sodass", "sinn": "konsekutiv", "klasse": 11 }
+    ],
+    "saetze": [
+      { "text": "ein Feind das Dorf bedroht", "falsch": "ein Feind bedroht das Dorf", "sinn": ["kausal", "konditional", "temporal"], "sinnHeilen": ["konzessiv"] },
+      { "text": "das Horn zum Kampf ruft", "falsch": "das Horn ruft zum Kampf", "sinn": ["kausal", "konditional", "temporal"], "sinnHeilen": ["konzessiv"] },
+      { "text": "der König um Hilfe bittet", "falsch": "der König bittet um Hilfe", "sinn": ["kausal", "konditional", "temporal"] },
+      { "text": "niemand an den Sieg glaubt", "falsch": "niemand glaubt an den Sieg", "sinn": ["konzessiv"] },
+      { "text": "alle vom Kampf abraten", "falsch": "alle raten vom Kampf ab", "sinn": ["konzessiv"], "sinnHeilen": ["kausal"] },
+      { "text": "kein Dank zu erwarten ist", "falsch": "kein Dank ist zu erwarten", "sinn": ["konzessiv"] },
+      { "text": "das Dorf sicher bleibt", "falsch": "das Dorf bleibt sicher", "sinn": ["final", "konsekutiv", "konditional"] },
+      { "text": "niemand verletzt wird", "falsch": "niemand wird verletzt", "sinn": ["final", "konsekutiv", "konditional"] },
+      { "text": "der Frieden zurückkehrt", "falsch": "der Frieden kehrt zurück", "sinn": ["final", "konsekutiv"] }
+    ],
+    "sinn": {
+      "kausal": { "name": "Kausalsatz", "nennt": "einen Grund", "text": "ein guter Grund: +15 %", "wirkung": { "prozent": 15 } },
+      "konzessiv": { "name": "Konzessivsatz", "nennt": "einen Gegengrund", "text": "allen Zweifeln zum Trotz: +20 %", "wirkung": { "prozent": 20 } },
+      "final": { "name": "Finalsatz", "nennt": "eine Absicht", "text": "ein klares Ziel: +10 % und +3 Startblock", "wirkung": { "prozent": 10, "startblock": 3 } },
+      "konditional": { "name": "Konditionalsatz", "nennt": "eine Bedingung", "text": "für den Notfall bereit: +10 % und +5 % Glück", "wirkung": { "prozent": 10, "glueck": 5 } },
+      "temporal": { "name": "Temporalsatz", "nennt": "einen Zeitpunkt", "text": "im richtigen Augenblick: 15 % schneller", "wirkung": { "abklingzeit": -15 } },
+      "konsekutiv": { "name": "Konsekutivsatz", "nennt": "eine Folge", "text": "mit spürbarer Folge: +20 %", "wirkung": { "prozent": 20 } }
+    }
+  },
+  "bestellungenOben": [
+    {"id":"grund","klasse":7,"stufe":2,"text":"Warum geschieht es? Ein Nebensatz soll den Grund nennen.","bedingung":{"sinn":"kausal"},"wirkung":{"prozent":15},"belohnung":{"gold":3}},
+    {"id":"gegengrund","klasse":7,"stufe":2,"text":"Gegen alle Zweifel: Ein Nebensatz soll einen Gegengrund nennen.","bedingung":{"sinn":"konzessiv"},"wirkung":{"prozent":15},"belohnung":{"gold":3}},
+    {"id":"absicht","klasse":7,"stufe":2,"text":"Wozu geschieht es? Ein Nebensatz soll die Absicht nennen.","bedingung":{"sinn":"final"},"wirkung":{"prozent":15},"belohnung":{"gold":3}},
+    {"id":"bedingung","klasse":7,"stufe":2,"text":"Nur für den Notfall: Ein Nebensatz soll die Bedingung nennen.","bedingung":{"sinn":"konditional"},"wirkung":{"prozent":15},"belohnung":{"gold":3}},
+    {"id":"zeitpunkt","klasse":7,"stufe":3,"text":"Wann geschieht es? Sag es mit einem Nebensatz, nicht mit einer Adverbiale der Zeit.","bedingung":{"sinn":"temporal"},"wirkung":{"prozent":20},"belohnung":{"gold":4}},
+    {"id":"nebensatz-vorn","klasse":7,"stufe":3,"text":"Ein besonderer Anfang: Der Satz soll mit einem Nebensatz beginnen.","bedingung":{"nebensatzVorn":true},"wirkung":{"prozent":20},"belohnung":{"gold":4}},
+    {"id":"gefuege-lang","klasse":7,"stufe":3,"text":"Ein langer Spruch: mindestens fünf Satzglieder, eins davon ein Nebensatz.","bedingung":{"nebensatz":true,"mindestens":5},"wirkung":{"prozent":20},"belohnung":{"gold":4}},
+    {"id":"gefuege-umstellen","klasse":7,"stufe":3,"text":"Ein Meisterspruch: ein Satzgefüge, das auch nach der Umstellprobe noch stimmt.","bedingung":{"nebensatz":true,"umstellung":true},"wirkung":{"prozent":10},"belohnung":{"gold":4}},
+    {"id":"kausalsatz","klasse":11,"stufe":3,"text":"Bestellt ist ein Satzgefüge mit Kausalsatz, der Nebensatz steht am Anfang.","bedingung":{"sinn":"kausal","nebensatzVorn":true},"wirkung":{"prozent":20},"belohnung":{"gold":4}},
+    {"id":"konzessivsatz","klasse":11,"stufe":3,"text":"Bestellt ist ein Satzgefüge mit Konzessivsatz.","bedingung":{"sinn":"konzessiv"},"wirkung":{"prozent":15},"belohnung":{"gold":3}},
+    {"id":"finalsatz","klasse":11,"stufe":3,"text":"Bestellt ist ein Satzgefüge mit Finalsatz.","bedingung":{"sinn":"final"},"wirkung":{"prozent":15},"belohnung":{"gold":3}},
+    {"id":"konditionalsatz","klasse":11,"stufe":3,"text":"Bestellt ist ein Satzgefüge mit Konditionalsatz, der Nebensatz steht am Anfang.","bedingung":{"sinn":"konditional","nebensatzVorn":true},"wirkung":{"prozent":20},"belohnung":{"gold":4}},
+    {"id":"konsekutivsatz","klasse":11,"stufe":3,"text":"Bestellt ist ein Satzgefüge mit Konsekutivsatz und einem Objekt.","bedingung":{"sinn":"konsekutiv","objekt":true},"wirkung":{"prozent":20},"belohnung":{"gold":4}},
+    {"id":"zwei-nebensaetze","klasse":11,"stufe":3,"text":"Ein kunstvoller Spruch: zwei verschiedene Adverbialsätze, einer davor und einer danach.","bedingung":{"zwei":true},"wirkung":{"prozent":25},"belohnung":{"gold":5}},
+    {"id":"gefuege-meister","klasse":11,"stufe":3,"text":"Ein Meisterspruch: ein Satzgefüge, das auch nach der Umstellprobe noch stimmt.","bedingung":{"nebensatz":true,"umstellung":true},"wirkung":{"prozent":10},"belohnung":{"gold":4}}
+  ]
 }

@@ -13,8 +13,10 @@ export const SPRUCH_DEF = {
   bild: 'ui/satzschmiede/spruchrolle.webp',
 };
 export const ADVERBIAL = ['zeit', 'art', 'ort'];
-export const GLIED_NAME = { subjekt: 'Subjekt', praedikat: 'Prädikat', objekt: 'Objekt', zeit: 'Adverbiale der Zeit', art: 'Adverbiale der Art und Weise', ort: 'Adverbiale des Ortes' };
-export const GLIED_FRAGE = { subjekt: 'Wer?', praedikat: 'Was tut?', objekt: 'Wen?', zeit: 'Wann?', art: 'Wie?', ort: 'Wo?' };
+export const GLIED_NAME = { subjekt: 'Subjekt', praedikat: 'Prädikat', objekt: 'Objekt', zeit: 'Adverbiale der Zeit', art: 'Adverbiale der Art und Weise', ort: 'Adverbiale des Ortes', konj: 'Konjunktion', neben: 'Rest des Nebensatzes' };
+export const GLIED_FRAGE = { subjekt: 'Wer?', praedikat: 'Was tut?', objekt: 'Wen?', zeit: 'Wann?', art: 'Wie?', ort: 'Wo?', konj: 'leitet den Nebensatz ein', neben: 'folgt auf die Konjunktion' };
+// Welche Satzglieder gibt es auf dieser Stufe? Klasse 7 und 8 und die Oberstufe bauen Satzgefüge (stufenOben)
+export const stufeVon = (daten, stufe, klasse = 5) => daten.stufenOben?.[klasse]?.[stufe] || daten.stufen[stufe];
 
 const PERSONEN = ['er', 'ich', 'wir', 'sie'];
 const gross = (t) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -22,8 +24,8 @@ const gross = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 // Karten für die Schmiede. verben: Infinitive der Verb-Rollen im Rucksack (die zur Schmiede passen), höchstens zwei.
 // figur: { kurz }, begleiter: { id, name, artikel } oder null. stufe 1–3 bestimmt, welche Satzglieder vorkommen.
 // weitere: auch die zusätzlichen Subjekte (daten.weitereSubjekte: der Zwerg, die Ritter …).
-export function karten({ daten, ws, figur, begleiter = null, verben, stufe = 1, weitere = false }) {
-  const glieder = daten.stufen[stufe].glieder;
+export function karten({ daten, ws, figur, begleiter = null, verben, stufe = 1, weitere = false, klasse = 5 }) {
+  const glieder = stufeVon(daten, stufe, klasse).glieder;
   const out = [];
   let n = 0;
   const neu = (k) => out.push({ id: `k${++n}`, ...k });
@@ -51,11 +53,39 @@ export function karten({ daten, ws, figur, begleiter = null, verben, stufe = 1, 
     if (!glieder.includes(typ)) continue;
     for (const a of [...new Set(verben.flatMap((inf) => daten.verben[inf][typ]))]) neu({ glied: typ, text: a });
   }
+  // Nebensatz (ab Klasse 7): Konjunktion und Rest, der Rest auch mit dem Verb an der falschen Stelle
+  if (glieder.includes('konj')) {
+    for (const k of daten.nebensatz.konjunktionen) if (k.klasse === klasse) neu({ glied: 'konj', text: k.text, sinn: k.sinn });
+    for (const s of daten.nebensatz.saetze) {
+      neu({ glied: 'neben', text: s.text, sinn: s.sinn, sinnHeilen: s.sinnHeilen || [] });
+      neu({ glied: 'neben', text: s.falsch, falsch: true, richtig: s.text });
+    }
+  }
   return out;
 }
 
+// Satzglieder der Leiste: Jede Karte ist eins, Konjunktion und Rest des Nebensatzes gehören zusammen
+export function bloecke(leiste) {
+  const out = [];
+  for (const k of leiste) {
+    const letzter = out[out.length - 1];
+    if (k.glied === 'neben' && letzter?.length === 1 && letzter[0].glied === 'konj') letzter.push(k);
+    else out.push([k]);
+  }
+  return out;
+}
+export const istNebensatz = (block) => block?.[0].glied === 'konj';
+// Nach welchen Karten steht ein Komma? Vor und nach jedem Nebensatz
+export function kommaNach(leiste) {
+  const b = bloecke(leiste);
+  return new Set(b.slice(0, -1).filter((x, i) => istNebensatz(x) || istNebensatz(b[i + 1])).map((x) => x[x.length - 1]));
+}
+
 // Der Satz aus der Leiste (Reihenfolge der Karten), mit großem Anfangsbuchstaben und Punkt
-export const satzText = (leiste) => (leiste.length ? gross(leiste.map((k) => k.text).join(' ')) + '.' : '');
+export const satzText = (leiste) => {
+  const komma = kommaNach(leiste);
+  return leiste.length ? gross(leiste.map((k) => k.text + (komma.has(k) ? ',' : '')).join(' ')) + '.' : '';
+};
 
 // Satzprüfung. Ergebnis: { gueltig, fehler (freundliche Erklärung), satz, verb, subjekt, objekt, adverbiale }
 export function pruefeSatz(leiste, { daten, ws }) {
@@ -68,8 +98,24 @@ export function pruefeSatz(leiste, { daten, ws }) {
   if (!su.length) return nein('Es fehlt das Subjekt. Frag: Wer tut etwas?');
   if (su.length > 1) return nein('Ein Satz braucht genau ein Subjekt.');
   const p = pr[0], s = su[0];
-  if (leiste.indexOf(p) !== 1) {
-    return nein(leiste.indexOf(p) === 0
+  // Nebensätze zuerst für sich prüfen
+  const glieder = bloecke(leiste), stelle = glieder.findIndex((b) => b[0] === p);
+  const nebensaetze = glieder.filter(istNebensatz);
+  for (const [i, b] of glieder.entries()) {
+    if (b[0].glied === 'neben') return nein(`Vor „${b[0].text}“ fehlt die Konjunktion, die den Nebensatz einleitet.`);
+    if (!istNebensatz(b)) continue;
+    const [k, n] = b;
+    if (!n) return nein(`Nach „${k.text}“ muss gleich der Rest des Nebensatzes folgen.`);
+    if (n.falsch) return nein(`Im Nebensatz steht das gebeugte Verb am Ende: „… ${n.richtig}“.`);
+    if (i > 0 && i < glieder.length - 1) return nein('Stell den Nebensatz ganz an den Anfang oder ganz ans Ende.');
+    const sinn = daten.nebensatz.sinn[k.sinn];
+    if (!n.sinn.includes(k.sinn) && !(p.verb === 'heilen' && n.sinnHeilen.includes(k.sinn))) return nein(`„${k.text}“ nennt ${sinn.nennt}. Das passt hier nicht zu „${n.text}“.`);
+    if (k.sinn === 'konsekutiv' && i === 0) return nein('Ein Konsekutivsatz mit „sodass“ kann nicht vor dem Hauptsatz stehen: Erst kommt die Ursache, dann die Folge.');
+    if (k.sinn === 'temporal' && von('zeit').length) return nein('Das sind zwei Zeitangaben. Nimm die Adverbiale der Zeit oder den Temporalsatz.');
+  }
+  if (stelle !== 1) {
+    if (istNebensatz(glieder[0])) return nein('Ein Nebensatz am Anfang ist das erste Satzglied. Gleich danach steht das Prädikat.');
+    return nein(stelle === 0
       ? 'Steht das Prädikat vorn, wird der Satz zur Frage. Im Aussagesatz steht es an zweiter Stelle.'
       : 'Im Aussagesatz steht das Prädikat an zweiter Stelle.');
   }
@@ -88,7 +134,7 @@ export function pruefeSatz(leiste, { daten, ws }) {
     if (a[0] && !regeln[typ].includes(a[0].text)) return nein(`„${a[0].text}“ passt nicht gut zu „${p.verb}“.`);
     if (a[0]) adverbiale[typ] = a[0].text;
   }
-  return { gueltig: true, fehler: '', satz, verb: p.verb, subjekt: s, objekt: o?.text || null, adverbiale };
+  return { gueltig: true, fehler: '', satz, verb: p.verb, subjekt: s, objekt: o?.text || null, adverbiale, nebensaetze: nebensaetze.map(([k, n]) => ({ sinn: k.sinn, text: `${k.text} ${n.text}` })) };
 }
 
 // Umstellprobe: ein Satzglied an den Anfang stellen. Das Prädikat bleibt an zweiter Stelle, die übrigen Satzglieder
@@ -124,6 +170,7 @@ export function spruchWerte(r, { daten, verbDef, stern = 1, umgestellt = false, 
     const a = r.adverbiale[typ];
     if (a) nimm(daten.adverbiale[a].wirkung, `${GLIED_NAME[typ]} „${a}“: ${daten.adverbiale[a].text}`);
   }
+  for (const n of r.nebensaetze || []) nimm(daten.nebensatz.sinn[n.sinn].wirkung, `${daten.nebensatz.sinn[n.sinn].name} „${n.text}“: ${daten.nebensatz.sinn[n.sinn].text}`);
   if (bestellung) nimm(bestellung.wirkung, `Bestellung erfüllt: ${wirkungText(bestellung.wirkung)}`);
   const stufe = Math.min(MAX_STERN, stern + (umgestellt ? 1 : 0));
   if (umgestellt) zeilen.push(daten.umstellBonus.text);
@@ -150,8 +197,9 @@ export function schmiedeOffen(run, daten) {
 }
 
 // Eine Bestellung passend zur Stufe, möglichst eine, die es in diesem Lauf noch nicht gab
-export function waehleBestellung(daten, stufe, run, rng = Math.random) {
-  const moeglich = daten.bestellungen.filter((b) => b.stufe <= stufe && (!b.bedingung.begleiter || run.begleiter));
+export function waehleBestellung(daten, stufe, run, rng = Math.random, klasse = 5) {
+  const eigene = daten.stufenOben?.[klasse] ? daten.bestellungenOben.filter((b) => b.klasse === klasse) : daten.bestellungen;
+  const moeglich = eigene.filter((b) => b.stufe <= stufe && (!b.bedingung.begleiter || run.begleiter));
   const neu = moeglich.filter((b) => !(run.bestellungen || []).includes(b.id));
   const liste = neu.length ? neu : moeglich;
   // höhere Stufen bevorzugt: Bestellungen der eigenen Stufe doppelt so oft
@@ -176,7 +224,12 @@ export function erfuellt(bestellung, r, leiste, umgestellt = false) {
   if (b.objektText && r.objekt !== b.objektText) return false;
   if (b.glied && !r.adverbiale[b.glied]) return false;
   if (b.adverbialVorn && !ADVERBIAL.includes(leiste[0]?.glied)) return false;
-  if (b.mindestens && leiste.length < b.mindestens) return false;
+  if (b.mindestens && bloecke(leiste).length < b.mindestens) return false;
+  const ns = r.nebensaetze || [];
+  if (b.nebensatz && !ns.length) return false;
+  if (b.sinn && !ns.some((n) => n.sinn === b.sinn)) return false;
+  if (b.nebensatzVorn) { const erster = bloecke(leiste)[0]; if (!istNebensatz(erster) || (b.sinn && erster[0].sinn !== b.sinn)) return false; }
+  if (b.zwei && new Set(ns.map((n) => n.sinn)).size < 2) return false;
   if (b.umstellung && !umgestellt) return false;
   return true;
 }
@@ -204,13 +257,29 @@ export function zieheKarten(pool, bestellung, rng = Math.random) {
     const a = von(typ);
     if (a.length) out.push(...misch(a).slice(0, 2));
   }
+  const konj = von('konj');
+  if (konj.length) { // Platz für die Nebensätze: nur vier Subjekte, ein Objekt im falschen Fall und eine Adverbiale der Art und Weise
+    const weg = (l) => l.forEach((k) => out.splice(out.indexOf(k), 1));
+    weg(subjekte.slice(Math.max(4, pflicht.length)));
+    weg(out.filter((k) => k.glied === 'art').slice(1));
+    weg(misch(out.filter((k) => k.glied === 'objekt' && k.falsch)).slice(1));
+    // vier Konjunktionen, drei richtige Reste und einer mit falscher Verbstellung
+    const reste = misch(von('neben').filter((k) => !k.falsch)), falsch = misch(von('neben').filter((k) => k.falsch));
+    const ziele = b.sinn ? [b.sinn] : b.zwei ? ['kausal', 'final'] : [misch(['kausal', 'konzessiv', 'final'])[0]];
+    const mussK = konj.filter((k) => ziele.includes(k.sinn)), mussR = ziele.map((z) => reste.find((r) => r.sinn.includes(z)));
+    out.push(...[...new Set([...mussK, ...misch(konj)])].slice(0, 4));
+    const gewaehlt = [...new Set([...mussR, ...reste])].slice(0, 3);
+    out.push(...gewaehlt, falsch.find((f) => f.richtig === mussR[0].text));
+  }
   return out;
 }
 
 // Lernstand im Thema Satzglieder: zweimal gleich ein gültiger Satz → nächste Stufe (wie bei den Aufgaben)
-export function verbucheSatz(profil, gleichRichtig) {
+// min: unterste Stufe des Themas in dieser Klassenstufe
+export function verbucheSatz(profil, gleichRichtig, min = 1) {
   profil.lernstand ||= {};
   const l = (profil.lernstand[THEMA_SATZ] ||= { stufe: 1, sicher: 0 });
+  l.stufe = Math.max(l.stufe, min);
   let aufgestiegen = false;
   if (gleichRichtig) {
     l.sicher++;

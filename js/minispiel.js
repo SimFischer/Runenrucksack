@@ -7,7 +7,7 @@ import { wendeDesignAn } from './sammlung-ui.js';
 import { erstelleWelt, bildLaden } from './laufwelt.js';
 import { KARTEN } from './laufkarten.js';
 import { baukastenVollstaendig, baukastenHindernisse, erstelleBaukasten } from './baukasten.js';
-import { STATIONEN, stationenFuer, runenWoerter, falschText, runenLohn, RUNEN_ANZAHL } from './runen.js';
+import { STATIONEN, stationenFuer, runenWoerter, falschText, runenLohn, RUNEN_ANZAHL, STUFEN_TEXT } from './runen.js';
 import { brueckeVon, runduebers, waehlePlanken, zeigeBruecke, PLANKEN } from './bruecke.js';
 import { schwertVon, zeigeSchwertaufgabe, zeigeSchmieden, SCHMIED, SCHWERT_HINDERNISSE } from './schwert.js';
 import { fundstueckVon } from './fundstuecke.js';
@@ -359,7 +359,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
         const s = steine.find((x) => x.zustand === 'liegt' && Math.hypot(x.x - P.x, x.y - P.y) < 70);
         if (s) {
           getragen = s; s.zustand = 'getragen';
-          nachricht(s.rune.satz ? `Bring „<b>${s.rune.wort}</b>“ zum passenden Fall. Frag im Satz danach.` : `Wohin gehört „<b>${s.rune.wort}</b>“? Bring den Stein zur passenden Station.`, '', 3800);
+          nachricht(stufe !== 3 && s.rune.satz ? `Wohin gehört „<b>${s.rune.wort}</b>“? Lies auch den ganzen Satz.` : s.rune.satz ? `Bring „<b>${s.rune.wort}</b>“ zum passenden Fall. Frag im Satz danach.` : `Wohin gehört „<b>${s.rune.wort}</b>“? Bring den Stein zur passenden Station.`, '', 3800);
           zaehler();
         }
       } else if (sperre <= 0) {
@@ -538,6 +538,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   // ---------- Was die Begleiter können ----------
   // Die Eule verrät die Frage, mit der man die Station findet
   function eulenTipp(r) {
+    if (typeof stufe === 'string') return `Es gehört zu einer von diesen Stationen: ${mische([r.ziel, mische(arten.filter((x) => x !== r.ziel))[0]]).map((x) => `„${STATIONEN[x].art}“`).join(' oder ')}.`;
     return r.satz ? `Such im Satz die Antwort auf eine dieser Fragen: ${mische([r.ziel, mische(['N', 'G', 'D', 'A'].filter((x) => x !== r.ziel))[0]]).map((x) => `„${STATIONEN[x].frage}“`).join(' oder ')}` : r.hilfe;
   }
   // Der Falke hat die Runden der Orks gesehen: gestrichelte Linien auf dem Boden und auf der kleinen Karte
@@ -801,9 +802,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   const extra = `${bruecke ? `<br>Reparierst du auch die Brücke bei der Mühle, bekommst du am Ende den <b>${fund.name}</b>.` : schwert ? '<br>Das Schwert der Reiter ist zerbrochen. Finde die drei Teile und bring sie zum <b>Schmied</b>!' : ''}`;
   const tierText = tier && G.BEGLEITER?.find((b) => b.id === tierId)?.minispiel;
   const liste = stationen.map((s) => `<b>${s.art}</b>`).join(', ').replace(/, ([^,]*)$/, ' und $1');
-  nachricht(stufe === 3
-    ? `Auf den Runensteinen stehen Nomen. Bring jedes zu seinem Fall: ${liste}. Tippe dorthin, wo du hinlaufen willst. Weiche den Orks aus: Sie sind hier stärker als sonst!${extra}`
-    : `Die Runensteine tragen Wörter. Bring jedes zu seiner Station: ${liste}. Tippe dorthin, wo du hinlaufen willst. Weiche den Orks aus: Sie sind hier stärker als sonst!${extra}`, getragen ? '' : 'oben', 14000);
+  nachricht(`${STUFEN_TEXT[stufe]}: ${liste}. Tippe dorthin, wo du hinlaufen willst. Weiche den Orks aus: Sie sind hier stärker als sonst!${extra}`, getragen ? '' : 'oben', 14000);
   // Was das Tier kann, steht danach – außer es ist inzwischen etwas anderes zu lesen
   const start = $q('.rs-nachricht').innerHTML;
   if (tierText) setTimeout(() => { const n = $q('.rs-nachricht'); if (n && !vorbei && n.innerHTML === start) nachricht(tierText, 'gut', 6000); }, 13500);

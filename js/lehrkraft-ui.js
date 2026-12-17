@@ -11,6 +11,7 @@ import { zeigeSiegelPruefung } from './wochenrune-ui.js';
 import { starteRunen } from './minispiel.js';
 import { KARTEN } from './laufkarten.js';
 import { newRun, RUNEN_MORGEN } from './logic.js';
+import { stufenDer, STUFEN_NAMEN } from './runen.js';
 import { zeigeRaetseltor } from './raetseltor.js';
 
 const reg = () => registryAus(G.REGISTRY);
@@ -108,23 +109,23 @@ function einstellungen() {
 
 // Minispiel „Die verstreuten Runen“ ausprobieren: jede Karte mit jeder Stufe. Läuft in einem Probe-Lauf
 // (erste Heldenfigur, Start-Rucksack); der echte Lauf bleibt unberührt, es wird nichts gespeichert und kein Gold verbucht.
-const STUFEN_NAMEN = [[1, 'Stufe 1: Nomen, Verben, Adjektive'], [2, 'Stufe 2: dazu Artikel und Pronomen'], [3, 'Stufe 3: die vier Fälle']];
 function minispielWahl() {
-  let ort = 'kleinwurzel', stufe = 1, tier = 'igel';
+  const stufen = stufenDer(G.PROFIL.klassenstufe); // die Stufen der gewählten Klassenstufe
+  let ort = 'kleinwurzel', stufe = stufen[0], tier = 'igel';
   const box = ebene(`
     <h2>${sym('stern')} Minispiel ausprobieren</h2>
     <p class="lk-text">„Die verstreuten Runen“ kommt im Spiel nach Tag ${RUNEN_MORGEN[0] - 1} und nach Tag ${RUNEN_MORGEN[1] - 1}. Hier können Sie jede Karte mit jeder Stufe ausprobieren. Es wird nichts gespeichert.</p>
     <div class="lk-zeile"><span class="lk-name"><b>Karte</b></span><span class="lk-wahl" data-gruppe="ort">${Object.values(KARTEN).map((k) => `<button class="btn small" data-wert="${k.id}">${k.name}</button>`).join('')}</span></div>
-    <div class="lk-zeile"><span class="lk-name"><b>Stufe</b></span><span class="lk-wahl lk-stufen" data-gruppe="stufe">${STUFEN_NAMEN.map(([s, t]) => `<button class="btn small" data-wert="${s}">${t}</button>`).join('')}</span></div>
+    <div class="lk-zeile"><span class="lk-name"><b>Stufe</b></span><span class="lk-wahl lk-stufen" data-gruppe="stufe">${stufen.map((s) => `<button class="btn small" data-wert="${s}">${STUFEN_NAMEN[s]}</button>`).join('')}</span></div>
     <div class="lk-zeile"><span class="lk-name"><b>Begleiter</b></span><span class="lk-wahl" data-gruppe="tier">${G.BEGLEITER.map((b) => `<button class="btn small" data-wert="${b.id}">${b.name}</button>`).join('')}</span></div>
     <div class="row"><button class="btn primary big" data-los>Los!</button><button class="btn" data-tor>Rätseltor ausprobieren</button><button class="btn" data-zurueck>Zurück</button></div>`);
   const markiere = () => {
     box.querySelectorAll('[data-gruppe="ort"] [data-wert]').forEach((b) => b.classList.toggle('primary', b.dataset.wert === ort));
-    box.querySelectorAll('[data-gruppe="stufe"] [data-wert]').forEach((b) => b.classList.toggle('primary', +b.dataset.wert === stufe));
+    box.querySelectorAll('[data-gruppe="stufe"] [data-wert]').forEach((b) => b.classList.toggle('primary', b.dataset.wert === String(stufe)));
     box.querySelectorAll('[data-gruppe="tier"] [data-wert]').forEach((b) => b.classList.toggle('primary', b.dataset.wert === tier));
   };
   box.querySelectorAll('[data-gruppe] [data-wert]').forEach((b) => {
-    b.onclick = () => { const g = b.closest('[data-gruppe]').dataset.gruppe; if (g === 'ort') ort = b.dataset.wert; else if (g === 'tier') tier = b.dataset.wert; else stufe = +b.dataset.wert; markiere(); };
+    b.onclick = () => { const g = b.closest('[data-gruppe]').dataset.gruppe; if (g === 'ort') ort = b.dataset.wert; else if (g === 'tier') tier = b.dataset.wert; else stufe = stufen.find((s) => String(s) === b.dataset.wert); markiere(); };
   });
   markiere();
   box.querySelector('[data-zurueck]').onclick = () => einstellungen();
@@ -140,7 +141,7 @@ function minispielWahl() {
     const echt = G.run;
     G.run = newRun(G.ITEMS, G.KAPITEL[0].gebiete, { hero: G.HEROES[0], fates: G.FATES, freieItems: [] });
     G.run.begleiter = tier;
-    G.run.day = stufe === 1 ? RUNEN_MORGEN[0] : RUNEN_MORGEN[1];
+    G.run.day = stufe === stufen[0] ? RUNEN_MORGEN[0] : RUNEN_MORGEN[1];
     starteRunen(() => { G.run = echt; minispielWahl(); }, { ort, stufe, probe: true });
   };
 }

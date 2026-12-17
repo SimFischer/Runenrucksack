@@ -40,7 +40,7 @@ export function zeigeReisekarte(weiter, opts = {}) {
   const [von1, bis1] = zwei ? region().tage : [1, KAPITEL_TAGE];
   const imKapitel = (t) => t >= von1 && t <= bis1; // Tage auf dieser Karte
   // Das Minispiel kann ausfallen (Themen ausgeschaltet), dann fehlt auch sein Runenstein
-  const mitRunen = runenStufe(run.day, (t) => themaAn(einstellungen(), t), () => 1) > 0;
+  const mitRunen = !!runenStufe(run.day, (t) => themaAn(einstellungen(), t), () => 1, einstellungen().klassenstufe);
   if (run.wege && !opts.auto) { // mit Wegen: Halte statt Tage
     zeigeWegkarte(weiter, { avatar: avatar(opts.held), runen: mitRunen, waehlen: opts.waehlen });
     return;
