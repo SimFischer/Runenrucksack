@@ -14,7 +14,7 @@
 // Ohne Ordner werden keine Fotos gespeichert (nur Prüfung). Größen: Komma-Liste, Standard 1024x768,1180x820,1366x1024.
 // Exit-Code 1, wenn eine Prüfung fehlschlägt.
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -462,6 +462,15 @@ const BILDSCHIRME = [
       const brief = __G.BOTSCHAFTEN.find((b) => b.id === __G.run.brief.id);
       const falsch = [...document.querySelectorAll('#brief-layer [data-a]')].find((b) => b.textContent !== brief.fragen[0].richtig);
       falsch.click(); await __s(500);` },
+  // Briefe für 7/8 und Oberstufe: jeder passt ohne Scrollen auf den Bildschirm, auch mit Antwort und Beleg
+  ...JSON.parse(readFileSync(new URL('../botschaften-oben.json', import.meta.url))).briefe.map((b) => ({ name: 'brief-' + b.id, profil: { ...PROFIL, klassenstufe: b.klasse }, ohneScroll: true, frei: ['.brief-text', '.brief-fragen'], schritte: `${LAUF}
+      const { zeigeBrief } = await import(new URL('js/brief-ui.js', location.href).href), B = __G.BOTSCHAFTEN.find((x) => x.id === '${b.id}');
+      __G.run.brief = { tag: __G.run.day, id: B.id }; zeigeBrief(() => {}); await __s(300); await __klick('#brief-layer .btn[data-oeffnen]', 300);
+      const eng = (wo) => { for (const e of document.querySelectorAll('.brief-text, .brief-fragen')) if (e.scrollHeight > e.clientHeight + 2) throw new Error(wo + ' zu lang: ' + e.className + ' ' + e.scrollHeight + '/' + e.clientHeight); };
+      const tippe = (t) => [...document.querySelectorAll('#brief-layer [data-a]')].find((x) => x.textContent === t).click();
+      eng('Frage 1'); tippe(B.fragen[0].richtig); await __s(150); eng('Beleg 1');
+      const s = [...document.querySelectorAll('[data-satz]')].find((x) => B.fragen[0].textstelle.includes(x.textContent)); s.click(); await __s(150); eng('Antwort 1'); if (!document.querySelector('.af-rueck.richtig')) throw new Error('Beleg nicht angenommen');
+      await __klick('#brief-layer [data-weiter]', 150); eng('Frage 2'); tippe(B.fragen[1].antworten.find((x) => x !== B.fragen[1].richtig)); await __s(300); eng('Falsch 2');` })),
   { name: 'satz-tuer', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}${SATZ}` },
   { name: 'satz-stufe1', profil: PROFIL, ohneScroll: true, schritte: `${LAUF}${SATZ}
       await __klick('#satz-layer [data-rein]', 400); await satzKarte('Eadrun'); await satzKarte('schlägt');` },

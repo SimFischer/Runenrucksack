@@ -1,0 +1,1333 @@
+{
+  "_hinweis": "Briefe für Klasse 7 und 8 (klasse: 7) und die Oberstufe (klasse: 11), gleicher Aufbau wie botschaften.json. Weitere Arten von Fragen: absicht (was will jemand erreichen), ironie, begruendung, argument (Denkfehler und Tricks), sprache (Wortwahl), deutung. textstelle darf mehrere Sätze umfassen, jeder davon zählt als Beleg.",
+  "briefe": [
+    {
+      "id": "k7-agathe-markt",
+      "klasse": 7,
+      "gebiet": "kleinwurzel",
+      "schwierigkeit": 2,
+      "absender": "Agathe, die Marktfrau",
+      "text": "Sei gegrüßt! Auf dem Markt gibt es seit Montag einen neuen Händler. Er heißt Silas und verkauft ein Wundermittel, das gegen jede Krankheit helfen soll. Eine Flasche kostet fünf Goldstücke. Er behauptet, er habe damit selbst seine schlimme Erkältung geheilt. Während er das erzählte, musste er allerdings dreimal niesen. Meine Nachbarin hat trotzdem zwei Flaschen gekauft. Ich habe daran gerochen, und es duftete nach ganz gewöhnlichem Pfefferminztee. Den koche ich selbst, und zwar umsonst. Ich lege dir einen echten Heiltrank bei, den die Heilerin gebraut hat. Deine Agathe",
+      "fragen": [
+        {
+          "art": "widerspruch",
+          "frage": "Was spricht dagegen, dass Silas sich geheilt hat?",
+          "antworten": [
+            "Er hat nur zwei Flaschen verkauft.",
+            "Er ist erst seit Montag da.",
+            "Er ist noch immer erkältet.",
+            "Er verlangt zu viel Gold."
+          ],
+          "richtig": "Er ist noch immer erkältet.",
+          "textstelle": "Während er das erzählte, musste er allerdings dreimal niesen.",
+          "belohnung": {
+            "typ": "item",
+            "id": "heiltrank"
+          }
+        },
+        {
+          "art": "schliessen",
+          "frage": "Was ist wahrscheinlich in den Flaschen?",
+          "antworten": [
+            "ein Gift",
+            "ein Heiltrank",
+            "Honigwasser",
+            "Pfefferminztee"
+          ],
+          "richtig": "Pfefferminztee",
+          "textstelle": "Ich habe daran gerochen, und es duftete nach ganz gewöhnlichem Pfefferminztee.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "k7-veit-aushang",
+      "klasse": 7,
+      "gebiet": "kleinwurzel",
+      "schwierigkeit": 2,
+      "absender": "Veit, der Torwächter (Aushang am Tor)",
+      "text": "Das Tor von Kleinwurzel wird bei Sonnenuntergang geschlossen und bei Sonnenaufgang geöffnet. Wer später kommt, muss im Gasthaus vor der Mauer übernachten. Eine Ausnahme gilt nur für Boten mit einem versiegelten Brief. Sie dürfen zu jeder Stunde klopfen, sofern sie allein reisen. Karren bleiben nachts in jedem Fall draußen. Gestern bat mich ein Bote, auch seine drei Freunde einzulassen. Er zeigte mir einen versiegelten Brief, und trotzdem blieb das Tor zu. Er schimpfte laut, doch Regeln gelten für alle. Wer diesen Aushang genau liest, bekommt von mir eine Laterne. Veit, Torwächter",
+      "fragen": [
+        {
+          "art": "schliessen",
+          "frage": "Welche Regel hat der Bote übersehen?",
+          "antworten": [
+            "Boten brauchen ein Siegel.",
+            "Boten dürfen nicht klopfen.",
+            "Boten müssen im Gasthaus schlafen.",
+            "Boten müssen nachts allein kommen."
+          ],
+          "richtig": "Boten müssen nachts allein kommen.",
+          "textstelle": "Sie dürfen zu jeder Stunde klopfen, sofern sie allein reisen.",
+          "belohnung": {
+            "typ": "item",
+            "id": "laterne"
+          }
+        },
+        {
+          "art": "finden",
+          "frage": "Was gilt nachts für Karren?",
+          "antworten": [
+            "Sie dürfen hinein, wenn jemand klopft.",
+            "Sie dürfen mit einem Brief hinein.",
+            "Sie kosten eine Gebühr.",
+            "Sie müssen immer draußen bleiben."
+          ],
+          "richtig": "Sie müssen immer draußen bleiben.",
+          "textstelle": "Karren bleiben nachts in jedem Fall draußen.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "k7-ilse-drachen",
+      "klasse": 7,
+      "gebiet": "kleinwurzel",
+      "schwierigkeit": 3,
+      "absender": "Ilse aus Kleinwurzel",
+      "text": "Hallo! Mein Bruder Jonas sagt, ich hätte seinen Papierdrachen kaputt gemacht. Das stimmt überhaupt nicht. Ich habe ihn gestern nicht einmal angefasst. Ich wollte nur ausprobieren, ob er wirklich so hoch fliegt, wie Jonas immer angibt. Auf dem Hügel war plötzlich ein starker Wind, und dafür kann ich schließlich nichts. Der Drachen ist ganz von selbst in die Eiche geflogen. Außerdem hätte Jonas ihn ja besser verstecken können. Jetzt redet er nicht mehr mit mir, und beim Abendessen war es furchtbar still. Ich habe ihm heimlich buntes Papier und Leim vor die Tür gelegt. Sag ihm bitte nicht, von wem das kommt. Deine Ilse",
+      "fragen": [
+        {
+          "art": "widerspruch",
+          "frage": "Welche Aussage von Ilse kann nicht stimmen?",
+          "antworten": [
+            "Auf dem Hügel sei starker Wind gewesen.",
+            "Es sei beim Abendessen still gewesen.",
+            "Jonas rede nicht mehr mit ihr.",
+            "Sie habe den Drachen nicht angefasst."
+          ],
+          "richtig": "Sie habe den Drachen nicht angefasst.",
+          "textstelle": "Ich habe ihn gestern nicht einmal angefasst. Ich wollte nur ausprobieren, ob er wirklich so hoch fliegt, wie Jonas immer angibt.",
+          "belohnung": {
+            "typ": "item",
+            "id": "sturm"
+          }
+        },
+        {
+          "art": "stimmung",
+          "frage": "Wie fühlt sich Ilse wirklich?",
+          "antworten": [
+            "Der Streit ist ihr egal.",
+            "Sie hat ein schlechtes Gewissen.",
+            "Sie ist stolz auf ihren Flug.",
+            "Sie ist wütend auf den Wind."
+          ],
+          "richtig": "Sie hat ein schlechtes Gewissen.",
+          "textstelle": "Ich habe ihm heimlich buntes Papier und Leim vor die Tür gelegt. Sag ihm bitte nicht, von wem das kommt.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "k7-ottilie-schamane",
+      "klasse": 7,
+      "gebiet": "kleinwurzel",
+      "schwierigkeit": 3,
+      "absender": "Ottilie vom Kräutergarten",
+      "hinweis": {
+        "gegner": "schamane",
+        "kraft": "gift",
+        "prozent": 30
+      },
+      "text": "Sei gegrüßt! Hier schreibt Ottilie vom Kräutergarten. In der letzten Woche hat ein Ork-Schamane dreimal unser Dorf angegriffen. Am Montag regnete es in Strömen, und er zauberte trotzdem weiter. Am Mittwoch warfen die Bauern Steine nach ihm, doch er lachte nur. Am Freitag hatte er unterwegs von meinen giftigen Tollkirschen genascht. Kaum hob er den Stab, wurde er grün im Gesicht und vergaß alle Zaubersprüche. Mein Nachbar meint, der Regen vom Montag habe den Schamanen krank gemacht. Das kann nicht sein, denn am Mittwoch war er noch kerngesund. Ziehe deine eigenen Schlüsse daraus! Deine Ottilie",
+      "fragen": [
+        {
+          "art": "schliessen",
+          "frage": "Was hat den Schamanen geschwächt?",
+          "antworten": [
+            "der starke Regen",
+            "die schweren Steine",
+            "die Tollkirschen",
+            "ein falscher Zauberspruch"
+          ],
+          "richtig": "die Tollkirschen",
+          "textstelle": "Am Freitag hatte er unterwegs von meinen giftigen Tollkirschen genascht. Kaum hob er den Stab, wurde er grün im Gesicht und vergaß alle Zaubersprüche.",
+          "belohnung": {
+            "typ": "item",
+            "id": "gift"
+          }
+        },
+        {
+          "art": "begruendung",
+          "frage": "Wie widerlegt Ottilie ihren Nachbarn?",
+          "antworten": [
+            "Am Montag hat es gar nicht geregnet.",
+            "Der Nachbar hat den Schamanen nie gesehen.",
+            "Ein Schamane wird niemals krank.",
+            "Nach dem Regen war der Schamane noch gesund."
+          ],
+          "richtig": "Nach dem Regen war der Schamane noch gesund.",
+          "textstelle": "Das kann nicht sein, denn am Mittwoch war er noch kerngesund.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "k7-wulf-pferd",
+      "klasse": 7,
+      "gebiet": "hrossmark",
+      "schwierigkeit": 2,
+      "absender": "Wulf, der Pferdehändler (Anzeige)",
+      "text": "Zu verkaufen: Sturmwind, das beste Pferd der Hrossmark! Er ist ruhig und erfahren, denn er hat schon sehr viele Winter erlebt. Beim Reiten bleibt genug Zeit, um die Landschaft zu genießen. Hindernisse überspringt er nicht, sondern er geht klug um sie herum. Auf der Wiese denkt er gern nach, am liebsten den ganzen Tag. Der Preis ist niedrig, weil ich ein großes Herz habe. Wer ihn heute kauft, bekommt einen Sack Hafer dazu. Ein Umtausch ist leider nicht möglich. Dein Wulf, der ehrlichste Händler des Landes",
+      "fragen": [
+        {
+          "art": "absicht",
+          "frage": "Was umschreibt Wulf mit dem Wort „erfahren“?",
+          "antworten": [
+            "Das Pferd ist alt.",
+            "Das Pferd ist berühmt.",
+            "Das Pferd ist klug.",
+            "Das Pferd ist wild."
+          ],
+          "richtig": "Das Pferd ist alt.",
+          "textstelle": "Er ist ruhig und erfahren, denn er hat schon sehr viele Winter erlebt.",
+          "belohnung": {
+            "typ": "item",
+            "id": "hafer"
+          }
+        },
+        {
+          "art": "schliessen",
+          "frage": "Wie ist Sturmwind beim Reiten?",
+          "antworten": [
+            "schreckhaft",
+            "sehr langsam",
+            "sehr schnell",
+            "störrisch"
+          ],
+          "richtig": "sehr langsam",
+          "textstelle": "Beim Reiten bleibt genug Zeit, um die Landschaft zu genießen.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "k7-gerda-wette",
+      "klasse": 7,
+      "gebiet": "hrossmark",
+      "schwierigkeit": 2,
+      "absender": "Gerda aus dem Stall der Weißen Feste",
+      "text": "Hallo! Gestern haben Knut und Leif gewettet, wer schneller zur alten Weide reitet. Beide Sättel lagen schon auf dem Zaun bereit. Leif lockerte heimlich eine Schnalle an Knuts Sattel. Kurz danach tauschte Knut die beiden Sättel, weil seiner immer drückte. Leif war gerade am Brunnen und erfuhr nichts davon. Nach hundert Schritten lag Leif im Gras. Knut hielt sofort an und half ihm auf. Leif wurde rot und murmelte, die Schnalle sei wohl alt gewesen. Seitdem putzt er jeden Morgen Knuts Pferd, obwohl ihn niemand darum gebeten hat. Deine Gerda",
+      "fragen": [
+        {
+          "art": "schliessen",
+          "frage": "Warum fiel Leif vom Pferd?",
+          "antworten": [
+            "Er hatte seine eigene Schnalle vergessen.",
+            "Er saß auf dem Sattel mit der lockeren Schnalle.",
+            "Knut hatte ihn heimlich vom Pferd geschubst.",
+            "Sein Pferd erschrak vor der alten Weide."
+          ],
+          "richtig": "Er saß auf dem Sattel mit der lockeren Schnalle.",
+          "textstelle": "Leif lockerte heimlich eine Schnalle an Knuts Sattel. Kurz danach tauschte Knut die beiden Sättel, weil seiner immer drückte.",
+          "belohnung": {
+            "typ": "item",
+            "id": "zaumzeug"
+          }
+        },
+        {
+          "art": "absicht",
+          "frage": "Warum putzt Leif jetzt Knuts Pferd?",
+          "antworten": [
+            "Er hat die Wette verloren.",
+            "Er schämt sich für seinen Streich.",
+            "Er will das Pferd kaufen.",
+            "Gerda hat es ihm befohlen."
+          ],
+          "richtig": "Er schämt sich für seinen Streich.",
+          "textstelle": "Leif wurde rot und murmelte, die Schnalle sei wohl alt gewesen. Seitdem putzt er jeden Morgen Knuts Pferd, obwohl ihn niemand darum gebeten hat.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "k7-swantje-gasthaus",
+      "klasse": 7,
+      "gebiet": "hrossmark",
+      "schwierigkeit": 3,
+      "absender": "Swantje, die Pfeilmacherin (an Wirt Olaf)",
+      "text": "Lieber Olaf! Ich danke dir für die wunderbare Nacht in deinem Gasthaus. Selten hatte ich so viel Gesellschaft, denn in meinem Bett wohnten schon drei Mäuse. Das Dach ist herrlich luftig, und so konnte ich vom Kissen aus die Sterne zählen. Als es zu regnen begann, sparte ich mir sogar das Waschen. Auch deine Suppe werde ich nie vergessen, obwohl ich mir große Mühe gebe. Nur das Körbchen deines Hundes sah wirklich gemütlich aus. Ich empfehle dein Haus gern weiter, und zwar an alle Orks. Für meine Weiterreise habe ich mir ein Zelt gekauft. Deine Swantje",
+      "fragen": [
+        {
+          "art": "ironie",
+          "frage": "Was ist mit dem „herrlich luftigen“ Dach gemeint?",
+          "antworten": [
+            "Das Dach hat Löcher.",
+            "Das Dach ist ganz neu.",
+            "Das Dach ist sehr hoch.",
+            "Das Zimmer ist gut gelüftet."
+          ],
+          "richtig": "Das Dach hat Löcher.",
+          "textstelle": "Das Dach ist herrlich luftig, und so konnte ich vom Kissen aus die Sterne zählen. Als es zu regnen begann, sparte ich mir sogar das Waschen.",
+          "belohnung": {
+            "typ": "item",
+            "id": "bogen"
+          }
+        },
+        {
+          "art": "ironie",
+          "frage": "Wie ist die Empfehlung an die Orks gemeint?",
+          "antworten": [
+            "Das Haus ist groß genug für Orks.",
+            "Nur Feinden wünscht sie diese Unterkunft.",
+            "Orks sind angenehme Gäste.",
+            "Swantje ist mit Orks befreundet."
+          ],
+          "richtig": "Nur Feinden wünscht sie diese Unterkunft.",
+          "textstelle": "Ich empfehle dein Haus gern weiter, und zwar an alle Orks.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "k7-arne-haeuptling",
+      "klasse": 7,
+      "gebiet": "hrossmark",
+      "schwierigkeit": 3,
+      "absender": "Arne, der Köhlerjunge",
+      "hinweis": {
+        "gegner": "haeuptling",
+        "kraft": "feuer",
+        "prozent": 30
+      },
+      "text": "Hallo! Ich bin Arne und wohne bei den Köhlern am Waldrand. Vor drei Tagen ritt der Wolfsreiter-Häuptling mit seinen Leuten an unserer Hütte vorbei. Meine Schwester und ich versteckten uns hinter dem Holzstapel. Der Häuptling brüllte, er fürchte nichts auf der Welt. Da öffnete Vater den Kohlenmeiler, und Funken flogen heraus. Der Häuptling wurde blass und befahl, sofort einen anderen Weg zu nehmen. Seine Reiter wunderten sich, denn der andere Weg war viel länger. Er erklärte ihnen, dort sei die Aussicht schöner. Meine Schwester musste sich den Mund zuhalten, um nicht zu lachen. Dein Arne",
+      "fragen": [
+        {
+          "art": "schliessen",
+          "frage": "Wovor fürchtet sich der Häuptling?",
+          "antworten": [
+            "vor dem dunklen Wald",
+            "vor Feuer",
+            "vor seinen Reitern",
+            "vor weiten Wegen"
+          ],
+          "richtig": "vor Feuer",
+          "textstelle": "Da öffnete Vater den Kohlenmeiler, und Funken flogen heraus. Der Häuptling wurde blass und befahl, sofort einen anderen Weg zu nehmen.",
+          "belohnung": {
+            "typ": "item",
+            "id": "feuer"
+          }
+        },
+        {
+          "art": "absicht",
+          "frage": "Warum redet der Häuptling von der schönen Aussicht?",
+          "antworten": [
+            "Er kennt den kürzeren Weg nicht.",
+            "Er reist gern durch schöne Gegenden.",
+            "Er will seine Angst nicht zugeben.",
+            "Er will seine Reiter belohnen."
+          ],
+          "richtig": "Er will seine Angst nicht zugeben.",
+          "textstelle": "Er erklärte ihnen, dort sei die Aussicht schöner.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "k7-ketil-hammer",
+      "klasse": 7,
+      "gebiet": "duramar",
+      "schwierigkeit": 2,
+      "absender": "Ketil, der Grubenwart",
+      "text": "Sei gegrüßt! Heute Nacht verschwand der goldene Hammer aus der großen Halle. Um Mitternacht hing er noch am Haken, und um sechs Uhr war er fort. Nur drei Zwerge haben einen Schlüssel. Dagny stand die ganze Nacht mit zwei anderen Wachen am Tor. Ulf sagt, er habe zu Hause geschlafen und nichts bemerkt. Er fragte mich, warum der Dieb ausgerechnet die Lampe umgestoßen habe. Dabei hatte ich ihm von der Lampe gar nichts erzählt. Der dritte Schlüssel gehört mir. Hilf mir bitte, die richtigen Schlüsse zu ziehen! Dein Ketil",
+      "fragen": [
+        {
+          "art": "schliessen",
+          "frage": "Wer verrät sich durch seine Worte?",
+          "antworten": [
+            "Dagny",
+            "eine der Wachen",
+            "Ketil",
+            "Ulf"
+          ],
+          "richtig": "Ulf",
+          "textstelle": "Er fragte mich, warum der Dieb ausgerechnet die Lampe umgestoßen habe. Dabei hatte ich ihm von der Lampe gar nichts erzählt.",
+          "belohnung": {
+            "typ": "item",
+            "id": "hammer"
+          }
+        },
+        {
+          "art": "begruendung",
+          "frage": "Warum kann es Dagny nicht gewesen sein?",
+          "antworten": [
+            "Andere Wachen waren die ganze Nacht dabei.",
+            "Dagny besitzt keinen Schlüssel.",
+            "Dagny hat zu Hause geschlafen.",
+            "Dagny kennt die große Halle nicht."
+          ],
+          "richtig": "Andere Wachen waren die ganze Nacht dabei.",
+          "textstelle": "Dagny stand die ganze Nacht mit zwei anderen Wachen am Tor.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "k7-solveig-hoehlen",
+      "klasse": 7,
+      "gebiet": "duramar",
+      "schwierigkeit": 3,
+      "absender": "Solveig, die Bergführerin",
+      "hinweis": {
+        "gegner": "drachenwurm",
+        "kraft": "eis",
+        "prozent": 30
+      },
+      "text": "Sei gegrüßt! Unsere alten Karten zeigen vier Höhlen, in denen der Drachenwurm schlafen könnte. Die erste liegt neben der großen Schmiede, die zweite über einer heißen Quelle. Die dritte ist trocken und warm wie ein Backofen. Durch die vierte fließt Schmelzwasser, und an ihren Wänden hängen Eiszapfen. In den ersten drei Höhlen fanden wir abgestreifte Schuppen. Vor dem Eingang der vierten kehrten seine Spuren jedes Mal wieder um. Ein Händler wollte mir trotzdem ein Feuerschwert gegen den Drachenwurm verkaufen. Ich habe laut gelacht und ihn weggeschickt. Nimm lieber diesen Kristall mit, wenn du hinuntersteigst. Deine Solveig",
+      "fragen": [
+        {
+          "art": "finden",
+          "frage": "Woran erkennt Solveig, dass er in drei Höhlen war?",
+          "antworten": [
+            "an abgestreiften Schuppen",
+            "an alten Karten",
+            "an geschmolzenen Wänden",
+            "an warmem Wasser"
+          ],
+          "richtig": "an abgestreiften Schuppen",
+          "textstelle": "In den ersten drei Höhlen fanden wir abgestreifte Schuppen.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        },
+        {
+          "art": "schliessen",
+          "frage": "Was meidet der Drachenwurm?",
+          "antworten": [
+            "Dunkelheit",
+            "Hitze",
+            "Kälte",
+            "Trockenheit"
+          ],
+          "richtig": "Kälte",
+          "textstelle": "Durch die vierte fließt Schmelzwasser, und an ihren Wänden hängen Eiszapfen. In den ersten drei Höhlen fanden wir abgestreifte Schuppen. Vor dem Eingang der vierten kehrten seine Spuren jedes Mal wieder um.",
+          "belohnung": {
+            "typ": "item",
+            "id": "eis"
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "k7-brynja-tagebuch",
+      "klasse": 7,
+      "gebiet": "duramar",
+      "schwierigkeit": 3,
+      "absender": "Aus dem Tagebuch von Brynja, einem Lehrling der Schmiede",
+      "text": "Erster Tag: Meister Torsten hat mich angebrüllt, weil ich den Hammer falsch hielt. Er ist ein Ungeheuer. Dritter Tag: Ich musste dieselbe Klinge zwanzigmal schmieden. Er sagte nur, sie sei schief. Achter Tag: Heute ist mir die Zange abgerutscht. Er stieß mich so grob zur Seite, dass ich hinfiel. Dann sah ich das glühende Eisen genau dort liegen, wo ich gestanden hatte. Seine Hand war verbrannt, doch er schimpfte nur über meine Zange. Zwölfter Tag: Ich habe die Klinge zum dreißigsten Mal geschmiedet. Er sah sie lange an und hängte sie wortlos neben seine eigenen. Ich glaube, ich bleibe noch ein Jahr.",
+      "fragen": [
+        {
+          "art": "absicht",
+          "frage": "Warum stieß der Meister Brynja zur Seite?",
+          "antworten": [
+            "aus Versehen beim Stolpern",
+            "aus Wut über die falsche Zange",
+            "um Brynja vor dem Eisen zu schützen",
+            "um selbst weiterzuarbeiten"
+          ],
+          "richtig": "um Brynja vor dem Eisen zu schützen",
+          "textstelle": "Dann sah ich das glühende Eisen genau dort liegen, wo ich gestanden hatte. Seine Hand war verbrannt, doch er schimpfte nur über meine Zange.",
+          "belohnung": {
+            "typ": "item",
+            "id": "schild"
+          }
+        },
+        {
+          "art": "schliessen",
+          "frage": "Was zeigt der Meister am zwölften Tag, ohne es zu sagen?",
+          "antworten": [
+            "Die Klinge gehört jetzt ihm.",
+            "Die Klinge ist gelungen.",
+            "Die Klinge ist noch schief.",
+            "Die Klinge soll verkauft werden."
+          ],
+          "richtig": "Die Klinge ist gelungen.",
+          "textstelle": "Er sah sie lange an und hängte sie wortlos neben seine eigenen.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "k7-torben-geruecht",
+      "klasse": 7,
+      "gebiet": "aldamar",
+      "schwierigkeit": 2,
+      "absender": "Torben, der Laternenmann",
+      "text": "Guten Morgen! Heute früh sagte mir die Bäckerin, ein Ork sei durch die Stadtmauer gebrochen. Sie hatte es vom Schuster gehört. Der Schuster sprach nur von einem Loch in der Mauer, so groß wie ein Fass. Er wusste es vom Maurer. Also ging ich selbst hin. Der Maurer lachte und zeigte mir eine Lücke, durch die gerade einmal eine Maus passt. Bis zum Mittag hatte er sie geschlossen. Trotzdem erzählt man am Südtor inzwischen von hundert Orks. Ab heute glaube ich nur noch, was ich selbst gesehen habe. Dein Torben",
+      "fragen": [
+        {
+          "art": "finden",
+          "frage": "Wie groß war das Loch wirklich?",
+          "antworten": [
+            "so groß wie ein Fass",
+            "so groß wie ein Mauseloch",
+            "so groß wie ein Ork",
+            "so groß wie ein Tor"
+          ],
+          "richtig": "so groß wie ein Mauseloch",
+          "textstelle": "Der Maurer lachte und zeigte mir eine Lücke, durch die gerade einmal eine Maus passt.",
+          "belohnung": {
+            "typ": "item",
+            "id": "laterne"
+          }
+        },
+        {
+          "art": "schliessen",
+          "frage": "Was geschieht mit der Nachricht, obwohl das Loch zu ist?",
+          "antworten": [
+            "Sie wird endlich richtiggestellt.",
+            "Sie wird geheim gehalten.",
+            "Sie wird noch weiter übertrieben.",
+            "Sie wird schnell vergessen."
+          ],
+          "richtig": "Sie wird noch weiter übertrieben.",
+          "textstelle": "Trotzdem erzählt man am Südtor inzwischen von hundert Orks.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 2
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "k7-magda-wetter",
+      "klasse": 7,
+      "gebiet": "aldamar",
+      "schwierigkeit": 3,
+      "absender": "Magda, die Wetterbeobachterin",
+      "hinweis": {
+        "gegner": "kriegsherr",
+        "kraft": "blitz",
+        "prozent": 20
+      },
+      "text": "Sei gegrüßt! Von meinem Turm aus beobachte ich jeden Tag den Himmel und das Lager der Orks. Beides schreibe ich in mein Heft. Bei Regen üben die Orks mit ihren Schwertern, und der Kriegsherr brüllt Befehle. Bei Schnee üben sie ebenfalls. Nur an vier Tagen in diesem Monat zeigte sich der Kriegsherr nicht. An allen vier Tagen hatte ich schwarze Wolken und fernes Donnern notiert. Gestern legte er sogar seine eiserne Krone ab und versteckte sie unter einem Wagen. Unser Hauptmann vermutet, der Kriegsherr sei krank. Ich vermute etwas anderes. Deine Magda",
+      "fragen": [
+        {
+          "art": "schliessen",
+          "frage": "Wann zeigt sich der Kriegsherr nicht?",
+          "antworten": [
+            "wenn die Orks üben",
+            "wenn ein Gewitter aufzieht",
+            "wenn es lange regnet",
+            "wenn es stark schneit"
+          ],
+          "richtig": "wenn ein Gewitter aufzieht",
+          "textstelle": "Nur an vier Tagen in diesem Monat zeigte sich der Kriegsherr nicht. An allen vier Tagen hatte ich schwarze Wolken und fernes Donnern notiert.",
+          "belohnung": {
+            "typ": "item",
+            "id": "blitz"
+          }
+        },
+        {
+          "art": "absicht",
+          "frage": "Warum legte er wohl die Krone ab?",
+          "antworten": [
+            "Er fürchtete sich vor Dieben.",
+            "Er hatte Angst, dass sie Blitze anzieht.",
+            "Er wollte kein Anführer mehr sein.",
+            "Sie war ihm zu schwer geworden."
+          ],
+          "richtig": "Er hatte Angst, dass sie Blitze anzieht.",
+          "textstelle": "Gestern legte er sogar seine eiserne Krone ab und versteckte sie unter einem Wagen.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "k7-lorenz-festmahl",
+      "klasse": 7,
+      "gebiet": "aldamar",
+      "schwierigkeit": 3,
+      "absender": "Lorenz, der Page",
+      "text": "Hallo! Heute durfte ich zum ersten Mal beim Festmahl bedienen. Meine Tante sagt, ein guter Page sieht alles und sagt nichts. Also sah ich, wie Ritter Kuno sein Messer in die Suppe fallen ließ. Ich brachte ihm wortlos ein neues. Ich sah auch, wie Fräulein Adele ihr Brot unter dem Tisch verschwinden ließ. Zuerst dachte ich, sie habe einen Hund dabei. Später traf ich sie im Hof bei den Kindern, die vor den Orks geflohen sind. Sie legte den Finger auf die Lippen. Beim Abräumen lagen in meinem Korb plötzlich acht Brote. Den Korb habe ich leider im Hof vergessen. Meine Tante fragt, wie es war, und ich sage nichts. Dein Lorenz",
+      "fragen": [
+        {
+          "art": "schliessen",
+          "frage": "Was tat Adele mit dem Brot?",
+          "antworten": [
+            "Sie aß es heimlich selbst.",
+            "Sie fütterte damit ihren Hund.",
+            "Sie gab es den geflohenen Kindern.",
+            "Sie warf es im Hof weg."
+          ],
+          "richtig": "Sie gab es den geflohenen Kindern.",
+          "textstelle": "Später traf ich sie im Hof bei den Kindern, die vor den Orks geflohen sind.",
+          "belohnung": {
+            "typ": "item",
+            "id": "brot"
+          }
+        },
+        {
+          "art": "ironie",
+          "frage": "Warum hat Lorenz den Korb „leider vergessen“?",
+          "antworten": [
+            "Er hatte Angst vor seiner Tante.",
+            "Er war nach dem Festmahl zu müde.",
+            "Er wollte Adele verraten.",
+            "Er wollte den Kindern heimlich helfen."
+          ],
+          "richtig": "Er wollte den Kindern heimlich helfen.",
+          "textstelle": "Beim Abräumen lagen in meinem Korb plötzlich acht Brote. Den Korb habe ich leider im Hof vergessen.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "k11-edwin-bericht",
+      "klasse": 11,
+      "gebiet": "kleinwurzel",
+      "schwierigkeit": 3,
+      "absender": "Bürgermeister Edwin (Bericht an den Rat)",
+      "text": "Hochverehrter Rat! Mit Freude darf ich berichten, dass die Verteidigung unseres Dorfes ein voller Erfolg war. Zwar haben die Orks das Tor, die Scheune und den Brunnen umgestaltet, doch der Dorfplatz wirkt dadurch angenehm weitläufig. Unsere Wachen zogen sich planmäßig zurück, und zwar so zügig, dass einige ihre Stiefel stehen ließen. Niemand konnte voraussehen, dass die Orks angreifen würden. Dass die Schmiedin mich dreimal schriftlich gewarnt hat, tut nichts zur Sache. Ich selbst habe den Kampf aus dem Rübenkeller geleitet, weil man von dort den besten Überblick hat. Für den Wiederaufbau erbitte ich eine bescheidene Summe. Edwin, Bürgermeister",
+      "fragen": [
+        {
+          "art": "widerspruch",
+          "frage": "Welche Behauptung widerlegt Edwin durch eine eigene Angabe?",
+          "antworten": [
+            "Das Dorf brauche Geld für den Wiederaufbau.",
+            "Die Schmiedin habe ihm geschrieben.",
+            "Die Wachen hätten sich zurückgezogen.",
+            "Niemand habe den Angriff voraussehen können."
+          ],
+          "richtig": "Niemand habe den Angriff voraussehen können.",
+          "textstelle": "Niemand konnte voraussehen, dass die Orks angreifen würden. Dass die Schmiedin mich dreimal schriftlich gewarnt hat, tut nichts zur Sache.",
+          "belohnung": {
+            "typ": "item",
+            "id": "stiefel"
+          }
+        },
+        {
+          "art": "sprache",
+          "frage": "Welches rhetorische Mittel ist „umgestaltet“?",
+          "antworten": [
+            "ein Euphemismus",
+            "eine Anapher",
+            "eine Hyperbel",
+            "eine Personifikation"
+          ],
+          "richtig": "ein Euphemismus",
+          "textstelle": "Zwar haben die Orks das Tor, die Scheune und den Brunnen umgestaltet, doch der Dorfplatz wirkt dadurch angenehm weitläufig.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "k11-quirin-horn",
+      "klasse": 11,
+      "gebiet": "kleinwurzel",
+      "schwierigkeit": 3,
+      "absender": "Magister Quirin, Gelehrter auf der Durchreise",
+      "hinweis": {
+        "gegner": "pluenderer",
+        "kraft": "blitz",
+        "prozent": 30
+      },
+      "text": "Seit Wochen streitet man im „Krummen Kessel“, was den Anführer der Plünderer vertreibt. Ein Bauer schwört auf sein Horn, denn zweimal floh der Ork, kurz nachdem er hineingeblasen hatte. Ich habe die Aufzeichnungen des Nachtwächters geprüft. Fünfmal blies der Bauer bei klarem Himmel, und der Plünderer aß seelenruhig weiter. Zweimal blies er bei Gewitter, und beide Male rannte der Ork davon. Einmal blies er gar nicht, weil er schlief, und dennoch floh der Ork beim ersten Blitz in den Wald. Der Bauer hält seine Theorie für bewiesen, denn er erinnert sich nur an die Erfolge. Wer Ursache und Zufall verwechselt, steht irgendwann mit einem Horn vor einem Ork, der keine Eile hat. Quirin",
+      "fragen": [
+        {
+          "art": "begruendung",
+          "frage": "Welche Beobachtung zeigt, dass es ohne Horn geht?",
+          "antworten": [
+            "Der Nachtwächter schrieb alles auf.",
+            "Der Ork aß bei klarem Himmel weiter.",
+            "Der Ork floh auch, als der Bauer schlief.",
+            "Der Ork floh zweimal nach dem Hornsignal."
+          ],
+          "richtig": "Der Ork floh auch, als der Bauer schlief.",
+          "textstelle": "Einmal blies er gar nicht, weil er schlief, und dennoch floh der Ork beim ersten Blitz in den Wald.",
+          "belohnung": {
+            "typ": "item",
+            "id": "blitz"
+          }
+        },
+        {
+          "art": "argument",
+          "frage": "Welchen Denkfehler macht der Bauer laut Quirin?",
+          "antworten": [
+            "Er beachtet nur, was zu seiner Meinung passt.",
+            "Er hält Gerüchte für Tatsachen.",
+            "Er schließt von sich auf andere.",
+            "Er verlässt sich blind auf Gelehrte."
+          ],
+          "richtig": "Er beachtet nur, was zu seiner Meinung passt.",
+          "textstelle": "Der Bauer hält seine Theorie für bewiesen, denn er erinnert sich nur an die Erfolge.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "k11-hedda-nachruf",
+      "klasse": 11,
+      "gebiet": "kleinwurzel",
+      "schwierigkeit": 3,
+      "absender": "Dorfschreiberin Hedda (Nachruf am Rathaus)",
+      "text": "Wir nehmen Abschied von Kasimir Krug, dem langjährigen Verwalter unserer Dorfkasse. Er war ein Mann, der das Gold liebte und sich nur ungern davon trennte. Nie hat man ihn schlecht über andere reden hören, denn er redete mit niemandem. Arme klopften an seine Tür nur ein einziges Mal. In den letzten Jahren erweiterte er sein Haus um drei Stockwerke, während die Dorfkasse auf rätselhafte Weise schrumpfte. Zu seiner Beerdigung kamen so viele Menschen wie selten, denn alle wollten ganz sichergehen. Möge er in Frieden ruhen, und möge sein Nachfolger zählen können. Hedda, Dorfschreiberin",
+      "fragen": [
+        {
+          "art": "absicht",
+          "frage": "Welchen Verdacht legt Hedda nahe?",
+          "antworten": [
+            "Kasimir hat Gold aus der Kasse genommen.",
+            "Kasimir hat heimlich den Armen geholfen.",
+            "Kasimir hat sein Erbe verschwendet.",
+            "Kasimir wurde von Neidern verleumdet."
+          ],
+          "richtig": "Kasimir hat Gold aus der Kasse genommen.",
+          "textstelle": "In den letzten Jahren erweiterte er sein Haus um drei Stockwerke, während die Dorfkasse auf rätselhafte Weise schrumpfte.",
+          "belohnung": {
+            "typ": "item",
+            "id": "gold"
+          }
+        },
+        {
+          "art": "ironie",
+          "frage": "Warum kamen laut Hedda so viele zur Beerdigung?",
+          "antworten": [
+            "Sie hofften auf ein Erbe.",
+            "Sie trauerten aufrichtig um ihn.",
+            "Sie waren froh, dass er fort ist.",
+            "Sie wollten Heddas Rede hören."
+          ],
+          "richtig": "Sie waren froh, dass er fort ist.",
+          "textstelle": "Zu seiner Beerdigung kamen so viele Menschen wie selten, denn alle wollten ganz sichergehen.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "k11-eule-glocke",
+      "klasse": 11,
+      "gebiet": "kleinwurzel",
+      "schwierigkeit": 3,
+      "absender": "die Eulenbibliothekarin",
+      "text": "In einem alten Buch fand ich folgende Geschichte. Ein Dorf besaß eine Glocke, die vor Feuer warnen sollte. Weil ihr Läuten den Schlaf störte, umwickelte man den Klöppel mit Wolle. Die Nächte wurden ruhig, und der Bürgermeister bekam für seine kluge Entscheidung einen Orden. Einige Alte murrten, doch man erklärte ihnen freundlich, es habe ja seit Jahren nicht gebrannt. Im Herbst fiel eine Kerze um. Der Wächter zog die ganze Nacht am Seil. Am Morgen lobte man auf der verkohlten Straße, wie ungestört alle geschlafen hätten. Ich lese diese Geschichte jedes Mal, wenn mir jemand sagt, meine Warnungen seien zu laut. Deine Eule",
+      "fragen": [
+        {
+          "art": "deutung",
+          "frage": "Wofür steht die umwickelte Glocke?",
+          "antworten": [
+            "für den Wunsch nach Frieden im Land",
+            "für Dinge, die niemand mehr braucht",
+            "für Regeln, die alle befolgen",
+            "für Warnungen, die man nicht hören will"
+          ],
+          "richtig": "für Warnungen, die man nicht hören will",
+          "textstelle": "Ich lese diese Geschichte jedes Mal, wenn mir jemand sagt, meine Warnungen seien zu laut.",
+          "belohnung": {
+            "typ": "item",
+            "id": "laterne"
+          }
+        },
+        {
+          "art": "argument",
+          "frage": "Welcher Fehlschluss beruhigt das Dorf?",
+          "antworten": [
+            "Der Bürgermeister hat einen Orden, also ist er klug.",
+            "Die Alten murren, also haben sie unrecht.",
+            "Die Glocke ist alt, also läutet sie nicht mehr.",
+            "Es hat lange nicht gebrannt, also droht keine Gefahr."
+          ],
+          "richtig": "Es hat lange nicht gebrannt, also droht keine Gefahr.",
+          "textstelle": "Einige Alte murrten, doch man erklärte ihnen freundlich, es habe ja seit Jahren nicht gebrannt.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "k11-roderich-note",
+      "klasse": 11,
+      "gebiet": "hrossmark",
+      "schwierigkeit": 3,
+      "absender": "Roderich, Kanzler der Weißen Feste (an den Fürsten im Norden)",
+      "text": "Durchlauchtigster Fürst! Mit größtem Interesse haben wir Euer Angebot gelesen, uns gegen die Orks beizustehen. Ihr verlangt dafür lediglich die Hälfte unserer Weiden. Wir würden keinen Augenblick zögern, wenn unsere Pferde nicht die Angewohnheit hätten, gelegentlich zu fressen. Dass Eure Truppen bereits an unserer Grenze stehen, verstehen wir als Zeichen Eurer Hilfsbereitschaft. Um ihnen die Wartezeit zu verkürzen, haben wir gegenüber fünfhundert Bogenschützen aufgestellt. Sie bewundern die Aussicht. Sollten Eure Soldaten den Heimweg suchen, so zeigen wir ihn gern. In aufrichtiger Verbundenheit, Roderich",
+      "fragen": [
+        {
+          "art": "absicht",
+          "frage": "Was sollen die Bogenschützen dem Fürsten mitteilen?",
+          "antworten": [
+            "Wir brauchen dringend Verstärkung.",
+            "Wir freuen uns über Eure Hilfe.",
+            "Wir möchten gemeinsam üben.",
+            "Wir sind bereit, uns gegen Euch zu wehren."
+          ],
+          "richtig": "Wir sind bereit, uns gegen Euch zu wehren.",
+          "textstelle": "Um ihnen die Wartezeit zu verkürzen, haben wir gegenüber fünfhundert Bogenschützen aufgestellt. Sie bewundern die Aussicht. Sollten Eure Soldaten den Heimweg suchen, so zeigen wir ihn gern.",
+          "belohnung": {
+            "typ": "item",
+            "id": "bogen"
+          }
+        },
+        {
+          "art": "sprache",
+          "frage": "Was drückt das Wort „lediglich“ hier aus?",
+          "antworten": [
+            "Der Preis ist angenehm niedrig.",
+            "Der Preis ist noch nicht bekannt.",
+            "Der Preis ist unverschämt hoch.",
+            "Der Preis wurde schon bezahlt."
+          ],
+          "richtig": "Der Preis ist unverschämt hoch.",
+          "textstelle": "Ihr verlangt dafür lediglich die Hälfte unserer Weiden.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "k11-liv-protokoll",
+      "klasse": 11,
+      "gebiet": "hrossmark",
+      "schwierigkeit": 3,
+      "absender": "Liv, Schreiberin der Weißen Feste (Protokoll)",
+      "hinweis": {
+        "gegner": "haeuptling",
+        "kraft": "feuer",
+        "prozent": 30
+      },
+      "text": "Befragt wurde ein gefangener Wolfsreiter. Auf die Frage nach Schwächen seines Häuptlings lachte er und sagte, der fürchte weder Schwert noch Speer. Auf die Frage nach Feuer antwortete er nicht, sondern wollte wissen, wer uns das verraten habe. Gleich darauf erklärte er, er habe die Frage falsch verstanden. Anschließend sprach er ausführlich über das Wetter. Der Hauptmann hält die Befragung für ergebnislos, da der Gefangene nichts zugegeben habe. Ich erlaube mir, anderer Meinung zu sein, und lege diesem Protokoll einen Kristall bei. Wer nur auf Geständnisse wartet, überhört das meiste. Liv",
+      "fragen": [
+        {
+          "art": "schliessen",
+          "frage": "Womit verrät sich der Gefangene?",
+          "antworten": [
+            "mit seinem Bericht über das Wetter",
+            "mit seinem Lachen",
+            "mit seinem Lob für den Häuptling",
+            "mit seiner Gegenfrage"
+          ],
+          "richtig": "mit seiner Gegenfrage",
+          "textstelle": "Auf die Frage nach Feuer antwortete er nicht, sondern wollte wissen, wer uns das verraten habe.",
+          "belohnung": {
+            "typ": "item",
+            "id": "feuer"
+          }
+        },
+        {
+          "art": "deutung",
+          "frage": "Was wirft Liv dem Hauptmann indirekt vor?",
+          "antworten": [
+            "Er achtet nicht auf das Ungesagte.",
+            "Er behandelt Gefangene zu streng.",
+            "Er hat das Protokoll gefälscht.",
+            "Er hat zu wenige Fragen gestellt."
+          ],
+          "richtig": "Er achtet nicht auf das Ungesagte.",
+          "textstelle": "Der Hauptmann hält die Befragung für ergebnislos, da der Gefangene nichts zugegeben habe. Ich erlaube mir, anderer Meinung zu sein, und lege diesem Protokoll einen Kristall bei. Wer nur auf Geständnisse wartet, überhört das meiste.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "k11-falk-bruder",
+      "klasse": 11,
+      "gebiet": "hrossmark",
+      "schwierigkeit": 3,
+      "absender": "Falk, ein junger Reiter (an seinen Bruder)",
+      "text": "Lieber Bruder, du fragst, ob ich Henrike vermisse. Ich denke überhaupt nicht mehr an sie. Das fiel mir gestern auf, als ich zum vierten Mal an ihrem Stall vorbeikam. Der Weg ist dort so angenehm eben. Sie trug den blauen Mantel und lachte mit dem neuen Boten. Er soll ein anständiger Mensch sein. Ich finde nur, dass er beim Reiten eine lächerliche Figur macht. Nachts schlafe ich ausgezeichnet, abgesehen von den Stunden zwischen Mitternacht und Morgen. Den Verlobungsring habe ich noch nicht verkauft, da der Goldpreis gerade ungünstig ist. Du siehst also, es geht mir gut. Dein Falk",
+      "fragen": [
+        {
+          "art": "schliessen",
+          "frage": "Warum hat Falk den Ring vermutlich behalten?",
+          "antworten": [
+            "Er hat ihn längst vergessen.",
+            "Er hofft noch auf Henrike.",
+            "Er wartet auf einen besseren Preis.",
+            "Er will ihn dem Boten schenken."
+          ],
+          "richtig": "Er hofft noch auf Henrike.",
+          "textstelle": "Den Verlobungsring habe ich noch nicht verkauft, da der Goldpreis gerade ungünstig ist.",
+          "belohnung": {
+            "typ": "item",
+            "id": "mond"
+          }
+        },
+        {
+          "art": "deutung",
+          "frage": "Was steckt hinter Falks Urteil über den Boten?",
+          "antworten": [
+            "Bewunderung",
+            "Eifersucht",
+            "Gleichgültigkeit",
+            "Mitleid"
+          ],
+          "richtig": "Eifersucht",
+          "textstelle": "Er soll ein anständiger Mensch sein. Ich finde nur, dass er beim Reiten eine lächerliche Figur macht.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "k11-flugblatt",
+      "klasse": 11,
+      "gebiet": "hrossmark",
+      "schwierigkeit": 3,
+      "absender": "unbekannt (Flugblatt, gefunden vor der Weißen Feste)",
+      "text": "Bewohner der Hrossmark! Man sagt euch, die Orks seien eure Feinde. Wer hat euch das gesagt? Es sind dieselben Herren, die in warmen Sälen sitzen, während ihr friert. Entweder ihr vertraut ihnen weiter, oder ihr öffnet das Tor und seid frei. Eine dritte Möglichkeit gibt es nicht. Jeder vernünftige Mensch hat sich längst entschieden. Wir wollen nichts als Frieden, und wer daran zweifelt, wird es bereuen. Legt eure Waffen vor die Mauer, denn Freunde brauchen keine Waffen. Unsere behalten wir nur aus Gewohnheit. Denkt also selbst nach und tut, was wir euch sagen!",
+      "fragen": [
+        {
+          "art": "widerspruch",
+          "frage": "Wie widerlegt der Satz über den Frieden sich selbst?",
+          "antworten": [
+            "Er beklagt die Kälte in den Häusern.",
+            "Er droht allen, die daran zweifeln.",
+            "Er verschweigt die Namen der Herren.",
+            "Er verspricht den Menschen Freiheit."
+          ],
+          "richtig": "Er droht allen, die daran zweifeln.",
+          "textstelle": "Wir wollen nichts als Frieden, und wer daran zweifelt, wird es bereuen.",
+          "belohnung": {
+            "typ": "item",
+            "id": "schild"
+          }
+        },
+        {
+          "art": "argument",
+          "frage": "Welcher Trick steckt in „Entweder … oder“?",
+          "antworten": [
+            "Andere Möglichkeiten werden verschwiegen.",
+            "Eine Autorität wird als Zeuge genannt.",
+            "Eine Behauptung wird mit Zahlen gestützt.",
+            "Zwei Gegner werden fair verglichen."
+          ],
+          "richtig": "Andere Möglichkeiten werden verschwiegen.",
+          "textstelle": "Entweder ihr vertraut ihnen weiter, oder ihr öffnet das Tor und seid frei. Eine dritte Möglichkeit gibt es nicht.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "k11-gilde-vertrag",
+      "klasse": 11,
+      "gebiet": "duramar",
+      "schwierigkeit": 3,
+      "absender": "die Gilde der Schatzsucher (Vertrag mit Notiz am Rand)",
+      "text": "Die Gilde verspricht dem Sucher die Hälfte aller Funde. Als Fund gilt jeder Gegenstand, den die Gilde als Fund anerkennt. Über die Anerkennung entscheidet der Gildenmeister allein und ohne Angabe von Gründen. Werkzeug und Verpflegung stellt die Gilde, wobei die Kosten vom Anteil des Suchers abgezogen werden. Übersteigen die Kosten den Anteil, so arbeitet der Sucher weiter, bis die Schuld getilgt ist. Während dieser Zeit fallen weitere Kosten an. Der Vertrag kann jederzeit gekündigt werden, und zwar von der Gilde. Wir freuen uns auf eine faire Zusammenarbeit! Notiz am Rand: Unterschreib das nicht, ich suche schon seit elf Jahren.",
+      "fragen": [
+        {
+          "art": "begruendung",
+          "frage": "Warum ist die versprochene Hälfte wenig wert?",
+          "antworten": [
+            "Die Gilde beschäftigt zu viele Sucher.",
+            "Die Gilde bestimmt, was als Fund zählt.",
+            "Die Gilde sucht nur an leeren Orten.",
+            "Die Gilde zahlt den Anteil zu spät aus."
+          ],
+          "richtig": "Die Gilde bestimmt, was als Fund zählt.",
+          "textstelle": "Als Fund gilt jeder Gegenstand, den die Gilde als Fund anerkennt. Über die Anerkennung entscheidet der Gildenmeister allein und ohne Angabe von Gründen.",
+          "belohnung": {
+            "typ": "item",
+            "id": "edelstein"
+          }
+        },
+        {
+          "art": "schliessen",
+          "frage": "Warum wird man die Schulden kaum los?",
+          "antworten": [
+            "Beim Abarbeiten entstehen neue Kosten.",
+            "Der Gildenmeister verlangt hohe Zinsen.",
+            "Die Gilde kündigt dem Sucher sofort.",
+            "Man darf kein Werkzeug benutzen."
+          ],
+          "richtig": "Beim Abarbeiten entstehen neue Kosten.",
+          "textstelle": "Übersteigen die Kosten den Anteil, so arbeitet der Sucher weiter, bis die Schuld getilgt ist. Während dieser Zeit fallen weitere Kosten an.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "k11-ylva-quellen",
+      "klasse": 11,
+      "gebiet": "duramar",
+      "schwierigkeit": 3,
+      "absender": "Ylva, die Kartenzeichnerin",
+      "hinweis": {
+        "gegner": "drachenwurm",
+        "kraft": "eis",
+        "prozent": 30
+      },
+      "text": "Drei Quellen berichten vom letzten Erwachen des Drachenwurms, und jede erzählt etwas anderes. Das Heldenlied rühmt den Mut des Königs Hadubrand, der das Lied auch bezahlt hat. Die Chronik der Schmiede lobt die eigenen Feuerklingen, verschweigt jedoch, dass keine davon je zurückkam. Das dritte Zeugnis ist ein Rechnungsbuch aus der Küche. Dort steht, in jener Woche seien alle Brunnen zugefroren, selbst der neben der Drachenhalle. Zwei Tage später bestellte die Küche Fleisch für ein Siegesfest. Der Koch hatte keinen Grund, sich wichtig zu machen, denn er wollte nur Rüben abrechnen. Ich weiß, wem ich glaube. Deine Ylva",
+      "fragen": [
+        {
+          "art": "begruendung",
+          "frage": "Warum vertraut Ylva dem Rechnungsbuch?",
+          "antworten": [
+            "Der Koch hat selbst gekämpft.",
+            "Der Schreiber wollte niemanden beeindrucken.",
+            "Es bestätigt das Heldenlied.",
+            "Es ist die älteste der drei Quellen."
+          ],
+          "richtig": "Der Schreiber wollte niemanden beeindrucken.",
+          "textstelle": "Der Koch hatte keinen Grund, sich wichtig zu machen, denn er wollte nur Rüben abrechnen.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        },
+        {
+          "art": "schliessen",
+          "frage": "Was hat den Drachenwurm demnach besiegt?",
+          "antworten": [
+            "ein vergiftetes Festmahl",
+            "glühende Klingen",
+            "königlicher Mut",
+            "strenger Frost"
+          ],
+          "richtig": "strenger Frost",
+          "textstelle": "Dort steht, in jener Woche seien alle Brunnen zugefroren, selbst der neben der Drachenhalle.",
+          "belohnung": {
+            "typ": "item",
+            "id": "eis"
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "k11-alrik-zeugnis",
+      "klasse": 11,
+      "gebiet": "duramar",
+      "schwierigkeit": 3,
+      "absender": "Alrik, der Bergmann (Zeugnis für den Wächter Egil)",
+      "text": "Egil war fünf Jahre lang als Wächter in unserer Mine beschäftigt. Er hat sich stets bemüht, wach zu bleiben. Alle Aufgaben erledigte er im Rahmen seiner Möglichkeiten. Für die Vorräte der Küche zeigte er großes Interesse. Seine Geselligkeit war bei allen beliebt, die ebenfalls nicht arbeiten wollten. In gefährlichen Lagen war er immer der Erste, und zwar am Ausgang. Wir lassen ihn ungern gehen, denn er schuldet uns noch elf Silberstücke. Für die Zukunft wünschen wir alles Gute, ganz besonders seinem neuen Arbeitgeber. Alrik, Bergmann zu Duramar",
+      "fragen": [
+        {
+          "art": "sprache",
+          "frage": "Was bedeutet hier „stets bemüht“?",
+          "antworten": [
+            "Er hat anderen immer gern geholfen.",
+            "Er hat besonders fleißig gearbeitet.",
+            "Er hat es versucht, aber nicht geschafft.",
+            "Er hat sich niemals beschwert."
+          ],
+          "richtig": "Er hat es versucht, aber nicht geschafft.",
+          "textstelle": "Er hat sich stets bemüht, wach zu bleiben.",
+          "belohnung": {
+            "typ": "item",
+            "id": "grubenlampe"
+          }
+        },
+        {
+          "art": "ironie",
+          "frage": "Wie verhielt sich Egil bei Gefahr?",
+          "antworten": [
+            "Er hielt sich an den Plan.",
+            "Er lief als Erster davon.",
+            "Er schlug sofort Alarm.",
+            "Er stellte sich vor die anderen."
+          ],
+          "richtig": "Er lief als Erster davon.",
+          "textstelle": "In gefährlichen Lagen war er immer der Erste, und zwar am Ausgang.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "k11-kriegsherr-befehl",
+      "klasse": 11,
+      "gebiet": "aldamar",
+      "schwierigkeit": 3,
+      "absender": "der Ork-Kriegsherr (abgefangener Befehl)",
+      "hinweis": {
+        "gegner": "kriegsherr",
+        "kraft": "blitz",
+        "prozent": 20
+      },
+      "text": "An meine Hauptleute! Hört auf zu flüstern, ich sei abergläubisch. Dass wir den Angriff dreimal verschoben haben, lag allein an der Versorgung. Es ist reiner Zufall, dass an allen drei Tagen dunkle Wolken über dem Tal standen. Mein Zelt steht unten im Tal, weil ich die Nähe zu meinen Kriegern schätze. Die eiserne Rüstung lege ich nur ab, um sie putzen zu lassen. Wer noch einmal behauptet, ich hätte gestern beim Donnern unter dem Tisch gesessen, wird degradiert. Ich suchte dort einen Löffel. Der Angriff beginnt, sobald der Himmel klar ist, und zwar wegen der besseren Sicht. Der Kriegsherr",
+      "fragen": [
+        {
+          "art": "schliessen",
+          "frage": "Was tat der Kriegsherr wohl wirklich unter dem Tisch?",
+          "antworten": [
+            "Er belauschte seine Hauptleute.",
+            "Er putzte seine Rüstung.",
+            "Er suchte einen Löffel.",
+            "Er versteckte sich vor dem Gewitter."
+          ],
+          "richtig": "Er versteckte sich vor dem Gewitter.",
+          "textstelle": "Wer noch einmal behauptet, ich hätte gestern beim Donnern unter dem Tisch gesessen, wird degradiert. Ich suchte dort einen Löffel.",
+          "belohnung": {
+            "typ": "item",
+            "id": "blitz"
+          }
+        },
+        {
+          "art": "widerspruch",
+          "frage": "Was spricht gegen die Versorgung als wahren Grund?",
+          "antworten": [
+            "An allen drei Tagen drohte ein Unwetter.",
+            "Das Zelt stand unten im Tal.",
+            "Die Hauptleute wollten angreifen.",
+            "Die Krieger hatten genug zu essen."
+          ],
+          "richtig": "An allen drei Tagen drohte ein Unwetter.",
+          "textstelle": "Es ist reiner Zufall, dass an allen drei Tagen dunkle Wolken über dem Tal standen.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "k11-rat-bruecken",
+      "klasse": 11,
+      "gebiet": "aldamar",
+      "schwierigkeit": 3,
+      "absender": "der Stadtrat von Aldamar (Protokoll)",
+      "text": "Ratsherr Melchior erklärte, man müsse sofort alle Brücken abreißen, denn Brücken nützten nur dem Feind. Ratsfrau Adelheid fragte, wie die Bauern dann ihr Korn in die Stadt bringen sollten. Melchior erwiderte, Adelheid habe schon beim letzten Fest den Kuchen anbrennen lassen. Adelheid bat darum, zur Sache zurückzukehren. Dann schlug sie vor, nur die südliche Brücke abzubauen und die übrigen zu bewachen. Der Rat nahm ihren Vorschlag mit großer Mehrheit an. Melchior ließ festhalten, genau das habe er von Anfang an gemeint. Adelheid verzichtete auf eine Antwort, bat aber darum, das Protokoll vollständig aufzubewahren.",
+      "fragen": [
+        {
+          "art": "argument",
+          "frage": "Warum ist Melchiors Antwort kein Argument?",
+          "antworten": [
+            "Er beruft sich auf eine falsche Zahl.",
+            "Er gibt seiner Gegnerin heimlich recht.",
+            "Er greift die Person an und nicht die Frage auf.",
+            "Er wiederholt nur seine erste Forderung."
+          ],
+          "richtig": "Er greift die Person an und nicht die Frage auf.",
+          "textstelle": "Melchior erwiderte, Adelheid habe schon beim letzten Fest den Kuchen anbrennen lassen.",
+          "belohnung": {
+            "typ": "item",
+            "id": "helm"
+          }
+        },
+        {
+          "art": "absicht",
+          "frage": "Was soll das vollständige Protokoll später beweisen?",
+          "antworten": [
+            "Der Rat konnte sich nicht einigen.",
+            "Die Bauern haben genug Korn geliefert.",
+            "Die Brücken waren schlecht gebaut.",
+            "Melchior hat seine Meinung gewechselt."
+          ],
+          "richtig": "Melchior hat seine Meinung gewechselt.",
+          "textstelle": "Melchior ließ festhalten, genau das habe er von Anfang an gemeint. Adelheid verzichtete auf eine Antwort, bat aber darum, das Protokoll vollständig aufzubewahren.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    },
+    {
+      "id": "k11-anselm-mutter",
+      "klasse": 11,
+      "gebiet": "aldamar",
+      "schwierigkeit": 3,
+      "absender": "Anselm, ein junger Wächter (an seine Mutter)",
+      "text": "Liebe Mutter, hier ist alles ruhig, und du musst dir keine Sorgen machen. Das Essen ist gut, jedenfalls an den Tagen, an denen es welches gibt. Unser Hauptmann sagt, die Mauer werde halten. Er sagt es inzwischen jeden Abend. Gestern bekam ich das Bett am Fenster, das sich alle gewünscht hatten, denn Lukas braucht es nicht mehr. Die Trommeln der Orks hört man kaum, wenn man sich die Decke über den Kopf zieht. Bitte gib meinen blauen Mantel dem kleinen Emil, er wächst ja so schnell. Du brauchst nicht zu antworten, denn die Boten haben es zurzeit schwer. Im Frühling pflanzen wir zusammen den Apfelbaum. Dein Anselm",
+      "fragen": [
+        {
+          "art": "schliessen",
+          "frage": "Was ist vermutlich mit Lukas geschehen?",
+          "antworten": [
+            "Er hat ein besseres Bett bekommen.",
+            "Er ist im Kampf gefallen.",
+            "Er ist zum Hauptmann befördert worden.",
+            "Er schläft lieber auf der Mauer."
+          ],
+          "richtig": "Er ist im Kampf gefallen.",
+          "textstelle": "Gestern bekam ich das Bett am Fenster, das sich alle gewünscht hatten, denn Lukas braucht es nicht mehr.",
+          "belohnung": {
+            "typ": "item",
+            "id": "heiltrank"
+          }
+        },
+        {
+          "art": "deutung",
+          "frage": "Womit rechnet Anselm, als er den Mantel verschenkt?",
+          "antworten": [
+            "Der Winter ist bald vorbei.",
+            "Emil wird auch Wächter.",
+            "Er bekommt einen neuen Mantel.",
+            "Er kommt vielleicht nicht zurück."
+          ],
+          "richtig": "Er kommt vielleicht nicht zurück.",
+          "textstelle": "Bitte gib meinen blauen Mantel dem kleinen Emil, er wächst ja so schnell.",
+          "belohnung": {
+            "typ": "gold",
+            "menge": 3
+          }
+        }
+      ],
+      "trost": {
+        "typ": "gold",
+        "menge": 1
+      }
+    }
+  ]
+}

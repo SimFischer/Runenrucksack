@@ -6,7 +6,7 @@
 
 // Stand der Pakete: Name: [Prüfsumme, Bytes] (trägt tools/packen.mjs ein)
 const STAND = {
-  'code': ['6086671ca9', 1898063],
+  'code': ['a0eb86265d', 1963109],
   'grund': ['78aa313fc8', 6736285],
   'geschichte': ['91a688fb69', 3015302],
   'wege': ['6b106b273f', 2855065],
@@ -521,6 +521,7 @@ const FILES = [
   'achievements.json',
   'begleiter.json',
   'botschaften.json',
+  'botschaften-oben.json',
   'satzschmiede.json',
   'gegenstandspakete.json',
   'registry.json',

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const json = (f) => JSON.parse(readFileSync(new URL('../' + f, import.meta.url)));
-const B = json('botschaften.json').briefe;
+const B = json('botschaften.json').briefe, OBEN = json('botschaften-oben.json').briefe, ALLE = [...B, ...OBEN];
 const ITEMS = new Set(json('items.json').items.map((d) => d.id));
 const REGIONEN = [json('regions.json').gebiete, ...json('regions.json').kapitel.map((k) => k.gebiete)].flat();
 const GEBIETE = REGIONEN.map((g) => g.id);
@@ -28,6 +28,31 @@ test('Texte: 60–120 Wörter (Schwierigkeit 3 bis 180), kurze Sätze, mit Absen
     const saetze = b.text.split(/[.!?]+\s/).filter(Boolean);
     const laengster = Math.max(...saetze.map(woerter));
     assert.ok(laengster <= 22, `${b.id}: ein Satz mit ${laengster} Wörtern ist zu lang`);
+  }
+});
+
+test('Briefe für 7/8 und Oberstufe: jede Klassenstufe bekommt nur ihre eigenen, in jedem Gebiet mindestens drei', async () => {
+  const { briefeFuer, waehleBriefMerk } = await import('../js/botschaften.js');
+  assert.equal(new Set(ALLE.map((b) => b.id)).size, ALLE.length, 'ids eindeutig');
+  assert.deepEqual(briefeFuer(ALLE).map((b) => b.id), B.map((b) => b.id), 'Klasse 5 und 6: alles wie bisher');
+  for (const k of [7, 11]) for (const g of GEBIETE) {
+    const l = briefeFuer(ALLE, k).filter((b) => b.gebiet === g);
+    assert.ok(l.length >= 3 && l.some((b) => b.schwierigkeit === 3) && (k === 11 || l.some((b) => b.schwierigkeit === 2)), `${k} ${g}`);
+    // Reihum, bis alle der Stufe dran waren
+    let merkliste = [];
+    const schwer = l.filter((b) => b.schwierigkeit === 3), gesehen = new Set();
+    for (let i = 0; i < schwer.length; i++) { const w = waehleBriefMerk(briefeFuer(ALLE, k), { gebiet: g, stufe: 3, merkliste, rng: () => 0.5 }); merkliste = w.merkliste; gesehen.add(w.brief.id); }
+    assert.equal(gesehen.size, schwer.length);
+  }
+  for (const b of OBEN) {
+    const n = woerter(b.text), laengster = Math.max(...b.text.split(/[.!?]+\s/).filter(Boolean).map(woerter));
+    assert.ok(b.text.length <= 800 && n >= 70, `${b.id}: ${b.text.length} Zeichen, ${n} Wörter`);
+    assert.ok(laengster <= (b.klasse === 11 ? 28 : 22), `${b.id}: Satz mit ${laengster} Wörtern`);
+    assert.equal(b.fragen.length, 2, b.id);
+    for (const f of b.fragen) {
+      assert.ok(f.antworten.length === 4 && new Set(f.antworten).size === 4 && f.antworten.includes(f.richtig), b.id);
+      assert.ok(f.belohnung.typ === 'gold' ? f.belohnung.menge <= 3 : ITEMS.has(f.belohnung.id), b.id);
+    }
   }
 });
 
@@ -76,7 +101,7 @@ test('Briefwahl nach Gebiet und Lernstand; Auswertung mit Belohnung, Trost und m
 
 test('Belegen: Jede Textstelle steht wörtlich im Brief und gehört zu 1–3 antippbaren Sätzen', async () => {
   const { saetzeVon, satzInStelle, belegRichtig, mitBeleg, werteAus, BELEG_GOLD } = await import('../js/botschaften.js');
-  for (const b of B) {
+  for (const b of ALLE) {
     const saetze = saetzeVon(b.text);
     assert.equal(saetze.join(' ').replace(/ +/g, ' '), b.text.replace(/ +/g, ' ').trim(), `${b.id}: Sätze ergeben den Text`);
     for (const f of b.fragen) {
@@ -110,7 +135,7 @@ test('Hinweise: gültige Gegner und Kräfte, wirken nur gegen den genannten Gegn
   const E = json('enemies.json');
   const gegnerListe = (E.gegner || E.enemies || Object.values(E).find(Array.isArray));
   const regionen = REGIONEN;
-  const mit = B.filter((b) => b.hinweis);
+  const mit = ALLE.filter((b) => b.hinweis);
   assert.ok(mit.length >= 6, `${mit.length} Briefe mit Hinweis`);
   for (const b of mit) {
     const h = b.hinweis;

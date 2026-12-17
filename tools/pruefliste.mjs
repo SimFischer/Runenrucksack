@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { rahmenSatz } from '../js/aufgaben/saetze.js';
 
 const ws = JSON.parse(readFileSync('wortschatz.json', 'utf8'));
-const briefe = JSON.parse(readFileSync('botschaften.json', 'utf8')).briefe;
+const briefe = ['botschaften.json', 'botschaften-oben.json'].flatMap((f) => JSON.parse(readFileSync(f, 'utf8')).briefe);
 const ITEMS = Object.fromEntries(JSON.parse(readFileSync('items.json', 'utf8')).items.map((d) => [d.id, d]));
 const lohn = (b) => (b.typ === 'gold' ? b.menge + ' Gold' : (ITEMS[b.id] ? ITEMS[b.id].artikel + ' ' + ITEMS[b.id].name : b.id));
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');

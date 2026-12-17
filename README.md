@@ -191,6 +191,7 @@ Alle Inhalte stehen in JSON-Dateien. Jede Datei hat oben ein Feld `_hinweis`, da
 | `heroes.json` | Startfiguren mit Bonus, Start-Items und Unterklassen; die sechs Schicksalsrunen |
 | `begleiter.json` | Begleiter-Tiere: Name, Artikel, Rolle, Text, Freischaltung (Rang), Wirkung |
 | `botschaften.json` | Briefe: Gebiet, Schwierigkeit, Absender, Text, Fragen mit Antworten, Textstelle und Belohnung |
+| `botschaften-oben.json` | Eigene Briefe für Klasse 7 und 8 und für die Oberstufe |
 | `satzschmiede.json` | Satzschmiede: Verben mit passenden Objekten und Adverbialen, falsche Fälle, Wirkung jedes Satzglieds, Stufen |
 | `tutorial.json` | Tutorial „Der erste Tag“: Schritte, Texte, Hilfe-Karten für „So geht's“, Erste-Mal-Tipps |
 | `achievements.json` | Erfahrung, Ränge, Rucksack-Designs, Erfolge |

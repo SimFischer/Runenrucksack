@@ -4,6 +4,9 @@
 
 export const THEMA_LESEN = 'lesen';
 
+// Briefe der Klassenstufe: 7 und 8 sowie die Oberstufe haben eigene (klasse, botschaften-oben.json), 5 und 6 alle ohne Angabe
+export const briefeFuer = (briefe, klasse = 5) => briefe.filter((b) => (b.klasse || 5) === klasse);
+
 // Ein Brief für den Lauf: aus dem aktuellen Gebiet, passende Schwierigkeit (Lernstand, höchstens die Höchststufe der
 // Lehrkraft), noch nicht gelesen. Gibt es keinen passenden, darf die Schwierigkeit abweichen.
 export function waehleBrief(briefe, { gebiet, stufe, gelesen = [], rng = Math.random }) {

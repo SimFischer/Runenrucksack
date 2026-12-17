@@ -7,8 +7,8 @@ import { G, save, region, emit, saveProfil } from './state.js';
 import { placeNew } from './sterne.js';
 import { merkeAntwort } from './fortschritt.js';
 import { aufgabenStand } from './aufgaben/wahl.js';
-import { lernStufe } from './aufgaben/spiel.js';
-import { waehleBriefMerk, werteAus, verbucheBrief, merkeHinweis, saetzeVon, satzInStelle, mitBeleg, belegRichtig, BELEG_GOLD, THEMA_LESEN } from './botschaften.js';
+import { lernStufe, einstellungen } from './aufgaben/spiel.js';
+import { waehleBriefMerk, briefeFuer, werteAus, verbucheBrief, merkeHinweis, saetzeVon, satzInStelle, mitBeleg, belegRichtig, BELEG_GOLD, THEMA_LESEN } from './botschaften.js';
 import { toast, bump, fullName } from './ui.js';
 import { sym } from './symbole.js';
 
@@ -21,7 +21,7 @@ function briefHeute(rng) {
   const run = G.run;
   if (run.brief?.tag === run.day) return G.BOTSCHAFTEN.find((b) => b.id === run.brief.id) || null;
   const stufe = lernStufe(THEMA_LESEN);
-  const w = waehleBriefMerk(G.BOTSCHAFTEN, { gebiet: region().id, stufe, merkliste: G.PROFIL.briefeGelesen || [], gelesen: run.gelesen || [], rng });
+  const w = waehleBriefMerk(briefeFuer(G.BOTSCHAFTEN, einstellungen().klassenstufe), { gebiet: region().id, stufe, merkliste: G.PROFIL.briefeGelesen || [], gelesen: run.gelesen || [], rng });
   const b = w.brief;
   if (b) { run.brief = { tag: run.day, id: b.id }; G.PROFIL.briefeGelesen = w.merkliste; saveProfil(); save(); }
   return b;
@@ -51,7 +51,7 @@ export function zeigeBrief(fertig, rng = Math.random) {
       <p class="enc-top">${sym('tag')} Morgen in ${region().name}</p>
       <h2>Ein Brief für dich!</h2>
       <button class="brief-umschlag" data-oeffnen aria-label="Brief öffnen"><img src="${BRIEF_BILD}" alt=""></button>
-      <p class="brief-von">von ${esc(brief.absender)}</p>
+      <p class="brief-von">Absender: ${esc(brief.absender)}</p>
       <button class="btn primary big" data-oeffnen>Brief öffnen</button>
     </div>`;
   document.body.append(box);
@@ -73,7 +73,7 @@ function lesen(box, brief, fertig, rng) {
     const f = fragen[k];
     box.innerHTML = `
       <div class="brief-offen${belegen ? ' belegen' : ''}">
-        <article class="brief-text pergament" data-tut="brief-text"><p class="brief-von">Von ${esc(brief.absender)}</p><p>${textHtml()}</p></article>
+        <article class="brief-text pergament" data-tut="brief-text"><p class="brief-von">Absender: ${esc(brief.absender)}</p><p>${textHtml()}</p></article>
         <section class="brief-fragen tafel" data-tut="fenster">
           <p class="brief-zahl">Frage ${k + 1} von ${fragen.length}</p>
           ${f ? `<h3 class="brief-frage">${esc(f.frage)}</h3>
@@ -104,7 +104,7 @@ function lesen(box, brief, fertig, rng) {
     belege[k] = undefined;
     zeichne(ok
       ? `<p class="af-rueck richtig">✓ Richtig! Dafür bekommst du: ${lohn}.</p><div class="row"><button class="btn primary" data-weiter>Weiter</button></div>`
-      : `<p class="af-rueck falsch">Leider nicht. Hier steht es: „${esc(f.textstelle)}“ – richtig ist: ${esc(f.richtig.replace(/[.!?]$/, ''))}.</p><div class="row"><button class="btn primary" data-weiter>Weiter</button></div>`);
+      : `<p class="af-rueck falsch">Leider nicht. ${brief.klasse ? 'Diese Stelle verrät es' : 'Hier steht es'}: „${esc(f.textstelle)}“ – richtig ist: ${esc(f.richtig.replace(/[.!?]$/, ''))}.</p><div class="row"><button class="btn primary" data-weiter>Weiter</button></div>`);
   };
   const belege_ = (nr) => {
     const f = fragen[k];
