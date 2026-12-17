@@ -104,7 +104,7 @@ function lesen(box, brief, fertig, rng) {
     belege[k] = undefined;
     zeichne(ok
       ? `<p class="af-rueck richtig">✓ Richtig! Dafür bekommst du: ${lohn}.</p><div class="row"><button class="btn primary" data-weiter>Weiter</button></div>`
-      : `<p class="af-rueck falsch">Leider nicht. ${brief.klasse ? 'Diese Stelle verrät es' : 'Hier steht es'}: „${esc(f.textstelle)}“ – richtig ist: ${esc(f.richtig.replace(/[.!?]$/, ''))}.</p><div class="row"><button class="btn primary" data-weiter>Weiter</button></div>`);
+      : `<p class="af-rueck falsch">Leider nicht. ${brief.klasse ? 'Achte auf' : 'Hier steht es'}: „${esc(f.textstelle)}“ – richtig ist: ${esc(f.richtig.replace(/[.!?]$/, ''))}.</p><div class="row"><button class="btn primary" data-weiter>Weiter</button></div>`);
   };
   const belege_ = (nr) => {
     const f = fragen[k];

@@ -158,9 +158,9 @@ function meldeHinweise(run, foeDef, bag) {
     const kraft = G.DEFS[h.kraft]?.name || h.kraft;
     if (genutzt && (h.gegner !== 'alle' || !h.gelobt)) {
       h.gelobt = true;
-      toast(`Gut gelesen! Der Tipp von ${h.absender} hilft: Deine ${kraft}-Gegenstände wirken ${h.prozent} % stärker gegen ${foeDef.name}.`);
+      toast(`Gut gelesen! Der Tipp aus dem Brief hilft: Deine ${kraft}-Gegenstände wirken ${h.prozent} % stärker gegen ${foeDef.name}.`);
     } else if (!genutzt && h.gegner !== 'alle') {
-      toast(`${h.absender} hat dir etwas über ${foeDef.name} geschrieben. Erinnerst du dich, was hier helfen würde?`);
+      toast(`In einem Brief stand etwas über diesen Gegner. Erinnerst du dich, was hier helfen würde?`);
     }
   }
 }
