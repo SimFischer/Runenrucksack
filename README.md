@@ -48,6 +48,8 @@ Nach Änderungen: `node --test` prüft, dass jeder Schritt erreichbar ist und h�
 
 ## So läuft ein Lauf
 
+Vor dem ersten Spiel wählt das Kind seine **Klassenstufe** (5 und 6 oder 7 und 8). Sie bestimmt nur die Aufgaben und lässt sich im Startmenü ändern (`js/klassenwahl.js`).
+
 1. **Figur wählen:** Borga Eisenfaust (Komposita +20 %, Start mit Axt und Feuer) oder Eadrun die Reiterin (Schriftrollen 20 % schneller, Start mit Speer und „stürmen“). Später kommen Faelith, Theron und Ysolde dazu (siehe „Fortschritt zwischen den Läufen“).
    Danach wählt man ein **Begleiter-Tier** (siehe „Begleiter-Tiere“).
 2. **Schicksalsrune:** Eine von sechs zufälligen Regeln gilt für den ganzen Lauf, z. B. „Feuer-Komposita doppelt so stark“ oder „Laden hat 6 Plätze“.
