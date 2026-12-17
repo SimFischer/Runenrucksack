@@ -72,7 +72,7 @@
     "wolfsreiter": "gegner/wolfsreiter.webp",
     "strohpuppe": "gegner/strohpuppe.webp",
     "hoehlenork": "gegner/hoehlenork.webp",
-    "rammbock": "gegner/schildork.webp"
+    "rammbock": "gegner/rammbock.webp"
   },
   "vorgemerkt": {
     "verb-rufen": {
@@ -2099,7 +2099,7 @@
     "pluenderer": "boss-pluenderer.webp",
     "haeuptling": "boss-wolfsreiter.webp",
     "drachenwurm": "boss-drachenwurm.webp",
-    "kriegsherr": "boss-wolfsreiter.webp"
+    "kriegsherr": "boss-kriegsherr.webp"
   },
   "hintergruende": {
     "kleinwurzel": "hintergrund-kleinwurzel.webp",
@@ -2196,12 +2196,12 @@
       "kampf2/hoehlenork": "ui/kampf2/hoehlenork.webp",
       "kampf2/stark-duramar": "ui/kampf2/stark-duramar.webp",
       "kampf2/drachenwurm": "ui/kampf2/drachenwurm.webp",
-      "kampf/rammbock": "ui/kampf/schildork.webp",
-      "kampf2/rammbock": "ui/kampf2/schildork.webp",
-      "kampf/kriegsherr": "ui/kampf/haeuptling.webp",
-      "kampf2/kriegsherr": "ui/kampf2/haeuptling.webp",
-      "kampf/stark-aldamar": "ui/kampf/stark-hrossmark.webp",
-      "kampf2/stark-aldamar": "ui/kampf2/stark-hrossmark.webp",
+      "kampf/rammbock": "ui/kampf/rammbock.webp",
+      "kampf2/rammbock": "ui/kampf2/rammbock.webp",
+      "kampf/kriegsherr": "ui/kampf/kriegsherr.webp",
+      "kampf2/kriegsherr": "ui/kampf2/kriegsherr.webp",
+      "kampf/stark-aldamar": "ui/kampf/stark-aldamar.webp",
+      "kampf2/stark-aldamar": "ui/kampf2/stark-aldamar.webp",
       "reisekarte-aldamar": "ui/reisekarte-aldamar.webp"
     },
     "symbole": {
@@ -2260,8 +2260,9 @@
       "hoehlenork": "ui/besiegt/hoehlenork.webp",
       "stark-duramar": "ui/besiegt/stark-duramar.webp",
       "drachenwurm": "ui/besiegt/drachenwurm.webp",
-      "rammbock": "ui/besiegt/schildork.webp",
-      "kriegsherr": "ui/besiegt/haeuptling.webp"
+      "rammbock": "ui/besiegt/rammbock.webp",
+      "kriegsherr": "ui/besiegt/kriegsherr.webp",
+      "stark-aldamar": "ui/besiegt/stark-aldamar.webp"
     },
     "fenwick": {
       "erklaert": "ui/fenwick/erklaert.webp",

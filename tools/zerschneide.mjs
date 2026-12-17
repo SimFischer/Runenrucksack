@@ -145,6 +145,16 @@ const DURAMAR_EINZEL = [
   { datei: 'kampf-duramar.png', feld: [0, 2], pfad: 'boss-drachenwurm.webp', max: 640, ort: ['bosse', 'drachenwurm'] },
 ];
 
+// Gegner in Aldamar. Einzeln zu schneiden: node tools/zerschneide.mjs aldamar
+const ALDAMAR = ['rammbock', 'stark-aldamar', 'kriegsherr'];
+UI_EINZELN.push(...['', '-2'].flatMap((b) => ALDAMAR.map((id, i) => ({ datei: `kampf-aldamar${b}.png`, id: `kampf${b ? 2 : ''}/${id}`, breite: 1920, qualitaet: 0.8, zeile: [i * 640, 640] }))));
+const ALDAMAR_EINZEL = [
+  ...ALDAMAR.map((id, i) => ({ datei: 'besiegt-aldamar.png', feld: [i, 0], pfad: `ui/besiegt/${id}.webp`, max: 560, ort: ['ui', 'besiegt', id] })),
+  { datei: 'kampf-aldamar.png', feld: [0, 0], pfad: 'gegner/rammbock.webp', max: 512, ort: ['gegner', 'rammbock'] },
+  { datei: 'kampf-aldamar.png', feld: [0, 1], pfad: 'ui/stark/aldamar.webp', max: 640, ort: ['ui', 'stark', 'aldamar'] },
+  { datei: 'kampf-aldamar.png', feld: [0, 2], pfad: 'boss-kriegsherr.webp', max: 640, ort: ['bosse', 'kriegsherr'] },
+];
+
 // Schriftrollen ohne passendes Verb im Spiel – für neue Verben vorgemerkt.
 const VORGEMERKT = { 'verb-rufen': 'rufen (Horn)', 'verb-reiten': 'reiten (Hufeisen)' };
 
@@ -225,10 +235,10 @@ const SEITE = String.raw`async (b64, reihen, groessen, typ) => {
 }`;
 
 const chrome = await openChrome();
-if (process.argv[2] === 'duramar') {
+if (['duramar', 'aldamar'].includes(process.argv[2])) {
   const z = JSON.parse(readFileSync('assets/zuordnung.json', 'utf8'));
-  await schneideEinzeln(UI_EINZELN.filter((e) => e.datei.startsWith('kampf-duramar')), z);
-  await schneideDuramar(z);
+  await schneideEinzeln(UI_EINZELN.filter((e) => e.datei.startsWith('kampf-' + process.argv[2])), z);
+  await schneideFelder(process.argv[2] === 'aldamar' ? ALDAMAR_EINZEL : DURAMAR_EINZEL, z);
   writeFileSync('assets/zuordnung.json', JSON.stringify(z, null, 2) + '\n');
   chrome.close();
   process.exit(0);
@@ -309,7 +319,7 @@ async function zerschneideUi() {
     console.log(`${e.datei}: ${e.reihen.flat().length} Posen`);
   }
   summe += await schneideEinzeln(UI_EINZELN, z);
-  await schneideDuramar(z);
+  await schneideFelder([...DURAMAR_EINZEL, ...ALDAMAR_EINZEL], z);
   // Gemalte Karten des Minispiels (assets/roh/ui/welt-<ort>.png, nach den Skizzen aus tools/kartenvorlage.mjs):
   // in Kacheln zu 1024 px in voller Auflösung (höchstens 6144 breit) plus eine kleine Übersicht. Das Spiel zeichnet nur die
   // sichtbaren Kacheln – so bleibt die Karte auch bei 6144 × 4096 scharf, ohne das iPad zu überlasten.
@@ -390,8 +400,8 @@ async function schneideEinzeln(liste, z) {
   return summe;
 }
 
-async function schneideDuramar(z) {
-  for (const e of DURAMAR_EINZEL) {
+async function schneideFelder(liste, z) {
+  for (const e of liste) {
     const b64 = readFileSync(ROH + 'ui/' + e.datei).toString('base64');
     const r = await chrome.run(`(async () => { const img = new Image(); img.src = 'data:image/png;base64,${b64}'; await img.decode();
       const F = 640, c = new OffscreenCanvas(F, F), g = c.getContext('2d'); g.drawImage(img, ${e.feld[0]} * F, ${e.feld[1]} * F, F, F, 0, 0, F, F);

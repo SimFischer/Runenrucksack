@@ -13,11 +13,10 @@ const KORREKTUR = {
 const BOGEN2 = {
   borga: [1.25, 1.25, 1.25, 1.25], eadrun: [1.17, 1.17, 1.17, 1.16], faelith: [1.1, 1.17, 1, 1.12], theron: [1.33, 1.33, 1.31, 1.31], ysolde: [1.31, 1.31, 1.28, 1.3],
   spaeher: [1.17, 1.17, 1.07, 1.07], schildork: [1.27, 1.27, 1.27, 1.27], schamane: [1.38, 1.38, 1.36, 1.36], wolfsreiter: [1.19, 1.14, 1.13, 1.15],
-  rammbock: [1.27, 1.27, 1.27, 1.27], kriegsherr: [1.07, 1.05, 1.05, 1.05], 'stark-aldamar': [1.13, 1.13, 1.12, 1.12], // Platzhalter, bis es eigene Bilder gibt
   pluenderer: [1.16, 1.16, 1.1, 1.12], haeuptling: [1.07, 1.05, 1.05, 1.05], 'stark-kleinwurzel': [1.18, 1.18, 1.12, 1.14], 'stark-hrossmark': [1.13, 1.13, 1.12, 1.12],
 };
 // Ganze Figur größer zeigen: Anführer und starke Orks überragen den Helden
-const GROESSE = { drachenwurm: 1.3, 'stark-duramar': 1.2, hoehlenork: 1.06 };
+const GROESSE = { drachenwurm: 1.3, 'stark-duramar': 1.2, hoehlenork: 1.06, rammbock: 1.12, 'stark-aldamar': 1.18, kriegsherr: 1.24 };
 export const posenBild = (name) => { const p = G.BILDER.ui?.flaechen?.[name]; return p ? 'assets/' + p : null; };
 export function setzePose(el, name, nr, um = false) {
   const id = name.split('/')[1], zwei = nr > 3;

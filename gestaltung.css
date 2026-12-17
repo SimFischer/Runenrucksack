@@ -1325,7 +1325,7 @@ body:has(#zauber) #tip-bubble, body:has(#kampf-ergebnis) #tip-bubble { display: 
 @keyframes ge-blatt { from { transform: translate(45vw, -40vh) rotate(320deg) scale(.4); opacity: 0; } }
 .figur-grund { margin: 0; font-style: italic; text-align: left; }
 @media (prefers-reduced-motion: reduce) { .geschichte, .geschichte * { animation: none !important; } }
-#fighter-enemy .f-figur.besiegt img[src*="drachenwurm"] { scale: 1.3; transform-origin: 50% 100%; }
+#fighter-enemy .f-figur.besiegt img:is([src*="drachenwurm"], [src*="kriegsherr"]) { scale: 1.3; transform-origin: 50% 100%; }
 
 /* Auswahl der Rucksäcke: alle neun auf einen Blick, auch auf kleinen iPads */
 .design-wahl .sam-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
