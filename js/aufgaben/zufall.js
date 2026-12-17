@@ -1,4 +1,4 @@
-// Zufall und Wortwahl für die Aufgaben (themen.js, klasse7.js)
+// Zufall und Wortwahl für die Aufgaben (themen.js, klasse7.js, oberstufe.js)
 export const zufall = (liste, rng) => liste[Math.floor(rng() * liste.length)];
 export function mische(liste, rng) {
   const a = [...liste];

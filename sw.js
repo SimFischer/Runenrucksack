@@ -6,7 +6,7 @@
 
 // Stand der Pakete: Name: [Prüfsumme, Bytes] (trägt tools/packen.mjs ein)
 const STAND = {
-  'code': ['b10a04f31d', 1855496],
+  'code': ['6086671ca9', 1898063],
   'grund': ['78aa313fc8', 6736285],
   'geschichte': ['91a688fb69', 3015302],
   'wege': ['6b106b273f', 2855065],
@@ -488,6 +488,8 @@ const FILES = [
   'js/aufgaben/spiel.js',
   'js/aufgaben/klasse7-saetze.js',
   'js/aufgaben/klasse7.js',
+  'js/aufgaben/oberstufe-saetze.js',
+  'js/aufgaben/oberstufe.js',
   'js/aufgaben/themen.js',
   'js/aufgaben/zufall.js',
   'js/klassenwahl.js',

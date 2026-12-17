@@ -32,10 +32,11 @@ const pose = (id, cls, nr) => {
   const pfad = G.BILDER.ui?.flaechen?.['begegnung-posen/' + id];
   return pfad ? `<i class="enc-pose ${cls}" ${nr === undefined ? '' : `data-pose="${nr}"`} style="background-image:url('assets/${pfad}')"></i>` : figur(id, cls === 'klein' ? 'af-wer-bild' : 'enc-figur gross');
 };
-// ab7: eigener Text und eigene Aufgabe für Klasse 7 und 8
+// ab7, ab11: eigener Text und eigene Aufgabe für Klasse 7 und 8 und für die Oberstufe
 const findEnc = (id) => {
   const b = G.ENCOUNTERS.begegnungen.find((x) => x.id === id);
-  return b?.ab7 && einstellungen().klassenstufe >= 7 ? { ...b, ...b.ab7 } : b;
+  const k = einstellungen().klassenstufe;
+  return b && { ...b, ...(k >= 7 && b.ab7), ...(k >= 11 && b.ab11) };
 };
 
 // Zeigt die Auswahl der Begegnungen. fertig() wird danach aufgerufen, neuZeichnen() nach Änderungen am Rucksack.

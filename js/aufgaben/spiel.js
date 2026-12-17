@@ -3,7 +3,7 @@
 import { G, saveProfil, emit, region } from '../state.js';
 import { mitRegeln } from './themen.js';
 import { FORMATE } from './formate/index.js';
-import { themaAn, waehleAufgabe, verbucheAufgabe, lernstandVon, maxStufe, stufeFuer, einstellungenFuer, GOLD_FUER_STUFE, aufgabenStand } from './wahl.js';
+import { themaAn, waehleAufgabe, verbucheAufgabe, lernstandVon, maxStufe, stufeFuer, einstellungenFuer, minStufe, GOLD_FUER_STUFE, aufgabenStand } from './wahl.js';
 import { stelleAufgabe } from './host.js';
 import { merkeAntwort } from '../fortschritt.js';
 import { bump, toast } from '../ui.js';
@@ -23,9 +23,10 @@ export function felderJetzt() {
   return Object.entries(G.WORTSCHATZ.wortfelder).filter(([, f]) => f.gebiete?.includes(r.id)).map(([id]) => id);
 }
 
-// Themen für Aufgaben ohne Gegenstand (Halte, Truhen): alle eingeschalteten. In Aldamar geht es in Klasse 5 und 6 oft um wörtliche Rede
+// Themen für Aufgaben ohne Gegenstand (Halte, Truhen): alle eingeschalteten, in der Oberstufe ohne die Themen der Unterstufe. In Aldamar geht es in Klasse 5 und 6 oft um wörtliche Rede
 export function freieThemen() {
-  const einst = einstellungen(), an = G.THEMEN.themen.filter((t) => !t.spiel && themaAn(einst, t.id)).map((t) => t.id);
+  const einst = einstellungen(), alle = G.THEMEN.themen.filter((t) => !t.spiel && themaAn(einst, t.id));
+  const schwer = einst.klassenstufe >= 11 ? alle.filter((t) => !minStufe(t)) : [], an = (schwer.length ? schwer : alle).map((t) => t.id);
   return region().mauer && einst.klassenstufe === 5 && an.includes('rede') && Math.random() < 0.5 ? ['rede'] : an;
 }
 
@@ -35,6 +36,7 @@ export const REGEL_GRUPPE = {
   verlaengerung: 'rechtschreibung', ableitung: 'rechtschreibung', doppel: 'rechtschreibung', ie: 'rechtschreibung', tzck: 'rechtschreibung',
   grossklein: 'rechtschreibung', wortarten: 'wortarten', satzglieder: 'satzglieder', rede: 'rede', wortfelder: 'wortfelder',
   passiv: 'personalform', konjunktiv: 'personalform', zeiten: 'praeteritum', dass: 'rechtschreibung', nebensatz: 'satzglieder', adverbiale: 'satzglieder', attribute: 'satzglieder',
+  stilmittel: 'wortfelder', fremdwort: 'wortfelder', satzgefuege: 'satzglieder', nominalstil: 'satzglieder', indirekt: 'personalform', komma: 'rechtschreibung', stil: 'rechtschreibung',
 };
 
 // Eine Aufgabe auswählen (oder einen fertigen Inhalt nehmen) und stellen.

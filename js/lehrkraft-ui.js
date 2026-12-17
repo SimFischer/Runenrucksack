@@ -53,7 +53,7 @@ function einstellungen() {
   let wege = G.PROFIL.klasse?.wege !== false; // Wege auf der Reisekarte
   const box = ebene(`
     <h2>${sym('eule')} Themen für die Klasse</h2>
-    <p class="lk-text">Hier stehen die Themen für ${klassenName()}. Schalten Sie Themen aus oder begrenzen Sie die höchste Stufe. Ohne Klassen-Code gelten alle Themen mit Stufe 1–3.</p>
+    <p class="lk-text">Klassenstufe: ${klassenName()}. Schalten Sie Themen aus oder begrenzen Sie die höchste Stufe. Ohne Klassen-Code gelten alle Themen mit Stufe 1–3.</p>
     <div class="lk-liste"></div>
     <div class="lk-code"></div>
     <div class="row">

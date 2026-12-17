@@ -255,7 +255,7 @@ test('Klassen-Code: THEMEN-…, kurz, exakt dieselben Einstellungen, Tippfehler 
   const code = klassenCode(einst, REG);
   t.diagnostic(`Klassen-Code: ${code}`);
   assert.match(code, /^THEMEN-[23456789A-HJKMNP-Z-]+$/);
-  assert.ok(saeubern(code).length <= 6 + 14, 'kurz genug zum Abtippen (27 Themen)');
+  assert.ok(saeubern(code).length <= 6 + 17, 'kurz genug zum Abtippen (34 Themen)');
   assert.ok(istKlassenCode(code.toLowerCase().replace(/-/g, ' ')));
   assert.ok(!istKlassenCode(GOLDEN));
   assert.deepEqual(leseKlassenCode(code, REG), einst);
@@ -272,7 +272,7 @@ test('Klassen-Code: THEMEN-…, kurz, exakt dieselben Einstellungen, Tippfehler 
 test('Dichte Listen werden als Bitfeld gespeichert (voller Fortschritt bleibt abschreibbar)', () => {
   const p = voll();
   // mit allen Regelkarten, vollem Lernstand und Klassen-Einstellungen (zusammen etwa 22 Byte mehr)
-  assert.ok(saeubern(alterHeldencode(p, REG)).length < 240, `voller Fortschritt: ${saeubern(alterHeldencode(p, REG)).length} Zeichen`);
+  assert.ok(saeubern(alterHeldencode(p, REG)).length < 260, `voller Fortschritt: ${saeubern(alterHeldencode(p, REG)).length} Zeichen`);
   // Mischung: einzelne weit auseinander liegende Einträge bleiben Abstands-Listen
   const q = { ...neuesProfil(), buch: [BUCH.eintraege[0].id, BUCH.eintraege.at(-1).id] };
   assert.deepEqual(norm(leseAltenCode(alterHeldencode(q, REG), REG, DATA).profil), norm(q));

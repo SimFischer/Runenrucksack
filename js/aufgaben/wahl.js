@@ -27,11 +27,23 @@ export const ITEM_THEMEN_7 = {
   ork: ['dass', 'faelle', 'grossklein'],
 };
 
+// Oberstufe
+export const ITEM_THEMEN_11 = {
+  nomen: ['fremdwort', 'stilmittel'],
+  kompositum: ['nominalstil', 'fremdwort'],
+  verb: ['indirekt', 'satzgefuege'],
+  rune: ['stilmittel', 'stil'],
+  siegel: ['satzgefuege', 'nominalstil'],
+  ork: ['komma', 'stil', 'dass', 'grossklein'],
+};
+const itemThemen = (klasse) => (klasse >= 11 ? ITEM_THEMEN_11 : klasse >= 7 ? ITEM_THEMEN_7 : ITEM_THEMEN);
+
 // Klassenstufen, wählbar beim ersten Start (js/klassenwahl.js). In themen.json steht je Thema, ab welcher Stufe es in
 // welcher Klassenstufe vorkommt: klassen { "5": 1, "7": 2 }. Ohne Angabe gehört es nur zu Klasse 5 und 6.
 export const KLASSENSTUFEN = [
   { id: 5, name: 'Klasse 5 und 6', text: 'Artikel, Mehrzahl, Wortarten, Fälle, Rechtschreibung' },
   { id: 7, name: 'Klasse 7 und 8', text: 'Aktiv und Passiv, Zeitformen, Konjunktiv, das oder dass, Kommas' },
+  { id: 11, name: 'Oberstufe', text: 'Rhetorische Mittel, Satzgefüge, Nominalstil, indirekte Rede, Fremdwörter' },
 ];
 export const STANDARD_KLASSE = 5;
 export const minStufe = (thema, klasse = STANDARD_KLASSE) => (thema.klassen || { 5: 1 })[klasse] || 0;
@@ -79,7 +91,7 @@ export function stufeFuer(profil, einst, thema, bereich) {
 
 // Themen eines Item-Typs, die angeschaltet sind; sonst irgendein angeschaltetes Thema.
 export function themenFuer(art, einst, alle) {
-  const an = ((einst?.klassenstufe >= 7 ? ITEM_THEMEN_7 : ITEM_THEMEN)[art] || []).filter((t) => themaAn(einst, t));
+  const an = (itemThemen(einst?.klassenstufe)[art] || []).filter((t) => themaAn(einst, t));
   if (an.length) return an;
   return alle.filter((t) => themaAn(einst, t));
 }
@@ -118,7 +130,7 @@ export function waehleAufgabe(opts) {
     return moeglich.sort((a, b) => Math.abs(a - ziel) - Math.abs(b - ziel))[0];
   };
   if (format) {
-    // sonst ein anderes eingeschaltetes Thema mit diesem Format; in Klasse 7 und 8 notfalls lieber ein anderes Format
+    // sonst ein anderes eingeschaltetes Thema mit diesem Format; ab Klasse 7 notfalls lieber ein anderes Format
     const passend = [kandidaten, alle.filter((t) => themaAn(einst, t))].map((l) => l.filter(stufeMitFormat)).find((l) => l.length);
     if (passend) kandidaten = passend;
     else if (einst?.klassenstufe >= 7) format = null;

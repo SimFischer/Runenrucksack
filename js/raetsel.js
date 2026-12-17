@@ -54,6 +54,21 @@ export const RAETSEL = [
   R('adverbiale-2', 'adverbiale', '„Der Zwerg gräbt mit großer Mühe.“ Was gibt „mit großer Mühe“ an?', ['die Art und Weise', 'den Ort', 'den Grund'], 'Frage: Wie gräbt der Zwerg?'),
   R('attribute-1', 'attribute', 'Ich bin kein eigenes Satzglied. Ich beschreibe ein Nomen genauer. Wer bin ich?', ['das Attribut', 'das Prädikat', 'das Objekt'], 'Bei „das alte Tor“ bin ich das Wort „alte“.'),
   R('attribute-2', 'attribute', '„Der Hammer des Schmieds ist schwer.“ Was für ein Attribut ist „des Schmieds“?', ['ein Genitivattribut', 'ein Adjektivattribut', 'ein Relativsatz'], 'Frage: Wessen Hammer ist schwer?'),
+  // Oberstufe
+  R('stilmittel-1', 'stilmittel', 'Ich übertrage ein Bild und brauche dafür kein „wie“. Wer bin ich?', ['die Metapher', 'der Vergleich', 'die Anapher'], 'Ein Beispiel für mich: „Der Berg hat ein Herz aus Gold.“'),
+  R('stilmittel-2', 'stilmittel', '„Der Berg schläft und atmet schwer.“ Welches rhetorische Mittel steckt darin?', ['die Personifikation', 'die Hyperbel', 'die Ellipse'], 'Wer kann eigentlich schlafen und atmen?'),
+  R('satzgefuege-1', 'satzgefuege', 'Ich nenne einen Gegengrund, der nichts ändert. Welcher Nebensatz bin ich?', ['der Konzessivsatz', 'der Kausalsatz', 'der Finalsatz'], 'Ich beginne oft mit „obwohl“.'),
+  R('satzgefuege-2', 'satzgefuege', '„Wer das Wort kennt, öffnet das Tor.“ Was ist der Nebensatz?', ['ein Subjektsatz', 'ein Objektsatz', 'ein Attributsatz'], 'Frage: Wer oder was öffnet das Tor?'),
+  R('nominalstil-1', 'nominalstil', '„Weil das Tor zerstört ist“ – wie heißt das im Nominalstil?', ['wegen der Zerstörung des Tores', 'trotz der Zerstörung des Tores', 'vor der Zerstörung des Tores'], '„Weil“ nennt einen Grund.'),
+  R('nominalstil-2', 'nominalstil', 'Welches Nomen gehört zum Verb „fliehen“?', ['die Flucht', 'der Flug', 'der Fluch'], 'Wer flieht, ergreift sie.'),
+  R('indirekt-1', 'indirekt', 'Der Zwerg sagt, die Gäste … willkommen. Welche Form fehlt in der indirekten Rede?', ['seien', 'sind', 'waren'], 'Gesucht ist der Konjunktiv I von „sein“.'),
+  R('indirekt-2', 'indirekt', 'Der Zwerg fragt: „Kennst du das Wort?“ In der indirekten Rede beginnt der Nebensatz mit …', ['ob', 'dass', 'wenn'], 'Es ist eine Frage ohne Fragewort.'),
+  R('komma-1', 'komma', 'Nach welchem Wort fehlt ein Komma? „Er gräbt weiter ohne zu schlafen.“', ['nach „weiter“', 'nach „ohne“', 'nach „gräbt“'], 'Die Infinitivgruppe beginnt mit „ohne“.'),
+  R('komma-2', 'komma', 'Vor welchem Wort steht immer ein Komma, wenn es zwei Satzteile verbindet?', ['vor „sondern“', 'vor „oder“', 'vor „sowie“'], 'Das Wort braucht eine Verneinung davor: nicht Gold, … Silber.'),
+  R('fremdwort-1', 'fremdwort', 'Ich lasse zwei Deutungen zu und bin zwiespältig. Welches Fremdwort bin ich?', ['ambivalent', 'prägnant', 'relevant'], 'Die Vorsilbe „ambi-“ bedeutet „beide“.'),
+  R('fremdwort-2', 'fremdwort', 'Ich bin nur mitgemeint und werde nicht ausgesprochen. Welches Fremdwort bin ich?', ['implizit', 'explizit', 'objektiv'], 'Mein Gegenteil bedeutet „ausdrücklich“.'),
+  R('stil-1', 'stil', '„Der Stollen ist tiefer … der See.“ Welches Wort fehlt?', ['als', 'wie', 'als wie'], '„Tiefer“ ist ein Komparativ.'),
+  R('stil-2', 'stil', '„Wir gedenken …“ Wie geht es richtig weiter?', ['der alten Zwerge', 'den alten Zwergen', 'die alten Zwerge'], '„Gedenken“ verlangt den Genitiv.'),
 ];
 export const TOR = { tag: 7, raetsel: 3, gold: [2, 1], offenAb: 2, schatz: 4 }; // gold: beim ersten / zweiten Versuch; schatz: wenn das Tor aufgeht
 

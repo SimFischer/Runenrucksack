@@ -22,7 +22,7 @@
         { "id": "mehrzahl-s", "text": "Nomen auf a, i, o, u oder y bekommen oft ein -s: das Auto – die Autos." },
         { "id": "mehrzahl-in", "text": "Nomen auf -in verdoppeln das n: die Königin – die Königinnen." },
         { "id": "mehrzahl-nis", "text": "Nomen auf -nis und -is verdoppeln das s: das Zeugnis – die Zeugnisse." } ] },
-    { "id": "wortarten", "klassen": { "5": 1, "7": 3 }, "name": "Wortarten", "emoji": "🧩", "stufen": [
+    { "id": "wortarten", "klassen": { "5": 1, "7": 3, "11": 3 }, "name": "Wortarten", "emoji": "🧩", "stufen": [
         { "text": "Wortarten in Einzelwörtern", "formate": ["sortieren", "auswahl", "passtnicht"] },
         { "text": "Wortarten im Satz", "formate": ["auswahl", "fehler"] },
         { "text": "dasselbe Wort in verschiedener Funktion", "formate": ["auswahl", "sortieren"] } ],
@@ -32,7 +32,7 @@
         { "id": "wortart-adjektiv", "text": "Adjektive sagen, wie etwas ist. Man kann die meisten steigern: schnell, schneller, am schnellsten." },
         { "id": "wortart-klein", "text": "Artikel (der, ein), Pronomen (ich, er, wir) und Präpositionen (in, auf, über) sind kurze Begleiter und Wegweiser im Satz." },
         { "id": "wortart-funktion", "text": "Steht ein Artikel oder „beim“ davor, wird ein Verb zum Nomen: das Laufen, beim Lesen." } ] },
-    { "id": "grossklein", "klassen": { "5": 1, "7": 3 }, "name": "Groß- und Kleinschreibung", "emoji": "🔠", "stufen": [
+    { "id": "grossklein", "klassen": { "5": 1, "7": 3, "11": 3 }, "name": "Groß- und Kleinschreibung", "emoji": "🔠", "stufen": [
         { "text": "Nomen erkennen", "formate": ["auswahl", "sortieren"] },
         { "text": "Satzanfang und Nomen im Satz", "formate": ["fehler"] },
         { "text": "Nominalisierungen nach Artikel", "formate": ["sortieren", "luecke", "fehler"] } ],
@@ -103,7 +103,7 @@
         { "id": "kompositum-bauen", "text": "Ein Kompositum besteht aus Bestimmungswort und Grundwort und wird zusammengeschrieben: Feuer + Schwert = Feuerschwert." },
         { "id": "kompositum-artikel", "text": "Das letzte Wort (Grundwort) bestimmt den Artikel: der Apfel + der Baum = der Apfelbaum, die Sonne + die Blume = die Sonnenblume." },
         { "id": "kompositum-fuge", "text": "Zwischen den Wörtern steht manchmal ein Fugenelement: Geburt-s-tag, Sonne-n-blume, Held-en-schwert." } ] },
-    { "id": "satzglieder", "klassen": { "5": 1, "7": 2 }, "name": "Satzglieder", "emoji": "🧱", "stufen": [
+    { "id": "satzglieder", "klassen": { "5": 1, "7": 2, "11": 3 }, "name": "Satzglieder", "emoji": "🧱", "stufen": [
         { "text": "Subjekt finden", "formate": ["ordnen"] },
         { "text": "Prädikat finden", "formate": ["ordnen"] },
         { "text": "Umstellprobe", "formate": ["ordnen", "auswahl"] } ],
@@ -119,7 +119,7 @@
         { "id": "rede-gesprochen", "text": "Die wörtliche Rede ist genau das, was jemand spricht. Der Begleitsatz sagt, wer spricht." },
         { "id": "rede-vorn", "text": "Steht der Begleitsatz vorn, folgt ein Doppelpunkt: Die Wache ruft: „Öffnet das Tor!“" },
         { "id": "rede-hinten", "text": "Steht der Begleitsatz hinten, trennt ihn ein Komma ab. Ein Punkt in der wörtlichen Rede fällt dann weg: „Das Tor ist zu“, sagt die Wache." } ] },
-    { "id": "faelle", "klassen": { "5": 1, "7": 2 }, "name": "Die vier Fälle", "emoji": "🔍", "stufen": [
+    { "id": "faelle", "klassen": { "5": 1, "7": 2, "11": 3 }, "name": "Die vier Fälle", "emoji": "🔍", "stufen": [
         { "text": "Fall-Fragen: Wer oder was? Wessen? Wem? Wen oder was?", "formate": ["auswahl", "ordnen"] },
         { "text": "Den Fall im Satz bestimmen", "formate": ["auswahl", "ordnen"] },
         { "text": "Den Artikel im richtigen Fall einsetzen", "formate": ["luecke", "fehler"] } ],
@@ -138,7 +138,7 @@
       "regeln": [
         { "id": "wortfeld", "text": "Ein Wortfeld sind Wörter zu einem Thema: Stall, Sattel, Huf und Zügel gehören zum Wortfeld Pferd." },
         { "id": "wortfamilie", "text": "Eine Wortfamilie hat denselben Wortstamm: fahr- in fahren, Fahrer, Fahrt und Fahrrad." } ] },
-    { "id": "lesen", "klassen": { "5": 1, "7": 2 }, "name": "Leseverständnis", "emoji": "📜", "spiel": "botschaften", "stufen": [
+    { "id": "lesen", "klassen": { "5": 1, "7": 2, "11": 3 }, "name": "Leseverständnis", "emoji": "📜", "spiel": "botschaften", "stufen": [
         { "text": "Briefe mit Informationen zum Finden", "formate": [] },
         { "text": "Briefe mit Wortbedeutungen aus dem Zusammenhang", "formate": [] },
         { "text": "Briefe mit Schlussfolgerungen", "formate": [] } ],
@@ -170,7 +170,7 @@
         { "id": "konj-irreal", "text": "Der Konjunktiv II zeigt, dass etwas nur gedacht oder gewünscht ist: Ich hätte gern Flügel." },
         { "id": "konj-zwei", "text": "Den Konjunktiv II bildet man aus dem Präteritum, oft mit Umlaut und -e." },
         { "id": "konj-eins", "text": "In der indirekten Rede steht der Konjunktiv I: er sei, er habe, er komme." } ] },
-    { "id": "dass", "klassen": { "7": 1 }, "name": "das oder dass", "stufen": [
+    { "id": "dass", "klassen": { "7": 1, "11": 3 }, "name": "das oder dass", "stufen": [
         { "text": "Konjunktion oder Artikel", "formate": ["luecke", "fehler"] },
         { "text": "Relativpronomen und Demonstrativpronomen", "formate": ["luecke", "fehler"] },
         { "text": "schwierige Sätze", "formate": ["luecke", "fehler"] } ],
@@ -201,6 +201,59 @@
         { "id": "attr-teil", "text": "Ein Attribut beschreibt ein Nomen genauer. Es ist kein eigenes Satzglied, sondern ein Teil davon." },
         { "id": "attr-arten", "text": "Adjektivattribut: das alte Tor. Genitivattribut: das Tor der Burg. Präpositionales Attribut: das Tor am Fluss. Relativsatz: das Tor, das offen steht." },
         { "id": "attr-probe", "text": "Umstellprobe: Ein Attribut bleibt immer bei seinem Nomen. Eine adverbiale Bestimmung kann allein stehen." },
-        { "id": "attr-relativ", "text": "Das Relativpronomen richtet sich nach dem Nomen davor. Sein Fall hängt vom Verb im Relativsatz ab." } ] }
+        { "id": "attr-relativ", "text": "Das Relativpronomen richtet sich nach dem Nomen davor. Sein Fall hängt vom Verb im Relativsatz ab." } ] },
+    { "id": "stilmittel", "klassen": { "11": 1 }, "name": "Rhetorische Mittel", "stufen": [
+        { "text": "Vergleich, Metapher, Anapher und andere häufige Mittel", "formate": ["auswahl", "paare", "sortieren"] },
+        { "text": "Antithese, Klimax, Ironie und andere", "formate": ["auswahl", "paare"] },
+        { "text": "Chiasmus, Metonymie, Synästhesie und andere", "formate": ["auswahl", "paare"] } ],
+      "regeln": [
+        { "id": "mittel-bild", "text": "Der Vergleich nennt das Bild mit „wie“: stark wie ein Bär. Die Metapher überträgt es ohne „wie“: ein Herz aus Stein." },
+        { "id": "mittel-name", "text": "Rhetorische Mittel gestalten die Sprache. Bestimme zuerst, was auffällt: Klang, Satzbau oder Bedeutung. Danach fragst du nach der Wirkung." } ] },
+    { "id": "satzgefuege", "klassen": { "11": 1 }, "name": "Arten von Nebensätzen", "stufen": [
+        { "text": "Grund, Bedingung, Gegengrund, Absicht und Zeit", "formate": ["auswahl", "sortieren"] },
+        { "text": "Subjektsatz, Objektsatz, Attributsatz, Adverbialsatz", "formate": ["auswahl"] },
+        { "text": "seltene Adverbialsätze", "formate": ["auswahl"] } ],
+      "regeln": [
+        { "id": "gefuege-sinn", "text": "Adverbialsätze: kausal (Grund), konditional (Bedingung), konzessiv (Gegengrund), final (Absicht), temporal (Zeit), konsekutiv (Folge), modal (Art und Weise), adversativ (Gegensatz)." },
+        { "id": "gefuege-funktion", "text": "Ein Nebensatz kann Subjekt, Objekt, Attribut oder Adverbiale sein. Das zeigt die Frage, auf die er antwortet." } ] },
+    { "id": "nominalstil", "klassen": { "11": 1 }, "name": "Nominalstil und Verbalstil", "stufen": [
+        { "text": "Verben und Nomen zuordnen, Stile erkennen", "formate": ["paare", "sortieren"] },
+        { "text": "in den Nominalstil umformen, feste Verbindungen", "formate": ["auswahl", "luecke"] },
+        { "text": "in den Verbalstil umformen", "formate": ["auswahl", "luecke"] } ],
+      "regeln": [
+        { "id": "nominal-erkennen", "text": "Im Nominalstil tragen Nomen die Aussage: nach dem Sieg. Im Verbalstil tragen Verben sie: nachdem sie siegten." },
+        { "id": "nominal-umformen", "text": "Beim Umformen bleibt der Sinn gleich: weil – wegen, obwohl – trotz, nachdem – nach, bevor – vor, indem – durch." },
+        { "id": "nominal-gefuege", "text": "Manche Nomen bilden mit einem Verb eine feste Verbindung: eine Entscheidung treffen, Kritik üben." } ] },
+    { "id": "indirekt", "klassen": { "11": 1 }, "name": "Indirekte Rede", "stufen": [
+        { "text": "Konjunktiv I einsetzen", "formate": ["luecke"] },
+        { "text": "Ersatzform, wenn der Konjunktiv I nicht erkennbar ist", "formate": ["luecke", "sortieren"] },
+        { "text": "Fragen, Aufforderungen und Zeitangaben umformen", "formate": ["auswahl"] } ],
+      "regeln": [
+        { "id": "indirekt-eins", "text": "Was andere sagen oder schreiben, gibt man im Konjunktiv I wieder: Der Autor schreibt, er habe recht." },
+        { "id": "indirekt-ersatz", "text": "Sieht der Konjunktiv I wie der Indikativ aus, nimmt man den Konjunktiv II oder „würde“: sie haben – sie hätten." },
+        { "id": "indirekt-umformen", "text": "In der indirekten Rede ändern sich Pronomen und Angaben: ich – er, morgen – am nächsten Tag. Fragen ohne Fragewort beginnen mit „ob“." } ] },
+    { "id": "komma", "klassen": { "11": 1 }, "name": "Schwierige Kommas", "stufen": [
+        { "text": "Infinitivgruppen mit um, ohne, statt; Wortpaare wie „weder … noch“", "formate": ["luecke"] },
+        { "text": "Infinitivgruppen nach Nomen und Verweiswörtern", "formate": ["luecke"] },
+        { "text": "Einschübe und verschachtelte Sätze", "formate": ["auswahl"] } ],
+      "regeln": [
+        { "id": "komma-paare", "text": "Mit „um“, „ohne“ oder „statt“ bekommt die Infinitivgruppe ein Komma. Bei „sowohl … als auch“ und „weder … noch“ steht zwischen Satzteilen keines." },
+        { "id": "komma-infinitiv", "text": "Ein Komma steht, wenn die Infinitivgruppe von einem Nomen oder einem Verweiswort wie „es“ oder „daran“ abhängt." },
+        { "id": "komma-einschub", "text": "Einschübe und eingeschobene Nebensätze werden vorn und hinten mit Komma abgetrennt." } ] },
+    { "id": "fremdwort", "klassen": { "11": 1 }, "name": "Fremdwörter und Fachsprache", "stufen": [
+        { "text": "häufige Wörter aus Aufsätzen", "formate": ["auswahl", "paare"] },
+        { "text": "gehobene Wörter", "formate": ["auswahl", "paare"] },
+        { "text": "seltene Wörter", "formate": ["auswahl", "paare"] } ],
+      "regeln": [
+        { "id": "fremd-bedeutung", "text": "Fremdwörter machen einen Text genau. Benutze nur solche, deren Bedeutung du sicher kennst." },
+        { "id": "fremd-schreibung", "text": "Viele Fremdwörter aus dem Griechischen schreibt man mit th, ph, rh oder y: Hypothese, Metapher, Rhetorik." } ] },
+    { "id": "stil", "klassen": { "11": 1 }, "name": "Grammatik und Stil", "stufen": [
+        { "text": "als oder wie, seit oder seid, wegen", "formate": ["luecke", "fehler"] },
+        { "text": "Genitiv nach Verben, scheinbar oder anscheinend", "formate": ["luecke", "fehler"] },
+        { "text": "Kongruenz, derer oder deren, n-Deklination", "formate": ["luecke", "fehler"] } ],
+      "regeln": [
+        { "id": "stil-vergleich", "text": "Nach dem Komparativ steht „als“, bei Gleichheit „wie“: höher als der Turm, so hoch wie der Turm." },
+        { "id": "stil-genitiv", "text": "Einige Verben und Präpositionen verlangen den Genitiv: gedenken, sich enthalten, wegen, während." },
+        { "id": "stil-bezug", "text": "Frage immer, worauf sich ein Wort bezieht: Das Verb richtet sich nach dem Subjekt, das Pronomen nach seinem Nomen." } ] }
   ]
 }

@@ -8,6 +8,7 @@ import {
 import { mitLuecke, rahmenSatz, praeteritum, hilfsverbForm, artikelSatz, woerter, kern, zaehle } from './saetze.js';
 import { zufall, mische, nimm, waehle, optionen } from './zufall.js';
 import { KLASSE7 } from './klasse7.js';
+import { OBERSTUFE } from './oberstufe.js';
 
 export { zufall, mische };
 
@@ -633,7 +634,7 @@ export function fehlerSatz(n, falsch, rng) {
   return { woerter: w, ziele: [i], korrektur: { [i]: n.wort }, optionen: mische([n.wort, falsch], rng), satzEnde: ende };
 }
 
-Object.assign(THEMEN, KLASSE7);
+Object.assign(THEMEN, KLASSE7, OBERSTUFE);
 
 // ---------- Öffentlich ----------
 
