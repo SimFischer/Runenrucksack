@@ -17,6 +17,33 @@ export const ITEM_THEMEN = {
   ork: ['verlaengerung', 'ableitung', 'doppel', 'ie', 'tzck', 'faelle'],
 };
 
+// Klasse 7 und 8: dieselben Gegenstände, andere Themen
+export const ITEM_THEMEN_7 = {
+  nomen: ['attribute', 'faelle'],
+  kompositum: ['attribute', 'grossklein'],
+  verb: ['passiv', 'zeiten', 'konjunktiv'],
+  rune: ['adverbiale', 'attribute'],
+  siegel: ['faelle', 'dass'],
+  ork: ['dass', 'faelle', 'grossklein'],
+};
+
+// Klassenstufen, wählbar beim ersten Start (js/klassenwahl.js). In themen.json steht je Thema, ab welcher Stufe es in
+// welcher Klassenstufe vorkommt: klassen { "5": 1, "7": 2 }. Ohne Angabe gehört es nur zu Klasse 5 und 6.
+export const KLASSENSTUFEN = [
+  { id: 5, name: 'Klasse 5 und 6', text: 'Artikel, Mehrzahl, Wortarten, Fälle, Rechtschreibung' },
+  { id: 7, name: 'Klasse 7 und 8', text: 'Aktiv und Passiv, Zeitformen, Konjunktiv, das oder dass, Kommas' },
+];
+export const STANDARD_KLASSE = 5;
+export const minStufe = (thema, klasse = STANDARD_KLASSE) => (thema.klassen || { 5: 1 })[klasse] || 0;
+export const themenDer = (themen, klasse = STANDARD_KLASSE) => themen.themen.filter((t) => minStufe(t, klasse));
+
+// Einstellungen der Lehrkraft und Klassenstufe zusammen: Themen anderer Klassenstufen sind aus, min nennt die unterste Stufe
+export function einstellungenFuer(themen, klasse, klassenstufe = STANDARD_KLASSE) {
+  const min = {}, max = {};
+  for (const t of themen.themen) { min[t.id] = minStufe(t, klassenstufe); max[t.id] = min[t.id] ? klasse?.themen?.[t.id] ?? STANDARD_MAX : 0; }
+  return { ...klasse, klassenstufe, min, themen: max };
+}
+
 // Stufen-Bereich für die Ziel-Stufe eines Items (★★ … ★★★★); Komposita entstehen mit Bereich 1–2.
 export const stufenBereich = (stern) => ({ 2: [1, 2], 3: [2, 3], 4: [3, 3] }[stern] || [1, 2]);
 
@@ -46,13 +73,13 @@ export function schaetzeLernstand(profil, rangNr, themenIds) {
 // Stufe für eine Aufgabe: der Lernstand, mindestens die Untergrenze des Items, höchstens die Höchststufe der Lehrkraft.
 export function stufeFuer(profil, einst, thema, bereich) {
   const lern = lernstandVon(profil, thema).stufe;
-  const s = Math.max(bereich[0], lern);
+  const s = Math.max(bereich[0], lern, einst?.min?.[thema] || 1);
   return Math.max(1, Math.min(s, maxStufe(einst, thema)));
 }
 
 // Themen eines Item-Typs, die angeschaltet sind; sonst irgendein angeschaltetes Thema.
 export function themenFuer(art, einst, alle) {
-  const an = (ITEM_THEMEN[art] || []).filter((t) => themaAn(einst, t));
+  const an = ((einst?.klassenstufe >= 7 ? ITEM_THEMEN_7 : ITEM_THEMEN)[art] || []).filter((t) => themaAn(einst, t));
   if (an.length) return an;
   return alle.filter((t) => themaAn(einst, t));
 }
@@ -70,6 +97,7 @@ export function aufgabenStand(run) {
 // stufe (feste Stufe), nichtFormat (anderes Format als …), keineWiederholung (z. B. Ersatz nach einem Fehlversuch) }
 export function waehleAufgabe(opts) {
   const { themen, ws, profil, einst, run, rng } = opts;
+  let { format } = opts;
   const stand = aufgabenStand(run);
   // Themen mit eigenem Spiel (Briefe, Satzschmiede) haben keine Aufgaben-Erzeuger
   const alle = themen.themen.filter((t) => !t.spiel).map((t) => t.id);
@@ -79,32 +107,35 @@ export function waehleAufgabe(opts) {
   if (!kandidaten.length) kandidaten = ['artikel'];
   // Fällige Wiederholung eines Fehlers: anderes Format, anderes Wort (nicht bei erzwungenem Format)
   let wiederholung = null;
-  if (!opts.format && !opts.keineWiederholung) {
+  if (!format && !opts.keineWiederholung) {
     wiederholung = stand.wiederholen.find((w) => w.faellig <= stand.zaehler && themaAn(einst, w.thema)) || null;
   }
   // Erzwungenes Format (Begegnungen): nur Themen, die es auf einer erlaubten Stufe haben
-  const mitFormat = (t, s) => themen.themen.find((x) => x.id === t).stufen[s - 1].formate.includes(opts.format);
+  const mitFormat = (t, s) => themen.themen.find((x) => x.id === t).stufen[s - 1].formate.includes(format);
   const stufeMitFormat = (t) => {
     const ziel = stufeFuer(profil, einst, t, opts.bereich || [1, 3]);
-    const moeglich = [1, 2, 3].filter((s) => s <= Math.max(1, maxStufe(einst, t)) && mitFormat(t, s));
+    const moeglich = [1, 2, 3].filter((s) => s >= (einst?.min?.[t] || 1) && s <= Math.max(1, maxStufe(einst, t)) && mitFormat(t, s));
     return moeglich.sort((a, b) => Math.abs(a - ziel) - Math.abs(b - ziel))[0];
   };
-  if (opts.format) {
-    const passend = kandidaten.filter((t) => stufeMitFormat(t));
-    kandidaten = passend.length ? passend : alle.filter((t) => [1, 2, 3].some((s) => mitFormat(t, s)));
+  if (format) {
+    // sonst ein anderes eingeschaltetes Thema mit diesem Format; in Klasse 7 und 8 notfalls lieber ein anderes Format
+    const passend = [kandidaten, alle.filter((t) => themaAn(einst, t))].map((l) => l.filter(stufeMitFormat)).find((l) => l.length);
+    if (passend) kandidaten = passend;
+    else if (einst?.klassenstufe >= 7) format = null;
+    else kandidaten = alle.filter((t) => (einst?.min?.[t] ?? 1) && [1, 2, 3].some((s) => mitFormat(t, s)));
   }
   const thema = wiederholung ? wiederholung.thema : zufall(kandidaten, rng);
   const stufe = wiederholung ? Math.min(wiederholung.stufe, maxStufe(einst, thema)) || 1
     : opts.stufe ? Math.min(opts.stufe, Math.max(1, maxStufe(einst, thema)))
-    : opts.format ? stufeMitFormat(thema) || [1, 2, 3].find((s) => mitFormat(thema, s)) : stufeFuer(profil, einst, thema, opts.bereich || [1, 3]);
+    : format ? stufeMitFormat(thema) || [1, 2, 3].find((s) => mitFormat(thema, s)) : stufeFuer(profil, einst, thema, opts.bereich || [1, 3]);
   const benutzt = new Set(stand.benutzt[thema] || []);
   if (wiederholung) benutzt.add(wiederholung.wort);
   // Dasselbe Format höchstens zweimal hintereinander
   const zuletzt = stand.formate || [];
   const ohneFormat = zuletzt.length >= 2 && zuletzt.at(-1) === zuletzt.at(-2) ? zuletzt.at(-1) : null;
   const ctx = { ws, rng, felder: opts.felder || [], benutzt, itemNomen: opts.itemNomen, nichtFormat: wiederholung?.format || opts.nichtFormat, ohneFormat };
-  let inhalt = erzeugeInhalt(themen, thema, stufe, ctx, opts.format);
-  for (let i = 0; i < 4 && !opts.format && ohneFormat && inhalt.format === ohneFormat; i++) inhalt = erzeugeInhalt(themen, thema, stufe, ctx);
+  let inhalt = erzeugeInhalt(themen, thema, stufe, ctx, format);
+  for (let i = 0; i < 4 && !format && ohneFormat && inhalt.format === ohneFormat; i++) inhalt = erzeugeInhalt(themen, thema, stufe, ctx);
   stand.formate = [...zuletzt, inhalt.format].slice(-4);
   const aufgabe = FORMATE[inhalt.format].erzeuge(inhalt, rng);
   if (wiederholung) stand.wiederholen = stand.wiederholen.filter((w) => w !== wiederholung);
@@ -112,20 +143,21 @@ export function waehleAufgabe(opts) {
 }
 
 // Nach einer Antwort: Zähler, benutztes Wort, Lernstand, Wiederholung nach einem Fehler.
-// ergebnis: { richtig, ersterVersuch }. Gibt { aufgestiegen } zurück.
-export function verbucheAufgabe({ run, profil, aufgabe, ergebnis, rng }) {
+// min: unterste Stufe des Themas in dieser Klassenstufe. ergebnis: { richtig, ersterVersuch }. Gibt { aufgestiegen } zurück.
+export function verbucheAufgabe({ run, profil, aufgabe, ergebnis, rng, min = 1 }) {
   const stand = aufgabenStand(run);
   stand.zaehler++;
   (stand.benutzt[aufgabe.thema] ||= []).push(aufgabe.wort);
   profil.lernstand ||= {};
   const l = (profil.lernstand[aufgabe.thema] ||= { stufe: 1, sicher: 0 });
+  if (l.stufe < min) { l.stufe = min; l.sicher = 0; }
   let aufgestiegen = false;
   const e = (stand.ergebnis[aufgabe.thema] ||= [0, 0]);
   e[ergebnis.richtig && ergebnis.ersterVersuch ? 0 : 1]++;
   // Geschätzte Stufe: ein Treffer auf dieser Stufe bestätigt sie, ein Fehler senkt sie gleich um eins
   if (l.geschaetzt && aufgabe.stufe >= l.stufe) {
     if (ergebnis.richtig && ergebnis.ersterVersuch) delete l.geschaetzt;
-    else { l.stufe = Math.max(1, l.stufe - 1); if (l.stufe === 1) delete l.geschaetzt; }
+    else { l.stufe = Math.max(min || 1, l.stufe - 1); if (l.stufe === (min || 1)) delete l.geschaetzt; }
   }
   if (ergebnis.richtig && ergebnis.ersterVersuch) {
     // Zwei richtige in Folge (beim ersten Versuch) → nächste Stufe, auch wenn das Item eine niedrigere Stufe fragte

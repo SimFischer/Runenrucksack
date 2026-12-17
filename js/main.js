@@ -30,9 +30,9 @@ import {
   openQuick, closeQuick, sternVon, abzeichenHtml,
 } from './ui.js';
 import { startNight, zeigeKampfErgebnis, battleControl } from './battle-ui.js';
-import { frageImSpiel, wortschatz, einstellungen } from './aufgaben/spiel.js';
+import { frageImSpiel, wortschatz, einstellungen, lernStufe } from './aufgaben/spiel.js';
 import { BEGLEITER_PREFIX, begleiterFrei, istBegleiter } from './begleiter.js';
-import { stufenBereich, stufeFuer, aufgabenStand, schaetzeLernstand, themaAn, lernstandVon } from './aufgaben/wahl.js';
+import { stufenBereich, stufeFuer, aufgabenStand, schaetzeLernstand, themaAn } from './aufgaben/wahl.js';
 import { zeigeBrief } from './brief-ui.js';
 import { wochenKnopfHtml, zeigeWochenStart, zeigeWochenErgebnis } from './wochenrune-ui.js';
 import { verbSatz, verbSatzInhalt, PERSONEN_FOLGE, kurzName } from './aufgaben/verbsatz.js';
@@ -53,6 +53,7 @@ import { zeigeCode, zeigeEingabe, uebernehmen, neuBeginnen } from './code-ui.js'
 import { zeigeLehrkraft } from './lehrkraft-ui.js';
 import { zeigeVorgeschichte, vorgeschichteFalls, merkeSeite, zeigeSeite } from './geschichte.js';
 import { kapitelFrei, lieblingsAuswahl, LIEBLINGE, merkeRucksack, wertVon, tageImKapitel, LICHT, lichtHeute, MAUER, steineHeute } from './kapitel.js';
+import { zeigeKlassenwahl, klassenwahlFalls, klassenName } from './klassenwahl.js';
 import { initVollbild, vollbildMenueKnopf } from './vollbild.js';
 
 let selected = null;   // { src: 'bag'|'store'|'shop', uid?, slot? }
@@ -73,9 +74,10 @@ async function boot() {
     document.querySelectorAll('.figur-karte.gewaehlt').forEach((k) => k.classList.remove('gewaehlt'));
   });
   $('btn-tutorial').onclick = startTutorial;
-  $('btn-first').onclick = () => (G.GESCHICHTE && !G.ohneUebergang ? zeigeVorgeschichte(startTutorial) : startTutorial());
+  $('btn-klasse').onclick = () => zeigeKlassenwahl(showStart);
+  $('btn-first').onclick = () => klassenwahlFalls(() => (G.GESCHICHTE && !G.ohneUebergang ? zeigeVorgeschichte(startTutorial) : startTutorial()));
   $('btn-geschichte').onclick = () => zeigeVorgeschichte();
-  $('btn-known').onclick = showStart;
+  $('btn-known').onclick = () => klassenwahlFalls(showStart);
   $('btn-help').onclick = () => showHelp();
   $('btn-buch').onclick = () => zeigeBuch();
   $('btn-sammlung').onclick = () => zeigeSammlung();
@@ -156,6 +158,7 @@ function showStart() {
   $('btn-continue').hidden = !G.run;
   $('btn-woche').innerHTML = wochenKnopfHtml();
   $('btn-new').classList.toggle('primary', !G.run);
+  $('btn-klasse').textContent = klassenName();
   zeigeRang();
 }
 
@@ -427,7 +430,7 @@ function zeigeRunenspiel(weiter, ort = null) {
   const stand = run.runenStand?.tag === run.day ? run.runenStand : null; // mittendrin gespeichert (Anhalten, App geschlossen)
   const fertig = () => { delete run.runenStand; render(); weiter(); };
   if (stand?.fertig) { fertig(); return; } // der Lohn ist schon gezahlt
-  const stufe = stand?.stufe || runenStufe(run.day, (t) => themaAn(einstellungen(), t), (t) => lernstandVon(G.PROFIL, t).stufe);
+  const stufe = stand?.stufe || runenStufe(run.day, (t) => themaAn(einstellungen(), t), lernStufe);
   if (run.tutorial || !stufe || !G.WORTSCHATZ) { weiter(); return; }
   ort ||= stand?.ort || (run.kapitel > 1 ? 'zwergenmine' : run.day < 6 ? 'kleinwurzel' : laufRng(run, 'runen')() < 0.5 ? 'hrossmark' : 'zwergenmine');
   starteRunen(fertig, { ort, stufe, stand, bruecke: themaAn(einstellungen(), 'faelle'), hauptmenue: zumHauptmenue });
@@ -1585,7 +1588,8 @@ function askVerb(p) {
     });
     return;
   }
-  frageImSpiel({ inhalt, anker: itemNode(p.uid), beteiligt, kopf, nein: 'So lassen (wirkt nur halb)' }).then((r) => store(!!r.richtig));
+  // Ab Klasse 7 sind Personalformen zu leicht: Dann kommt eine Aufgabe zu Passiv, Zeitformen oder Konjunktiv
+  frageImSpiel({ ...(einstellungen().klassenstufe >= 7 ? { art: 'verb' } : { inhalt }), anker: itemNode(p.uid), beteiligt, kopf, nein: 'So lassen (wirkt nur halb)' }).then((r) => store(!!r.richtig));
 }
 
 // ---------- Ziehen, Tippen, Drehen ----------

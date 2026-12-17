@@ -3,7 +3,7 @@
 import { G, saveProfil, emit, region } from '../state.js';
 import { mitRegeln } from './themen.js';
 import { FORMATE } from './formate/index.js';
-import { themaAn, waehleAufgabe, verbucheAufgabe, lernstandVon, maxStufe, GOLD_FUER_STUFE, aufgabenStand } from './wahl.js';
+import { themaAn, waehleAufgabe, verbucheAufgabe, lernstandVon, maxStufe, stufeFuer, einstellungenFuer, GOLD_FUER_STUFE, aufgabenStand } from './wahl.js';
 import { stelleAufgabe } from './host.js';
 import { merkeAntwort } from '../fortschritt.js';
 import { bump, toast } from '../ui.js';
@@ -11,7 +11,10 @@ import { meldeRegel } from '../buch-ui.js';
 
 let WS = null;
 export const wortschatz = () => (WS ||= mitRegeln(G.WORTSCHATZ, G.THEMEN));
-export const einstellungen = () => G.PROFIL?.klasse || null;
+// Was gilt auf diesem iPad? Klassenstufe und Einstellungen der Lehrkraft zusammen
+export const einstellungen = () => einstellungenFuer(G.THEMEN, G.PROFIL?.klasse, G.PROFIL?.klassenstufe);
+// Stufe, auf der das Kind in einem Thema steht (innerhalb der Grenzen von Klassenstufe und Lehrkraft)
+export const lernStufe = (id) => stufeFuer(G.PROFIL, einstellungen(), id, [1, 3]);
 const thema = (id) => G.THEMEN.themen.find((t) => t.id === id);
 
 // Wortfelder des aktuellen Gebiets (für die Wortwahl)
@@ -20,10 +23,10 @@ export function felderJetzt() {
   return Object.entries(G.WORTSCHATZ.wortfelder).filter(([, f]) => f.gebiete?.includes(r.id)).map(([id]) => id);
 }
 
-// Themen für Aufgaben ohne Gegenstand (Halte, Truhen): alle eingeschalteten. In Aldamar geht es oft um wörtliche Rede
+// Themen für Aufgaben ohne Gegenstand (Halte, Truhen): alle eingeschalteten. In Aldamar geht es in Klasse 5 und 6 oft um wörtliche Rede
 export function freieThemen() {
-  const an = G.THEMEN.themen.filter((t) => !t.spiel && themaAn(einstellungen(), t.id)).map((t) => t.id);
-  return region().mauer && an.includes('rede') && Math.random() < 0.5 ? ['rede'] : an;
+  const einst = einstellungen(), an = G.THEMEN.themen.filter((t) => !t.spiel && themaAn(einst, t.id)).map((t) => t.id);
+  return region().mauer && einst.klassenstufe === 5 && an.includes('rede') && Math.random() < 0.5 ? ['rede'] : an;
 }
 
 // Regeln der Lernauswertung (fortschritt.js) je Thema – für Lernbericht und Erfahrung
@@ -31,6 +34,7 @@ export const REGEL_GRUPPE = {
   artikel: 'artikel', komposita: 'artikel', faelle: 'artikel', mehrzahl: 'mehrzahl', personalformen: 'personalform', zeitformen: 'praeteritum', steigerung: 'steigerung',
   verlaengerung: 'rechtschreibung', ableitung: 'rechtschreibung', doppel: 'rechtschreibung', ie: 'rechtschreibung', tzck: 'rechtschreibung',
   grossklein: 'rechtschreibung', wortarten: 'wortarten', satzglieder: 'satzglieder', rede: 'rede', wortfelder: 'wortfelder',
+  passiv: 'personalform', konjunktiv: 'personalform', zeiten: 'praeteritum', dass: 'rechtschreibung', nebensatz: 'satzglieder', adverbiale: 'satzglieder', attribute: 'satzglieder',
 };
 
 // Eine Aufgabe auswählen (oder einen fertigen Inhalt nehmen) und stellen.
@@ -78,7 +82,7 @@ export async function frageImSpiel(opts) {
     if (ergebnis.richtig) run.lernen.richtig++;
     run.lernen.falsch += (ergebnis.versuche || 0) - (ergebnis.richtig ? 1 : 0);
     merkeAntwort(run, REGEL_GRUPPE[aufgabe.thema] || 'rechtschreibung', !!ergebnis.richtig, !!ergebnis.ersterVersuch);
-    const v = verbucheAufgabe({ run, profil: G.PROFIL, aufgabe, ergebnis, rng });
+    const v = verbucheAufgabe({ run, profil: G.PROFIL, aufgabe, ergebnis, rng, min: einstellungen().min[aufgabe.thema] });
     if (v.aufgestiegen && v.stufe <= maxStufe(einstellungen(), aufgabe.thema)) {
       toast(`${t.name}: Du kannst das schon sicher – jetzt kommt Stufe ${'★'.repeat(v.stufe)}!`);
     }

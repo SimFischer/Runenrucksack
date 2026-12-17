@@ -62,7 +62,7 @@ function verbuche(karten, stufe, richtig, versuch) {
   if (!erster) run.lernen.falsch++;
   merkeAntwort(run, 'artikel', richtig, erster);
   const aufgabe = { thema: THEMA_ZAUBER, stufe, wort: karten.helfer.nom, format: 'satzzauber' };
-  const v = verbucheAufgabe({ run, profil: G.PROFIL, aufgabe, ergebnis: { richtig, ersterVersuch: erster }, rng: Math.random });
+  const v = verbucheAufgabe({ run, profil: G.PROFIL, aufgabe, ergebnis: { richtig, ersterVersuch: erster }, rng: Math.random, min: einstellungen().min[THEMA_ZAUBER] });
   if (v.aufgestiegen) toast('Die vier Fälle: Du kannst das schon sicher. Der nächste Satzzauber wird kniffliger!');
   saveProfil();
   emit('aufgabeFertig', { thema: THEMA_ZAUBER, stufe, richtig, ersterVersuch: erster });

@@ -6,6 +6,7 @@ import { heldencode, leseCode, fehlerText, registryAus, istKlassenCode, leseKlas
 import { neuesProfil, rangVon } from './fortschritt.js';
 import { toast } from './ui.js';
 import { sym } from './symbole.js';
+import { themenDer } from './aufgaben/wahl.js';
 
 let REG = null;
 const reg = () => (REG ||= registryAus(G.REGISTRY));
@@ -104,7 +105,7 @@ export function zeigeEingabe({ geladen, zurueck = null }) {
 
 // Klassen-Code: zeigen, welche Themen drin sind, dann auf diesem Gerät speichern (nicht im Heldencode).
 function klasseBestaetigen(einst, ok) {
-  const an = G.THEMEN.themen.filter((t) => einst.themen[t.id] > 0);
+  const an = themenDer(G.THEMEN, G.PROFIL.klassenstufe).filter((t) => einst.themen[t.id] > 0);
   const box = ebene('code-frage', `
     <h2>${sym('eule')} Klassen-Code erkannt</h2>
     <p>Deine Lehrkraft hat diese Themen ausgewählt:</p>

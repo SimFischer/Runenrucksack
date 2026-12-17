@@ -39,6 +39,21 @@ export const RAETSEL = [
   R('fall-2', 'faelle', '„Der Zwerg trägt den Hammer.“ In welchem Fall steht „den Hammer“?', ['im Akkusativ', 'im Nominativ', 'im Dativ'], 'Frage: Wen oder was trägt der Zwerg?'),
   R('feld-1', 'wortfelder', 'Welches Verb gehört nicht zum Wortfeld „gehen“?', ['flüstern', 'schleichen', 'wandern'], 'Was davon machst du mit dem Mund und nicht mit den Füßen?'),
   R('feld-2', 'wortfelder', 'Welches Nomen gehört zur Wortfamilie „graben“?', ['das Grab', 'das Gras', 'der Graf'], 'Wörter einer Wortfamilie haben den gleichen Wortstamm: grab.'),
+  // Klasse 7 und 8
+  R('passiv-1', 'passiv', 'Bei mir ist wichtig, was geschieht, und nicht, wer es tut. Wer bin ich?', ['das Passiv', 'das Aktiv', 'das Präteritum'], 'Ein Beispiel: „Das Tor wird geöffnet.“ Wer das Tor öffnet, steht nicht da.'),
+  R('passiv-2', 'passiv', '„Der Gang wird gegraben.“ Wie heißt das im Perfekt?', ['Der Gang ist gegraben worden.', 'Der Gang hat gegraben.', 'Der Gang wurde gegraben.'], 'Das Passiv im Perfekt endet auf „worden“.'),
+  R('zeiten-1', 'zeiten', 'Ich nenne, was noch vor dem Präteritum geschah. Welche Zeitform bin ich?', ['das Plusquamperfekt', 'das Perfekt', 'das Futur II'], 'Ein Beispiel: „Nachdem der Zwerg gegraben hatte, schlief er.“'),
+  R('zeiten-2', 'zeiten', 'In welcher Zeitform steht der Satz? „Der Zwerg wird das Tor öffnen.“', ['im Futur I', 'im Präsens', 'im Futur II'], 'Achte auf „wird“ und den Infinitiv am Ende.'),
+  R('konjunktiv-1', 'konjunktiv', 'Ich zeige, was nur gedacht ist: ich wäre, ich hätte, ich käme. Wer bin ich?', ['der Konjunktiv II', 'der Indikativ', 'der Imperativ'], 'Man bildet mich aus dem Präteritum, oft mit Umlaut.'),
+  R('konjunktiv-2', 'konjunktiv', 'Indirekte Rede: „Der Zwerg sagt, er … müde.“ Welches Wort fehlt?', ['sei', 'ist', 'war'], 'Die indirekte Rede steht im Konjunktiv I.'),
+  R('dass-1', 'dass', 'Vor mir steht ein Komma, und „welches“ passt nicht an meine Stelle. Wie schreibt man mich?', ['dass', 'das', 'daß'], 'Passt „dieses“ oder „welches“ nicht, bist du bei der Konjunktion.'),
+  R('dass-2', 'dass', '„Das Tor, … im Berg liegt, ist alt.“ Welches Wort fehlt?', ['das', 'dass', 'daß'], 'Mach die Ersatzprobe: Passt „welches“?'),
+  R('nebensatz-1', 'nebensatz', 'Bei mir steht die Personalform am Ende, und allein kann ich nicht stehen. Wer bin ich?', ['der Nebensatz', 'der Hauptsatz', 'das Subjekt'], 'Ein Beispiel: „…, weil der Zwerg müde ist“.'),
+  R('nebensatz-2', 'nebensatz', 'Welches Wort leitet einen Nebensatz ein?', ['obwohl', 'und', 'denn'], 'Bilde einen Satz und achte darauf, ob das Verb ans Ende rückt.'),
+  R('adverbiale-1', 'adverbiale', 'Nach mir fragt man mit „Warum?“. Welche adverbiale Bestimmung bin ich?', ['die des Grundes', 'die des Ortes', 'die der Zeit'], 'Ein Beispiel: „Wegen des Sturms bleibt das Tor zu.“'),
+  R('adverbiale-2', 'adverbiale', '„Der Zwerg gräbt mit großer Mühe.“ Was gibt „mit großer Mühe“ an?', ['die Art und Weise', 'den Ort', 'den Grund'], 'Frage: Wie gräbt der Zwerg?'),
+  R('attribute-1', 'attribute', 'Ich bin kein eigenes Satzglied. Ich beschreibe ein Nomen genauer. Wer bin ich?', ['das Attribut', 'das Prädikat', 'das Objekt'], 'Bei „das alte Tor“ bin ich das Wort „alte“.'),
+  R('attribute-2', 'attribute', '„Der Hammer des Schmieds ist schwer.“ Was für ein Attribut ist „des Schmieds“?', ['ein Genitivattribut', 'ein Adjektivattribut', 'ein Relativsatz'], 'Frage: Wessen Hammer ist schwer?'),
 ];
 export const TOR = { tag: 7, raetsel: 3, gold: [2, 1], offenAb: 2, schatz: 4 }; // gold: beim ersten / zweiten Versuch; schatz: wenn das Tor aufgeht
 

@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Themen der Aufgaben mit je drei Stufen (leicht → schwer). stufen: Beschreibung und die Aufgabenformate, die auf dieser Stufe vorkommen. regeln: die Regelkarten (Merkhilfen), die ein Kind nach einer Aufgabe sieht und im Buch der Wörter sammelt – neue nur hinten anhängen. Formate: auswahl, luecke, buchstaben, eintippen, baukasten, sortieren, fehler, ordnen, passtnicht, regel, paare. spiel: Thema mit eigenem Spiel statt Aufgaben (botschaften: Briefe lesen) – ohne Formate, aber mit Lernstand und Klassen-Einstellung.",
+  "_hinweis": "Themen der Aufgaben mit je drei Stufen (leicht → schwer). stufen: Beschreibung und die Aufgabenformate, die auf dieser Stufe vorkommen. regeln: die Regelkarten (Merkhilfen), die ein Kind nach einer Aufgabe sieht und im Buch der Wörter sammelt – neue nur hinten anhängen. Formate: auswahl, luecke, buchstaben, eintippen, baukasten, sortieren, fehler, ordnen, passtnicht, regel, paare. spiel: Thema mit eigenem Spiel statt Aufgaben (botschaften: Briefe lesen) – ohne Formate, aber mit Lernstand und Klassen-Einstellung. klassen: unterste Stufe je Klassenstufe (5 = Klasse 5 und 6, 7 = Klasse 7 und 8); ohne Angabe kommt das Thema nur in Klasse 5 und 6 vor.",
   "themen": [
     { "id": "artikel", "name": "Artikel und Genus", "emoji": "🟢", "stufen": [
         { "text": "häufige Alltagsnomen", "formate": ["auswahl", "luecke", "sortieren"] },
@@ -22,7 +22,7 @@
         { "id": "mehrzahl-s", "text": "Nomen auf a, i, o, u oder y bekommen oft ein -s: das Auto – die Autos." },
         { "id": "mehrzahl-in", "text": "Nomen auf -in verdoppeln das n: die Königin – die Königinnen." },
         { "id": "mehrzahl-nis", "text": "Nomen auf -nis und -is verdoppeln das s: das Zeugnis – die Zeugnisse." } ] },
-    { "id": "wortarten", "name": "Wortarten", "emoji": "🧩", "stufen": [
+    { "id": "wortarten", "klassen": { "5": 1, "7": 3 }, "name": "Wortarten", "emoji": "🧩", "stufen": [
         { "text": "Wortarten in Einzelwörtern", "formate": ["sortieren", "auswahl", "passtnicht"] },
         { "text": "Wortarten im Satz", "formate": ["auswahl", "fehler"] },
         { "text": "dasselbe Wort in verschiedener Funktion", "formate": ["auswahl", "sortieren"] } ],
@@ -32,10 +32,10 @@
         { "id": "wortart-adjektiv", "text": "Adjektive sagen, wie etwas ist. Man kann die meisten steigern: schnell, schneller, am schnellsten." },
         { "id": "wortart-klein", "text": "Artikel (der, ein), Pronomen (ich, er, wir) und Präpositionen (in, auf, über) sind kurze Begleiter und Wegweiser im Satz." },
         { "id": "wortart-funktion", "text": "Steht ein Artikel oder „beim“ davor, wird ein Verb zum Nomen: das Laufen, beim Lesen." } ] },
-    { "id": "grossklein", "name": "Groß- und Kleinschreibung", "emoji": "🔠", "stufen": [
+    { "id": "grossklein", "klassen": { "5": 1, "7": 3 }, "name": "Groß- und Kleinschreibung", "emoji": "🔠", "stufen": [
         { "text": "Nomen erkennen", "formate": ["auswahl", "sortieren"] },
         { "text": "Satzanfang und Nomen im Satz", "formate": ["fehler"] },
-        { "text": "Nominalisierungen nach Artikel", "formate": ["sortieren", "luecke"] } ],
+        { "text": "Nominalisierungen nach Artikel", "formate": ["sortieren", "luecke", "fehler"] } ],
       "regeln": [
         { "id": "gross-nomen", "text": "Nomen schreibt man groß. Probe: Kann man „der, die oder das“ davorsetzen?" },
         { "id": "gross-satzanfang", "text": "Das erste Wort eines Satzes schreibt man immer groß." },
@@ -103,7 +103,7 @@
         { "id": "kompositum-bauen", "text": "Ein Kompositum besteht aus Bestimmungswort und Grundwort und wird zusammengeschrieben: Feuer + Schwert = Feuerschwert." },
         { "id": "kompositum-artikel", "text": "Das letzte Wort (Grundwort) bestimmt den Artikel: der Apfel + der Baum = der Apfelbaum, die Sonne + die Blume = die Sonnenblume." },
         { "id": "kompositum-fuge", "text": "Zwischen den Wörtern steht manchmal ein Fugenelement: Geburt-s-tag, Sonne-n-blume, Held-en-schwert." } ] },
-    { "id": "satzglieder", "name": "Satzglieder", "emoji": "🧱", "stufen": [
+    { "id": "satzglieder", "klassen": { "5": 1, "7": 2 }, "name": "Satzglieder", "emoji": "🧱", "stufen": [
         { "text": "Subjekt finden", "formate": ["ordnen"] },
         { "text": "Prädikat finden", "formate": ["ordnen"] },
         { "text": "Umstellprobe", "formate": ["ordnen", "auswahl"] } ],
@@ -111,7 +111,7 @@
         { "id": "satz-subjekt", "text": "Das Subjekt findest du mit der Frage „Wer oder was?“: Wer schmiedet? – Borga." },
         { "id": "satz-praedikat", "text": "Das Prädikat ist das Verb im Satz. Im Aussagesatz steht es an zweiter Stelle." },
         { "id": "satz-umstellen", "text": "Umstellprobe: Wörter, die beim Umstellen zusammenbleiben, sind ein Satzglied. Das Prädikat bleibt an zweiter Stelle." } ] },
-    { "id": "rede", "name": "Wörtliche Rede", "emoji": "💬", "stufen": [
+    { "id": "rede", "klassen": { "5": 1, "7": 3 }, "name": "Wörtliche Rede", "emoji": "💬", "stufen": [
         { "text": "Erkennen, was gesprochen wird", "formate": ["auswahl", "sortieren"] },
         { "text": "Begleitsatz vorn: Doppelpunkt und Anführungszeichen", "formate": ["auswahl", "luecke"] },
         { "text": "Begleitsatz hinten: Komma", "formate": ["auswahl", "luecke"] } ],
@@ -119,7 +119,7 @@
         { "id": "rede-gesprochen", "text": "Die wörtliche Rede ist genau das, was jemand spricht. Der Begleitsatz sagt, wer spricht." },
         { "id": "rede-vorn", "text": "Steht der Begleitsatz vorn, folgt ein Doppelpunkt: Die Wache ruft: „Öffnet das Tor!“" },
         { "id": "rede-hinten", "text": "Steht der Begleitsatz hinten, trennt ihn ein Komma ab. Ein Punkt in der wörtlichen Rede fällt dann weg: „Das Tor ist zu“, sagt die Wache." } ] },
-    { "id": "faelle", "name": "Die vier Fälle", "emoji": "🔍", "stufen": [
+    { "id": "faelle", "klassen": { "5": 1, "7": 2 }, "name": "Die vier Fälle", "emoji": "🔍", "stufen": [
         { "text": "Fall-Fragen: Wer oder was? Wessen? Wem? Wen oder was?", "formate": ["auswahl", "ordnen"] },
         { "text": "Den Fall im Satz bestimmen", "formate": ["auswahl", "ordnen"] },
         { "text": "Den Artikel im richtigen Fall einsetzen", "formate": ["luecke", "fehler"] } ],
@@ -138,13 +138,69 @@
       "regeln": [
         { "id": "wortfeld", "text": "Ein Wortfeld sind Wörter zu einem Thema: Stall, Sattel, Huf und Zügel gehören zum Wortfeld Pferd." },
         { "id": "wortfamilie", "text": "Eine Wortfamilie hat denselben Wortstamm: fahr- in fahren, Fahrer, Fahrt und Fahrrad." } ] },
-    { "id": "lesen", "name": "Leseverständnis", "emoji": "📜", "spiel": "botschaften", "stufen": [
+    { "id": "lesen", "klassen": { "5": 1, "7": 2 }, "name": "Leseverständnis", "emoji": "📜", "spiel": "botschaften", "stufen": [
         { "text": "Briefe mit Informationen zum Finden", "formate": [] },
         { "text": "Briefe mit Wortbedeutungen aus dem Zusammenhang", "formate": [] },
         { "text": "Briefe mit Schlussfolgerungen", "formate": [] } ],
       "regeln": [
         { "id": "lesen-finden", "text": "Die Antwort steht im Text: Such die Stelle, an der die Wörter aus der Frage vorkommen." },
         { "id": "lesen-wort", "text": "Ein unbekanntes Wort verstehst du oft aus den Sätzen davor und danach." },
-        { "id": "lesen-schliessen", "text": "Manchmal steht die Antwort nicht wörtlich da. Dann verbindest du zwei Hinweise aus dem Text." } ] }
+        { "id": "lesen-schliessen", "text": "Manchmal steht die Antwort nicht wörtlich da. Dann verbindest du zwei Hinweise aus dem Text." } ] },
+    { "id": "passiv", "klassen": { "7": 1 }, "name": "Aktiv und Passiv", "stufen": [
+        { "text": "Aktiv und Passiv unterscheiden", "formate": ["auswahl", "sortieren"] },
+        { "text": "Passiv bilden: werden + Partizip II", "formate": ["luecke", "auswahl"] },
+        { "text": "Passiv in verschiedenen Zeitformen", "formate": ["auswahl", "luecke"] } ],
+      "regeln": [
+        { "id": "passiv-erkennen", "text": "Aktiv: Jemand tut etwas. Passiv: Mit jemandem oder etwas wird etwas getan." },
+        { "id": "passiv-bilden", "text": "Das Passiv bildet man mit „werden“ und dem Partizip II. Das Akkusativobjekt wird zum Subjekt." },
+        { "id": "passiv-zeit", "text": "Die Form von „werden“ zeigt die Zeitform: wird gebaut, wurde gebaut, ist gebaut worden, wird gebaut werden." } ] },
+    { "id": "zeiten", "klassen": { "7": 1 }, "name": "Die sechs Zeitformen", "stufen": [
+        { "text": "Zeitformen erkennen", "formate": ["auswahl", "sortieren"] },
+        { "text": "Plusquamperfekt und Futur I bilden", "formate": ["luecke", "paare"] },
+        { "text": "Futur II und Zeitenfolge", "formate": ["auswahl", "paare", "luecke"] } ],
+      "regeln": [
+        { "id": "zeiten-erkennen", "text": "Perfekt: hat gerufen. Plusquamperfekt: hatte gerufen. Futur I: wird rufen." },
+        { "id": "zeiten-bilden", "text": "Plusquamperfekt: „hatte“ oder „war“ und Partizip II. Futur I: „werden“ und Infinitiv. Futur II: „werden“, Partizip II und „haben“ oder „sein“." },
+        { "id": "zeiten-folge", "text": "Vorzeitigkeit: Was vor dem Präteritum geschah, steht im Plusquamperfekt. Was bis zu einem Zeitpunkt fertig sein wird, steht im Futur II." } ] },
+    { "id": "konjunktiv", "klassen": { "7": 1 }, "name": "Konjunktiv I und II", "stufen": [
+        { "text": "Wirklich oder nur gedacht?", "formate": ["luecke", "sortieren", "auswahl"] },
+        { "text": "Konjunktiv II bilden", "formate": ["auswahl", "paare", "sortieren"] },
+        { "text": "Indirekte Rede mit Konjunktiv I", "formate": ["luecke", "auswahl"] } ],
+      "regeln": [
+        { "id": "konj-irreal", "text": "Der Konjunktiv II zeigt, dass etwas nur gedacht oder gewünscht ist: Ich hätte gern Flügel." },
+        { "id": "konj-zwei", "text": "Den Konjunktiv II bildet man aus dem Präteritum, oft mit Umlaut und -e." },
+        { "id": "konj-eins", "text": "In der indirekten Rede steht der Konjunktiv I: er sei, er habe, er komme." } ] },
+    { "id": "dass", "klassen": { "7": 1 }, "name": "das oder dass", "stufen": [
+        { "text": "Konjunktion oder Artikel", "formate": ["luecke", "fehler"] },
+        { "text": "Relativpronomen und Demonstrativpronomen", "formate": ["luecke", "fehler"] },
+        { "text": "schwierige Sätze", "formate": ["luecke", "fehler"] } ],
+      "regeln": [
+        { "id": "dass-konj", "text": "„dass“ ist eine Konjunktion und leitet einen Nebensatz ein: Ich weiß, dass du kommst." },
+        { "id": "dass-ersatz", "text": "Ersatzprobe: Passt „dieses“, „dies“ oder „welches“, schreibt man „das“." } ] },
+    { "id": "nebensatz", "klassen": { "7": 1 }, "name": "Nebensätze und Kommas", "stufen": [
+        { "text": "Hauptsatz und Nebensatz unterscheiden", "formate": ["sortieren", "auswahl"] },
+        { "text": "Die passende Konjunktion", "formate": ["luecke"] },
+        { "text": "Kommas setzen", "formate": ["auswahl", "luecke"] } ],
+      "regeln": [
+        { "id": "neben-verb", "text": "Im Nebensatz steht die Personalform am Ende. Im Hauptsatz steht sie an zweiter Stelle." },
+        { "id": "neben-konj", "text": "Konjunktionen wie weil, obwohl, damit, ob und dass leiten Nebensätze ein." },
+        { "id": "neben-komma", "text": "Zwischen Hauptsatz und Nebensatz steht ein Komma. Ein eingeschobener Nebensatz bekommt zwei Kommas." } ] },
+    { "id": "adverbiale", "klassen": { "7": 1 }, "name": "Adverbiale Bestimmungen", "stufen": [
+        { "text": "Zeit und Ort", "formate": ["auswahl", "sortieren"] },
+        { "text": "Zeit, Ort, Art und Weise, Grund", "formate": ["auswahl", "sortieren"] },
+        { "text": "Im Satz finden", "formate": ["ordnen"] } ],
+      "regeln": [
+        { "id": "adv-fragen", "text": "Adverbiale Bestimmungen findest du mit Fragen: Wann? Wo? Wie? Warum?" },
+        { "id": "adv-arten", "text": "Temporal: Zeit. Lokal: Ort. Modal: Art und Weise. Kausal: Grund." },
+        { "id": "adv-umstellen", "text": "Eine adverbiale Bestimmung kann beim Umstellen allein am Satzanfang stehen." } ] },
+    { "id": "attribute", "klassen": { "7": 1 }, "name": "Attribute", "stufen": [
+        { "text": "Attribute finden", "formate": ["ordnen", "sortieren"] },
+        { "text": "Adjektiv, Genitiv, Präposition und Relativsatz", "formate": ["auswahl", "sortieren"] },
+        { "text": "Attribut oder Adverbiale, Relativpronomen", "formate": ["auswahl", "luecke"] } ],
+      "regeln": [
+        { "id": "attr-teil", "text": "Ein Attribut beschreibt ein Nomen genauer. Es ist kein eigenes Satzglied, sondern ein Teil davon." },
+        { "id": "attr-arten", "text": "Adjektivattribut: das alte Tor. Genitivattribut: das Tor der Burg. Präpositionales Attribut: das Tor am Fluss. Relativsatz: das Tor, das offen steht." },
+        { "id": "attr-probe", "text": "Umstellprobe: Ein Attribut bleibt immer bei seinem Nomen. Eine adverbiale Bestimmung kann allein stehen." },
+        { "id": "attr-relativ", "text": "Das Relativpronomen richtet sich nach dem Nomen davor. Sein Fall hängt vom Verb im Relativsatz ab." } ] }
   ]
 }

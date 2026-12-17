@@ -6,14 +6,14 @@
 
 // Stand der Pakete: Name: [Prüfsumme, Bytes] (trägt tools/packen.mjs ein)
 const STAND = {
-  'code': ['4aedee35ca', 1797631],
+  'code': ['b10a04f31d', 1855496],
   'grund': ['78aa313fc8', 6736285],
   'geschichte': ['91a688fb69', 3015302],
   'wege': ['6b106b273f', 2855065],
   'kampf': ['fcbd4b1ca2', 6890078],
   'helfer': ['b4a1ea7814', 1776320],
   'karte-zwergenmine': ['1304ee4fcc', 5142734],
-  'extra': ['5bb7af024d', 1812752],
+  'extra': ['c8588abc8a', 1798695],
   'laufen': ['83c250943e', 3603357],
   'karte-kleinwurzel': ['d7468c3fec', 5615127],
   'karte-hrossmark': ['11caba2793', 6327278],
@@ -486,7 +486,11 @@ const FILES = [
   'js/aufgaben/host.js',
   'js/aufgaben/saetze.js',
   'js/aufgaben/spiel.js',
+  'js/aufgaben/klasse7-saetze.js',
+  'js/aufgaben/klasse7.js',
   'js/aufgaben/themen.js',
+  'js/aufgaben/zufall.js',
+  'js/klassenwahl.js',
   'js/aufgaben/wahl.js',
   'js/aufgaben/wortschatz.js',
   'js/aufgaben/verbsatz.js',

@@ -3,7 +3,8 @@
 // eintippen. Die Einstellung steht danach im Profil auf diesem Gerät (nicht im Heldencode).
 import { G, saveProfil } from './state.js';
 import { klassenCode, registryAus, saeubern } from './code.js';
-import { STANDARD_MAX } from './aufgaben/wahl.js';
+import { STANDARD_MAX, themenDer } from './aufgaben/wahl.js';
+import { klassenName } from './klassenwahl.js';
 import { toast } from './ui.js';
 import { sym } from './symbole.js';
 import { zeigeSiegelPruefung } from './wochenrune-ui.js';
@@ -46,12 +47,13 @@ const standard = () => Object.fromEntries(G.THEMEN.themen.map((t) => [t.id, STAN
 const STUFEN = [['Aus', 0], ['★', 1], ['★★', 2], ['★★★', 3]];
 
 function einstellungen() {
+  const sichtbar = themenDer(G.THEMEN, G.PROFIL.klassenstufe); // nur Themen der gewählten Klassenstufe
   const themen = { ...standard(), ...(G.PROFIL.klasse?.themen || {}) };
   let kapitel2 = G.PROFIL.klasse?.kapitel >= 2; // Kapitel 2 für alle frei
   let wege = G.PROFIL.klasse?.wege !== false; // Wege auf der Reisekarte
   const box = ebene(`
     <h2>${sym('eule')} Themen für die Klasse</h2>
-    <p class="lk-text">Schalten Sie Themen aus oder begrenzen Sie die höchste Stufe. Ohne Klassen-Code gelten alle Themen mit Stufe 1–3.</p>
+    <p class="lk-text">Hier stehen die Themen für ${klassenName()}. Schalten Sie Themen aus oder begrenzen Sie die höchste Stufe. Ohne Klassen-Code gelten alle Themen mit Stufe 1–3.</p>
     <div class="lk-liste"></div>
     <div class="lk-code"></div>
     <div class="row">
@@ -64,7 +66,7 @@ function einstellungen() {
     </div>`);
   const liste = box.querySelector('.lk-liste');
   const zeichne = () => {
-    liste.innerHTML = G.THEMEN.themen.map((t) => {
+    liste.innerHTML = sichtbar.map((t) => {
       const max = themen[t.id];
       return `<div class="lk-zeile${max ? '' : ' aus'}">
         <span class="lk-name"><span><b>${t.name}</b></span><small>${max ? `bis Stufe ${max}: ${t.stufen[max - 1].text}` : 'ausgeschaltet'}</small></span>
@@ -75,8 +77,8 @@ function einstellungen() {
       <div class="lk-zeile"><span class="lk-name"><span><b>Kapitel 2: ${G.KAPITEL[1].name}</b></span><small>${kapitel2 ? 'Alle Kinder können die Zwergenminen sofort spielen.' : 'Frei, sobald ein Kind Kapitel 1 geschafft hat.'}</small></span>
         <span class="lk-wahl"><button class="btn small${kapitel2 ? '' : ' primary'}" data-kap="0">Nach Kapitel 1</button><button class="btn small${kapitel2 ? ' primary' : ''}" data-kap="1">Für alle</button></span></div>`;
     const code = klassenCode({ themen, wege, ...(kapitel2 ? { kapitel: 2 } : {}) }, reg());
-    const an = Object.values(themen).filter(Boolean).length;
-    box.querySelector('.lk-code').innerHTML = `<p>Klassen-Code (${an} von ${G.THEMEN.themen.length} Themen an):</p>
+    const an = sichtbar.filter((t) => themen[t.id]).length;
+    box.querySelector('.lk-code').innerHTML = `<p>Klassen-Code (${an} von ${sichtbar.length} Themen an):</p>
       <div class="code-text lk-code-text">${code.split('-').map((g) => `<span>${g}</span>`).join('')}</div>
       <p class="muted">Die Kinder tippen ihn im Startmenü bei „Heldencode“ ein. Er wird auf ihrem iPad gespeichert.</p>`;
     liste.querySelectorAll('[data-kap]').forEach((b) => { b.onclick = () => { kapitel2 = b.dataset.kap === '1'; zeichne(); }; });

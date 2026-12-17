@@ -16,6 +16,7 @@
       "emoji": "⛏️",
       "text": "„Zwei Rätsel aus meiner Werkstatt! Bau mir die richtigen Wörter zusammen, dann gebe ich dir etwas Seltenes aus meiner Truhe.“",
       "aufgabe": { "typ": "format", "format": "baukasten", "anzahl": 2 },
+      "ab7": { "text": "„Zwei Rätsel aus meiner Werkstatt! Wer tut etwas, und mit wem wird etwas getan? Löse sie, dann gebe ich dir etwas Seltenes aus meiner Truhe.“", "aufgabe": { "typ": "thema", "themen": ["passiv", "zeiten"], "anzahl": 2 } },
       "belohnung": { "typ": "item", "seltenheit": "selten", "text": "ein seltenes Item" }
     },
     {
@@ -24,6 +25,7 @@
       "emoji": "🍲",
       "text": "„Auf meiner Speisekarte haben sich Fehler versteckt – zwei oder drei! Findest du sie alle? Dann gibt es Trinkgeld.“",
       "aufgabe": { "typ": "speisekarte" },
+      "ab7": { "text": "„Ich schreibe Einladungen für das Fest, aber ich bin mir bei manchen Sätzen unsicher. Hilfst du mir zweimal? Dann gibt es Trinkgeld.“", "aufgabe": { "typ": "thema", "themen": ["dass", "nebensatz"], "anzahl": 2 } },
       "belohnung": { "typ": "gold", "menge": 4, "text": "4 Gold" }
     },
     {
@@ -32,6 +34,7 @@
       "emoji": "🐫",
       "text": "„Was passt hier nicht dazu? Löse meine zwei Rätsel, dann mache ich dir einen Sonderpreis im Laden!“",
       "aufgabe": { "typ": "format", "format": "passtnicht", "anzahl": 2 },
+      "ab7": { "text": "„Wer genau beschreibt, verkauft besser! Löse meine zwei Rätsel, dann mache ich dir einen Sonderpreis im Laden!“", "aufgabe": { "typ": "thema", "themen": ["attribute", "adverbiale"], "anzahl": 2 } },
       "belohnung": { "typ": "rabatt", "text": "3 Käufe je 2 Gold billiger" }
     },
     {
@@ -42,6 +45,7 @@
       "thema": "satzglieder",
       "text": "„Meine Pferde verstehen nur ordentliche Sätze. Bring meine Wortkarten in die richtige Reihenfolge, dann zeige ich dir, wie man schneller liest!“",
       "aufgabe": { "typ": "satzordnen", "anzahl": 2 },
+      "ab7": { "text": "„Meine Pferde verstehen nur genaue Angaben: Wann? Wo? Wie? Warum? Hilf mir zweimal, dann zeige ich dir, wie man schneller liest!“", "aufgabe": { "typ": "thema", "themen": ["adverbiale", "satzglieder"], "anzahl": 2 } },
       "belohnung": {
         "typ": "mod",
         "mod": { "filter": { "art": "verb" }, "abklingzeit": -15, "text": "Pferdehirtin: Schriftrollen laden 15 % schneller" },

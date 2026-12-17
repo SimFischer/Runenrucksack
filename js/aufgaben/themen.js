@@ -6,17 +6,12 @@ import {
   falschePlurale, falschePraeterita, falscheFormen, falscheSteigerung, sichererSchreibfehler, schreibfehler, merkhilfe, alleFormen, gross,
 } from './wortschatz.js';
 import { mitLuecke, rahmenSatz, praeteritum, hilfsverbForm, artikelSatz, woerter, kern, zaehle } from './saetze.js';
+import { zufall, mische, nimm, waehle, optionen } from './zufall.js';
+import { KLASSE7 } from './klasse7.js';
 
-// ---------- Zufall ----------
-export const zufall = (liste, rng) => liste[Math.floor(rng() * liste.length)];
-export function mische(liste, rng) {
-  const a = [...liste];
-  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-  return a;
-}
-const nimm = (liste, n, rng) => mische(liste, rng).slice(0, n);
+export { zufall, mische };
 
-// Ein Wort wählen: nicht schon benutzt, bevorzugt aus den Wortfeldern des Gebiets.
+
 // n Wörter, zuerst solche, die in diesem Lauf (in diesem Thema) noch nicht dran waren. Das erste ist das
 // Schlüsselwort der Aufgabe – es ist frisch, solange es überhaupt noch ein frisches gibt.
 function nimmFrisch(liste, ctx, n = 3, schluessel = (x) => 'n:' + x.wort) {
@@ -25,18 +20,9 @@ function nimmFrisch(liste, ctx, n = 3, schluessel = (x) => 'n:' + x.wort) {
   return [...mische(frei, ctx.rng), ...mische(rest, ctx.rng)].slice(0, n);
 }
 
-function waehle(liste, schluessel, ctx) {
-  const frei = liste.filter((x) => !ctx.benutzt?.has(schluessel(x)));
-  const basis = frei.length ? frei : liste;
-  const imFeld = ctx.felder?.length ? basis.filter((x) => ctx.felder.includes(x.wortfeld)) : [];
-  if (imFeld.length && ctx.rng() < 0.6) return zufall(imFeld, ctx.rng);
-  return zufall(basis, ctx.rng);
-}
-
 // ---------- Hilfen ----------
 const PRON = { ich: 'ich', du: 'du', er: 'er/sie/es', wir: 'wir', ihr: 'ihr', sie: 'sie (viele)' }; // „sie“ allein wäre auch eine: sie hat / sie haben
 const ART_GROSS = { der: 'Der', die: 'Die', das: 'Das' };
-const optionen = (richtig, falsch, rng, n = 4) => mische([richtig, ...nimm(falsch.filter((f) => f !== richtig), n - 1, rng)], rng);
 const satzText = (s) => s.glieder.map((g) => g.woerter.map((w) => w.wort).join(' ')).join(' ') + '.';
 const wortListe = (s) => s.glieder.flatMap((g) => g.woerter);
 
@@ -251,6 +237,14 @@ const THEMEN = {
         wort: 's:' + satzText(s), regel: 'gross-satzanfang', merke: `${ws.regelText('gross-satzanfang')} Nomen schreibt man auch groß: ${satzText(s)}` };
     }
     const vs = ws.verben.filter((v) => v.schwierigkeit <= 2 && v.nominal);
+    if (format === 'fehler') {
+      const v = waehle(vs, (x) => 'v:' + x.infinitiv, ctx), g = gross(v.infinitiv), w = woerter(v.nominal), i = w.findIndex((t) => kern(t) === g);
+      const ende = w.at(-1).match(/[.!?]$/)?.[0] || '';
+      if (ende) w[w.length - 1] = w.at(-1).slice(0, -1);
+      w[i] = w[i].replace(g, v.infinitiv);
+      return { format, modus: 'verbessern', frage: 'Ein Wort ist falsch geschrieben: groß oder klein? Tippe es an und verbessere es.', woerter: w, ziele: [i], korrektur: { [i]: g }, optionen: mische([g, v.infinitiv], rng), satzEnde: ende,
+        wort: 'v:' + v.infinitiv, regel: 'gross-nominalisierung', merke: `${ws.regelText('gross-nominalisierung')} Richtig: ${v.nominal}` };
+    }
     if (format === 'luecke') {
       const v = waehle(vs, (x) => 'v:' + x.infinitiv, ctx);
       const basis = { format, frage: 'Groß oder klein?', wort: 'v:' + v.infinitiv, regel: 'gross-nominalisierung', merke: ws.regelText('gross-nominalisierung') };
@@ -638,6 +632,8 @@ export function fehlerSatz(n, falsch, rng) {
   w[i] = w[i].replace(n.wort, falsch);
   return { woerter: w, ziele: [i], korrektur: { [i]: n.wort }, optionen: mische([n.wort, falsch], rng), satzEnde: ende };
 }
+
+Object.assign(THEMEN, KLASSE7);
 
 // ---------- Öffentlich ----------
 

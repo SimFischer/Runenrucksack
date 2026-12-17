@@ -1339,3 +1339,12 @@ body:has(#zauber) #tip-bubble, body:has(#kampf-ergebnis) #tip-bubble { display: 
 .mauer i.an { background: linear-gradient(#fbf8f0, #cfc9bb); box-shadow: inset 0 -2px 0 #a39c8c; }
 .mauer i.neu { animation: stein-faellt .6s ease-in; }
 @keyframes stein-faellt { from { transform: translateY(-26px); opacity: 0; } 80% { transform: translateY(1px); opacity: 1; } }
+
+/* ---------- Klassenwahl (js/klassenwahl.js) ---------- */
+.start-fuss { display: flex; gap: 14px; align-items: center; justify-content: center; }
+.kw-karten { display: flex; gap: 16px; justify-content: center; margin-top: 16px; }
+.kw-karte { flex: 1; max-width: 300px; display: flex; flex-direction: column; gap: 8px; align-items: center; padding: 20px 16px; border: 3px solid #b98a4a; border-radius: 16px; background: #fff8e8; color: var(--tinte); cursor: pointer; box-shadow: 0 4px 0 #b98a4a; font-family: Andika, sans-serif; }
+.kw-karte b { font-family: var(--titel); font-size: 24px; }
+.kw-karte span { font-size: 17px; line-height: 1.35; }
+.kw-karte.an { border-color: #3f7d3a; box-shadow: 0 4px 0 #3f7d3a; }
+.kw-karte:active { transform: translateY(3px); box-shadow: none; }

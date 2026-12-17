@@ -7,8 +7,8 @@ import { G, save, region, emit, saveProfil, hero } from './state.js';
 import { laufRng } from './logic.js';
 import { placeNew } from './sterne.js';
 import { merkeAntwort } from './fortschritt.js';
-import { aufgabenStand, lernstandVon, maxStufe } from './aufgaben/wahl.js';
-import { einstellungen } from './aufgaben/spiel.js';
+import { aufgabenStand } from './aufgaben/wahl.js';
+import { lernStufe } from './aufgaben/spiel.js';
 import {
   karten, pruefeSatz, spruchWerte, istUmstellung, verbucheSatz, schmiedeVerben, schmiedeStern, THEMA_SATZ, GLIED_NAME, GLIED_FRAGE,
   waehleBestellung, erfuellt, zieheKarten,
@@ -77,7 +77,7 @@ export function zeigeSatzschmiede(fertig, render = () => {}, zurueck = fertig) {
 
 function schmiede(box, daten, fertig, render) {
   const run = G.run;
-  const stufe = Math.max(1, Math.min(lernstandVon(G.PROFIL, THEMA_SATZ).stufe, maxStufe(einstellungen(), THEMA_SATZ)));
+  const stufe = lernStufe(THEMA_SATZ);
   const h = hero();
   const bDef = G.BEGLEITER?.find((b) => b.id === run.begleiter) || null;
   const rng = laufRng(run, 'satzschmiede');

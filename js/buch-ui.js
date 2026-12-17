@@ -6,13 +6,14 @@ import { imBestand } from './pakete.js';
 import { kapitelFrei } from './kapitel.js';
 import { iconHtml, genusChip, abzeichenHtml } from './ui.js';
 import { sym } from './symbole.js';
+import { themenDer } from './aufgaben/wahl.js';
 
 let seiteAktiv = 'komposita';
 
 // Seite „Regeln“: Regelkarten aus den Aufgaben (themen.json), gesammelt in G.PROFIL.regeln – zählt nicht zu den Buch-Einträgen.
 const regelSeite = () => ({
   id: 'regeln', symbol: 'buch', titel: 'Regeln', text: 'Regelkarten: Jede Regel, die du beim Lösen einer Aufgabe richtig angewendet hast, landet hier.',
-  eintraege: G.THEMEN.themen.flatMap((t) => t.regeln.map((r) => ({ id: `regel:${r.id}`, regel: r, thema: t }))),
+  eintraege: themenDer(G.THEMEN, G.PROFIL.klassenstufe).flatMap((t) => t.regeln.map((r) => ({ id: `regel:${r.id}`, regel: r, thema: t }))),
 });
 
 // Seite „Sprüche“: alle Sätze aus der Satzschmiede (G.PROFIL.sprueche, nur auf dem Gerät)
@@ -32,8 +33,8 @@ export function zeigeBuch(zurueck = null) {
     const frei = freieItems(G.PROFIL, G.ITEMS, { achievements: G.ACH, buch: G.BUCH, heroes: G.HEROES });
     const sichtbar = (e) => !e.def || (kapitelFrei(G.PROFIL, e.def.kapitel || 1) && imBestand(e.def, frei, G.DEFS));
     const gesamt = G.BUCH.eintraege.filter(sichtbar).length;
-    const seiten = [...G.BUCH.seiten.map((s) => ({ ...s, eintraege: s.eintraege.filter(sichtbar) })), regelSeite(), spruchSeite()];
-    const seite = { ...seiten.find((s) => s.id === seiteAktiv) };
+    const seiten = [...G.BUCH.seiten.map((s) => ({ ...s, eintraege: s.eintraege.filter(sichtbar) })).filter((s) => s.eintraege.length), regelSeite(), spruchSeite()];
+    const seite = { ...(seiten.find((s) => s.id === seiteAktiv) || seiten[0]) };
     const stand = seitenStand(seite, entdeckt);
     box.innerHTML = `
       <div class="buch-card" data-tut="buch-fenster">
@@ -44,7 +45,7 @@ export function zeigeBuch(zurueck = null) {
         </header>
         <nav class="buch-tabs">${seiten.map((s) => {
           const st = seitenStand(s, entdeckt);
-          return `<button class="buch-tab${s.id === seiteAktiv ? ' on' : ''}${st.voll ? ' voll' : ''}" data-seite="${s.id}">
+          return `<button class="buch-tab${s.id === seiteAktiv ? ' on' : ''}${st.voll && st.gesamt ? ' voll' : ''}" data-seite="${s.id}">
             <span>${sym(s.symbol)} ${s.titel}</span>
             <span class="buch-bar"><i style="width:${st.gesamt ? Math.round((st.gefunden / st.gesamt) * 100) : 0}%"></i></span>
             <small>${st.gefunden}/${st.gesamt}</small></button>`;

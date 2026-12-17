@@ -32,7 +32,11 @@ const pose = (id, cls, nr) => {
   const pfad = G.BILDER.ui?.flaechen?.['begegnung-posen/' + id];
   return pfad ? `<i class="enc-pose ${cls}" ${nr === undefined ? '' : `data-pose="${nr}"`} style="background-image:url('assets/${pfad}')"></i>` : figur(id, cls === 'klein' ? 'af-wer-bild' : 'enc-figur gross');
 };
-const findEnc = (id) => G.ENCOUNTERS.begegnungen.find((b) => b.id === id);
+// ab7: eigener Text und eigene Aufgabe für Klasse 7 und 8
+const findEnc = (id) => {
+  const b = G.ENCOUNTERS.begegnungen.find((x) => x.id === id);
+  return b?.ab7 && einstellungen().klassenstufe >= 7 ? { ...b, ...b.ab7 } : b;
+};
 
 // Zeigt die Auswahl der Begegnungen. fertig() wird danach aufgerufen, neuZeichnen() nach Änderungen am Rucksack.
 // erzwungen (Tutorial): { id, fragen: [{ wort, artikel }], belohnung } – ohne Auswahl, mit eigenen Fragen.
@@ -115,7 +119,7 @@ function startTask(enc) {
       const kopf = `<span class="af-wer">${pose(enc.id, 'klein')}${enc.name}${n > 1 ? ` · ${i + 1}/${n}` : ''}</span>`;
       const inhalt = a.typ === 'speisekarte' ? speisekarteInhalt(ctx) : a.typ === 'satzordnen' ? satzOrdnenInhalt(ctx) : null;
       const r = await frageImSpiel(inhalt ? { inhalt, kopf, nein: 'Aufgeben' }
-        : a.typ === 'thema' ? { kandidaten: [a.thema], kopf, nein: 'Aufgeben' } : { format: a.format, kopf, nein: 'Aufgeben' });
+        : a.typ === 'thema' ? { kandidaten: a.themen || [a.thema], kopf, nein: 'Aufgeben' } : { format: a.format, kopf, nein: 'Aufgeben' });
       if (inhalt) ctx.benutzt.add(inhalt.wort);
       if (!r.richtig) { giveUp(enc); return; }
     }

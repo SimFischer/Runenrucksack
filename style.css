@@ -1243,10 +1243,10 @@ body {
 [data-design-vorschau="reiterleder"], body[data-design="reiterleder"] { --rucksack-bild: url("assets/ui/rucksack-reiterleder.webp"); --rucksack-schnitt: 150; --d-ersatz: linear-gradient(160deg, #c98a52, #8f5a2e); }
 [data-design-vorschau="silberbanner"], body[data-design="silberbanner"] { --rucksack-bild: url("assets/ui/rucksack-silberbanner.webp"); --rucksack-schnitt: 140; --d-ersatz: linear-gradient(160deg, #2a3f9a, #14205a); }
 /* CSS-Ersatz unter dem Bild (falls eine Fläche fehlt) */
-[data-design-vorschau="festtuch"], body[data-design="festtuch"] { --rucksack-bild: url("assets/ui/rucksack-festtuch.webp"); --rucksack-schnitt: 99; --d-ersatz: linear-gradient(160deg, #e09a4a, #a8552a); }
-[data-design-vorschau="nachtleder"], body[data-design="nachtleder"] { --rucksack-bild: url("assets/ui/rucksack-nachtleder.webp"); --rucksack-schnitt: 106; --d-ersatz: linear-gradient(160deg, #4a423c, #221c18); }
-[data-design-vorschau="kristallglanz"], body[data-design="kristallglanz"] { --rucksack-bild: url("assets/ui/rucksack-kristallglanz.webp"); --rucksack-schnitt: 106; --d-ersatz: linear-gradient(160deg, #5a6ab8, #2a3258); }
-[data-design-vorschau="drachenleder"], body[data-design="drachenleder"] { --rucksack-bild: url("assets/ui/rucksack-drachenleder.webp"); --rucksack-schnitt: 99; --d-ersatz: linear-gradient(160deg, #a02a1e, #5a120c); }
+[data-design-vorschau="festtuch"], body[data-design="festtuch"] { --rucksack-bild: url("assets/ui/rucksack-festtuch.webp"); --rucksack-schnitt: 150; --d-ersatz: linear-gradient(160deg, #e09a4a, #a8552a); }
+[data-design-vorschau="nachtleder"], body[data-design="nachtleder"] { --rucksack-bild: url("assets/ui/rucksack-nachtleder.webp"); --rucksack-schnitt: 150; --d-ersatz: linear-gradient(160deg, #1d2d45, #0e1826); }
+[data-design-vorschau="kristallglanz"], body[data-design="kristallglanz"] { --rucksack-bild: url("assets/ui/rucksack-kristallglanz.webp"); --rucksack-schnitt: 150; --d-ersatz: linear-gradient(160deg, #3a4c60, #26323f); }
+[data-design-vorschau="drachenleder"], body[data-design="drachenleder"] { --rucksack-bild: url("assets/ui/rucksack-drachenleder.webp"); --rucksack-schnitt: 150; --d-ersatz: linear-gradient(160deg, #a02a1e, #5a120c); }
 body[data-design] #game .bag-panel { background: var(--d-ersatz, none); background-clip: padding-box;
   border-image-source: var(--rucksack-bild); border-image-slice: var(--rucksack-schnitt) fill; }
 body[data-design] #grid-bag { background: rgba(0, 0, 0, .12); }
