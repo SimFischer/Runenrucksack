@@ -1410,3 +1410,20 @@ body:has(#zauber) #tip-bubble, body:has(#kampf-ergebnis) #tip-bubble { display: 
 @media (prefers-reduced-motion: reduce) { .rb-karte, .rb-rueckseite, .rb-beutel .rb-svg, .rb-beutel .rb-bild, .rb-vorderseite.enc-choice, .stat.beutel.bereit { animation: none !important; } }
 .rb-fenwick { display: flex; align-items: center; gap: 10px; text-align: left; font-family: Andika, sans-serif; font-size: 16px; margin: 0 auto 4px; max-width: 640px; }
 .rb-fenwick img { height: 64px; flex: none; }
+.code-kasten.lang .code-text { font-size: clamp(30px, 3.6vw, 44px); gap: 4px; }
+.code-kasten.klein.lang .code-text { font-size: 24px; }
+/* Sammlung: Skins aus dem Runenbeutel, je Figur eine Reihe */
+.sam-skinreihe { grid-column: 1 / -1; }
+.sam-skinreihe > header { font-family: var(--titel); font-weight: 700; font-size: 18px; color: #5a3a1a; margin: 2px 0 6px; }
+.sam-skinreihe > div { display: flex; gap: 10px; flex-wrap: wrap; }
+.sam-skin { width: 168px; background: #fff8e8; border: 2px solid var(--line); border-radius: 14px; padding: 8px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.sam-skin.an { outline: 4px solid var(--gold); }
+.sam-skin.gesperrt { background: rgba(60, 40, 20, .25); }
+.sam-skin.gesperrt .sam-bild img { filter: brightness(0) opacity(.45) !important; }
+.sam-skin .sam-bild { position: relative; height: 96px; display: flex; align-items: center; justify-content: center; }
+.sam-skin .sam-bild img { max-height: 96px; max-width: 120px; }
+.sam-skin b { font-size: 15px; line-height: 1.2; }
+.sam-skin small { font-family: Andika, sans-serif; font-size: 12.5px; line-height: 1.25; flex: 1; }
+.sam-card .buch-tab { min-width: 0; min-height: 52px; }
+@media (max-width: 1100px) { .stat.beutel { padding: 0 3px; } .stat.beutel .rb-svg { height: 32px; width: 30px; } .rb-pips i { width: 6px; height: 6px; } }
+@media (max-width: 1100px) { #game .topbar { gap: 4px; } .stat.beutel { border: 0; background: none; box-shadow: none; padding: 0; } }

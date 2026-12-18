@@ -147,7 +147,7 @@ export function setPref(key, value) {
 // Komposita zeigen das Bild ihres Trägers, gesteigerte Runen das der Grundrune.
 export function bildFuer(def) {
   if (def.begleiter) { // Begleiter, mit Skin aus dem Runenbeutel, wenn er gemalt ist (js/skins.js)
-    const b = G.BILDER.ui?.begleiter || {}, n = mitSkin(G.run, def.begleiter, (x) => b[x]);
+    const b = G.BILDER.ui?.begleiter || {}, n = mitSkin(G.PROFIL, def.begleiter, (x) => b[x]);
     if (n !== def.begleiter) return 'assets/' + b[n];
   }
   if (def.bild) return 'assets/' + def.bild; // Begleiter
@@ -155,9 +155,9 @@ export function bildFuer(def) {
   const p = it[def.id] || it[def.teile?.traeger] || it[def.basis];
   return p ? 'assets/' + p : null;
 }
-export const figurBild = (id) => { const f = G.BILDER.figuren || {}, n = id && mitSkin(G.run, id, (x) => f[x]); return f[n] ? 'assets/' + f[n] : null; };
-// Platzhalter für einen Skin aus dem Runenbeutel, solange noch kein Bild von ihm gemalt ist: die Figur leuchtet (CSS-Filter)
-export function skinGlanz(ziel, s = skinFuer(G.run, ziel)) {
+export const figurBild = (id) => { const f = G.BILDER.figuren || {}, n = id && mitSkin(G.PROFIL, id, (x) => f[x]); return f[n] ? 'assets/' + f[n] : null; };
+// Getragene Skins (js/skins.js) stehen im Profil. Platzhalter für einen Skin aus dem Runenbeutel, solange noch kein Bild von ihm gemalt ist: die Figur leuchtet (CSS-Filter)
+export function skinGlanz(ziel, s = skinFuer(G.PROFIL, ziel)) {
   if (!s) return '';
   const u = G.BILDER.ui || {}, gemalt = G.BILDER.figuren?.[s.id] || u.flaechen?.['laufen/' + s.id] || u.flaechen?.['laufen/tier-' + s.id] || u.begleiter?.[s.id];
   return gemalt ? '' : s.platzhalter;

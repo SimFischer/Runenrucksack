@@ -13,6 +13,7 @@ export function neuesProfil() {
     erfolge: [],    // erreichte Erfolge (ids)
     figuren: [],    // freigeschaltete Figuren (zusätzlich zu den Start-Figuren)
     designs: [],    // freigeschaltete Rucksack-Designs (zusätzlich zu Leder)
+    // später dazu: skins (gefundene Skins, js/skins.js, im Heldencode) und skinWahl ({ figur-id: skin-id })
     design: 'leder',
     stats: {},      // Zähler für Erfolge, z. B. { laeufe: 3, orkFehler: 5 }
     figurSiege: [], // Figuren, mit denen schon ein Lauf gewonnen wurde

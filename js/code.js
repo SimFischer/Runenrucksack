@@ -1,6 +1,8 @@
 // Heldencode und Klassen-Code (ohne Darstellung, testbar).
 //
-// Heldencode (seit Version 2): genau 6 Zeichen, angezeigt in zwei Dreiergruppen (K7Q-M2X) – kurz genug fürs Heft.
+// Heldencode (seit Version 2): 6 Zeichen, angezeigt in zwei Dreiergruppen (K7Q-M2X) – kurz genug fürs Heft.
+// Wer Skins aus dem Runenbeutel gefunden hat, bekommt 12 Zeichen (K7Q-M2X-AB3-CDE): 5 Inhaltszeichen, 6 Zeichen für die Skins
+// (je Skin ein Bit, Reihenfolge wie in js/skins.js) und das Prüfzeichen am Ende, das alle 11 Zeichen prüft.
 // 5 Inhaltszeichen (Version 2 Bit, Tutorial geschafft 1 Bit, Kapitel 2 Bit, Erfahrung 19 Bit) und 1 Prüfzeichen, das jeden
 // einzelnen Tippfehler und jeden Dreher zweier Nachbarzeichen erkennt. Rang, Figuren und Designs ergeben sich aus
 // der Erfahrung; Buch der Wörter, Erfolge, Regelkarten, Statistik und Lernstand bleiben nur auf dem Gerät.
@@ -15,6 +17,7 @@
 // Erweiterung (seit den Aufgaben-Themen): Lernstand, Regelkarten, Klassen-Einstellungen und Aufgaben-Stand des Laufs
 // stehen ganz am Ende und nur, wenn es etwas zu speichern gibt – ältere Codes ohne diesen Teil bleiben gültig.
 import { GROW_ORDER, baseBagCells } from './logic.js';
+import { skinsZuZahl, zahlZuSkins, SKIN_BITS } from './skins.js';
 
 export const ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'; // 31 Zeichen
 export const CODE_VERSION = 1; // alte, lange Codes
@@ -154,8 +157,8 @@ export const saeubern = (text) => String(text || '').toUpperCase().replace(/[\s\
 // ---------- Kurzer Heldencode: 6 Zeichen ----------
 // Prüfzeichen: Gewichte 1–6, gewichtete Summe durch 31 teilbar. 31 ist eine Primzahl und die Gewichte sind
 // verschieden – so ändert jeder einzelne Tippfehler und jeder Dreher zweier Nachbarn die Summe.
-const KURZ = 6;
-const INV6 = 26; // 6 · 26 = 156 = 5 · 31 + 1
+const KURZ = 6, LANG = 12, SKIN_ZEICHEN = 6;
+const INV = { 6: 26, 12: 13 }; // 6 · 26 = 156 = 5 · 31 + 1, 12 · 13 = 156
 const pruefsumme = (werte) => werte.reduce((s, v, i) => (s + (i + 1) * v) % 31, 0);
 
 function zeichenWerte(roh) {
@@ -172,20 +175,24 @@ export function heldencode(profil) {
   let n = ((kapitel * XP_BIT + xp) * 2 + (profil.tutorial ? 1 : 0)) * 4 + HELD_VERSION;
   const werte = [];
   for (let k = 0; k < KURZ - 1; k++) { werte.unshift(n % 31); n = Math.floor(n / 31); }
-  werte.push(((31 - pruefsumme(werte)) * INV6) % 31);
+  let s = skinsZuZahl(profil.skins);
+  if (s > 0) { const teil = []; for (let k = 0; k < SKIN_ZEICHEN; k++) { teil.unshift(s % 31); s = Math.floor(s / 31); } werte.push(...teil); }
+  werte.push(((31 - pruefsumme(werte)) * INV[werte.length + 1]) % 31);
   const roh = werte.map((v) => ALPHABET[v]).join('');
-  return `${roh.slice(0, 3)}-${roh.slice(3)}`;
+  return roh.match(/.{3}/g).join('-');
 }
 
 function leseKurz(roh) {
   const werte = zeichenWerte(roh);
   if (pruefsumme(werte) !== 0) throw new CodeFehler('pruefung');
-  const n = werte.slice(0, -1).reduce((a, v) => a * 31 + v, 0);
+  const n = werte.slice(0, KURZ - 1).reduce((a, v) => a * 31 + v, 0);
+  const skinZahl = werte.length === LANG ? werte.slice(KURZ - 1, -1).reduce((a, v) => a * 31 + v, 0) : 0;
+  if (skinZahl >= 2 ** SKIN_BITS) throw new CodeFehler('version');
   const version = n % 4, rest = Math.floor(n / 4);
   if (version > HELD_VERSION) throw new CodeFehler('version');
   if (version === 0 || rest >= XP_BIT * 8) throw new CodeFehler('kaputt');
   const inhalt = Math.floor(rest / 2);
-  return { typ: 'held', xp: inhalt % XP_BIT, ...(inhalt >= XP_BIT ? { kapitel: Math.floor(inhalt / XP_BIT) + 1 } : {}), tutorial: rest % 2 === 1, alt: false };
+  return { typ: 'held', xp: inhalt % XP_BIT, ...(inhalt >= XP_BIT ? { kapitel: Math.floor(inhalt / XP_BIT) + 1 } : {}), tutorial: rest % 2 === 1, ...(skinZahl ? { skins: zahlZuSkins(skinZahl) } : {}), alt: false };
 }
 
 function textZuBytes(text) {
@@ -211,8 +218,9 @@ function textZuBytes(text) {
 // Freundliche Meldung für das Kind.
 export function fehlerText(e) {
   if (!(e instanceof CodeFehler)) return 'Mit diesem Code stimmt etwas nicht. Schau noch einmal genau hin.';
-  if (e.art === 'kurz') return 'Der Code ist zu kurz. Ein Heldencode hat 6 Zeichen, zum Beispiel K7Q-M2X.';
-  if (e.art === 'lang') return 'Der Code hat zu viele Zeichen. Ein Heldencode hat 6 Zeichen, zum Beispiel K7Q-M2X.';
+  if (e.art === 'kurz') return 'Der Code ist zu kurz. Ein Heldencode hat 6 Zeichen (K7Q-M2X) oder, wenn du Skins gefunden hast, 12 Zeichen (K7Q-M2X-AB3-CDE).';
+  if (e.art === 'lang') return 'Der Code hat zu viele Zeichen. Ein Heldencode hat 6 Zeichen (K7Q-M2X) oder, wenn du Skins gefunden hast, 12 Zeichen (K7Q-M2X-AB3-CDE).';
+  if (e.art === 'fehlt') return 'Da fehlt ein Zeichen. Ein Heldencode mit Skins hat 12 Zeichen in vier Dreiergruppen, zum Beispiel K7Q-M2X-AB3-CDE.';
   if (e.art === 'zeichen') {
     if ('0O'.includes(e.zeichen)) return 'Im Code gibt es kein O und keine Null. Schau noch einmal genau hin – vielleicht ist es ein Q oder ein D?';
     if ('1IL'.includes(e.zeichen)) return 'Im Code gibt es keine 1, kein I und kein L. Vielleicht ist es eine 7 oder ein J?';
@@ -490,13 +498,14 @@ export function leseKlassenCode(text, reg) {
   return { ...(extra & 1 ? { wege: false } : {}), ...(extra & 2 ? { kapitel: 2 } : {}), themen: Object.fromEntries(reg.teil('thema:').map((t, k) => [t, werte[k] ?? 0])) };
 }
 
-// Liest einen Heldencode: 6 Zeichen – oder einen alten, langen Helden- oder Reisecode, aus dem Erfahrung und
-// Tutorial übernommen werden. Ergebnis: { typ: 'held', xp, tutorial, alt }.
+// Liest einen Heldencode: 6 oder 12 Zeichen – oder einen alten, langen Helden- oder Reisecode, aus dem Erfahrung und
+// Tutorial übernommen werden. Ergebnis: { typ: 'held', xp, tutorial, skins, alt }.
 // Wirft CodeFehler (fehlerText() macht daraus eine freundliche Meldung).
 export function leseCode(text, reg, data) {
   const roh = saeubern(text);
   if (roh.length < KURZ) throw new CodeFehler('kurz');
-  if (roh.length === KURZ) return leseKurz(roh);
+  if (roh.length === KURZ || roh.length === LANG) return leseKurz(roh);
+  if (roh.length === LANG - 1 || roh.length === LANG - 2) throw new CodeFehler('fehlt'); // Code mit Skins, ein oder zwei Zeichen vergessen
   if (roh.length < 15) throw new CodeFehler('lang'); // alte Codes sind viel länger
   const alt = leseAltenCode(roh, reg, data);
   return { typ: 'held', xp: Math.min(MAX_XP, alt.profil.xp), tutorial: !!alt.profil.tutorial, alt: true, altTyp: alt.typ };

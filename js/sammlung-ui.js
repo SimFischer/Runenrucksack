@@ -4,6 +4,8 @@ import { figurFrei, designFrei, bedingungText, rangVon, freieItems } from './for
 import { begleiterFrei } from './begleiter.js';
 import { toast, iconHtml } from './ui.js';
 import { sym } from './symbole.js';
+import { SKINS } from './skins.js';
+import { skinGlanz } from './state.js';
 
 export const fortschrittCtx = () => ({ achievements: G.ACH, buch: G.BUCH, heroes: G.HEROES, begleiter: G.BEGLEITER, items: G.ITEMS });
 
@@ -21,7 +23,7 @@ export function zeigeSammlung(zurueck = null) {
   document.body.append(box);
   const ctx = fortschrittCtx();
   const rang = rangVon(G.PROFIL.xp, G.ACH.raenge).nr;
-  const tabs = [['figuren', 'Figuren'], ['begleiter', 'Begleiter'], ['gegenstaende', 'Gegenstände'], ['designs', 'Rucksack-Designs'], ...(G.ACH.erfolge ? [['erfolge', 'Erfolge']] : [])];
+  const tabs = [['figuren', 'Figuren'], ['begleiter', 'Begleiter'], ['gegenstaende', 'Gegenstände'], ['designs', 'Rucksäcke'], ['skins', 'Skins'], ...(G.ACH.erfolge ? [['erfolge', 'Erfolge']] : [])];
   const frei = new Set(freieItems(G.PROFIL, G.ITEMS, ctx));
   const zeichne = () => {
     let inhalt = '';
@@ -63,6 +65,22 @@ export function zeigeSammlung(zurueck = null) {
           <b>${d.name}</b><p>${frei ? d.text : bedingungText(d.freischaltung, ctx)}</p>
           ${frei ? `<button class="btn ${an ? 'primary' : ''}" data-design="${d.id}" ${an ? 'disabled' : ''}>${an ? '✓ Gewählt' : 'Wählen'}</button>` : ''}</div>`;
       }).join('');
+    } else if (tab === 'skins') {
+      // Skins aus dem Runenbeutel (js/skins.js): je Figur die normale Gestalt und ihre Skins; gefundene kann man tragen
+      const besitz = G.PROFIL.skins || [], wahl = G.PROFIL.skinWahl || {};
+      const figuren = [...G.HEROES.map((h) => ({ id: h.id, name: h.kurz || h.name, bild: (id) => G.BILDER.figuren?.[id] })), ...G.BEGLEITER.map((b) => ({ id: b.id, name: b.name, bild: (id) => G.BILDER.ui?.begleiter?.[id] }))];
+      inhalt = figuren.map((f) => {
+        const skins = SKINS.filter((s) => s.ziel === f.id), normal = !skins.some((s) => wahl[f.id] === s.id && besitz.includes(s.id));
+        const bild = (s) => { const p = (s && f.bild(s.id)) || f.bild(f.id); return p ? `<img src="assets/${p}" alt="" style="filter:${s && !f.bild(s.id) ? skinGlanz(f.id, s) : 'none'}">` : ''; };
+        const karte = (s) => {
+          const da = !s || besitz.includes(s.id), an = s ? wahl[f.id] === s.id && da : normal;
+          return `<div class="sam-skin${da ? '' : ' gesperrt'}${an ? ' an' : ''}">
+            <div class="sam-bild">${da ? bild(s) : `${bild(null)}<span class="sam-schloss">${sym('schloss')}</span>`}</div>
+            <b>${s ? (da ? s.name : '???') : 'Normal'}</b><small>${s ? (da ? s.text : 'Liegt vielleicht in einem Runenbeutel.') : ''}</small>
+            ${da ? `<button class="btn small ${an ? 'primary' : ''}" data-skin="${f.id}:${s ? s.id : ''}" ${an ? 'disabled' : ''}>${an ? 'Getragen' : 'Tragen'}</button>` : ''}</div>`;
+        };
+        return `<div class="sam-skinreihe"><header>${f.name}</header><div>${karte(null)}${skins.map(karte).join('')}</div></div>`;
+      }).join('');
     } else {
       inhalt = G.ACH.erfolge.map((e) => {
         const da = G.PROFIL.erfolge.includes(e.id);
@@ -74,6 +92,7 @@ export function zeigeSammlung(zurueck = null) {
       : tab === 'begleiter' ? `${G.BEGLEITER.filter((b) => begleiterFrei(b, G.PROFIL.xp)).length} von ${G.BEGLEITER.length}`
       : tab === 'gegenstaende' ? `${G.ITEMS.filter((d) => !d.freischaltung || frei.has(d.id)).length} von ${G.ITEMS.length}`
       : tab === 'designs' ? `${G.ACH.designs.filter((d) => designFrei(G.PROFIL, d)).length} von ${G.ACH.designs.length}`
+      : tab === 'skins' ? `${(G.PROFIL.skins || []).length} von ${SKINS.length}`
         : `${G.PROFIL.erfolge.length} von ${G.ACH.erfolge.length}`;
     box.innerHTML = `<div class="buch-card sam-card">
       <header class="buch-head"><h2>${sym('pokal')} Sammlung</h2><span class="buch-total">${zahl}</span><button class="btn primary" data-close>Schließen</button></header>
@@ -87,6 +106,15 @@ export function zeigeSammlung(zurueck = null) {
         saveProfil();
         wendeDesignAn();
         toast(`Dein Rucksack trägt jetzt: ${G.ACH.designs.find((d) => d.id === b.dataset.design).name}`);
+        zeichne();
+      };
+    });
+    box.querySelectorAll('[data-skin]').forEach((b) => {
+      b.onclick = () => {
+        const [figur, skin] = b.dataset.skin.split(':');
+        G.PROFIL.skinWahl = { ...(G.PROFIL.skinWahl || {}) };
+        if (skin) G.PROFIL.skinWahl[figur] = skin; else delete G.PROFIL.skinWahl[figur];
+        saveProfil();
         zeichne();
       };
     });

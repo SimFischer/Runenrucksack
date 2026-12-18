@@ -2,12 +2,13 @@
 // Oben in der Leiste hängt der Beutel mit seinen fünf Runen. Sind alle an, öffnet er sich nach dem nächsten Schritt der Reise
 // (oder sofort per Antippen): Knoten aufziehen, drei verdeckte Karten leuchten in ihrer Seltenheit, umdrehen, eine behalten.
 // Bilder (wenn gemalt): assets/ui/halte/runenbeutel-zu.webp und runenbeutel-auf.webp, sonst ein gezeichneter Beutel.
-import { G, save, figurBild, bildFuer, skinGlanz } from './state.js';
+import { G, save, saveProfil, figurBild, bildFuer, skinGlanz } from './state.js';
 import { laufRng, shopPool } from './logic.js';
 import { BEUTEL, packeBeutel, seltenheitVon, beutelGeleert } from './runenbeutel.js';
-import { SKIN, moeglicheSkins } from './skins.js';
+import { SKIN, moeglicheSkins, skinGefunden } from './skins.js';
 import { gewinn } from './encounters.js';
 import { werte, SELTEN } from './halte.js';
+const NAME = { gewoehnlich: 'gewöhnlich', ...SELTEN };
 import { openModal, closeModal, fullName, iconHtml, bump, toast } from './ui.js';
 import { sym, bild, FENWICK } from './symbole.js';
 
@@ -46,16 +47,20 @@ export function beutelLeiste(el, oeffnen) {
 function inhalt(run) {
   const b = run.beutel;
   b.inhalt ||= packeBeutel({
-    pool: shopPool(run, G.ITEMS, G.REGIONS).filter((d) => ['selten', 'episch'].includes(d.seltenheit) && d.art !== 'tasche'),
+    pool: shopPool(run, G.ITEMS, G.REGIONS).filter((d) => ['gewoehnlich', 'selten', 'episch'].includes(d.seltenheit) && d.art !== 'tasche'),
     legendaer: G.ITEMS.filter((d) => d.seltenheit === 'legendaer' && d.art !== 'tasche'),
-    skins: moeglicheSkins(run),
+    skins: moeglicheSkins(G.PROFIL, run),
   }, laufRng(run, 'beutel', b.offen || 0));
   save();
   return b.inhalt;
 }
 
 // Name der Figur, für die ein Skin ist
-const zielName = (s) => (s.fuer === 'held' ? G.HEROES.find((h) => h.id === s.ziel)?.kurz || G.HEROES.find((h) => h.id === s.ziel)?.name : `dein ${G.BEGLEITER?.find((b) => b.id === s.ziel)?.name || 'Tier'}`);
+const zielName = (s, nom = false) => {
+  if (s.fuer === 'held') { const h = G.HEROES.find((x) => x.id === s.ziel); return h?.kurz || h?.name; }
+  const b = G.BEGLEITER?.find((x) => x.id === s.ziel);
+  return `${b?.artikel === 'der' && !nom ? 'den' : b?.artikel || 'das'} ${b?.name || 'Tier'}`;
+};
 function skinBild(s) {
   const src = s.fuer === 'held' ? figurBild(s.ziel) : bildFuer(G.DEFS['begleiter-' + s.ziel] || {});
   const glanz = skinGlanz(s.ziel, s);
@@ -67,7 +72,7 @@ function vorderseite(x) {
     return `${skinBild(s)}<b>${s.name}</b><small>legendärer Skin für ${zielName(s)}</small><span class="rb-text">${s.text}</span>`;
   }
   const d = G.DEFS[x.id];
-  return `${iconHtml(d, 'ic big')}<b>${fullName(d)}</b><small>${SELTEN[d.seltenheit] || ''}</small><span class="halt-werte">${werte(d)}</span>`;
+  return `${iconHtml(d, 'ic big')}<b>${fullName(d)}</b><small>${NAME[d.seltenheit] || ''}</small><span class="halt-werte">${werte(d)}</span>`;
 }
 const farbe = (sel) => (sel === 'skin' ? '#ffd34d' : G.RAR?.[sel]?.farbe || '#9a8f7a');
 
@@ -88,7 +93,7 @@ export function zeigeBeutel(weiter) {
     <div class="rb-karten" hidden>${liste.map((x, i) => {
       const sel = seltenheitVon(x, G.DEFS);
       return `<button class="rb-karte verdeckt ${sel === 'skin' ? 'r-skin' : 'r-' + sel}" data-i="${i}" style="--rar:${farbe(sel)}">
-        <span class="rb-rueckseite">${beutelSvg(BEUTEL.runen, 'klein')}<small>${sel === 'skin' ? 'legendär!' : SELTEN[sel] || 'selten'}</small></span>
+        <span class="rb-rueckseite">${beutelSvg(BEUTEL.runen, 'klein')}<small>${sel === 'skin' ? 'Skin!' : NAME[sel] || ''}</small></span>
         <span class="rb-vorderseite enc-choice halt-item">${vorderseite(x)}</span></button>`;
     }).join('')}</div>
     <p class="feedback" hidden>Dafür ist in deinem Rucksack und im Lager kein Platz. Nimm etwas anderes oder das Gold.</p>
@@ -116,8 +121,9 @@ export function zeigeBeutel(weiter) {
       const x = liste[+k.dataset.i];
       if (x.skin) {
         const s = SKIN[x.skin];
-        run.skins = { ...(run.skins || {}), [s.fuer]: s.id };
-        fertig(`${s.name}! ${s.fuer === 'held' ? zielName(s) + ' trägt' : 'Dein Tier trägt'} es bis zum Ende dieser Reise.`);
+        skinGefunden(G.PROFIL, s.id, run); // bleibt im Profil und im Heldencode
+        saveProfil();
+        fertig(G.PROFIL.skinWahl?.[s.ziel] === s.id ? `${s.name}! Ab jetzt trägt ${zielName(s, true)} ihn. In der Sammlung kannst du wechseln.` : `${s.name}! Er liegt jetzt in deiner Sammlung, unter Skins.`);
         return;
       }
       if (gewinn(x.id)) fertig(`${fullName(G.DEFS[x.id])} ist jetzt bei dir.`);

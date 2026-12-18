@@ -83,8 +83,10 @@ Kampf-Wirkungen gelten nur, wenn das Tier im Rucksack liegt (nicht im Lager). Lo
 
 - **Runen:** Oben in der Leiste hängt der Runenbeutel mit fünf Runen. Jede Aufgabe, die beim ersten Versuch stimmt, lässt eine Rune leuchten. Ein Fehler lässt eine erlöschen (richtig im zweiten Versuch ändert nichts). Antippen erklärt das.
 - **Öffnen:** Leuchten alle fünf, geht der Knoten auf. Nach dem nächsten Schritt der Reise (oder sofort per Antippen) öffnet sich der Beutel: drei verdeckte Karten leuchten in ihrer Seltenheit, das Kind dreht sie um und behält eine (oder 4 Gold). Beim ersten Beutel erklärt Fenwick, woher er kommt.
-- **Inhalt:** ein besonderer Platz (10 % ein legendärer Skin, 25 % ein legendärer Gegenstand, sonst ein epischer) und zwei seltene oder epische Gegenstände. Laut Simulation bekommt ein sicheres Kind etwa 6 Beutel pro Reise, ein vorsichtiges etwa 3, wer rät kaum einen.
-- **Skins:** einer für jeden Helden und jedes Tier (`js/skins.js`), nur Optik und nur für die laufende Reise (die Schul-iPads wechseln, im Heldencode ist kein Platz). Bilder tragen die Skin-id statt der Figur-id (`figur-borga-glutschmied`, `laufen/borga-glutschmied`, `kampf/…`, `laufen/tier-igel-kristall`, `begleiter/igel-kristall`); fehlt eins, gilt das normale. Ist noch gar kein Bild gemalt, leuchtet die Figur als Platzhalter. Bildbeschreibungen: `PROMPTS-RUNENBEUTEL.md`.
+- **Inhalt:** Jeder der drei Plätze bekommt eine Seltenheit: gewöhnlich 38 %, selten 32 %, episch 20 %, legendär 7 %, Skin 3 % (höchstens ein Skin pro Beutel, also in knapp 9 % der Beutel). Laut Simulation bekommt ein sicheres Kind etwa 6 Beutel pro Reise, ein vorsichtiges etwa 3, wer rät kaum einen.
+- **Skins:** 27 Stück (`js/skins.js`): je Held drei, je Tier zwei, jeder mit eigener Rüstung oder Kleidung. Nur Optik. Ein gefundener Skin bleibt für immer: Er steht im Profil und im **Heldencode** (dann 12 statt 6 Zeichen). Ist er für die eigene Figur, wird er sofort getragen; wechseln kann man in der **Sammlung** unter „Skins“. Zur Hälfte bringt der Beutel einen Skin für die eigene Figur.
+- **Bilder:** Sie tragen die Skin-id statt der Figur-id (`figur-borga-glutschmied`, `laufen/borga-glutschmied`, `kampf/…`, `kampf2/…`, `laufen/tier-igel-ritter`, `begleiter/igel-ritter`); fehlt eins, gilt das normale. Ist noch gar kein Bild gemalt, leuchtet die Figur in der Farbe des Skins. Bildbeschreibungen: `PROMPTS-RUNENBEUTEL.md`.
+- **Neue Skins nur hinten anhängen:** Die Reihenfolge in `js/skins.js` ist die Reihenfolge der Bits im Heldencode (Platz für 29).
 - Logik: `js/runenbeutel.js`, Anzeige: `js/runenbeutel-ui.js`, Tests: `tests/runenbeutel.test.mjs`, Szenen: `beutel-*`.
 
 ## Botschaften lesen (Leseverständnis)
@@ -132,8 +134,8 @@ Alle Werte stehen in `achievements.json` (Erfahrung, Ränge, Designs, Erfolge), 
 
 ## Heldencode
 
-- **Heldencode:** genau 6 Zeichen in zwei Dreiergruppen, z. B. `K7Q-M2X`. Er enthält Erfahrung und „Tutorial geschafft“; Rang, Figuren und Rucksack-Designs ergeben sich daraus. Er erscheint am Ende jedes Laufs und im Menü – groß in der Leseschrift, mit „Schreib ihn in dein Heft“ und Knopf „Kopieren“, ohne QR-Code.
-- **Prüfzeichen:** Das 6. Zeichen erkennt jeden einzelnen Tippfehler und jeden Dreher zweier Nachbarzeichen (die Tests prüfen das für Tausende Codes).
+- **Heldencode:** 6 Zeichen in zwei Dreiergruppen, z. B. `K7Q-M2X`. Er enthält Erfahrung und „Tutorial geschafft“. Wer Skins aus dem Runenbeutel gefunden hat, bekommt 12 Zeichen (`K7Q-M2X-AB3-CDE`): die 6 weiteren Zeichen speichern die Skins; Rang, Figuren und Rucksack-Designs ergeben sich daraus. Er erscheint am Ende jedes Laufs und im Menü – groß in der Leseschrift, mit „Schreib ihn in dein Heft“ und Knopf „Kopieren“, ohne QR-Code.
+- **Prüfzeichen:** Das letzte Zeichen erkennt jeden einzelnen Tippfehler und jeden Dreher zweier Nachbarzeichen (die Tests prüfen das für Tausende Codes).
 - **Nur auf dem iPad** (localStorage): Buch der Wörter, Erfolge, Regelkarten, Statistik, Lernstand, Klassen-Einstellung und ein unterbrochener Lauf (Menü → „Lauf unterbrechen“, im Startmenü „Weiterspielen“). Nach dem Heldencode auf einem neuen iPad wird der Lernstand beim Laufstart kurz neu eingeschätzt.
 - **Eingeben:** Startmenü → „Heldencode“. Der Bindestrich ist optional, Kleinbuchstaben werden groß. Das Spiel erkennt auch den Klassen-Code (`THEMEN-…`) und meldet Tippfehler freundlich.
 - **Alte, lange Codes** (Helden- und Reisecodes der ersten Version) werden weiter gelesen und umgerechnet: Erfahrung und Tutorial werden übernommen.

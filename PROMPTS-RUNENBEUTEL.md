@@ -1,32 +1,21 @@
 # Prompts für den Runenbeutel und die legendären Skins (Stand 18.12.2026)
 
-Der Runenbeutel ist eingebaut und läuft mit Platzhaltern: Der Beutel ist gezeichnet. Ein Skin lässt die normale Figur
-in seiner Farbe leuchten. Sobald die Bilder da sind, baue ich sie ein. Der Beutel und jeder Skin zeigen dann ihre eigenen Bilder.
+Der Runenbeutel ist eingebaut und läuft mit Platzhaltern: Der Beutel ist gezeichnet, ein Skin lässt die normale Figur
+in seiner Farbe leuchten. Sobald Bilder da sind, baue ich sie ein; jeder Skin zeigt dann sein eigenes Aussehen.
+
+**Wichtig:** Ein Skin ist eine **andere Rüstung oder Kleidung**, nicht nur eine andere Farbe. Gesicht, Haare, Körper, Größe und
+die Posen bleiben gleich, damit man die Figur sofort wiedererkennt und die Bilder in die Spielfelder passen.
 
 | Paket | Wofür | Bilder |
 |---|---|---|
 | 1. Beutel | Der Runenbeutel zu und offen (Fenster beim Öffnen) | 2 |
-| 2. Helden-Skins | Die fünf Helden in ihrer legendären Rüstung: Bild, Laufen, Kampf | je Held 4 |
-| 3. Tier-Skins | Die sechs Begleiter-Tiere in legendärer Gestalt: Symbol, Laufen | je Tier 2 |
+| 2. Helden-Skins | 15 Skins, je Held drei: Bild, Laufen, zwei Kampfbögen | je Skin 4 |
+| 3. Tier-Skins | 12 Skins, je Tier zwei: Symbol, Laufen | je Skin 2 |
 
 Am besten zuerst Paket 1 und **einen** Helden-Skin bestellen und prüfen, dann den Rest.
 
 **So heißen die Dateien:** wie die normalen Bilder in `assets/roh/`, nur mit der Skin-id statt des Namens.
-Beispiel Borga: `figur-borga.png` wird zu `figur-borga-glutschmied.png`, `ui/laufen-borga.png` zu `ui/laufen-borga-glutschmied.png`.
-
-| Skin-id | Für | Name im Spiel |
-|---|---|---|
-| borga-glutschmied | Borga | Glutschmied-Rüstung |
-| eadrun-sonnenross | Eadrun | Rüstung der Sonnenreiter |
-| faelith-mondsilber | Faelith | Mondsilber-Gewand |
-| theron-sternwacht | Theron | Rüstung der Sternwacht |
-| ysolde-lichtritterin | Ysolde | Rüstung der Lichtritterin |
-| eule-schneerune | Eule | Schneeeule mit Runenfedern |
-| igel-kristall | Igel | Kristall-Igel |
-| pony-silbermaehne | Pony | Pony mit Silbermähne |
-| fuchs-glut | Fuchs | Glutfuchs |
-| rabe-sturm | Rabe | Sturmrabe |
-| falke-gold | Falke | Goldfalke |
+Beispiel: `figur-borga.png` wird zu `figur-borga-glutschmied.png`, `ui/laufen-borga.png` zu `ui/laufen-borga-glutschmied.png`.
 
 ## Paket 1: Der Runenbeutel
 
@@ -43,7 +32,7 @@ IMAGE 2: runenbeutel-auf.png. The same pouch, same size and position: the knot h
 No text, no shadow on the ground outside the pouch, nothing else in the picture.
 ```
 
-## Paket 2: Helden-Skins (für jeden Helden ein eigener Auftrag)
+## Paket 2: Helden-Skins (für jeden Skin ein eigener Auftrag)
 
 Für jeden Helden braucht es dieselben vier Bilder wie für die normale Figur, nur in der legendären Rüstung:
 
@@ -69,11 +58,39 @@ It should look precious and rare, with a soft glow and a few fine sparkles, but 
 
 Einsetzen für `<HELD>`, `<SKIN>` und `<BESCHREIBUNG>`:
 
-- **borga, borga-glutschmied:** Dwarven armour forged in the deepest smithy: dark iron plates with glowing orange-red rune lines like embers, a hammer with a glowing head, small sparks around her.
-- **eadrun, eadrun-sonnenross:** Golden rider armour like the morning sun over the steppe: polished gold and white, a cape the colour of sunrise, a sun emblem (simple circle with rays) on the shield, a warm golden glow.
-- **faelith, faelith-mondsilber:** An elven garment woven from moonlight: silver-blue cloth and fine silver leaves, a silver bow, pale blue light along the edges.
-- **theron, theron-sternwacht:** The armour of the old star guard: deep night-blue plates with small silver stars, a silver helmet crest, a faint cool blue glow.
-- **ysolde, ysolde-lichtritterin:** Shining white and gold knight armour with a white cape, a golden sword, a bright soft halo of light around her.
+| Skin-id | Name im Spiel |
+|---|---|
+| borga-glutschmied | Glutschmied-Rüstung |
+| borga-bergkoenigin | Rüstung der Bergkönigin |
+| borga-steinwacht | Rüstung der Steinwacht |
+| eadrun-sonnenross | Rüstung der Sonnenreiter |
+| eadrun-nachtreiterin | Rüstung der Nachtreiterin |
+| eadrun-sturmkriegerin | Gewand der Sturmkriegerin |
+| faelith-mondsilber | Mondsilber-Gewand |
+| faelith-herbstlaub | Gewand aus Herbstlaub |
+| faelith-sternenbogen | Umhang der Sternenschützin |
+| theron-sternwacht | Rüstung der Sternwacht |
+| theron-koenigsgarde | Rüstung der Königsgarde |
+| theron-schattenhauptmann | Mantel des Schattenhauptmanns |
+| ysolde-lichtritterin | Rüstung der Lichtritterin |
+| ysolde-drachenritterin | Rüstung der Drachenritterin |
+| ysolde-frostritterin | Rüstung der Frostritterin |
+
+- **borga, borga-glutschmied** (Glutschmied-Rüstung): Heavy dwarven forge armour of blackened iron plates with glowing orange-red rune lines like embers, a leather smith apron over it, a big hammer with a glowing head, small sparks around her.
+- **borga, borga-bergkoenigin** (Rüstung der Bergkönigin): A dwarven PARADE armour: polished silver plates with gold trim, a helmet shaped like a small crown, a long red velvet cape with fur collar, a ceremonial axe with gems.
+- **borga, borga-steinwacht** (Rüstung der Steinwacht): Armour of the deep stone guard: slate-grey stone-like plates, moss and small glowing green crystals on the shoulders, a hooded cloak of dark green, a heavy stone-headed hammer.
+- **eadrun, eadrun-sonnenross** (Rüstung der Sonnenreiter): PARADE armour of the golden riders: polished gold and white scale armour, a winged golden helmet, a sunrise-red cape, a sun emblem (a simple circle with rays) on her round shield.
+- **eadrun, eadrun-nachtreiterin** (Rüstung der Nachtreiterin): A NIGHT rider: black and dark-blue leather armour with silver studs, a deep hood, a dark blue cloak with a silver crescent moon clasp, a dark spear with a silver tip.
+- **eadrun, eadrun-sturmkriegerin** (Gewand der Sturmkriegerin): A wild WARRIOR of the first riders: a grey wolf-fur cloak, leather and iron armour, blue war paint stripes on her cheeks, extra braids with bone beads, a horned leather helmet.
+- **faelith, faelith-mondsilber** (Mondsilber-Gewand): An elegant elven gown-armour woven from moonlight: silver-blue cloth, fine silver leaf-shaped plates, a long flowing silver cloak, a silver bow with pale blue light.
+- **faelith, faelith-herbstlaub** (Gewand aus Herbstlaub): A forest ranger in AUTUMN colours: a red-gold hooded cloak made of overlapping leaves, brown leather armour, a quiver with red feathers, a wooden bow with leaf carvings.
+- **faelith, faelith-sternenbogen** (Umhang der Sternenschützin): A deep night-blue cloak covered with glowing star constellations, a dark blue bodice with silver stars, a bow that glows faintly white, small starlight sparkles.
+- **theron, theron-sternwacht** (Rüstung der Sternwacht): Old guard armour: deep night-blue plates with small silver stars, a tall silver helmet crest, a dark blue cape, a silver-hilted sword.
+- **theron, theron-koenigsgarde** (Rüstung der Königsgarde): PARADE armour of the royal guard: shining red-lacquered and gold plates, a helmet with a tall red-and-white feather plume, a white tabard with a gold crown sign, a gold-hilted sword.
+- **theron, theron-schattenhauptmann** (Mantel des Schattenhauptmanns): A SHADOW captain: black leather armour, a deep hood that hides the upper face only partly (face still recognisable), a long dark tattered cloak, two short dark blades.
+- **ysolde, ysolde-lichtritterin** (Rüstung der Lichtritterin): Shining white enamel and gold knight armour, a white cape with golden border, a golden sword, a soft halo of light around her.
+- **ysolde, ysolde-drachenritterin** (Rüstung der Drachenritterin): A dragon knight: armour of overlapping red dragon scales, a helmet shaped like a dragon head (face visible), small wing shapes on the shoulders, a sword with a flame-shaped blade.
+- **ysolde, ysolde-frostritterin** (Rüstung der Frostritterin): A frost knight: ice-blue plates covered with white frost patterns, a thick white fur cloak, small icicles on the shoulders, a sword of pale blue ice-steel.
 
 ## Paket 3: Tier-Skins
 
@@ -85,7 +102,7 @@ Für jedes Tier braucht es zwei Bilder:
 | `ui/laufen-tier-<skin>.png` | `assets/roh/ui/laufen-tier-<tier>.png` |
 
 ```text
-Redraw ONE companion animal of my fantasy RPG for children aged 10 to 12 in a rare, legendary form. It must clearly be the SAME animal: same shape, size, pose and accessories (scarf, helmet, cap, glasses, saddle cloth) as in the original files. Only colours, fur or feathers change.
+Redraw ONE companion animal of my fantasy RPG for children aged 10 to 12 in a rare, legendary form. It must clearly be the SAME animal: same face, body shape, size and poses as in the original files. Its outfit may change completely: new clothes, armour, hats or a new colour of fur or feathers, as described below.
 
 STYLE AND LAYOUT: exactly as in the repository SimFischer/Runenrucksack. Please open the original files first and copy them exactly: same canvas size, same grid, same poses in the same order, facing right, fully TRANSPARENT background, no lines between the cells:
 - the <TIER> in assets/roh/begleiter.webp → begleiter-<SKIN>.png (one single animal, 512 x 512)
@@ -97,9 +114,30 @@ Precious and rare, with a soft glow, still readable at small size. No text.
 
 Einsetzen:
 
-- **eule, eule-schneerune:** a snow-white owl; small runes glow pale blue in its feathers.
-- **igel, igel-kristall:** its spines are clear, pale blue rock crystal that sparkles.
-- **pony, pony-silbermaehne:** a mane and tail like liquid silver; small sparks at the hooves.
-- **fuchs, fuchs-glut:** fur that glows like embers of a campfire, orange-red with a few floating sparks.
-- **rabe, rabe-sturm:** deep violet-black feathers with tiny crackling lightning along the wings.
-- **falke, falke-gold:** golden feathers like on an old royal banner, with a warm glow.
+| Skin-id | Name im Spiel |
+|---|---|
+| eule-schneerune | Schneeeule mit Runenfedern |
+| eule-sternenhut | Eule mit Sternenhut |
+| igel-kristall | Kristall-Igel |
+| igel-ritter | Igel-Ritter |
+| pony-silbermaehne | Pony mit Silbermähne |
+| pony-schlachtross | Gepanzertes Schlachtpony |
+| fuchs-glut | Glutfuchs |
+| fuchs-wanderer | Wanderfuchs |
+| rabe-sturm | Sturmrabe |
+| rabe-bote | Königlicher Botenrabe |
+| falke-gold | Goldfalke |
+| falke-waechter | Wächterfalke |
+
+- **eule, eule-schneerune** (Schneeeule mit Runenfedern): A snow-white owl (keep the glasses); small runes glow pale blue in its feathers.
+- **eule, eule-sternenhut** (Eule mit Sternenhut): The owl wears a tall pointed wizard hat with golden stars and a small purple wizard cape (keep the glasses).
+- **igel, igel-kristall** (Kristall-Igel): Its spines are clear, pale blue rock crystal that sparkles; it wears a small miner lamp instead of the acorn helmet.
+- **igel, igel-ritter** (Igel-Ritter): A tiny knight: a small iron helmet with a red feather, a round shield made of a nut shell, a short red cape, a little wooden sword.
+- **pony, pony-silbermaehne** (Pony mit Silbermähne): A mane and tail like liquid silver, a white-and-silver saddle cloth, small sparks at the hooves.
+- **pony, pony-schlachtross** (Gepanzertes Schlachtpony): A war pony in full HORSE ARMOUR (barding): a steel head plate (chanfron), a chain-mail neck guard, steel plates on the chest, a red-and-gold caparison cloth with the riders' horse sign.
+- **fuchs, fuchs-glut** (Glutfuchs): Fur that glows like the embers of a campfire, orange-red with a few floating sparks, the green scarf turned into a scarf of flames.
+- **fuchs, fuchs-wanderer** (Wanderfuchs): A travelling fox: a brown hooded travel cloak, a wide-brimmed hat with a feather, a tiny backpack with a rolled blanket and a walking stick.
+- **rabe, rabe-sturm** (Sturmrabe): Deep violet-black feathers with tiny crackling lightning along the wings, storm-grey eyes.
+- **rabe, rabe-bote** (Königlicher Botenrabe): A royal messenger: a small red cape with gold trim, a leather letter bag with a wax seal, a tiny golden ring on one leg.
+- **falke, falke-gold** (Goldfalke): Golden feathers like on an old royal banner, a warm glow, a golden leather cap.
+- **falke, falke-waechter** (Wächterfalke): A guardian falcon: a leather hood with silver rivets, a small leather breastplate, silver guards on the front of the wings.

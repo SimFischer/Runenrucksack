@@ -1,5 +1,5 @@
 // Heldencode: anzeigen (groß, zum Abschreiben ins Heft), eingeben, neu beginnen. Klassen-Code der Lehrkraft eingeben.
-// Der Heldencode hat 6 Zeichen (K7Q-M2X) und enthält nur Erfahrung und Tutorial. Alles andere – Buch der Wörter,
+// Der Heldencode hat 6 Zeichen (K7Q-M2X) und enthält Erfahrung und Tutorial, mit gefundenen Skins 12 Zeichen (K7Q-M2X-AB3-CDE). Alles andere – Buch der Wörter,
 // Erfolge, Regelkarten, Statistik, Lernstand, Klassen-Einstellungen und ein unterbrochener Lauf – bleibt auf dem Gerät.
 import { G, saveProfil, setPref, save, emit } from './state.js';
 import { heldencode, leseCode, fehlerText, registryAus, istKlassenCode, leseKlassenCode } from './code.js';
@@ -16,9 +16,9 @@ export const aktuellerHeldencode = () => heldencode(G.PROFIL);
 
 // Code-Kasten zum Einbetten (Ende des Laufs, Menü): groß, gut abzuschreiben
 export function codeKasten(code, klein = false) {
-  const [a, b] = code.split('-');
-  return `<div class="code-kasten${klein ? ' klein' : ''}">
-    <div class="code-text" data-code aria-label="Heldencode ${code}"><span>${a}</span><span class="code-strich">-</span><span>${b}</span></div>
+  const gruppen = code.split('-').map((g) => `<span>${g}</span>`).join('<span class="code-strich">-</span>');
+  return `<div class="code-kasten${klein ? ' klein' : ''}${code.length > 7 ? ' lang' : ''}">
+    <div class="code-text" data-code aria-label="Heldencode ${code}">${gruppen}</div>
     <p class="code-heft">${sym('buch')} Schreib ihn in dein Heft.</p>
     <button class="btn small" data-kopieren>Kopieren</button>
   </div>`;
@@ -53,7 +53,7 @@ export function zeigeCode({ zurueck = null } = {}) {
   const code = aktuellerHeldencode();
   const box = ebene('code-layer', `
     <h2>Dein Heldencode</h2>
-    <p>Mit diesem Code holst du deinen Rang, deine Figuren und deine Rucksack-Designs zurück – auch auf einem anderen iPad.</p>
+    <p>Mit diesem Code holst du deinen Rang, deine Figuren, deine Rucksack-Designs und deine Skins zurück – auch auf einem anderen iPad.</p>
     ${codeKasten(code)}
     <p class="muted">Buch der Wörter, Erfolge und Statistik bleiben auf diesem iPad.</p>
     <div class="row"><button class="btn primary big" data-ok>Fertig</button></div>`);
@@ -126,9 +126,9 @@ function bestaetigen(r, ok) {
   const rang = rangVon(r.xp, G.ACH.raenge);
   const box = ebene('code-frage', `
     <h2>Heldencode erkannt</h2>
-    <p class="code-info">${sym('stern')} <b>${rang.name}</b> · ${r.xp} Erfahrung${r.tutorial ? ' · Tutorial geschafft' : ''}</p>
+    <p class="code-info">${sym('stern')} <b>${rang.name}</b> · ${r.xp} Erfahrung${r.tutorial ? ' · Tutorial geschafft' : ''}${r.skins?.length ? ` · ${r.skins.length} ${r.skins.length === 1 ? 'Skin' : 'Skins'}` : ''}</p>
     ${r.alt ? '<p>Das ist ein alter, langer Code. Deine Erfahrung wird übernommen – ab jetzt reicht der kurze Code mit 6 Zeichen.</p>' : ''}
-    <p>Rang, Figuren und Rucksack-Designs kommen aus dem Code. Buch der Wörter, Erfolge und Statistik sammelst du auf diesem iPad neu.</p>
+    <p>Rang, Figuren, Rucksack-Designs und Skins kommen aus dem Code. Buch der Wörter, Erfolge und Statistik sammelst du auf diesem iPad neu.</p>
     <div class="row"><button class="btn primary big" data-ja>Laden</button><button class="btn" data-nein>Abbrechen</button></div>`);
   box.querySelector('[data-ja]').onclick = () => { box.remove(); ok(); };
   box.querySelector('[data-nein]').onclick = () => box.remove();
@@ -143,6 +143,8 @@ export function uebernehmen(r) {
   p.xp = r.xp;
   p.tutorial = p.tutorial || r.tutorial;
   if (r.kapitel) p.kapitel = Math.max(p.kapitel || 1, r.kapitel);
+  p.skins = [...new Set([...(p === alt ? alt.skins || [] : []), ...(r.skins || [])])]; // gefundene Skins (js/skins.js)
+  p.skinWahl = Object.fromEntries(Object.entries(p.skinWahl || {}).filter(([, id]) => p.skins.includes(id)));
   G.PROFIL = p;
   saveProfil();
   if (p.tutorial) setPref('tutorial', 'fertig');

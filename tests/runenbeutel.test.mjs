@@ -1,9 +1,10 @@
-// Runenbeutel (js/runenbeutel.js) und legendäre Skins (js/skins.js)
+// Runenbeutel (js/runenbeutel.js), legendäre Skins (js/skins.js) und Skins im Heldencode (js/code.js)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { BEUTEL, zaehleBeutel, packeBeutel, beutelGeleert } from '../js/runenbeutel.js';
-import { SKINS, SKIN, skinFuer, moeglicheSkins, mitSkin } from '../js/skins.js';
+import { BEUTEL, GEWICHT, zaehleBeutel, packeBeutel, beutelGeleert } from '../js/runenbeutel.js';
+import { SKINS, SKIN, SKIN_BITS, skinFuer, moeglicheSkins, skinGefunden, mitSkin, skinsZuZahl, zahlZuSkins } from '../js/skins.js';
+import { heldencode, leseCode, ALPHABET, saeubern } from '../js/code.js';
 
 const json = (f) => JSON.parse(readFileSync(new URL('../' + f, import.meta.url)));
 const ITEMS = json('items.json').items;
@@ -23,45 +24,79 @@ test('Runen: erster Versuch richtig zündet eine an, ein Fehler löscht eine, be
   const tut = { tutorial: true }; zaehleBeutel(tut, true, true); assert.equal(tut.beutel, undefined);
 });
 
-test('Inhalt: drei verschiedene Dinge, mindestens eins episch oder besser, Skins selten und nur für die eigenen Figuren', () => {
-  const pool = ITEMS.filter((d) => ['selten', 'episch'].includes(d.seltenheit) && d.laden !== false && !d.freischaltung && d.art !== 'tasche');
+test('Inhalt: alle Seltenheiten von gewöhnlich bis Skin, drei verschiedene Dinge, Skins selten', () => {
+  const pool = ITEMS.filter((d) => ['gewoehnlich', 'selten', 'episch'].includes(d.seltenheit) && !d.freischaltung && d.art !== 'tasche');
   const legendaer = ITEMS.filter((d) => d.seltenheit === 'legendaer');
-  const run = { hero: 'borga', begleiter: 'eule' };
-  const zahl = { skin: 0, legendaer: 0 };
-  for (let i = 0; i < 4000; i++) {
-    const inhalt = packeBeutel({ pool, legendaer, skins: moeglicheSkins(run) }, rng);
+  const profil = { skins: [] }, run = { hero: 'borga', begleiter: 'eule' };
+  const zahl = {}, N = 3000;
+  for (let i = 0; i < N; i++) {
+    const inhalt = packeBeutel({ pool, legendaer, skins: moeglicheSkins(profil, run) }, rng);
     assert.equal(inhalt.length, BEUTEL.auswahl);
     assert.equal(new Set(inhalt.map((x) => x.id || x.skin)).size, BEUTEL.auswahl);
-    const sel = inhalt.map((x) => (x.skin ? 'skin' : ITEMS.find((d) => d.id === x.id).seltenheit));
-    assert.ok(sel.some((x) => x !== 'selten'));
-    for (const x of inhalt.filter((y) => y.skin)) assert.ok(['borga', 'eule'].includes(SKIN[x.skin].ziel));
-    if (sel.includes('skin')) zahl.skin++;
-    if (sel.includes('legendaer')) zahl.legendaer++;
+    assert.ok(inhalt.filter((x) => x.skin).length <= 1);
+    for (const x of inhalt) { const k = x.skin ? 'skin' : ITEMS.find((d) => d.id === x.id).seltenheit; zahl[k] = (zahl[k] || 0) + 1; }
   }
-  assert.ok(zahl.skin > 4000 * BEUTEL.skin * 0.8 && zahl.skin < 4000 * BEUTEL.skin * 1.2, 'Skins ' + zahl.skin);
-  assert.ok(zahl.legendaer > 4000 * BEUTEL.legendaer * 0.8 && zahl.legendaer < 4000 * BEUTEL.legendaer * 1.2, 'legendär ' + zahl.legendaer);
-  // Ohne mögliche Skins kommt keiner
-  for (let i = 0; i < 300; i++) assert.ok(packeBeutel({ pool, legendaer, skins: [] }, rng).every((x) => !x.skin));
+  const summe = Object.values(GEWICHT).reduce((a, b) => a + b, 0);
+  for (const [k, w] of Object.entries(GEWICHT)) {
+    const erwartet = (N * 3 * w) / summe;
+    assert.ok(zahl[k] > erwartet * 0.75 && zahl[k] < erwartet * 1.25, `${k}: ${zahl[k]} statt etwa ${Math.round(erwartet)}`);
+  }
+  // Alle Skins gefunden: keiner mehr im Beutel
+  const alle = { skins: SKINS.map((x) => x.id) };
+  for (let i = 0; i < 300; i++) assert.ok(packeBeutel({ pool, legendaer, skins: moeglicheSkins(alle, run) }, rng).every((x) => !x.skin));
 });
 
-test('Skins: einer für jeden Helden und jedes Tier, nur für die laufende Reise, Bilder mit Skin-id', () => {
+test('Skins: mehrere je Held, mindestens zwei je Tier, jeder mit eigenem Namen und Text', () => {
   const helden = json('heroes.json').helden.map((h) => h.id), tiere = json('begleiter.json').begleiter.map((b) => b.id);
-  for (const id of helden) assert.ok(SKINS.some((s) => s.fuer === 'held' && s.ziel === id), id);
-  for (const id of tiere) assert.ok(SKINS.some((s) => s.fuer === 'tier' && s.ziel === id), id);
-  for (const s of SKINS) { assert.ok(s.id.startsWith(s.ziel + '-')); assert.match(s.platzhalter, /drop-shadow/); assert.ok(s.text.endsWith('.')); }
-  const run = { hero: 'eadrun', begleiter: 'igel' };
-  assert.deepEqual(moeglicheSkins(run).map((s) => s.id).sort(), ['eadrun-sonnenross', 'igel-kristall']);
-  run.skins = { held: 'eadrun-sonnenross' };
-  assert.deepEqual(moeglicheSkins(run).map((s) => s.id), ['igel-kristall']);
-  assert.equal(skinFuer(run, 'eadrun').id, 'eadrun-sonnenross');
-  assert.equal(skinFuer(run, 'igel'), null);
-  const da = new Set(['kampf/eadrun-sonnenross', 'laufen/tier-igel-kristall']);
-  assert.equal(mitSkin(run, 'kampf/eadrun', (n) => da.has(n)), 'kampf/eadrun-sonnenross');
-  assert.equal(mitSkin(run, 'kampf2/eadrun', (n) => da.has(n)), 'kampf2/eadrun'); // noch nicht gemalt: das normale Bild
-  assert.equal(mitSkin(run, 'kampf/borga', (n) => da.has(n)), 'kampf/borga');
-  run.skins.tier = 'igel-kristall';
-  assert.equal(mitSkin(run, 'laufen/tier-igel', (n) => da.has(n)), 'laufen/tier-igel-kristall');
+  for (const id of helden) assert.ok(SKINS.filter((x) => x.fuer === 'held' && x.ziel === id).length >= 3, id);
+  for (const id of tiere) assert.ok(SKINS.filter((x) => x.fuer === 'tier' && x.ziel === id).length >= 2, id);
+  assert.ok(SKINS.length <= SKIN_BITS, 'zu viele Skins für den Heldencode');
+  assert.equal(new Set(SKINS.map((x) => x.id)).size, SKINS.length);
+  assert.equal(new Set(SKINS.map((x) => x.name)).size, SKINS.length);
+  for (const x of SKINS) { assert.ok(x.id.startsWith(x.ziel + '-')); assert.match(x.platzhalter, /drop-shadow/); assert.ok(x.text.endsWith('.') || x.text.endsWith('!'), x.id); }
+});
+
+test('Skins gehören zum Profil: gefunden, getragen, gewechselt; Bilder mit Skin-id', () => {
+  const profil = { skins: [], skinWahl: {} }, run = { hero: 'eadrun', begleiter: 'igel' };
+  assert.equal(moeglicheSkins(profil, run).eigene.length, 5);
+  skinGefunden(profil, 'eadrun-nachtreiterin', run); // eigener Held: gleich getragen
+  skinGefunden(profil, 'borga-glutschmied', run); // andere Figur: nur in der Sammlung
+  assert.deepEqual(profil.skins, ['eadrun-nachtreiterin', 'borga-glutschmied']);
+  assert.equal(skinFuer(profil, 'eadrun').id, 'eadrun-nachtreiterin');
+  assert.equal(skinFuer(profil, 'borga'), null);
+  assert.ok(!moeglicheSkins(profil, run).alle.some((x) => profil.skins.includes(x.id)));
+  assert.equal(skinFuer({ skins: [], skinWahl: { eadrun: 'eadrun-sonnenross' } }, 'eadrun'), null); // nicht gefunden: nicht tragbar
+  const da = new Set(['kampf/eadrun-nachtreiterin', 'laufen/tier-igel-kristall']);
+  assert.equal(mitSkin(profil, 'kampf/eadrun', (n) => da.has(n)), 'kampf/eadrun-nachtreiterin');
+  assert.equal(mitSkin(profil, 'kampf2/eadrun', (n) => da.has(n)), 'kampf2/eadrun'); // noch nicht gemalt: das normale Bild
+  skinGefunden(profil, 'igel-kristall', run);
+  assert.equal(mitSkin(profil, 'laufen/tier-igel', (n) => da.has(n)), 'laufen/tier-igel-kristall');
   assert.equal(mitSkin({}, 'eadrun', () => true), 'eadrun');
+});
+
+test('Heldencode: ohne Skins 6 Zeichen, mit Skins 12; alles kommt zurück, Tippfehler und Dreher fallen auf', () => {
+  assert.match(heldencode({ xp: 1234, tutorial: true }), /^[^-]{3}-[^-]{3}$/);
+  for (let i = 0; i < 300; i++) {
+    const skins = SKINS.filter(() => rng() < 0.3).map((x) => x.id);
+    if (i === 0) skins.splice(0, skins.length, ...SKINS.map((x) => x.id)); // alle
+    const profil = { xp: Math.floor(rng() * 5000), tutorial: rng() < 0.5, kapitel: 1 + Math.floor(rng() * 3), skins };
+    const code = heldencode(profil);
+    const r = leseCode(code);
+    assert.equal(r.xp, profil.xp); assert.equal(r.tutorial, profil.tutorial);
+    assert.deepEqual([...r.skins].sort(), [...skins].sort());
+    if (!skins.length) continue;
+    assert.match(code, /^([^-]{3}-){3}[^-]{3}$/);
+    const roh = saeubern(code);
+    for (let k = 0; k < roh.length; k++) { // jeder einzelne Tippfehler
+      const falsch = roh.slice(0, k) + ALPHABET[(ALPHABET.indexOf(roh[k]) + 1 + Math.floor(rng() * 30)) % 31] + roh.slice(k + 1);
+      assert.throws(() => leseCode(falsch), undefined, falsch);
+    }
+    for (let k = 0; k < roh.length - 1; k++) if (roh[k] !== roh[k + 1]) { // jeder Dreher zweier Nachbarn
+      assert.throws(() => leseCode(roh.slice(0, k) + roh[k + 1] + roh[k] + roh.slice(k + 2)));
+    }
+    assert.throws(() => leseCode(roh.slice(0, 9)));
+  }
+  assert.deepEqual(zahlZuSkins(skinsZuZahl(['igel-ritter', 'borga-glutschmied'])), ['borga-glutschmied', 'igel-ritter']);
 });
 
 test('Runenbeutel: Dateien im Service Worker, Antworten zählen in merkeAntwort', () => {

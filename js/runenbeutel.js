@@ -1,10 +1,9 @@
 // Der Runenbeutel (ohne Darstellung, testbar). Die Schnur des Beutels trägt fünf Runen. Jede Aufgabe, die beim ersten
 // Versuch stimmt, lässt eine Rune aufleuchten; ein Fehler lässt eine wieder erlöschen. Leuchten alle fünf, geht der Knoten auf:
 // Drei Dinge liegen darin, eins darf das Kind behalten (Anzeige: js/runenbeutel-ui.js).
-// Inhalt: ein besonderer Platz (manchmal ein legendärer Skin, öfter ein legendärer Gegenstand, sonst ein epischer)
-// und zwei seltene oder epische Gegenstände. Alles gilt nur für die laufende Reise.
+// Inhalt: drei Plätze von gewöhnlich bis legendär, selten ein legendärer Skin (js/skins.js), der im Heldencode bleibt.
 
-export const BEUTEL = { runen: 5, auswahl: 3, skin: 0.1, legendaer: 0.25, gold: 4 };
+export const BEUTEL = { runen: 5, auswahl: 3, gold: 4 };
 
 const mische = (a, rng) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
@@ -20,22 +19,26 @@ export function zaehleBeutel(run, richtig, ersterVersuch) {
   return true;
 }
 
-// Inhalt eines Beutels. pool: seltene und epische Gegenstände dieser Reise, legendaer: legendäre Gegenstände,
-// skins: Skins, die noch möglich sind (js/skins.js, moeglicheSkins). Ergebnis: [{ id } | { skin }], gemischt.
-export function packeBeutel({ pool, legendaer = [], skins = [] }, rng = Math.random) {
-  const episch = mische(pool.filter((d) => d.seltenheit === 'episch'), rng);
-  const selten = mische(pool.filter((d) => d.seltenheit === 'selten'), rng);
+// Inhalt eines Beutels: drei Plätze, jeder bekommt eine Seltenheit nach GEWICHT (ein Skin höchstens einmal).
+// pool: Gegenstände dieser Reise von gewöhnlich bis episch, legendaer: legendäre Gegenstände,
+// skins: { alle, eigene } aus moeglicheSkins (js/skins.js); ein Skin ist zur Hälfte einer für den eigenen Helden oder das eigene Tier.
+// Ergebnis: [{ id } | { skin }]
+export const GEWICHT = { gewoehnlich: 38, selten: 32, episch: 20, legendaer: 7, skin: 3 };
+export function packeBeutel({ pool, legendaer = [], skins = { alle: [], eigene: [] } }, rng = Math.random) {
+  const listen = {
+    gewoehnlich: mische(pool.filter((d) => d.seltenheit === 'gewoehnlich'), rng), selten: mische(pool.filter((d) => d.seltenheit === 'selten'), rng),
+    episch: mische(pool.filter((d) => d.seltenheit === 'episch'), rng), legendaer: mische(legendaer, rng),
+  };
   const inhalt = [];
-  const r = rng();
-  if (skins.length && r < BEUTEL.skin) inhalt.push({ skin: mische(skins, rng)[0].id });
-  else if (legendaer.length && r < BEUTEL.skin + BEUTEL.legendaer) inhalt.push({ id: mische(legendaer, rng)[0].id });
-  else if (episch.length) inhalt.push({ id: episch.shift().id });
-  while (inhalt.length < BEUTEL.auswahl && (episch.length || selten.length)) {
-    const liste = (rng() < 0.4 && episch.length) || !selten.length ? episch : selten;
-    const d = liste.shift();
-    if (!inhalt.some((x) => x.id === d.id)) inhalt.push({ id: d.id });
+  for (let platz = 0; platz < BEUTEL.auswahl; platz++) {
+    const frei = Object.entries(GEWICHT).filter(([k]) => (k === 'skin' ? skins.alle.length && !inhalt.some((x) => x.skin) : listen[k].length));
+    if (!frei.length) break;
+    let r = rng() * frei.reduce((s, [, w]) => s + w, 0), art = frei[0][0];
+    for (const [k, w] of frei) { if (r < w) { art = k; break; } r -= w; }
+    if (art === 'skin') inhalt.push({ skin: mische(skins.eigene.length && rng() < 0.5 ? skins.eigene : skins.alle, rng)[0].id });
+    else inhalt.push({ id: listen[art].shift().id });
   }
-  return mische(inhalt, rng);
+  return inhalt;
 }
 
 // Seltenheit eines Platzes im Beutel (für das Leuchten der verdeckten Karte)
