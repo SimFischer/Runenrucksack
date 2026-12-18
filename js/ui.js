@@ -2,7 +2,7 @@
 import { sizeOf } from './logic.js';
 import { GENUS, findFusions, isRune, isVerb, isNoun, verbTargetCell, phraseFor, runeFits } from './grammar.js';
 import { sockelPlaetze, sockelVon } from './sockel.js';
-import { G, bildFuer, getPref } from './state.js';
+import { G, bildFuer, getPref, skinGlanz } from './state.js';
 import { sym, symbolPfad } from './symbole.js';
 
 // Kraft eines Kompositums als kleines Zustands-Symbol (statt des großen Kristalls)
@@ -90,8 +90,8 @@ export function nameAkk(d) {
 }
 // Kleines Bild für Fenster und Listen; ohne Bild das Emoji (als Ersatz markiert).
 export function iconHtml(def, cls = 'ic') {
-  const src = bildFuer(def);
-  return src ? `<img class="${cls}" src="${src}" alt="" draggable="false">` : (def.emoji ? `<span class="emoji-ersatz">${def.emoji}</span>` : '');
+  const src = bildFuer(def), glanz = def.begleiter && skinGlanz(def.begleiter); // Skin aus dem Runenbeutel, noch ohne Bild
+  return src ? `<img class="${cls}" src="${src}" alt="" draggable="false"${glanz ? ` style="filter:${glanz}"` : ''}>` : (def.emoji ? `<span class="emoji-ersatz">${def.emoji}</span>` : '');
 }
 
 // Abzeichen eines Items: bei Komposita das Bild des Kristalls, bei der Krone ein Zeichen.

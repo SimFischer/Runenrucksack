@@ -1,6 +1,7 @@
 // Figuren mit vier Posen nebeneinander (assets/ui/helfer/<id>.webp im Satzzauber, assets/ui/kampf/<id>.webp im Kampf).
 // Alle schauen nach rechts; gespiegelt wird mit um = true.
 import { G } from './state.js';
+import { mitSkin } from './skins.js';
 
 // Einzelne Posen sind kleiner oder höher gemalt als die anderen: [Vergrößerung, Verschiebung nach unten in %]
 const KORREKTUR = {
@@ -17,7 +18,7 @@ const BOGEN2 = {
 };
 // Ganze Figur größer zeigen: Anführer und starke Orks überragen den Helden
 const GROESSE = { drachenwurm: 1.3, 'stark-duramar': 1.2, hoehlenork: 1.06, rammbock: 1.12, 'stark-aldamar': 1.18, kriegsherr: 1.24 };
-export const posenBild = (name) => { const p = G.BILDER.ui?.flaechen?.[name]; return p ? 'assets/' + p : null; };
+export const posenBild = (name) => { const f = G.BILDER.ui?.flaechen || {}, p = f[mitSkin(G.run, name, (x) => f[x])]; return p ? 'assets/' + p : null; }; // mit Skin aus dem Runenbeutel (js/skins.js)
 export function setzePose(el, name, nr, um = false) {
   const id = name.split('/')[1], zwei = nr > 3;
   const [k, dy] = zwei ? [BOGEN2[id]?.[nr - 4] || 1, 0] : KORREKTUR[name]?.[nr] || [1, 0], f = k * (GROESSE[id] || 1);

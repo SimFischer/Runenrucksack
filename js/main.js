@@ -13,8 +13,7 @@ import {
 } from './sterne.js';
 import {
   G, loadData, save, loadRun, placedOf, itemsIn, gridOf, region, hero, playerCtx, emit, onEvent, figurBild, hintergrundBild, setPref, saveProfil,
-  tagHeute, tageGesamt,
-} from './state.js';
+  tagHeute, tageGesamt, skinGlanz } from './state.js';
 import { evaluateBag, GLANZ_BONUS } from './mods.js';
 import { istSockelTeil, kannEinsetzen, einsetzen, herausnehmen, sockelVon, sockelPlaetze } from './sockel.js';
 import { sym, symbolPfad } from './symbole.js';
@@ -24,6 +23,7 @@ import { griffZiel } from './griff.js';
 import { folge } from './posen.js';
 import { zeigeRaetseltor } from './raetseltor.js';
 import { zeigeHalt, zeigeBeute } from './halte.js';
+import { zeigeBeutel, beutelLeiste } from './runenbeutel-ui.js';
 import { zeigeUebergang, nachtText, morgenText, schwebelicht, haendlerAufstellen, haendlerSagt } from './stimmung.js';
 import {
   $, fmt, fullName, genusChip, toast, bump, openModal, closeModal, modal, itemEl, buildGrid, drawItems, mergeAnimation, syncGold, iconHtml, baenderEinpassen,
@@ -404,6 +404,7 @@ function seiteDann(weiter) {
 
 function continueFlow() {
   if (G.run.seite) { seiteDann(continueFlow); return; }
+  if (G.run.beutel?.bereit && !G.run.tutorial) { zeigeBeutel(continueFlow); return; } // alle fünf Runen leuchten (js/runenbeutel-ui.js)
   save();
   render();
   const step = G.run.queue?.[0];
@@ -564,7 +565,7 @@ const mauerHtml = (run) => `<span class="mauer" title="Jede richtig gelöste Auf
 function renderTop() {
   const run = G.run, reg = region();
   const c = playerCtx();
-  $('stat-hero').innerHTML = `${hero() && figurBild(hero().id) ? `<img class="stat-bild" src="${figurBild(hero().id)}" alt="">` : ''}${hero()?.kurz || ''}`;
+  $('stat-hero').innerHTML = `${hero() && figurBild(hero().id) ? `<img class="stat-bild" src="${figurBild(hero().id)}" alt="" style="filter:${skinGlanz(hero().id) || 'none'}">` : ''}${hero()?.kurz || ''}`;
   $('stat-hero').title = [c.unterklasse?.name, c.fate?.name].filter(Boolean).join(' · ');
   $('stat-hero').hidden = !hero();
   $('stat-day').innerHTML = `${sym('karte')}<span class="stat-gebiet">${reg.name}</span> <span class="stat-tag">${sym('tag')}${tagHeute()}/${tageGesamt()}</span>${run.dunkel ? lichtHtml(run) : run.mauer ? mauerHtml(run) : ''}`;
@@ -573,6 +574,7 @@ function renderTop() {
   steineVorher = steineHeute(run);
   $('stat-hearts').innerHTML = sym('herz').repeat(Math.max(0, run.hearts)) + sym('herz', 'leer').repeat(herzenMax(run) - Math.max(0, run.hearts));
   $('stat-wins').innerHTML = `${sym('pokal')}${run.wins}`;
+  beutelLeiste($('stat-beutel'), () => zeigeBeutel(render));
   syncGold();
   // Neu würfeln: Der Knopf zeigt immer den aktuellen Preis
   const wp = wuerfelPreis(run);

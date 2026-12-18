@@ -1,6 +1,6 @@
 // Reisekarte: der gemalte Weg von Kleinwurzel bis vor den Dunkelturm. Jeden Morgen wandert die Heldenfigur
 // ein Stück weiter; über das Kartensymbol oben lässt sie sich jederzeit ansehen.
-import { G, region, figurBild, tagHeute, tageGesamt } from './state.js';
+import { G, region, figurBild, tagHeute, tageGesamt, skinGlanz } from './state.js';
 import { RUNEN_MORGEN, KAPITEL_TAGE } from './logic.js';
 import { runenStufe } from './runen.js';
 import { einstellungen } from './aufgaben/spiel.js';
@@ -30,7 +30,7 @@ const punkt = (tag) => WEG[Math.max(0, Math.min(WEG.length, tag) - 1)];
 const avatar = (held) => {
   if (G.BILDER.ui?.avatar?.[held?.id]) return `<img class="reise-avatar" src="${bild('avatar', held.id)}" alt="">`;
   const f = held && figurBild(held.id);
-  return `<span class="reise-medaillon">${f ? `<img src="${f}" alt="">` : sym('stern')}</span>`;
+  return `<span class="reise-medaillon">${f ? `<img src="${f}" alt="" style="filter:${skinGlanz(held.id) || 'none'}">` : sym('stern')}</span>`;
 };
 
 // opts: { held, wandern: true → läuft vom Vortag her; auto: ms bis es von selbst weitergeht (0 = Knopf) }

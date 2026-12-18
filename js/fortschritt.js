@@ -3,6 +3,7 @@
 // Maßgeblich ist der Heldencode (js/code.js); der Browser merkt sich den Stand nur als Komfort.
 
 import { zuendeAn, setzeStein } from './kapitel.js';
+import { zaehleBeutel } from './runenbeutel.js';
 
 export function neuesProfil() {
   return {
@@ -56,6 +57,7 @@ export function laufStand(run) {
 // Eine Antwort auf eine Grammatik-Frage merken: richtig/falsch je Regel, richtig beim ersten Versuch zählt Erfahrung.
 export function merkeAntwort(run, regel, richtig, ersterVersuch) {
   const p = laufStand(run);
+  zaehleBeutel(run, richtig, ersterVersuch); // Runen am Runenbeutel (js/runenbeutel.js)
   const r = (p.regeln[regel] ||= [0, 0]);
   if (richtig) {
     if (run.mauer) setzeStein(run); // in Aldamar kommt ein Stein in die Stadtmauer

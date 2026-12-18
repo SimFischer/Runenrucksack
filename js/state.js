@@ -11,6 +11,7 @@ import { FUNDSTUECKE } from './fundstuecke.js';
 import { SPRUCH_DEF } from './satzschmiede.js';
 import { paketeAnwenden } from './pakete.js';
 import { ergaenzeWege } from './wege.js';
+import { mitSkin, skinFuer } from './skins.js';
 
 export const G = {
   ITEMS: [],      // Items im Laden (items.json)
@@ -145,12 +146,22 @@ export function setPref(key, value) {
 
 // Komposita zeigen das Bild ihres Trägers, gesteigerte Runen das der Grundrune.
 export function bildFuer(def) {
+  if (def.begleiter) { // Begleiter, mit Skin aus dem Runenbeutel, wenn er gemalt ist (js/skins.js)
+    const b = G.BILDER.ui?.begleiter || {}, n = mitSkin(G.run, def.begleiter, (x) => b[x]);
+    if (n !== def.begleiter) return 'assets/' + b[n];
+  }
   if (def.bild) return 'assets/' + def.bild; // Begleiter
   const it = G.BILDER.items || {};
   const p = it[def.id] || it[def.teile?.traeger] || it[def.basis];
   return p ? 'assets/' + p : null;
 }
-export const figurBild = (id) => (G.BILDER.figuren?.[id] ? 'assets/' + G.BILDER.figuren[id] : null);
+export const figurBild = (id) => { const f = G.BILDER.figuren || {}, n = id && mitSkin(G.run, id, (x) => f[x]); return f[n] ? 'assets/' + f[n] : null; };
+// Platzhalter für einen Skin aus dem Runenbeutel, solange noch kein Bild von ihm gemalt ist: die Figur leuchtet (CSS-Filter)
+export function skinGlanz(ziel, s = skinFuer(G.run, ziel)) {
+  if (!s) return '';
+  const u = G.BILDER.ui || {}, gemalt = G.BILDER.figuren?.[s.id] || u.flaechen?.['laufen/' + s.id] || u.flaechen?.['laufen/tier-' + s.id] || u.begleiter?.[s.id];
+  return gemalt ? '' : s.platzhalter;
+}
 export const gegnerBild = (id) => {
   const p = G.BILDER.bosse?.[id] || G.BILDER.gegner?.[id];
   return p ? 'assets/' + p : null;

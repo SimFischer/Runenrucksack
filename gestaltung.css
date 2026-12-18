@@ -1359,3 +1359,54 @@ body:has(#zauber) #tip-bubble, body:has(#kampf-ergebnis) #tip-bubble { display: 
 .kw-karte span { font-size: 17px; line-height: 1.35; }
 .kw-karte.an { border-color: #3f7d3a; box-shadow: 0 4px 0 #3f7d3a; }
 .kw-karte:active { transform: translateY(3px); box-shadow: none; }
+
+/* ---------- Runenbeutel (js/runenbeutel-ui.js): oben in der Leiste und beim Öffnen ---------- */
+.rb-leder { fill: #8a5a32; stroke: #3e2410; stroke-width: 2.5; }
+.rb-hals { fill: #74472a; stroke: #3e2410; stroke-width: 2.5; }
+.rb-naht { fill: none; stroke: #c99a64; stroke-width: 1.6; stroke-dasharray: 3 3; }
+.rb-schnur { fill: none; stroke: #e2c58f; stroke-width: 3; stroke-linecap: round; }
+.rb-stein { fill: #6a6257; stroke: #2e2a24; stroke-width: 1.4; }
+.rb-stein.an { fill: #ffd34d; stroke: #8a5a00; filter: drop-shadow(0 0 3px #ffcc33); }
+.rb-zeichen { fill: none; stroke: #2e2a24; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.rb-zeichen.an { stroke: #7a3e00; }
+.stat.beutel { cursor: pointer; padding: 0 8px; font: inherit; }
+.stat.beutel { position: relative; }
+.stat.beutel .rb-svg { height: 38px; width: 38px; }
+.stat.beutel .rb-svg .rb-stein, .stat.beutel .rb-svg .rb-zeichen { display: none; }
+.rb-pips { position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%); display: flex; gap: 1px; }
+.rb-pips i { width: 7px; height: 7px; border-radius: 50%; background: #4a443b; border: 1px solid #1e1a14; }
+.rb-pips i.an { background: #ffd34d; border-color: #8a5a00; box-shadow: 0 0 5px #ffcc33; }
+.stat.beutel.bereit { border-color: #ffd34d; animation: rb-puls 1.4s ease-in-out infinite; }
+@keyframes rb-puls { 50% { box-shadow: 0 0 16px 4px rgba(255, 211, 77, .75); } }
+.rb-modal { max-width: 860px; }
+.rb-fenster { text-align: center; }
+.rb-fenster .rb-hinweis { font-family: Andika, sans-serif; font-size: 19px; }
+.rb-beutel { background: none; border: 0; cursor: pointer; padding: 0; display: block; margin: 6px auto; }
+.rb-beutel .rb-svg, .rb-beutel .rb-bild { width: 230px; height: 230px; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .35)); }
+.rb-beutel:not(.auf) .rb-svg, .rb-beutel:not(.auf) .rb-bild { animation: rb-wackel 2.4s ease-in-out infinite; }
+.rb-beutel.auf .rb-svg, .rb-beutel.auf .rb-bild { animation: rb-auf .9s ease-in forwards; }
+@keyframes rb-wackel { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-5deg); } 90% { transform: rotate(5deg); } 95% { transform: rotate(-3deg); } }
+@keyframes rb-auf { 0% { transform: scale(1); } 40% { transform: scale(1.08) rotate(-4deg); } 70% { transform: scale(.95) rotate(4deg); } 100% { transform: scale(1.12); filter: drop-shadow(0 0 30px #ffd34d); } }
+.rb-karten { display: flex; gap: 16px; justify-content: center; margin: 10px 0 6px; }
+.rb-karte { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; width: 230px; min-height: 250px; display: flex; animation: rb-flug .6s cubic-bezier(.2, 1.4, .4, 1) backwards; }
+.rb-karte:nth-child(2) { animation-delay: .15s; }
+.rb-karte:nth-child(3) { animation-delay: .3s; }
+@keyframes rb-flug { from { transform: translateY(-120px) scale(.3); opacity: 0; } }
+.rb-karte > span { flex: 1; }
+.rb-rueckseite { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border-radius: 14px;
+  background: radial-gradient(circle at 50% 40%, #5a3a22, #2e1d10); border: 4px solid var(--rar); color: #ffe7b0; font-family: var(--titel); font-size: 20px;
+  box-shadow: 0 0 18px 3px var(--rar), inset 0 0 22px rgba(0, 0, 0, .5); animation: rb-schein 1.8s ease-in-out infinite; }
+.rb-rueckseite .rb-svg { width: 110px; height: 110px; }
+.rb-rueckseite small { font-size: 18px; text-transform: uppercase; letter-spacing: .08em; }
+@keyframes rb-schein { 50% { box-shadow: 0 0 30px 8px var(--rar), inset 0 0 22px rgba(0, 0, 0, .5); } }
+.rb-karte.r-skin .rb-rueckseite { background: radial-gradient(circle at 50% 40%, #7a5a1a, #2e1d10); }
+.rb-karte.verdeckt .rb-vorderseite, .rb-karte:not(.verdeckt) .rb-rueckseite { display: none; }
+.rb-vorderseite.enc-choice { max-width: none; min-width: 0; width: 100%; border-color: var(--rar); box-shadow: 0 0 14px 2px var(--rar); animation: rb-dreh .35s ease-out; }
+.rb-karte.funkeln .rb-vorderseite { animation: rb-dreh .35s ease-out, rb-schein 1.6s ease-in-out .35s infinite; background: linear-gradient(160deg, #fff6e2, #ffe9a8); }
+@keyframes rb-dreh { from { transform: scaleX(0); } }
+.rb-vorderseite small { font-size: 14px; color: #7a4fa0; font-weight: 700; }
+.rb-vorderseite .rb-text { font-family: Andika, sans-serif; font-size: 14px; line-height: 1.3; }
+.rb-skin-bild { height: 96px; width: auto; object-fit: contain; }
+@media (prefers-reduced-motion: reduce) { .rb-karte, .rb-rueckseite, .rb-beutel .rb-svg, .rb-beutel .rb-bild, .rb-vorderseite.enc-choice, .stat.beutel.bereit { animation: none !important; } }
+.rb-fenwick { display: flex; align-items: center; gap: 10px; text-align: left; font-family: Andika, sans-serif; font-size: 16px; margin: 0 auto 4px; max-width: 640px; }
+.rb-fenwick img { height: 64px; flex: none; }

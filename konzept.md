@@ -265,6 +265,7 @@ Der stärkste Antrieb ist die Entdeckung: Unbekannte Kombinationen stehen als �
 - Zufälliger Laden, zufällige Begegnungen, zufällige **Schicksalsrune** zu Beginn (z. B. „Eis-Items heute doppelt so stark“).
 - Builds entstehen von selbst: Feuer-, Gift-, Eis-, Schild- oder Verb-Build.
 - Legendäre Funde mit besonderem Glanz.
+- **Runenbeutel:** Fünf Runen an der Schnur. Jede Aufgabe, die beim ersten Versuch stimmt, lässt eine leuchten, ein Fehler löscht eine. Leuchten alle fünf, geht der Beutel auf: drei verdeckte Karten, die in ihrer Seltenheit leuchten, eine darf das Kind behalten. Manchmal liegt ein legendärer Gegenstand darin, selten ein **legendärer Skin** für den eigenen Helden oder das eigene Tier. Alles gilt nur für die laufende Reise, weil die Schul-iPads wechseln.
 
 ### Zwischen den Läufen
 

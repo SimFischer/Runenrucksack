@@ -79,6 +79,14 @@ Nach der Figur wählt das Kind ein Tier (`begleiter.json`, Bilder in `assets/ui/
 
 Kampf-Wirkungen gelten nur, wenn das Tier im Rucksack liegt (nicht im Lager). Logik: `js/begleiter.js`, Tests: `tests/begleiter.test.mjs`.
 
+## Runenbeutel und legendäre Skins
+
+- **Runen:** Oben in der Leiste hängt der Runenbeutel mit fünf Runen. Jede Aufgabe, die beim ersten Versuch stimmt, lässt eine Rune leuchten. Ein Fehler lässt eine erlöschen (richtig im zweiten Versuch ändert nichts). Antippen erklärt das.
+- **Öffnen:** Leuchten alle fünf, geht der Knoten auf. Nach dem nächsten Schritt der Reise (oder sofort per Antippen) öffnet sich der Beutel: drei verdeckte Karten leuchten in ihrer Seltenheit, das Kind dreht sie um und behält eine (oder 4 Gold). Beim ersten Beutel erklärt Fenwick, woher er kommt.
+- **Inhalt:** ein besonderer Platz (10 % ein legendärer Skin, 25 % ein legendärer Gegenstand, sonst ein epischer) und zwei seltene oder epische Gegenstände. Laut Simulation bekommt ein sicheres Kind etwa 6 Beutel pro Reise, ein vorsichtiges etwa 3, wer rät kaum einen.
+- **Skins:** einer für jeden Helden und jedes Tier (`js/skins.js`), nur Optik und nur für die laufende Reise (die Schul-iPads wechseln, im Heldencode ist kein Platz). Bilder tragen die Skin-id statt der Figur-id (`figur-borga-glutschmied`, `laufen/borga-glutschmied`, `kampf/…`, `laufen/tier-igel-kristall`, `begleiter/igel-kristall`); fehlt eins, gilt das normale. Ist noch gar kein Bild gemalt, leuchtet die Figur als Platzhalter. Bildbeschreibungen: `PROMPTS-RUNENBEUTEL.md`.
+- Logik: `js/runenbeutel.js`, Anzeige: `js/runenbeutel-ui.js`, Tests: `tests/runenbeutel.test.mjs`, Szenen: `beutel-*`.
+
 ## Botschaften lesen (Leseverständnis)
 
 Ab Tag 2 kommt am Morgen mit 50 % Wahrscheinlichkeit (nie zweimal hintereinander) statt der Begegnung ein Brief. Er öffnet sich auf einer Pergamenttafel: links der Text (60–120 Wörter, Schwierigkeit 3 bis 180), rechts nacheinander 1–2 Fragen (Information finden, Schlussfolgern, Wortbedeutung, Reihenfolge, Widerspruch, Stimmung). Richtig: Gegenstand oder Gold aus dem Brief. Falsch: 1 Gold Trost, die Stelle im Text wird markiert („Hier steht es: …“).

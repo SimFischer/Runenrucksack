@@ -1,0 +1,128 @@
+// Der Runenbeutel auf dem Bildschirm (Regeln: js/runenbeutel.js, Skins: js/skins.js).
+// Oben in der Leiste hängt der Beutel mit seinen fünf Runen. Sind alle an, öffnet er sich nach dem nächsten Schritt der Reise
+// (oder sofort per Antippen): Knoten aufziehen, drei verdeckte Karten leuchten in ihrer Seltenheit, umdrehen, eine behalten.
+// Bilder (wenn gemalt): assets/ui/halte/runenbeutel-zu.webp und runenbeutel-auf.webp, sonst ein gezeichneter Beutel.
+import { G, save, figurBild, bildFuer, skinGlanz } from './state.js';
+import { laufRng, shopPool } from './logic.js';
+import { BEUTEL, packeBeutel, seltenheitVon, beutelGeleert } from './runenbeutel.js';
+import { SKIN, moeglicheSkins } from './skins.js';
+import { gewinn } from './encounters.js';
+import { werte, SELTEN } from './halte.js';
+import { openModal, closeModal, fullName, iconHtml, bump, toast } from './ui.js';
+import { sym, bild, FENWICK } from './symbole.js';
+
+const PAUSE = (ms) => new Promise((r) => setTimeout(r, ms));
+const ruhig = () => matchMedia('(prefers-reduced-motion: reduce)').matches || G.ohneUebergang;
+const gemalt = (id) => !!G.BILDER.ui?.halte?.[id];
+
+// Gezeichneter Beutel (Platzhalter, bis Bilder da sind): Leder, Schnur mit fünf Runensteinen
+const RUNE_PFAD = ['M0 -6 L0 6 M0 -6 L5 -1', 'M-4 -6 L-4 6 M-4 -6 L4 0 L-4 6', 'M0 -6 L0 6 M-5 -2 L5 2', 'M-4 6 L0 -6 L4 6', 'M-4 -6 L4 6 M4 -6 L-4 6'];
+export function beutelSvg(an = BEUTEL.runen, cls = '') {
+  const steine = RUNE_PFAD.map((p, i) => {
+    const x = 26 + i * 12, leuchtet = i < an;
+    return `<g transform="translate(${x} 34)"><circle r="5.6" class="rb-stein${leuchtet ? ' an' : ''}"/><path d="${p}" transform="scale(.42)" class="rb-zeichen${leuchtet ? ' an' : ''}"/></g>`;
+  }).join('');
+  return `<svg class="rb-svg ${cls}" viewBox="0 0 100 100" aria-hidden="true">
+    <path class="rb-leder" d="M30 30 C16 44 12 70 22 84 C32 96 68 96 78 84 C88 70 84 44 70 30 Z"/>
+    <path class="rb-hals" d="M30 30 C36 22 38 12 34 6 C44 10 56 10 66 6 C62 12 64 22 70 30 Z"/>
+    <path class="rb-naht" d="M28 50 C40 56 60 56 72 50"/>
+    <path class="rb-schnur" d="M22 34 C40 39 60 39 78 34"/>${steine}</svg>`;
+}
+const beutelBild = (offen) => (gemalt(offen ? 'runenbeutel-auf' : 'runenbeutel-zu')
+  ? `<img class="rb-bild" src="${bild('halte', offen ? 'runenbeutel-auf' : 'runenbeutel-zu')}" alt="">` : beutelSvg(BEUTEL.runen, offen ? 'auf' : ''));
+
+// Anzeige oben in der Leiste (main.js, renderTop)
+export function beutelLeiste(el, oeffnen) {
+  const run = G.run, b = run?.beutel || { an: 0 };
+  el.hidden = !run || !!run.tutorial;
+  if (el.hidden) return;
+  el.classList.toggle('bereit', !!b.bereit);
+  el.innerHTML = `${beutelSvg(b.an, 'klein')}<span class="rb-pips">${Array.from({ length: BEUTEL.runen }, (_, i) => `<i class="${i < b.an ? 'an' : ''}"></i>`).join('')}</span>`;
+  el.setAttribute('aria-label', `Runenbeutel: ${b.an} von ${BEUTEL.runen} Runen leuchten`);
+  el.onclick = () => (G.run.beutel?.bereit ? oeffnen() : toast(`Runenbeutel: ${b.an} von ${BEUTEL.runen} Runen leuchten. Jede Aufgabe, die beim ersten Versuch stimmt, lässt eine Rune leuchten. Ein Fehler lässt eine erlöschen. Leuchten alle fünf, geht der Beutel auf.`));
+  if (b.bereit && !b.gemeldet) { b.gemeldet = true; save(); toast('Alle fünf Runen leuchten! Der Knoten am Runenbeutel ist aufgegangen.'); }
+}
+
+function inhalt(run) {
+  const b = run.beutel;
+  b.inhalt ||= packeBeutel({
+    pool: shopPool(run, G.ITEMS, G.REGIONS).filter((d) => ['selten', 'episch'].includes(d.seltenheit) && d.art !== 'tasche'),
+    legendaer: G.ITEMS.filter((d) => d.seltenheit === 'legendaer' && d.art !== 'tasche'),
+    skins: moeglicheSkins(run),
+  }, laufRng(run, 'beutel', b.offen || 0));
+  save();
+  return b.inhalt;
+}
+
+// Name der Figur, für die ein Skin ist
+const zielName = (s) => (s.fuer === 'held' ? G.HEROES.find((h) => h.id === s.ziel)?.kurz || G.HEROES.find((h) => h.id === s.ziel)?.name : `dein ${G.BEGLEITER?.find((b) => b.id === s.ziel)?.name || 'Tier'}`);
+function skinBild(s) {
+  const src = s.fuer === 'held' ? figurBild(s.ziel) : bildFuer(G.DEFS['begleiter-' + s.ziel] || {});
+  const glanz = skinGlanz(s.ziel, s);
+  return src ? `<img class="ic big rb-skin-bild" src="${src}" alt="" style="filter:${glanz || 'none'}">` : '';
+}
+function vorderseite(x) {
+  if (x.skin) {
+    const s = SKIN[x.skin];
+    return `${skinBild(s)}<b>${s.name}</b><small>legendärer Skin für ${zielName(s)}</small><span class="rb-text">${s.text}</span>`;
+  }
+  const d = G.DEFS[x.id];
+  return `${iconHtml(d, 'ic big')}<b>${fullName(d)}</b><small>${SELTEN[d.seltenheit] || ''}</small><span class="halt-werte">${werte(d)}</span>`;
+}
+const farbe = (sel) => (sel === 'skin' ? '#ffd34d' : G.RAR?.[sel]?.farbe || '#9a8f7a');
+
+export function zeigeBeutel(weiter) {
+  const run = G.run;
+  if (!run?.beutel?.bereit) { weiter(); return; }
+  const liste = inhalt(run);
+  const fertig = (text) => {
+    beutelGeleert(run); save(); closeModal();
+    if (text) toast(text);
+    weiter();
+  };
+  const card = openModal(`<div class="rb-fenster">
+    <h2>Der Runenbeutel</h2>
+    ${run.beutel.offen ? '' : `<p class="rb-fenwick"><img src="${FENWICK.erklaert}" alt=""><span><b>Fenwick:</b> „Die alten Runenschmiede haben ihre Schätze so verschnürt. Nur wer die Sprache sicher beherrscht, bekommt den Knoten auf. Gut gemacht!“</span></p>`}
+    <p class="rb-hinweis">Fünf Runen leuchten, der Knoten ist aufgegangen. Tippe auf den Beutel!</p>
+    <button class="rb-beutel" aria-label="Beutel öffnen">${beutelBild(false)}</button>
+    <div class="rb-karten" hidden>${liste.map((x, i) => {
+      const sel = seltenheitVon(x, G.DEFS);
+      return `<button class="rb-karte verdeckt ${sel === 'skin' ? 'r-skin' : 'r-' + sel}" data-i="${i}" style="--rar:${farbe(sel)}">
+        <span class="rb-rueckseite">${beutelSvg(BEUTEL.runen, 'klein')}<small>${sel === 'skin' ? 'legendär!' : SELTEN[sel] || 'selten'}</small></span>
+        <span class="rb-vorderseite enc-choice halt-item">${vorderseite(x)}</span></button>`;
+    }).join('')}</div>
+    <p class="feedback" hidden>Dafür ist in deinem Rucksack und im Lager kein Platz. Nimm etwas anderes oder das Gold.</p>
+    <div class="row" hidden><button class="btn" data-gold>Lieber ${BEUTEL.gold} ${sym('gold')} nehmen</button></div></div>`, 'wide rb-modal');
+  const beutel = card.querySelector('.rb-beutel'), karten = card.querySelector('.rb-karten'), hinweis = card.querySelector('.rb-hinweis');
+  beutel.onclick = async () => {
+    if (beutel.classList.contains('auf')) return;
+    beutel.classList.add('auf');
+    if (!ruhig()) await PAUSE(900);
+    beutel.innerHTML = beutelBild(true);
+    if (!ruhig()) await PAUSE(400);
+    beutel.hidden = true; karten.hidden = false;
+    hinweis.textContent = 'Drei Dinge liegen im Beutel. Tippe sie an, um sie umzudrehen!';
+  };
+  const alleOffen = () => !card.querySelector('.rb-karte.verdeckt');
+  card.querySelectorAll('.rb-karte').forEach((k) => {
+    k.onclick = () => {
+      if (k.classList.contains('verdeckt')) {
+        k.classList.remove('verdeckt');
+        if (k.classList.contains('r-skin')) k.classList.add('funkeln');
+        if (alleOffen()) { hinweis.textContent = 'Such dir eins aus! Die anderen bleiben im Beutel.'; card.querySelector('.row').hidden = false; }
+        return;
+      }
+      if (!alleOffen()) { hinweis.textContent = 'Dreh erst alle drei um!'; return; }
+      const x = liste[+k.dataset.i];
+      if (x.skin) {
+        const s = SKIN[x.skin];
+        run.skins = { ...(run.skins || {}), [s.fuer]: s.id };
+        fertig(`${s.name}! ${s.fuer === 'held' ? zielName(s) + ' trägt' : 'Dein Tier trägt'} es bis zum Ende dieser Reise.`);
+        return;
+      }
+      if (gewinn(x.id)) fertig(`${fullName(G.DEFS[x.id])} ist jetzt bei dir.`);
+      else card.querySelector('.feedback').hidden = false;
+    };
+  });
+  card.querySelector('[data-gold]').onclick = () => { run.gold += BEUTEL.gold; bump('stat-gold'); fertig(''); };
+}

@@ -1,7 +1,7 @@
 // Minispiel „Die verstreuten Runen“ (Konzept: MINISPIEL.md). Die Figur läuft über eine große Karte, sammelt
 // Runensteine mit Wörtern ein und bringt sie zur passenden Station. Orks laufen Runden – wer in einen hineinläuft,
 // kann ihn mit einer Aufgabe schwächen und kämpft dann kurz mit dem eigenen Rucksack gegen ihn (ohne Herzverlust).
-import { G, hero, figurBild, save, saveProfil } from './state.js';
+import { G, hero, figurBild, save, saveProfil, skinGlanz } from './state.js';
 import { verstecktesDesign } from './fortschritt.js';
 import { wendeDesignAn } from './sammlung-ui.js';
 import { erstelleWelt, bildLaden } from './laufwelt.js';
@@ -12,7 +12,7 @@ import { brueckeVon, runduebers, waehlePlanken, zeigeBruecke, PLANKEN } from './
 import { schwertVon, zeigeSchwertaufgabe, zeigeSchmieden, SCHMIED, SCHWERT_HINDERNISSE } from './schwert.js';
 import { fundstueckVon } from './fundstuecke.js';
 import { kurzerKampf, effektFuer } from './battle-ui.js';
-import { kampfPosen, nutzeBuehne, posenStart, kampfPose, kampfSchlag, kampfTreffer, kampfKurz, folgeAuf, GETROFFEN, SCHUETZT, JUBELT, ERSCHOEPFT, VERWIRRT } from './posen.js';
+import { kampfPosen, nutzeBuehne, posenStart, kampfPose, kampfSchlag, kampfTreffer, kampfKurz, folgeAuf, GETROFFEN, SCHUETZT, JUBELT, ERSCHOEPFT, VERWIRRT, posenBild } from './posen.js';
 import { frageImSpiel, freieThemen, einstellungen } from './aufgaben/spiel.js';
 import { themaAn } from './aufgaben/wahl.js';
 import { shopPool, rarityWeights, randomShopItem, addItem } from './logic.js';
@@ -34,7 +34,7 @@ const uiBild = (gruppe, id) => (G.BILDER.ui?.[gruppe]?.[id] ? 'assets/' + G.BILD
 // Steine, Stationen und Schatz passen zur Welt (Bogen assets/roh/ui/runen-<ort>.png); fehlt er, gilt der allgemeine Bogen
 let weltOrt = 'kleinwurzel';
 const runenBild = (id) => uiBild('runen-' + weltOrt, id) || uiBild('runen', id);
-const bogenVon = (id) => (G.BILDER.ui?.flaechen?.['laufen/' + id] ? 'assets/' + G.BILDER.ui.flaechen['laufen/' + id] : null);
+const bogenVon = (id) => posenBild('laufen/' + id);
 
 // Ein Schild mit Text (Pergament, Andika). Zeilen: [text, groesse, farbe]
 function schild(g, x, y, zeilen, opts = {}) {
@@ -200,13 +200,12 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   }
   weltOrt = ort;
   const h = hero();
-  const bogen = h && G.BILDER.ui?.flaechen?.['laufen/' + h.id];
-  const held = { bogen: bogen ? 'assets/' + bogen : null, bild: h && figurBild(h.id), hoehe: 150 };
+  const held = { bogen: h && posenBild('laufen/' + h.id), bild: h && figurBild(h.id), hoehe: 150, filter: h && skinGlanz(h.id) }; // Skin aus dem Runenbeutel
   // Das gewählte Begleiter-Tier kommt mit (beim Ausprobieren durch die Lehrkraft der Igel)
-  const tierId = G.run?.begleiter || (probe ? 'igel' : null), tierBogen = tierId && G.BILDER.ui?.flaechen?.['laufen/tier-' + tierId];
+  const tierId = G.run?.begleiter || (probe ? 'igel' : null), tierBogen = tierId && posenBild('laufen/tier-' + tierId);
   const kann = (id) => tierId === id; // was das Tier im Minispiel kann (Texte: begleiter.json, Feld „minispiel“)
   let eulenTipps = stand?.eulenTipps ?? (kann('eule') ? 2 : 0), igelBereit = stand?.igelBereit ?? kann('igel');
-  const tier = tierBogen ? { id: tierId, bogen: 'assets/' + tierBogen } : null;
+  const tier = tierBogen ? { id: tierId, bogen: tierBogen, filter: skinGlanz(tierId) } : null;
 
   const arten = stationenFuer(stufe);
   const stationen = arten.map((key, i) => ({ key, x: karte.stellen[i][0], y: karte.stellen[i][1], ...STATIONEN[key], wackel: 0 }));

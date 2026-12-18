@@ -3,7 +3,7 @@ import { CFG, makeEnemy, pickEnemy, rectGrid, pickOne, shuffle, ARMOR_BONUS, ene
 import { Battle, makeFighter, runToEnd } from './battle.js';
 import { orkKraft, WUETEND_AB, WUETEND_GOLD, orkSchwaeche } from './herausforderung.js';
 import { analyze } from './grammar.js';
-import { G, itemsIn, gridOf, region, hero, playerCtx, emit, figurBild, gegnerBild, tagHeute } from './state.js';
+import { G, itemsIn, gridOf, region, hero, playerCtx, emit, figurBild, gegnerBild, tagHeute, skinGlanz } from './state.js';
 import { lichtFaktor, mauerBlock } from './kapitel.js';
 import { evaluateBag } from './mods.js';
 import { merkeAntwort, laufStand } from './fortschritt.js';
@@ -109,6 +109,9 @@ export function startNight(done) {
   buildFighter('player', kampfPosen(h?.id || 'eadrun') || // im Tutorial ist noch kein Held gewählt: Eadrun springt ein
     (hb ? `<img class="f-img" src="${hb}" alt="">` : ''), h?.kurz || 'Dein Rucksack', '', bag, playerGrid, evaluateBag(bag, G.DEFS, ctx));
   buildFighter('enemy', kampfPosen(enemy.stark ? 'stark-' + reg.id : enemy.id) || (gb ? `<img class="f-img" src="${gb}" alt="">` : ''), enemy.name, armorHtml(), enemy.items, enemyGrid, analyze(enemy.items, G.DEFS));
+  const glanz = h && skinGlanz(h.id); // Skin aus dem Runenbeutel, noch ohne Bild: die Figur leuchtet
+  const fig = $('fighter-player').querySelector('.f-pose, .f-img');
+  if (fig) fig.style.filter = glanz || '';
   posenStart();
   bindArmor();
   updateBattleUi();

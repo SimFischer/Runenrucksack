@@ -314,10 +314,12 @@ export function erstelleWelt(o) {
       } })),
       { y: P.y, male: () => {
         if (P.schutz > 0 && Math.floor(P.schutz * 8) % 2) return; // blinkt nach einem Kampf kurz
+        if (o.held.filter) g.filter = o.held.filter; // Skin aus dem Runenbeutel, noch ohne Bild: die Figur leuchtet
         maleFigur(g, o.held, P.x, P.y, o.held.hoehe || 190, P.laeuft, P.schritt, P.schaut);
+        g.filter = 'none';
         o.ueberHeld?.(g, P);
       } }];
-    if (tier) dinge.push({ y: tier.y, male: () => tier.male(g, bildLaden(o.tier.bogen)) });
+    if (tier) dinge.push({ y: tier.y, male: () => { if (o.tier.filter) g.filter = o.tier.filter; tier.male(g, bildLaden(o.tier.bogen)); g.filter = 'none'; } });
     dinge.sort((a, b) => a.y - b.y).forEach((d) => d.male());
     o.ueberAllem?.(g, { kamera, sichtB, sichtH });
   }

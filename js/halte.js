@@ -15,10 +15,10 @@ export const haltBild = (art, cls = '') => (art === 'anfuehrer' ? sym('kampf', c
 // Großes Bild für die Fenster: der Ort selbst, beim starken Ork der Ork dieses Gebiets
 export const ortBild = (art) => (art === 'elite' ? bild('stark', region().id) : art === 'schatz' ? bild('halte', G.run.halt?.offen >= SCHATZ.schloesser ? 'schatz-offen' : 'schatz-zu') : bild('halte', art));
 
-const WERT_NAME = { schaden: 'Schaden', block: 'Block', startblock: 'Startblock', heilung: 'Heilung', regeneration: 'Regeneration', leben: 'Leben', gift: 'Gift', brand: 'Brand', kaelte: 'Kälte', betaeubung: 'Betäubung', tempo: 'Tempo', glueck: 'Glück' };
-const werte = (d) => Object.entries(WERT_NAME).filter(([k]) => typeof d[k] === 'number' && d[k]).slice(0, 3).map(([k, n]) => `<span>${sym(WERT_SYMBOL[k])} ${n} ${fmt(d[k])}</span>`).join('')
+export const WERT_NAME = { schaden: 'Schaden', block: 'Block', startblock: 'Startblock', heilung: 'Heilung', regeneration: 'Regeneration', leben: 'Leben', gift: 'Gift', brand: 'Brand', kaelte: 'Kälte', betaeubung: 'Betäubung', tempo: 'Tempo', glueck: 'Glück' };
+export const werte = (d) => Object.entries(WERT_NAME).filter(([k]) => typeof d[k] === 'number' && d[k]).slice(0, 3).map(([k, n]) => `<span>${sym(WERT_SYMBOL[k])} ${n} ${fmt(d[k])}</span>`).join('')
   + (d.abklingzeit ? `<span>${sym('sanduhr')} alle ${fmt(d.abklingzeit)} s</span>` : '');
-const SELTEN = { selten: 'selten', episch: 'episch', legendaer: 'legendär' };
+export const SELTEN = { selten: 'selten', episch: 'episch', legendaer: 'legendär' };
 const karte = (d, i, unten, gesperrt) => `<button class="enc-choice halt-item" data-i="${i}" ${gesperrt ? 'disabled' : ''}>${iconHtml(d, 'ic big')}<b>${fullName(d)}</b><small>${SELTEN[d.seltenheit] || ''}</small><span class="halt-werte">${werte(d)}</span>${unten}</button>`;
 
 let fertig = null, zeichne = null;
