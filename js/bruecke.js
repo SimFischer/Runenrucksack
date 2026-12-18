@@ -8,14 +8,13 @@ export const MERKMALE = [
   { id: 'genus', name: 'Genus', werte: [['m', 'Maskulinum', 'männlich'], ['f', 'Femininum', 'weiblich'], ['n', 'Neutrum', 'sächlich']] },
 ];
 export const PLANKEN = 3;
+// Klasse 7 und 8 und Oberstufe: schwierigere Sätze (js/faelle-oben.js)
+import { SAETZE_OBEN, satzMitGruppe } from './faelle-oben.js';
 // Zuerst stehen nur die Fachbegriffe da. Nach so vielen Fehlversuchen darf man sich Hilfe holen (Kasusfragen,
 // deutsche Begriffe und Tipps zum Satz) – freiwillig und für jede Planke neu.
 export const HILFE_AB = 2;
 
-// satz mit {Wortgruppe}; kasus, numerus; grund: Nominativ Singular (daran erkennt man das Genus); frage: so findet man den Kasus
-export const satzMitGruppe = (satz, kasus, numerus, grund, frage) => ({
-  satz, kasus, numerus, grund, frage, gruppe: satz.match(/\{(.+)\}/)[1].replace(/^./, (c) => c.toLowerCase()), genus: { der: 'm', die: 'f', das: 'n' }[grund.split(' ')[0]],
-});
+export { satzMitGruppe };
 const S = satzMitGruppe;
 export const BRUECKEN_SAETZE = [
   S('{Der Müller} mahlt das Korn.', 'N', 'sg', 'der Müller', 'Wer mahlt das Korn?'),
@@ -45,14 +44,14 @@ export const BRUECKEN_SAETZE = [
 ];
 
 // Drei Wortgruppen: jede in einem anderen Kasus, mit verschiedenen Nomen und verschiedenem Genus, genau eine im Plural
-export function waehlePlanken(rng = Math.random) {
-  const liste = [...BRUECKEN_SAETZE];
+export function waehlePlanken(rng = Math.random, klasse = 5) {
+  const liste = [...(SAETZE_OBEN[klasse >= 11 ? 11 : klasse >= 7 ? 7 : 0] || BRUECKEN_SAETZE)];
   const verschieden = (t, f) => new Set(t.map(f)).size === t.length;
   for (let v = 0; v < 4000; v++) {
     const t = Array.from({ length: PLANKEN }, () => liste[Math.floor(rng() * liste.length)]);
     if (verschieden(t, (x) => x.kasus) && verschieden(t, (x) => x.genus) && verschieden(t, (x) => x.grund) && t.filter((x) => x.numerus === 'pl').length === 1) return t;
   }
-  return [liste[12], liste[19], liste[3]];
+  return liste === BRUECKEN_SAETZE ? [liste[12], liste[19], liste[3]] : waehlePlanken(Math.random, klasse);
 }
 
 // Welche Merkmale sind falsch, und was hilft weiter? antwort: { kasus, numerus, genus }

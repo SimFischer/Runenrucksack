@@ -184,10 +184,10 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
       const kaputt = { ...bruecke.deko, kaputt: true };
       karte.deko = karte.deko.map((d) => (d === bruecke.deko ? kaputt : d));
       karte.gegner = karte.gegner.filter((q) => !runduebers(q.pfad, bruecke)); // sonst liefe ein Ork über das Wasser
-      Object.assign(bruecke, { deko: kaputt, planken: waehlePlanken(), fertig: 0, fehler: 0, hilfeFrei: false, gold: 0, gefragt: false }, stand?.bruecke);
+      Object.assign(bruecke, { deko: kaputt, planken: waehlePlanken(Math.random, einstellungen().klassenstufe), fertig: 0, fehler: 0, hilfeFrei: false, gold: 0, gefragt: false }, stand?.bruecke);
       if (bruecke.fertig < PLANKEN) karte.hindernisse.push(bruecke.luecke); else kaputt.kaputt = false;
     }
-    schwert = mitBruecke ? schwertVon(karte) : null;
+    schwert = mitBruecke ? schwertVon(karte, Math.random, einstellungen().klassenstufe) : null;
     if (schwert && stand?.schwert) {
       const { teile: alteTeile, ...rest } = stand.schwert;
       Object.assign(schwert, rest);

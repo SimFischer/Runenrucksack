@@ -2,6 +2,9 @@
 // jedes hat eine andere Aufgabe zu den vier Fällen. Der Schmied setzt sie zum Reiterschwert zusammen (js/fundstuecke.js).
 // Regeln und Sätze ohne Bildschirm (testbar); das Fenster dazu baut zeigeSchwertaufgabe.
 import { HILFE_AB, satzMitGruppe as S } from './bruecke.js';
+import { SAETZE_OBEN, NOMEN_OBEN, INSCHRIFTEN_OBEN } from './faelle-oben.js';
+// Klassenstufe 5, 7 oder 11: in den höheren Klassen schwierigere Sätze, schwache Nomen und Inschriften
+const stufe = (klasse) => (klasse >= 11 ? 11 : klasse >= 7 ? 7 : 5);
 
 export const RUNDEN = 2; // Aufgaben je Schwertteil
 export const FAELLE = { N: { name: 'Nominativ', frage: 'Wer oder was?' }, G: { name: 'Genitiv', frage: 'Wessen?' }, D: { name: 'Dativ', frage: 'Wem?' }, A: { name: 'Akkusativ', frage: 'Wen oder was?' } };
@@ -34,13 +37,14 @@ export const KLINGE_SAETZE = [
   S('Das Mädchen striegelt {die Stuten}.', 'A', 'pl', 'die Stute', 'Wen striegelt das Mädchen?'),
   S('Der Junge trägt {die Speere}.', 'A', 'pl', 'der Speer', 'Was trägt der Junge?'),
 ];
-function klingeRunden(rng) {
+function klingeRunden(rng, klasse = 5) {
+  const liste = SAETZE_OBEN[stufe(klasse)] || KLINGE_SAETZE;
   const kasus = mische(['N', 'G', 'D', 'A'], rng), benutzt = new Set();
   return Array.from({ length: RUNDEN }, (_, i) => {
     const drei = kasus[i], eins = kasus[i + 2], saetze = [];
     for (const [k, n] of [[eins, 1], [drei, 3]]) {
       const da = () => saetze.filter((s) => s.kasus === k).length;
-      for (const streng of [true, false]) for (const s of mische(KLINGE_SAETZE.filter((x) => x.kasus === k), rng)) {
+      for (const streng of [true, false]) for (const s of mische(liste.filter((x) => x.kasus === k), rng)) {
         if (da() < n && !saetze.includes(s) && !(streng && (benutzt.has(s.satz) || saetze.some((q) => q.grund === s.grund)))) saetze.push(s);
       }
     }
@@ -51,7 +55,7 @@ function klingeRunden(rng) {
 
 // ---------- Parierstange: eine Wortgruppe in den verlangten Kasus setzen ----------
 // [Artikel, N G D A Singular, N G D A Plural]
-const nomen = (artikel, sg, pl) => ({ genus: { der: 'm', die: 'f', das: 'n' }[artikel], artikel, sg: sg.split(' '), pl: pl.split(' ') });
+export const nomen = (artikel, sg, pl) => ({ genus: { der: 'm', die: 'f', das: 'n' }[artikel], artikel, sg: sg.split(' '), pl: pl.split(' ') });
 export const STANGE_NOMEN = [
   nomen('der', 'Reiter Reiters Reiter Reiter', 'Reiter Reiter Reitern Reiter'),
   nomen('der', 'König Königs König König', 'Könige Könige Königen Könige'),
@@ -71,9 +75,13 @@ const BEISPIEL = { m: ['der Hund', 'des Hundes', 'dem Hund', 'den Hund'], f: ['d
 export function stangeAufgabe(n, numerus, kasus) {
   const i = ORDNUNG.indexOf(kasus), reihe = numerus === 'pl' ? 'pl' : n.genus;
   return { art: 'stange', kasus, numerus, gegeben: `${ARTIKEL[reihe][0]} ${n[numerus][0]}`, artikel: ARTIKEL[reihe][i], nomen: n[numerus][i], formen: [...new Set([...n.sg, ...n.pl])],
-    hilfe: `Der ${FAELLE[kasus].name} antwortet auf „${FAELLE[kasus].frage}“ So geht es bei einem anderen Wort: „${BEISPIEL[reihe][0]}“ wird zu „${BEISPIEL[reihe][i]}“.` };
+    hilfe: `Der ${FAELLE[kasus].name} antwortet auf „${FAELLE[kasus].frage}“ So geht es bei einem anderen Wort: „${(n.beispiel || BEISPIEL[reihe])[0]}“ wird zu „${(n.beispiel || BEISPIEL[reihe])[i]}“.` };
 }
-function stangeRunden(rng) {
+function stangeRunden(rng, klasse = 5) {
+  if (NOMEN_OBEN[stufe(klasse)]) { // zwei schwache oder gemischte Nomen im Singular, in zwei verschiedenen Fällen
+    const n = mische(NOMEN_OBEN[stufe(klasse)], rng), k = mische(n[0].genus === 'm' ? ['G', 'D', 'A'] : ['G', 'D'], rng);
+    return [stangeAufgabe(n[0], 'sg', k[0]), stangeAufgabe(n[1], 'sg', mische((n[1].genus === 'm' ? ['G', 'D', 'A'] : ['G', 'D']).filter((x) => x !== k[0]), rng)[0])];
+  }
   const n = mische(STANGE_NOMEN, rng);
   // zuerst Singular, dann Plural; der Akkusativ nur beim Maskulinum, sonst sähe er aus wie der Nominativ
   const kSg = mische(n[0].genus === 'm' ? ['G', 'D', 'A'] : ['G', 'D'], rng)[0];
@@ -101,9 +109,10 @@ export const INSCHRIFTEN = [
   I('Der Ruf {den|der} Hörner weckt das Dorf.', 'G', 'die dem', 'Wessen Ruf weckt das Dorf?'),
   I('Der Helm {dem|des} Reiters liegt im Gras.', 'G', 'der den', 'Wessen Helm liegt im Gras?'),
 ];
-function griffRunden(rng) {
-  const k = mische(['A', 'D', 'G'], rng);
-  return k.slice(0, RUNDEN).map((x) => { const s = mische(INSCHRIFTEN.filter((q) => q.kasus === x), rng)[0]; return { ...s, wahl: mische(s.wahl, rng) }; });
+export const INSCHRIFTEN_STUFE = Object.fromEntries(Object.entries(INSCHRIFTEN_OBEN).map(([k, l]) => [k, l.map((z) => I(...z))]));
+function griffRunden(rng, klasse = 5) {
+  const liste = INSCHRIFTEN_STUFE[stufe(klasse)] || INSCHRIFTEN, k = mische([...new Set(liste.map((q) => q.kasus))], rng);
+  return k.slice(0, RUNDEN).map((x) => { const s = mische(liste.filter((q) => q.kasus === x), rng)[0]; return { ...s, wahl: mische(s.wahl, rng) }; });
 }
 
 // ---------- Auf der Karte ----------
@@ -120,9 +129,9 @@ export const SCHMIED = { x: 3895, y: 1110, figur: 150 }; // Boden der Schmiede; 
 // Feste Dinge, um die man herumlaufen muss
 export const SCHWERT_HINDERNISSE = [[SCHMIED.x - 110, SCHMIED.y - 80, 220, 75, 'schwert'], ...SCHWERTTEILE.filter((t) => t.figur).map((t) => [t.x + t.figur.dx - 25, t.y - 30, 50, 30, 'schwert'])];
 
-export function schwertVon(karte, rng = Math.random) {
+export function schwertVon(karte, rng = Math.random, klasse = 5) {
   if (karte.id !== 'hrossmark') return null;
-  return { fertig: false, gold: 0, gefragt: false, teile: SCHWERTTEILE.map((t) => ({ ...t, aufgaben: t.runden(rng), runde: 0, fehler: 0, hilfeFrei: false, gefragt: false, da: false })) };
+  return { fertig: false, gold: 0, gefragt: false, teile: SCHWERTTEILE.map((t) => ({ ...t, aufgaben: t.runden(rng, klasse), runde: 0, fehler: 0, hilfeFrei: false, gefragt: false, da: false })) };
 }
 // Antwort richtig? klinge: Nummer des Satzes; stange: { artikel, nomen }; griff: { stelle, artikel }
 export function pruefeTeil(a, antwort) {
