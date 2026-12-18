@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { openChrome } from './chrome.mjs';
 import { schreibeVorschau } from './vorschau.mjs';
+import { SKINS } from '../js/skins.js';
 
 const ROH = 'assets/roh/';
 // art: figuren/bosse → 512 px hoch, hintergruende → 1536 px breit
@@ -23,6 +24,8 @@ const BILDER = [
   { datei: 'hintergrund-hrossmark.png', id: 'hrossmark', art: 'hintergruende' },
   { datei: 'titelbild.png', id: 'titelbild', art: 'hintergruende' },
 ];
+// Skins aus dem Runenbeutel (js/skins.js): figur-<skin-id>.png, wenn vorhanden
+BILDER.push(...SKINS.filter((s) => s.fuer === 'held' && existsSync(ROH + `figur-${s.id}.png`)).map((s) => ({ datei: `figur-${s.id}.png`, id: s.id, art: 'figuren' })));
 const SYMBOLE = [['icons/icon-192.png', 192], ['icons/icon-512.png', 512], ['icons/apple-touch-icon.png', 180]];
 
 // Läuft in der Seite: verkleinert auf feste Höhe oder Breite (Figuren werden eng zugeschnitten).
@@ -47,13 +50,14 @@ const SEITE = String.raw`async (b64, hoch, breit, eng, typ, q) => {
 
 const chrome = await openChrome();
 const z = existsSync('assets/zuordnung.json') ? JSON.parse(readFileSync('assets/zuordnung.json', 'utf8')) : { items: {}, gegner: {}, vorgemerkt: {} };
-z.figuren = {}; z.bosse = {}; z.hintergruende = {};
+const nurSkins = process.argv[2] === 'skins'; // node tools/bilder.mjs skins: nur die Skin-Figuren, alles andere bleibt
+if (!nurSkins) { z.figuren = {}; z.bosse = {}; z.hintergruende = {}; }
 let bytes = 0;
 const rechne = async (datei, hoch, breit, eng, typ = 'image/webp', q = 0.8) => {
   const b64 = readFileSync(ROH + datei).toString('base64');
   return chrome.run(`(${SEITE})(${JSON.stringify(b64)}, ${hoch || 0}, ${breit || 0}, ${eng}, '${typ}', ${q})`);
 };
-for (const b of BILDER) {
+for (const b of BILDER.filter((x) => !nurSkins || SKINS.some((s) => s.id === x.id))) {
   const flach = b.art === 'hintergruende';
   const r = await rechne(b.datei, flach ? 0 : 512, flach ? 1536 : 0, !flach, 'image/webp', flach ? 0.72 : 0.82);
   const ziel = `${b.datei.replace('.png', '.webp')}`;
@@ -63,7 +67,7 @@ for (const b of BILDER) {
   z[b.art][b.id] = ziel;
   console.log(`assets/${ziel}`.padEnd(40), `${r.b}×${r.h}`, `${Math.round(buf.length / 1024)} KB`);
 }
-for (const [pfad, px] of SYMBOLE) {
+for (const [pfad, px] of nurSkins ? [] : SYMBOLE) {
   const r = await rechne('app-symbol.png', px, 0, false, 'image/png', 1);
   writeFileSync(pfad, Buffer.from(r.data.split(',')[1], 'base64'));
   console.log(pfad.padEnd(40), `${r.b}×${r.h}`);

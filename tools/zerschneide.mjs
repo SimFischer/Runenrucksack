@@ -6,6 +6,7 @@
 //   node tools/zerschneide.mjs        Items und Gegner
 //   node tools/zerschneide.mjs items-duramar.webp   nur dieser eine Bogen
 //   node tools/zerschneide.mjs ui     nur die Oberflächen-Bilder aus assets/roh/ui/ → assets/ui/
+//   node tools/zerschneide.mjs skins  nur die Skins aus dem Runenbeutel (js/skins.js), soweit ihre Bilder in assets/roh/ui/ liegen
 //
 // Neue Bilder: Sheet (PNG oder WebP) in assets/roh/ legen und unten in SHEETS eintragen (Zeilen von oben nach unten,
 // Objekte von links nach rechts). Braucht Chrome oder Edge (Umgebungsvariable CHROME, falls nicht gefunden).
@@ -13,6 +14,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { openChrome } from './chrome.mjs';
 import { schneideBaukaesten } from './baukasten.mjs';
 import { schreibeVorschau } from './vorschau.mjs';
+import { SKINS } from '../js/skins.js';
 
 const ROH = 'assets/roh/';
 const SHEETS = [
@@ -240,6 +242,21 @@ if (['duramar', 'aldamar'].includes(process.argv[2])) {
   await schneideEinzeln(UI_EINZELN.filter((e) => e.datei.startsWith('kampf-' + process.argv[2])), z);
   await schneideFelder(process.argv[2] === 'aldamar' ? ALDAMAR_EINZEL : DURAMAR_EINZEL, z);
   writeFileSync('assets/zuordnung.json', JSON.stringify(z, null, 2) + '\n');
+  chrome.close();
+  process.exit(0);
+}
+// Skins (js/skins.js): dieselben Bögen wie bei der Figur, mit der Skin-id im Namen; fehlende werden übersprungen
+if (process.argv[2] === 'skins') {
+  const z = JSON.parse(readFileSync('assets/zuordnung.json', 'utf8'));
+  const liste = SKINS.flatMap((s) => (s.fuer === 'held'
+    ? [{ datei: `laufen-${s.id}.png`, id: 'laufen/' + s.id, breite: 768, qualitaet: 0.85 },
+      { datei: `kampf-${s.id}.png`, id: 'kampf/' + s.id, breite: 1920, qualitaet: 0.8, zeile: [0, 640] },
+      { datei: `kampf2-${s.id}.png`, id: 'kampf2/' + s.id, breite: 1920, qualitaet: 0.8, zeile: [0, 640] }]
+    : [{ datei: `laufen-tier-${s.id}.png`, id: 'laufen/tier-' + s.id, breite: 768, qualitaet: 0.85 }]))
+    .filter((e) => existsSync(ROH + 'ui/' + e.datei));
+  await schneideEinzeln(liste, z);
+  writeFileSync('assets/zuordnung.json', JSON.stringify(z, null, 2) + '\n');
+  console.log(`${liste.length} Skin-Bögen`);
   chrome.close();
   process.exit(0);
 }

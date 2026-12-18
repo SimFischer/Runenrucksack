@@ -2093,7 +2093,10 @@
     "faelith": "figur-faelith.webp",
     "theron": "figur-theron.webp",
     "ysolde": "figur-ysolde.webp",
-    "fenwick": "figur-fenwick.webp"
+    "fenwick": "figur-fenwick.webp",
+    "borga-glutschmied": "figur-borga-glutschmied.webp",
+    "borga-bergkoenigin": "figur-borga-bergkoenigin.webp",
+    "borga-steinwacht": "figur-borga-steinwacht.webp"
   },
   "bosse": {
     "pluenderer": "boss-pluenderer.webp",
@@ -2202,7 +2205,16 @@
       "kampf2/kriegsherr": "ui/kampf2/kriegsherr.webp",
       "kampf/stark-aldamar": "ui/kampf/stark-aldamar.webp",
       "kampf2/stark-aldamar": "ui/kampf2/stark-aldamar.webp",
-      "reisekarte-aldamar": "ui/reisekarte-aldamar.webp"
+      "reisekarte-aldamar": "ui/reisekarte-aldamar.webp",
+      "laufen/borga-glutschmied": "ui/laufen/borga-glutschmied.webp",
+      "kampf/borga-glutschmied": "ui/kampf/borga-glutschmied.webp",
+      "kampf2/borga-glutschmied": "ui/kampf2/borga-glutschmied.webp",
+      "laufen/borga-bergkoenigin": "ui/laufen/borga-bergkoenigin.webp",
+      "kampf/borga-bergkoenigin": "ui/kampf/borga-bergkoenigin.webp",
+      "kampf2/borga-bergkoenigin": "ui/kampf2/borga-bergkoenigin.webp",
+      "laufen/borga-steinwacht": "ui/laufen/borga-steinwacht.webp",
+      "kampf/borga-steinwacht": "ui/kampf/borga-steinwacht.webp",
+      "kampf2/borga-steinwacht": "ui/kampf2/borga-steinwacht.webp"
     },
     "symbole": {
       "gold": "ui/symbole/gold.webp",

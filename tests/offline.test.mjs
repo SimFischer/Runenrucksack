@@ -3,6 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { baue, swInhalt } from '../tools/packen.mjs';
+import { SKINS } from '../js/skins.js';
+const SKIN_IDS = SKINS.map((s) => s.id);
 
 const datei = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const SW = datei('sw.js');
@@ -25,7 +27,8 @@ test('Service Worker kennt Oberflächen-Bilder, Schriften und Stylesheets – ab
   const alle = (ordner) => readdirSync(new URL('../' + ordner, import.meta.url), { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? alle(`${ordner}/${e.name}`) : [`${ordner}/${e.name}`]);
   const noetig = [
-    ...alle('assets/ui').filter((f) => f.endsWith('.webp')),
+    // Skins aus dem Runenbeutel (js/skins.js) lädt das iPad erst, wenn sie getragen werden: nicht vorab
+    ...alle('assets/ui').filter((f) => f.endsWith('.webp') && !SKIN_IDS.some((id) => f.endsWith('/' + id + '.webp') || f.endsWith('/tier-' + id + '.webp'))),
     ...alle('schrift').filter((f) => /\.(woff2|css)$/.test(f)),
     ...[...datei('index.html').matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]),
   ];
