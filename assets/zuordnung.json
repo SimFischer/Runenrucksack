@@ -2096,7 +2096,10 @@
     "fenwick": "figur-fenwick.webp",
     "borga-glutschmied": "figur-borga-glutschmied.webp",
     "borga-bergkoenigin": "figur-borga-bergkoenigin.webp",
-    "borga-steinwacht": "figur-borga-steinwacht.webp"
+    "borga-steinwacht": "figur-borga-steinwacht.webp",
+    "eadrun-sonnenross": "figur-eadrun-sonnenross.webp",
+    "eadrun-nachtreiterin": "figur-eadrun-nachtreiterin.webp",
+    "eadrun-sturmkriegerin": "figur-eadrun-sturmkriegerin.webp"
   },
   "bosse": {
     "pluenderer": "boss-pluenderer.webp",
@@ -2214,7 +2217,16 @@
       "kampf2/borga-bergkoenigin": "ui/kampf2/borga-bergkoenigin.webp",
       "laufen/borga-steinwacht": "ui/laufen/borga-steinwacht.webp",
       "kampf/borga-steinwacht": "ui/kampf/borga-steinwacht.webp",
-      "kampf2/borga-steinwacht": "ui/kampf2/borga-steinwacht.webp"
+      "kampf2/borga-steinwacht": "ui/kampf2/borga-steinwacht.webp",
+      "laufen/eadrun-sonnenross": "ui/laufen/eadrun-sonnenross.webp",
+      "kampf/eadrun-sonnenross": "ui/kampf/eadrun-sonnenross.webp",
+      "kampf2/eadrun-sonnenross": "ui/kampf2/eadrun-sonnenross.webp",
+      "laufen/eadrun-nachtreiterin": "ui/laufen/eadrun-nachtreiterin.webp",
+      "kampf/eadrun-nachtreiterin": "ui/kampf/eadrun-nachtreiterin.webp",
+      "kampf2/eadrun-nachtreiterin": "ui/kampf2/eadrun-nachtreiterin.webp",
+      "laufen/eadrun-sturmkriegerin": "ui/laufen/eadrun-sturmkriegerin.webp",
+      "kampf/eadrun-sturmkriegerin": "ui/kampf/eadrun-sturmkriegerin.webp",
+      "kampf2/eadrun-sturmkriegerin": "ui/kampf2/eadrun-sturmkriegerin.webp"
     },
     "symbole": {
       "gold": "ui/symbole/gold.webp",

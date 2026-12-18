@@ -422,6 +422,15 @@ const BILDSCHIRME = [
       window.__rs = __m.starteRunen(() => {}, { ort: 'kleinwurzel', stufe: 1, probe: true }); await __s(1500);` },
   { name: 'skin-borga-sammlung', profil: { ...PROFIL, skins: ['borga-glutschmied', 'borga-bergkoenigin', 'borga-steinwacht'], skinWahl: { borga: 'borga-steinwacht' } }, ohneScroll: true, schritte: `await __s(800); const __sa = await import(new URL('js/sammlung-ui.js', location.href).href); __sa.zeigeSammlung(); await __s(300);
       document.querySelector('[data-tab="skins"]').click(); await __s(800);` },
+  // Gemalte Skins (Eadrun)
+  { name: 'skin-eadrun-sonne', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.PROFIL.skins = ['eadrun-sonnenross']; __G.PROFIL.skinWahl = { eadrun: 'eadrun-sonnenross' }; __G.run.hero = 'eadrun'; (await import(new URL('js/battle-ui.js', location.href).href)).startNight(() => {}); await __s(1500);
+      if (!document.querySelector('#fighter-player .f-pose').style.backgroundImage.includes('eadrun-sonnenross')) throw new Error('Skin fehlt im Kampf');` },
+  { name: 'skin-eadrun-nacht', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.PROFIL.skins = ['eadrun-nachtreiterin']; __G.PROFIL.skinWahl = { eadrun: 'eadrun-nachtreiterin' }; __G.run.hero = 'eadrun'; (await import(new URL('js/battle-ui.js', location.href).href)).startNight(() => {}); await __s(1500);
+      if (!document.querySelector('#fighter-player .f-pose').style.backgroundImage.includes('eadrun-nachtreiterin')) throw new Error('Skin fehlt im Kampf');` },
+  { name: 'skin-eadrun-sturm', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.PROFIL.skins = ['eadrun-sturmkriegerin']; __G.PROFIL.skinWahl = { eadrun: 'eadrun-sturmkriegerin' }; __G.run.hero = 'eadrun'; (await import(new URL('js/battle-ui.js', location.href).href)).startNight(() => {}); await __s(1500);
+      if (!document.querySelector('#fighter-player .f-pose').style.backgroundImage.includes('eadrun-sturmkriegerin')) throw new Error('Skin fehlt im Kampf');` },
+  { name: 'skin-eadrun-runen', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.PROFIL.skins = ['eadrun-nachtreiterin']; __G.PROFIL.skinWahl = { eadrun: 'eadrun-nachtreiterin' }; __G.run.hero = 'eadrun'; const __m = await import(new URL('js/minispiel.js', location.href).href);
+      window.__rs = __m.starteRunen(() => {}, { ort: 'kleinwurzel', stufe: 1, probe: true }); await __s(1500);` },
   { name: 'halt-beute', profil: PROFIL, ohneScroll: true, schritte: `${WEGE} run.beute = ['speer', 'horn', 'hammer']; __h.zeigeBeute(() => {}, () => {}); await __s(500);` },
   { name: 'kampf-stark', profil: PROFIL, ohneScroll: true, schritte: `${WEGE} run.day = 3; run.queue = []; run.elite = { tag: 3, falle: true }; (await import(new URL('js/battle-ui.js', location.href).href)).startNight(() => {}); await __s(900);` },
   { name: 'zauber-legen', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} __G.ohneUebergang = true; await __zaubere(1);` },
