@@ -1,6 +1,6 @@
 # Prompts für den Runenbeutel und die legendären Skins (Stand 18.12.2026)
 
-Der Runenbeutel ist eingebaut und läuft mit Platzhaltern: Der Beutel ist gezeichnet, ein Skin lässt die normale Figur
+Paket 1 (Beutel) ist geliefert und eingebaut (18.12.2026, Originale in `assets/roh/ui/runenbeutel-*.webp`). Ein Skin lässt die normale Figur
 in seiner Farbe leuchten. Sobald Bilder da sind, baue ich sie ein; jeder Skin zeigt dann sein eigenes Aussehen.
 
 **Wichtig:** Ein Skin ist eine **andere Rüstung oder Kleidung**, nicht nur eine andere Farbe. Gesicht, Haare, Körper, Größe und

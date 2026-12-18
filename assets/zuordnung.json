@@ -2308,7 +2308,9 @@
       "schatz-offen": "ui/halte/schatz-offen.webp",
       "wegweiser": "ui/halte/wegweiser.webp",
       "haendler": "ui/halte/haendler.webp",
-      "beute": "ui/halte/beute.webp"
+      "beute": "ui/halte/beute.webp",
+      "runenbeutel-zu": "ui/halte/runenbeutel-zu.webp",
+      "runenbeutel-auf": "ui/halte/runenbeutel-auf.webp"
     },
     "stark": {
       "kleinwurzel": "ui/stark/kleinwurzel.webp",

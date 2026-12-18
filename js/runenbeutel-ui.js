@@ -31,6 +31,8 @@ export function beutelSvg(an = BEUTEL.runen, cls = '') {
 }
 const beutelBild = (offen) => (gemalt(offen ? 'runenbeutel-auf' : 'runenbeutel-zu')
   ? `<img class="rb-bild" src="${bild('halte', offen ? 'runenbeutel-auf' : 'runenbeutel-zu')}" alt="">` : beutelSvg(BEUTEL.runen, offen ? 'auf' : ''));
+// Kleiner Beutel (Leiste, Rückseite der Karten): das gemalte Bild, sonst der gezeichnete
+const kleinerBeutel = (an) => (gemalt('runenbeutel-zu') ? `<img class="rb-svg klein rb-klein-bild" src="${bild('halte', 'runenbeutel-zu')}" alt="">` : beutelSvg(an, 'klein'));
 
 // Anzeige oben in der Leiste (main.js, renderTop)
 export function beutelLeiste(el, oeffnen) {
@@ -38,7 +40,7 @@ export function beutelLeiste(el, oeffnen) {
   el.hidden = !run || !!run.tutorial;
   if (el.hidden) return;
   el.classList.toggle('bereit', !!b.bereit);
-  el.innerHTML = `${beutelSvg(b.an, 'klein')}<span class="rb-pips">${Array.from({ length: BEUTEL.runen }, (_, i) => `<i class="${i < b.an ? 'an' : ''}"></i>`).join('')}</span>`;
+  el.innerHTML = `${kleinerBeutel(b.an)}<span class="rb-pips">${Array.from({ length: BEUTEL.runen }, (_, i) => `<i class="${i < b.an ? 'an' : ''}"></i>`).join('')}</span>`;
   el.setAttribute('aria-label', `Runenbeutel: ${b.an} von ${BEUTEL.runen} Runen leuchten`);
   el.onclick = () => (G.run.beutel?.bereit ? oeffnen() : toast(`Runenbeutel: ${b.an} von ${BEUTEL.runen} Runen leuchten. Jede Aufgabe, die beim ersten Versuch stimmt, lässt eine Rune leuchten. Ein Fehler lässt eine erlöschen. Leuchten alle fünf, geht der Beutel auf.`));
   if (b.bereit && !b.gemeldet) { b.gemeldet = true; save(); toast('Alle fünf Runen leuchten! Der Knoten am Runenbeutel ist aufgegangen.'); }
@@ -93,7 +95,7 @@ export function zeigeBeutel(weiter) {
     <div class="rb-karten" hidden>${liste.map((x, i) => {
       const sel = seltenheitVon(x, G.DEFS);
       return `<button class="rb-karte verdeckt ${sel === 'skin' ? 'r-skin' : 'r-' + sel}" data-i="${i}" style="--rar:${farbe(sel)}">
-        <span class="rb-rueckseite">${beutelSvg(BEUTEL.runen, 'klein')}<small>${sel === 'skin' ? 'Skin!' : NAME[sel] || ''}</small></span>
+        <span class="rb-rueckseite">${kleinerBeutel(BEUTEL.runen)}<small>${sel === 'skin' ? 'Skin!' : NAME[sel] || ''}</small></span>
         <span class="rb-vorderseite enc-choice halt-item">${vorderseite(x)}</span></button>`;
     }).join('')}</div>
     <p class="feedback" hidden>Dafür ist in deinem Rucksack und im Lager kein Platz. Nimm etwas anderes oder das Gold.</p>

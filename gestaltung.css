@@ -1427,3 +1427,6 @@ body:has(#zauber) #tip-bubble, body:has(#kampf-ergebnis) #tip-bubble { display: 
 .sam-card .buch-tab { min-width: 0; min-height: 52px; }
 @media (max-width: 1100px) { .stat.beutel { padding: 0 3px; } .stat.beutel .rb-svg { height: 32px; width: 30px; } .rb-pips i { width: 6px; height: 6px; } }
 @media (max-width: 1100px) { #game .topbar { gap: 4px; } .stat.beutel { border: 0; background: none; box-shadow: none; padding: 0; } }
+.rb-klein-bild { object-fit: contain; }
+.rb-beutel .rb-bild { object-fit: contain; }
+.rb-pips { top: 62%; }
