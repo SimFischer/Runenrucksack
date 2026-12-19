@@ -352,7 +352,7 @@ export function simulateRun(data, rng, opts = {}) {
     const auswertung = evaluateBag(bag, data.defs, ctx);
     const spieler = () => makeFighter('p', bag, data.defs, run.day, {
       info: auswertung, leben: ctx.leben, tempo: ctx.tempo, selbstschaden: ctx.selbstschaden, rng,
-      ersterAngriffDoppelt: ctx.ersterAngriffDoppelt,
+      ersterAngriffDoppelt: ctx.ersterAngriffDoppelt, lebenProzent: ctx.lebenProzent, glueck: ctx.glueck, regeln: ctx.regeln,
     });
     const player = spieler();
     const zauber = opts.zauber && zauberAn(run, null); // Satzzauber: einmal pro Kampf (js/satzzauber.js)

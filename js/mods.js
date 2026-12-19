@@ -2,13 +2,17 @@
 // evaluateBag() liefert für jedes Item die wirksamen Werte (wie grammar.analyze) plus eine Liste der Boni.
 import { analyze, EFFECT_KEYS, isNoun } from './grammar.js';
 import { kraftTag } from './logic.js';
-import { begleiterAufNachbarn, begleiterWirkung } from './begleiter.js';
+import { begleiterAufNachbarn, begleiterWirkung, nachbarn, istBegleiter } from './begleiter.js';
+import { artefaktKontext, nachbarBoni } from './artefakte.js';
 
 export const GLANZ_BONUS = 10; // Prozent
 
 // Ein Modifikator: { filter, prozent, abklingzeit, text }.
-// filter: { art, id, kraft, traeger, wortfeld } – alle angegebenen Bedingungen müssen passen.
-export function matches(filter = {}, def) {
+// filter: { art, id, kraft, traeger, wortfeld, kompositum, mitSternen } – alle angegebenen Bedingungen müssen passen.
+// p: der Gegenstand im Rucksack (für mitSternen)
+export function matches(filter = {}, def, p = null) {
+  if (filter.kompositum && !def.teile) return false;
+  if (filter.mitSternen && !(p?.stern > 1)) return false;
   if (filter.art && def.art !== filter.art) return false;
   if (filter.id && def.id !== filter.id) return false;
   if (filter.kraft && def.teile?.kraft !== filter.kraft) return false;
@@ -23,6 +27,8 @@ const roundUp = (k, v) => (k === 'kaelte' || k === 'betaeubung' ? Math.ceil(v * 
 
 export function applyMod(def, mod) {
   const out = { ...def };
+  // werte: einzelne Werte in Prozent (Artefakte, z. B. { schaden: 35, heilung: -50 })
+  for (const [k, v] of Object.entries(mod.werte || {})) if (out[k]) out[k] = Math.max(0, roundUp(k, out[k] * (1 + v / 100)));
   if (mod.prozent) {
     for (const k of EFFECT_KEYS) if (out[k]) out[k] = roundUp(k, out[k] * (1 + mod.prozent / 100));
   }
@@ -55,6 +61,7 @@ export function playerContext(run, data = {}) {
   ctx.fate = data.fates?.find((f) => f.id === run?.fate) || null;
   if (ctx.fate) applyEffekt(ctx, ctx.fate.effekt, kraftTag(run.day));
   for (const mod of run?.mods || []) ctx.mods.push(mod);
+  artefaktKontext(ctx, run, data.artefakte); // Artefakte des Laufs (js/artefakte.js)
   // Verfluchte Kobold-Geschenke schaden zu Kampfbeginn.
   ctx.selbstschaden = 2 * (run?.items || []).filter((p) => p.area === 'bag' && p.fluch).length;
   ctx.taschenFelder = run?.taschenFelder || {};
@@ -92,7 +99,7 @@ export function evaluateBag(placed, defs, ctx = {}) {
       i.boni.push(`Hauptmann Theron: passendes Siegel, +${ctx.siegelStartblock} Startblock`);
     }
     for (const mod of ctx.mods || []) {
-      if (!matches(mod.filter, i.base)) continue;
+      if (!matches(mod.filter, i.base, p)) continue;
       i.def = applyMod(i.def, mod);
       if (mod.text) i.boni.push(mod.text);
     }
@@ -113,5 +120,7 @@ export function evaluateBag(placed, defs, ctx = {}) {
   }
   // Begleiter wirken auf ihre Nachbarn (Eule: Nomen stärker, Pony: schneller, Igel: Startblock)
   begleiterAufNachbarn(info, placed, defs, { applyMod, isNoun });
+  // Artefakte mit Nachbarschafts-Boni (Banner der Sippe, Kette der Waffenbrüder)
+  nachbarBoni(info, placed, (p) => nachbarn(p, placed, defs).filter((q) => !istBegleiter(defs[q.id])), ctx.nachbarn, applyMod);
   return info;
 }

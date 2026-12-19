@@ -367,6 +367,7 @@ export function finishBattle(run, items, regions, won, enemyName, rng = null) {
   if (won) { run.wins++; run.gold += run.siegGold || 0; } // Begleiter Rabe: Gold je Sieg
   else { run.hearts--; run.losses++; }
   // Endlos-Wacht (js/glut.js): Der Tag bleibt, die Nächte zählen weiter. Ohne Herzen ist die Wacht vorbei.
+  const warBoss = run.wacht ? !!run.wacht.waechterHeute : isBossDay(run.day, regions); // danach: Artefakt (js/artefakte.js)
   if (run.wacht) {
     run.wacht.nacht++;
     if (won) run.wacht.siege++;
@@ -378,7 +379,8 @@ export function finishBattle(run, items, regions, won, enemyName, rng = null) {
     if (run.day >= regions.at(-1).tage[1]) { run.over = 'won'; return; }
     run.day++;
   }
-  run.gold += Math.max(1, income(run.day) + (run.goldBonus || 0) + glutEinkommen(run));
+  // Artefakte (js/artefakte.js): Geldbeutel und Zinsstein
+  run.gold += Math.max(1, income(run.day) + (run.goldBonus || 0) + glutEinkommen(run)) + (run.artGold || 0) + Math.min(run.zinsen || 0, Math.floor(Math.max(0, run.gold) / 10));
   run.wuerfe = 0;
   run.freiWuerfe = run.freiWuerfeProTag || 0;
   for (const art of ['dunkel', 'mauer']) if (regionOf(run.day, regions)[art]) run[art] = true; else delete run[art];
@@ -386,10 +388,11 @@ export function finishBattle(run, items, regions, won, enemyName, rng = null) {
   rollShop(run, items, regions, false, rng);
   for (const s of run.shop) if (s) s.locked = false;
   run.queue = [];
-  if (run.wacht) { run.queue.push(briefAmMorgen(run, rng) ? 'brief' : 'begegnung'); return; }
+  if (run.wacht) { if (won && warBoss) run.queue.push('artefakt-gross'); run.queue.push(briefAmMorgen(run, rng) ? 'brief' : 'begegnung'); return; }
   if (isRegionStart(run.day, regions)) run.queue.push('gebiet');
   // Ankunft im zweiten Gebiet: Unterklasse wählen
   if (regions[1] && run.day === regions[1].tage[0] && !run.unterklasse) run.queue.push('unterklasse');
+  if (won && warBoss) run.queue.push('artefakt-gross'); // Schatz des Anführers (js/artefakte.js)
   // Minispiel „Die verstreuten Runen“ am Morgen nach Tag 4 und Tag 7 (MINISPIEL.md)
   if (runenTage(run).includes(run.day)) run.queue.push('runen');
   if (run.day === TOR.tag) run.queue.push('tor'); // Rätseltor der Zwergenmine (js/raetseltor.js)

@@ -1,7 +1,7 @@
 // Nacht: Kampfanzeige mit Lebensbalken, Abklingzeiten und Schadenszahlen.
 import { CFG, makeEnemy, pickEnemy, rectGrid, pickOne, shuffle, ARMOR_BONUS, enemyPool, seededRng, laufRng, bestandFaktor } from './logic.js';
 import { Battle, makeFighter, runToEnd } from './battle.js';
-import { orkKraft, WUETEND_AB, WUETEND_GOLD, orkSchwaeche } from './herausforderung.js';
+import { orkKraft, WUETEND_AB, WUETEND_GOLD, orkSchwaeche, dauerFaktor, verlaengere } from './herausforderung.js';
 import { analyze } from './grammar.js';
 import { G, itemsIn, gridOf, region, hero, playerCtx, emit, figurBild, gegnerBild, tagHeute, skinGlanz } from './state.js';
 import { lichtFaktor, mauerBlock } from './kapitel.js';
@@ -83,7 +83,7 @@ export function startNight(done) {
   const info = evaluateBag(bag, G.DEFS, ctx);
   const bauSpieler = (zufall = rng) => makeFighter(hero()?.name || 'Dein Rucksack', bag, G.DEFS, run.day, {
     info, leben: ctx.leben, tempo: ctx.tempo, selbstschaden: ctx.selbstschaden, rng: zufall,
-    ersterAngriffDoppelt: ctx.ersterAngriffDoppelt,
+    ersterAngriffDoppelt: ctx.ersterAngriffDoppelt, lebenProzent: ctx.lebenProzent, glueck: ctx.glueck, regeln: ctx.regeln, // Artefakte
   });
   const player = bauSpieler();
   selfHit = ctx.selbstschaden;
@@ -94,7 +94,10 @@ export function startNight(done) {
   enemy.kraft = tut || run.woche || run.wacht ? 1 : orkKraft(() => bauSpieler(Math.random), (k) => bauGegner(k, Math.random), art, run.day);
   enemy.wuetend = enemy.kraft >= WUETEND_AB;
   // Glutstufe und Wacht machen den Ork zusätzlich stärker (js/glut.js)
-  const foe = bauGegner(enemy.kraft * (tut ? 1 : glutKraft(run, art)) * (run.wacht ? wachtKraft(wachtNacht(run)) : 1));
+  const foeKraft = enemy.kraft * (tut ? 1 : glutKraft(run, art)) * (run.wacht ? wachtKraft(wachtNacht(run)) : 1);
+  const foe = bauGegner(foeKraft);
+  // Kämpfe dauern mindestens etwa 12 Sekunden: sonst beide Seiten mit mehr Leben (js/herausforderung.js, DAUER)
+  if (!tut) { enemy.dauer = dauerFaktor(() => bauSpieler(Math.random), () => bauGegner(foeKraft, Math.random)); verlaengere([player, foe], enemy.dauer); }
   if (run.dunkel) foe.hp = Math.round(foe.maxHp * lichtFaktor(run)); // Laternen in der Mine (js/kapitel.js)
   player.block += mauerBlock(run, player.maxHp); // Steine in der Stadtmauer von Aldamar
   battle = new Battle(player, foe);
@@ -434,10 +437,11 @@ function armorErgebnis(ok) {
   if (ok) {
     laufStand(G.run).orkFehler++;
     const f = battle.sides.enemy;
-    f.hp = Math.round(f.hp - f.maxHp * ARMOR_BONUS);
+    const anteil = playerCtx().ruestung || ARMOR_BONUS; // Brille des Gelehrten (Artefakt): mehr
+    f.hp = Math.round(f.hp - f.maxHp * anteil);
     updateBattleUi();
     kampfKurz('enemy', VERWIRRT, 1800);
-    floater($('fighter-enemy'), `-${Math.round(f.maxHp * ARMOR_BONUS)} Rüstung kaputt!`, 'schaden');
+    floater($('fighter-enemy'), `-${Math.round(f.maxHp * anteil)} Rüstung kaputt!`, 'schaden');
   }
 }
 
@@ -571,7 +575,7 @@ export function kurzerKampf(foeId, staerke = 1.2) {
   const bag = itemsIn('bag');
   const info = evaluateBag(bag, G.DEFS, ctx);
   const bauSpieler = () => makeFighter(hero()?.name || 'Dein Rucksack', bag, G.DEFS, run.day, {
-    info, leben: ctx.leben, tempo: ctx.tempo, selbstschaden: ctx.selbstschaden, rng, ersterAngriffDoppelt: ctx.ersterAngriffDoppelt,
+    info, leben: ctx.leben, tempo: ctx.tempo, selbstschaden: ctx.selbstschaden, rng, ersterAngriffDoppelt: ctx.ersterAngriffDoppelt, lebenProzent: ctx.lebenProzent, glueck: ctx.glueck, regeln: ctx.regeln,
   });
   const bauGegner = (kraft) => makeFighter(gegner.name, gegner.items, G.DEFS, run.day, { rng, klug: gegner.klug, kraft });
   const kraft = orkKraft(bauSpieler, bauGegner, 'minispiel', run.day);

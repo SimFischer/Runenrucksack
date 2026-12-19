@@ -118,6 +118,9 @@ const LAUF = `
   const offen = document.querySelector('#aufgabe [data-nein]'); if (offen) { offen.click(); await __s(400); }
   const go = [...document.querySelectorAll('button')].find((b) => b.offsetParent && /Los geht/.test(b.textContent));
   if (go) { go.click(); await __s(600); }
+  // Artefakt zum Start (js/artefakte-ui.js): in den Szenen ohne Artefakt weiter
+  for (let t = 0; t < 10 && !document.querySelector('.artefakt-wahl') && __G.run?.queue?.includes('artefakt'); t++) await __s(100);
+  if (document.querySelector('.artefakt-wahl')) { __G.run.queue = __G.run.queue.filter((q) => q !== 'artefakt'); delete __G.run.artefaktWahl; (await import(new URL('js/ui.js', location.href).href)).closeModal(); await __s(200); }
   const G = __G;
   G.run.items = [
     { uid: 801, id: 'feuer+schwert', area: 'bag', x: 0, y: 0, rot: 0, stern: 2 },
@@ -239,6 +242,10 @@ const BILDSCHIRME = [
   { name: 'duramar-licht', profil: PROFIL_K2, ohneScroll: true, schritte: `${KAP2} __weiter('gebiet'); await __s(700); await __klick('#modal [data-act="go"]', 900);` },
   { name: 'duramar-ende', profil: PROFIL_K2, schritte: `${KAP2} const { zeigeLaufende } = await import(new URL('js/ende-ui.js', location.href).href); const { laufAbschluss } = await import(new URL('js/fortschritt.js', location.href).href); Object.assign(__G.run, { day: 15, wins: 4, over: 'won' }); zeigeLaufende(__G.run, laufAbschluss(__G.PROFIL, __G.run, { achievements: __G.ACH }), { neu() {}, home() {} }); await __s(900);` },
   // Fenwicks Rückblick (js/rueckblick.js): Angebot, erste Übungsrune, Ergebnis
+  // Artefakte (js/artefakte.js): Auswahl am Start, nach dem Anführer, Leiste im Info-Feld
+  { name: 'artefakt-start', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const { zeigeArtefaktWahl } = await import(new URL('js/artefakte-ui.js', location.href).href); __G.run.artefaktWahl = ['ewige-glut', 'klee', 'geldbeutel']; zeigeArtefaktWahl(false, () => {}); await __s(900); document.querySelectorAll('.artefakt-karte')[0].click(); await __s(300);` },
+  { name: 'artefakt-gross', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const { zeigeArtefaktWahl } = await import(new URL('js/artefakte-ui.js', location.href).href); __G.run.artefakte = ['klee']; __G.run.artefaktWahl = ['sippenbanner', 'feuervogelfeder', 'waffenbrueder']; zeigeArtefaktWahl(true, () => {}); await __s(900);` },
+  { name: 'artefakt-leiste', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const { nimmArtefakt } = await import(new URL('js/artefakte.js', location.href).href); for (const id of ['ewige-glut', 'klee', 'sippenbanner', 'runenhammer', 'windstiefel']) nimmArtefakt(__G.run, __G.ARTEFAKTE.find((a) => a.id === id)); __G.run.queue = []; window.dispatchEvent(new Event('resize')); await __s(500); document.querySelector('[data-artefakt]')?.click(); await __s(300);` },
   // Glutstufen und Endlos-Wacht (js/glut.js)
   { name: 'glut-wahl', profil: { ...PROFIL, glutFrei: 4, glutWahl: 3 }, ohneScroll: true, schritte: `await __klick('#btn-known'); await __klick('#btn-new', 600);` },
   { name: 'wacht-angebot', profil: { ...PROFIL, wachtRekord: 7 }, ohneScroll: true, schritte: `${LAUF} const { zeigeLaufende } = await import(new URL('js/ende-ui.js', location.href).href); const { laufAbschluss } = await import(new URL('js/fortschritt.js', location.href).href); Object.assign(__G.run, { day: 10, wins: 8, over: 'won', glut: 2, endeGefeiert: true, rueckblick: { name: 'Fälle', beutel: false, ersteRichtig: 3 } }); zeigeLaufende(__G.run, { ...laufAbschluss(__G.PROFIL, __G.run, { achievements: __G.ACH }), aufgestiegen: false, glutNeu: 3 }, { neu() {}, home() {}, wacht() {} }); await __s(900); document.querySelector('.modal-card .ende-spalten')?.scrollTo(0, 0);` },

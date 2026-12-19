@@ -43,13 +43,15 @@ const SAVE_KEY = 'runenrucksack.lauf.v2';
 
 export async function loadData() {
   const get = (f) => fetch(f).then((r) => r.json());
-  const [itemData, enemyData, recipes, regions, heroes, encounters, exercises, tutorial, ach, registry, wortschatz, themen, lehrkraft, bilder, begleiterJson, botschaften, satzschmiede, pakete, geschichte, briefeOben] = await Promise.all([
+  const [itemData, enemyData, recipes, regions, heroes, encounters, exercises, tutorial, ach, registry, wortschatz, themen, lehrkraft, bilder, begleiterJson, botschaften, satzschmiede, pakete, geschichte, briefeOben, artefakteJson] = await Promise.all([
     get('items.json'), get('enemies.json'), get('recipes.json'), get('regions.json'), get('heroes.json'),
     get('encounters.json'), get('exercises.json'), get('tutorial.json'), get('achievements.json'), get('registry.json'), get('wortschatz.json'), get('themen.json'), get('lehrkraft.json').catch(() => ({})),
     get('assets/zuordnung.json').catch(() => null), get('begleiter.json').catch(() => ({ begleiter: [] })), get('botschaften.json').catch(() => ({ briefe: [] })),
     get('satzschmiede.json').catch(() => null),
     get('gegenstandspakete.json').catch(() => null), get('geschichte.json').catch(() => null), get('botschaften-oben.json').catch(() => ({ briefe: [] })),
+    get('artefakte.json').catch(() => ({ artefakte: [] })),
   ]);
+  G.ARTEFAKTE = artefakteJson.artefakte; // js/artefakte.js
   G.ITEMS = itemData.items;
   G.RAR = itemData.seltenheiten;
   G.WORTFELDER = itemData.wortfelder || {};
@@ -178,4 +180,4 @@ export const region = () => regionOf(G.run.day, G.REGIONS);
 export const tagHeute = (day = G.run.day) => tagImKapitel(day);
 export const tageGesamt = () => tageImKapitel(G.REGIONS);
 export const hero = () => G.HEROES.find((h) => h.id === G.run.hero);
-export const playerCtx = () => playerContext(G.run, { heroes: G.HEROES, fates: G.FATES, begleiter: G.BEGLEITER });
+export const playerCtx = () => playerContext(G.run, { heroes: G.HEROES, fates: G.FATES, begleiter: G.BEGLEITER, artefakte: G.ARTEFAKTE });

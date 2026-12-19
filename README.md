@@ -93,6 +93,16 @@ Kampf-Wirkungen gelten nur, wenn das Tier im Rucksack liegt (nicht im Lager). Lo
 - **Erklärung:** Leuchtet die erste Rune, erklärt Fenwick den Beutel einmal in vier bewegten Bildern (Runen leuchten, eine erlischt, der Knoten geht auf, drei Runentafeln drehen sich). Antippt man den Beutel, solange er zu ist, kommt die Erklärung wieder (`js/beutel-erklaerung.js`, Szenen `beutel-erklaerung-*`).
 - **Sammelziele:** Wer alle drei Skins einer Figur hat, bekommt einen Erfolg und die Figur einen Titel (z. B. „Meisterin der Esse“ für Borga). Der Titel steht in der Sammlung und bei der Figurenwahl. Dazu kommen Erfolge für alle Tier-Skins und für alle Skins (`achievements.json`, `bedingung.skins`).
 
+## Artefakte
+
+- Artefakte (artefakte.json, js/artefakte.js) verändern einen ganzen Lauf, etwa „Ewige Glut“ (Brand verlischt nicht), „Banner der Sippe“ (gleiche Kräfte nebeneinander stärken sich) oder „Hammer des Runenschmieds“ (Adjektiv-Runen doppelt stark). So lohnen sich verschiedene Rucksäcke.
+- Man wählt eins aus drei: am Anfang jeder Reise, nach jedem Anführer und in der Endlos-Wacht (zu Beginn und nach jedem Wächter). Legendäre Artefakte gibt es nur nach Anführern und Wächtern.
+- Im Info-Feld stehen sie als kleine Medaillons; Antippen zeigt, was sie tun.
+
+## Mindest-Kampfdauer
+
+- Wäre ein Kampf ohne Grammatik in weniger als etwa 12 Sekunden vorbei (z. B. mit starken Lieblingsstücken in Kapitel 2), bekommen beide Seiten gleich viel mehr Leben (js/herausforderung.js, DAUER). Am Ausgang ändert das kaum etwas, aber es bleibt Zeit für Satzzauber, Rüstungsfehler und die Animation.
+
 ## Glutstufen und Endlos-Wacht
 
 - **Glutstufen 1–10** (js/glut.js): Wer eine Reise gewinnt, schaltet die nächste Stufe frei. Gewählt wird sie oben rechts bei der Figurenwahl. Jede Stufe legt eine Erschwernis auf die vorigen (mehr Leben der Orks, teurerer Händler, weniger Startgold, ein Herz weniger …). Die Lernaufgaben werden nie schwerer. Lohn: Im Runenbeutel liegen öfter legendäre Dinge und Skins, und nach einer gewonnenen Reise ab Glut 1 wartet am Anfang der nächsten Reise ein Runenbeutel.

@@ -50,3 +50,25 @@ export function orkKraft(spieler, gegner, art = 'nacht', tag = 5, rng = Math.ran
   for (let i = 0; i < 6; i++) { const m = (unten + oben) / 2; if (vorsprung(m) > ziel) unten = m; else oben = m; }
   return Math.round(unten * 100) / 100;
 }
+
+// Mindest-Kampfdauer: Ein sehr starker Rucksack (z. B. mit Lieblingsstücken in Kapitel 2) würde den Ork in wenigen
+// Sekunden umhauen – dann bleibt keine Zeit für Satzzauber und Animation. Dauert der Kampf ohne Grammatik kürzer als
+// DAUER.ziel, bekommen beide Seiten gleich viel mehr Leben. Am Ausgang ändert das fast nichts, nur an der Länge.
+export const DAUER = { ziel: 12, max: 15, proben: 2, runden: 3 };
+// Die Dauer wächst nicht genau mit dem Leben (der erste Treffer kommt erst nach dem Aufladen): darum in bis zu drei Schritten
+export function dauerFaktor(spieler, gegner, proben = DAUER.proben) {
+  let f = 1;
+  for (let r = 0; r < DAUER.runden; r++) {
+    let t = 0;
+    for (let i = 0; i < proben; i++) { const p = spieler(), e = gegner(); verlaengere([p, e], f); const b = new Battle(p, e); runToEnd(b); t += b.time; }
+    t /= proben;
+    if (t >= DAUER.ziel * 0.9 || f >= DAUER.max) break;
+    f = Math.min(DAUER.max, f * DAUER.ziel / Math.max(t, 0.5));
+  }
+  return Math.round(f * 100) / 100;
+}
+// Beide Kämpfer bekommen f-mal so viel Leben (Block und Startblock bleiben)
+export function verlaengere(kaempfer, f) {
+  if (f <= 1) return;
+  for (const k of kaempfer) { k.maxHp = Math.round(k.maxHp * f); k.hp = Math.round(k.hp * f); }
+}

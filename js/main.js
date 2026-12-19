@@ -4,6 +4,7 @@ import {
   HAENDLER, haendlerStufe, vertrauenKosten, vertrauenSperre, vertrauenErhoehen, SCHMIED, laufRng, seededRng, hashText, einstiegFaktor,
   canPlace, overlapping, findSpot, sizeOf, shuffle, attachTasche, ownedCount, MAX_STERN, STERN_FAKTOR, preisVon, runenTageFuer, RUNEN_ORT, rollShop,
 } from './logic.js';
+import { zeigeArtefaktWahl, artefaktLeiste, artefaktLeisteAn } from './artefakte-ui.js';
 import { GLUT, glutNachSieg, glutEinkommen, starteWacht, wachtMoeglich, merkeWacht, WACHT, istWaechter } from './glut.js';
 import {
   GENUS, SIEGEL_BONUS, findFusions, wrongOrderNeighbor, canRotate, nextRot, isNoun, isRune, isVerb, runeBase, starDef, nextLevelId,
@@ -379,6 +380,8 @@ function startNewRun(h, b = null, extra = {}) {
     if (kapitel === 1) { G.PROFIL.reisenKapitel1 = (G.PROFIL.reisenKapitel1 || 0) + 1; saveProfil(); }
   }
   if (G.PROFIL.neuImLaden?.length && !extra.woche) { delete G.PROFIL.neuImLaden; saveProfil(); }
+  // Artefakt zum Start: eins aus drei (js/artefakte.js), nach Gebiet, Schicksalsrune usw.
+  if (!G.run.tutorial && G.ARTEFAKTE?.length) G.run.queue.push('artefakt');
   if (extra.woche) G.run.woche = extra.woche;
   // Runenbeutel aus Fenwicks Rückblick der letzten Reise (js/rueckblick.js): wartet gleich am Anfang
   if (G.PROFIL.beutelGutschrift && !G.run.tutorial) { for (let i = 0; i < G.PROFIL.beutelGutschrift; i++) schenkeBeutel(G.run); delete G.PROFIL.beutelGutschrift; saveProfil(); }
@@ -448,6 +451,7 @@ function continueFlow() {
   else if (step.startsWith('halt-')) zeigeHalt(step.slice(5), next, render);
   else if (step === 'beute') zeigeBeute(next, render);
   else if (step === 'runen') zeigeRunenspiel(next);
+  else if (step === 'artefakt' || step === 'artefakt-gross') zeigeArtefaktWahl(step === 'artefakt-gross', next); // js/artefakte-ui.js
   else if (step === 'tor') zeigeRaetseltor(() => { render(); next(); }, { hauptmenue: zumHauptmenue });
   // Brief statt Begegnung – hat die Lehrkraft das Leseverständnis ausgeschaltet, kommt doch eine Begegnung
   else if (step === 'brief') (themaAn(einstellungen(), 'lesen') && G.BOTSCHAFTEN?.length ? zeigeBrief(next, laufRng(G.run, 'brief')) : runEncounter(next, render));
@@ -948,7 +952,7 @@ function renderSummary(box) {
   const run = G.run;
   const ctx = playerCtx();
   const bag = itemsIn('bag').map((p) => bagInfo.get(p.uid).def);
-  let leben = baseHp(run.day) + (ctx.leben || 0), startblock = 0, tempo = ctx.tempo || 0, glueck = 0;
+  let leben = baseHp(run.day) + (ctx.leben || 0), startblock = 0, tempo = ctx.tempo || 0, glueck = ctx.glueck || 0;
   const perSec = { schaden: 0, block: 0, heilung: 0, gift: 0, brand: 0 };
   for (const d of bag) {
     leben += d.leben || 0;
@@ -963,7 +967,7 @@ function renderSummary(box) {
     for (const k in perSec) perSec[k] += ((d[k] || 0) / d.abklingzeit) * speed;
   }
   const rows = [
-    [`${sym('herz')} Leben`, leben],
+    [`${sym('herz')} Leben`, ctx.lebenProzent ? Math.round(leben * (1 + ctx.lebenProzent / 100)) : leben],
     [`${sym('block')} Startblock`, startblock],
     [`${sym('tempo')} Tempo`, `+${tempo} %`],
     [`${sym('kampf')} Schaden pro s`, fmt(perSec.schaden)],
@@ -981,10 +985,12 @@ function renderSummary(box) {
     ${ctx.hero ? `<p class="gram">${figurBild(ctx.hero.id) ? `<img class="gram-bild" src="${figurBild(ctx.hero.id)}" alt="">` : ''}<b>${ctx.hero.kurz || ctx.hero.name}</b>: ${ctx.hero.staerke}</p>` : ''}
     ${ctx.unterklasse ? `<p class="gram"><b>${ctx.unterklasse.name}</b>: ${ctx.unterklasse.text}</p>` : ''}
     ${ctx.fate ? `<p class="gram">${sym('stern')} <b>Schicksalsrune</b>: ${ctx.fate.text}</p>` : ''}
+    ${artefaktLeiste(run)}
     <ul class="stats">${rows.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('')}</ul>
     ${run.wacht ? (istWaechter(run.wacht.nacht + 1) ? `<p class="gram bad">${sym('kampf')} <b>Heute Nacht: ein Wächter!</b> Besiegst du ihn, bekommst du einen Runenbeutel.</p>` : `<p class="muted">${sym('kampf')} Nächster Wächter in Nacht ${Math.ceil((run.wacht.nacht + 1) / WACHT.waechterAlle) * WACHT.waechterAlle}</p>`)
       : run.day === reg.tage[1] ? `<p class="gram bad">${sym('kampf')} <b>Heute Nacht: ${boss.name}!</b></p>` : `<p class="muted">${sym('kampf')} ${boss.name} am ${tagHeute(reg.tage[1])}. Tag</p>`}
     <p class="muted">${run.wacht ? `${sym('nacht')} Endlos-Wacht · Rekord: ${G.PROFIL.wachtRekord || 0}` : tagHeute() < tageGesamt() ? `${sym('tag')} Morgen +${income(run.day + 1) + (run.goldBonus || 0)} ${sym('gold')}` : 'Letzter Tag der Reise!'}</p>`;
+  artefaktLeisteAn(box);
 }
 
 // ---------- Aktionen ----------
@@ -1947,6 +1953,7 @@ function beginneWacht() {
   const run = G.run;
   starteWacht(run, herzenMax(run));
   rollShop(run, G.ITEMS, G.REGIONS, true);
+  run.queue.push('artefakt-gross'); // Lohn für die geschaffte Reise
   save();
   showGame();
   zeigeUebergang('morgen', { titel: 'Die Endlos-Wacht beginnt', unter: `Wie viele Nächte hältst du die Orks auf? Jede ${WACHT.waechterAlle}. Nacht kommt ein Wächter.` },

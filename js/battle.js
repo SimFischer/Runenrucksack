@@ -4,16 +4,18 @@ import { analyze } from './grammar.js';
 
 export const STEP = 0.05;          // Sekunden pro Simulationsschritt
 const COLD_SLOW = 0.6;             // Kälte: Items laden nur mit 60 % Tempo
+const COLD_STARK = 0.35;           // mit der Frostkrone (Artefakt) nur mit 35 %
 const STUN_MAX = 2;                // Betäubung höchstens 2 s am Stück
 const FATIGUE_START = 25;          // ab hier verlieren beide jede Sekunde mehr Leben
 const MAX_TIME = 60;
 // Block sammelt sich nicht unbegrenzt: höchstens ein Anteil des Lebens, und jede Sekunde verfällt ein Teil.
 export const BLOCK = { max: 0.5, verfall: 0.1 };
-const blockMax = (me) => Math.round(me.maxHp * BLOCK.max);
+const blockMax = (me) => Math.round(me.maxHp * (me.regeln?.blockMax ?? BLOCK.max));
 
 // placed: Items im Rucksack; Siegel und Runen werden über analyze() eingerechnet.
 // opts: info (fertige Auswertung, z. B. mit Boni der Figur), leben, tempo (in %), startHp (Anteil 0–1),
-// selbstschaden (zu Kampfbeginn), ersterAngriffDoppelt (Begleiter Falke), rng, kraft (wütender Ork, js/herausforderung.js).
+// selbstschaden (zu Kampfbeginn), ersterAngriffDoppelt (Begleiter Falke), rng, kraft (wütender Ork, js/herausforderung.js),
+// Artefakte (js/artefakte.js): lebenProzent, glueck (in %), regeln.
 function wuetend(def, kraft) {
   const f = 1 + (kraft - 1) * 0.5, aus = { ...def };
   for (const k of ['schaden', 'block', 'heilung', 'gift', 'brand']) if (def[k]) aus[k] = Math.round(def[k] * f);
@@ -25,9 +27,10 @@ export function makeFighter(name, placed, defs, day, opts = {}) {
   // Spruchrolle: „sofort“ löst gleich aus, „in der dritten Runde“ / „am Ende des Kampfes“ beginnt später
   const items = placed.map((p) => {
     const def = opts.kraft > 1 ? wuetend(info.get(p.uid).def, opts.kraft) : info.get(p.uid).def;
-    return { uid: p.uid, def, t: def.sofort ? def.abklingzeit : -(def.verzoegerung || 0) };
+    const t = def.sofort ? def.abklingzeit : -(def.verzoegerung || 0);
+    return { uid: p.uid, def, t: opts.regeln?.halbGeladen ? Math.max(t, def.abklingzeit / 2) : t };
   });
-  let maxHp = baseHp(day) + (opts.leben || 0), block = 0, tempo = opts.tempo || 0, glueck = 0;
+  let maxHp = baseHp(day) + (opts.leben || 0), block = 0, tempo = opts.tempo || 0, glueck = opts.glueck || 0;
   for (const { def } of items) {
     maxHp += def.leben || 0;
     block += def.startblock || 0;
@@ -41,10 +44,12 @@ export function makeFighter(name, placed, defs, day, opts = {}) {
     glueck += def.aura?.glueck || 0;
   }
   if (opts.kraft > 1) maxHp = Math.round(maxHp * opts.kraft);
+  if (opts.lebenProzent) maxHp = Math.max(1, Math.round(maxHp * (1 + opts.lebenProzent / 100)));
+  const regeln = opts.regeln || {};
   const hp = Math.round(maxHp * (opts.startHp ?? 1)) - (opts.selbstschaden || 0);
-  block = Math.min(block, Math.round(maxHp * BLOCK.max));
+  block = Math.min(block, Math.round(maxHp * (regeln.blockMax ?? BLOCK.max)));
   return {
-    name, maxHp, hp, block, tempo: tempo / 100, glueck: glueck / 100, rng,
+    name, maxHp, hp, block, regeln, tempo: tempo / 100, glueck: glueck / 100, rng,
     gift: 0, brand: 0, kaelte: 0, betaeubt: 0, regeneration: 0,
     items: items.filter((i) => i.def.abklingzeit > 0),
     ersterAngriffDoppelt: !!opts.ersterAngriffDoppelt,
@@ -77,6 +82,13 @@ export class Battle {
     this.time = 0;
     this.tickTimer = 0;
     this.result = null; // 'win' | 'lose'
+    // Artefakt Drachenatem: Der Gegner beginnt mit Brand und Gift
+    for (const [a, b] of [[player, enemy], [enemy, player]]) {
+      if (a.regeln?.startBrand) b.brand += a.regeln.startBrand;
+      if (a.regeln?.startGift) b.gift += a.regeln.startGift;
+      if (a.regeln?.brandBleibt) b.brandBleibt = true;
+      if (a.regeln?.kaelteStark) b.kaelteStark = true;
+    }
   }
 
   // Simuliert dt Sekunden und liefert die Ereignisse für die Anzeige.
@@ -98,7 +110,7 @@ export class Battle {
       const foe = this.sides[key === 'player' ? 'enemy' : 'player'];
       const foeKey = key === 'player' ? 'enemy' : 'player';
       const stunned = me.betaeubt > 0;
-      const speed = stunned ? 0 : (1 + me.tempo) * (me.kaelte > 0 ? COLD_SLOW : 1);
+      const speed = stunned ? 0 : (1 + me.tempo) * (me.kaelte > 0 ? (me.kaelteStark ? COLD_STARK : COLD_SLOW) : 1);
       me.kaelte = Math.max(0, me.kaelte - h);
       me.betaeubt = Math.max(0, me.betaeubt - h);
       bossFaehigkeit(this, key, me, foe, ev);
@@ -117,9 +129,9 @@ export class Battle {
       this.tickTimer -= 1;
       for (const key of ['player', 'enemy']) {
         const me = this.sides[key];
-        if (me.block > 0) me.block = Math.floor(me.block * (1 - BLOCK.verfall));
+        if (me.block > 0 && !me.regeln?.blockBleibt) me.block = Math.floor(me.block * (1 - BLOCK.verfall));
         if (me.gift > 0) this.hurt(key, me, me.gift, 'gift', ev, true);
-        if (me.brand > 0) { this.hurt(key, me, me.brand, 'brand', ev, true); me.brand--; }
+        if (me.brand > 0) { this.hurt(key, me, me.brand, 'brand', ev, true); if (!me.brandBleibt) me.brand--; } // Ewige Glut: bleibt
         if (me.regeneration > 0) {
           me.hp = Math.min(me.maxHp, me.hp + me.regeneration);
           ev.push({ type: 'heal', side: key, amount: me.regeneration, kind: 'regeneration' });
@@ -153,6 +165,9 @@ export class Battle {
     ev.push({ type: 'trigger', side: key, uid: it.uid, crit: m > 1 });
     if (d.block) { me.block = Math.min(blockMax(me), me.block + d.block * m); ev.push({ type: 'block', side: key, amount: d.block * m }); }
     if (d.heilung) {
+      // Quell des Lebens: Was über das volle Leben geht, wird zu Block
+      const ueber = me.hp + d.heilung * m - me.maxHp;
+      if (ueber > 0 && me.regeln?.ueberheilungBlock) me.block = Math.min(blockMax(me), me.block + ueber);
       me.hp = Math.min(me.maxHp, me.hp + d.heilung * m);
       ev.push({ type: 'heal', side: key, amount: d.heilung * m });
     }
@@ -165,17 +180,18 @@ export class Battle {
       const f = me.ersterAngriffDoppelt ? 2 : 1;
       if (f > 1) { me.ersterAngriffDoppelt = false; ev.push({ type: 'falke', side: key, uid: it.uid }); }
       this.hurt(foeKey, foe, d.schaden * m * f, 'schaden', ev, false);
+      if (me.regeln?.giftJeTreffer) foe.gift += me.regeln.giftJeTreffer; // Schlangenzahn
     }
     if (d.gift) { foe.gift += d.gift * m; ev.push({ type: 'status', side: foeKey, kind: 'gift', amount: d.gift * m }); }
     if (d.brand) { foe.brand += d.brand * m; ev.push({ type: 'status', side: foeKey, kind: 'brand', amount: d.brand * m }); }
-    if (d.kaelte) { foe.kaelte += d.kaelte * m; ev.push({ type: 'status', side: foeKey, kind: 'kaelte', amount: d.kaelte * m }); }
+    if (d.kaelte) { foe.kaelte += d.kaelte * m * (me.regeln?.kaelteStark ? 1.5 : 1); ev.push({ type: 'status', side: foeKey, kind: 'kaelte', amount: d.kaelte * m }); }
     // Verb-Rolle mit Subjekt: Das Subjekt löst zusätzlich einmal seine eigene Wirkung aus.
     if (d.subjektUid && !alsSubjekt) {
       const s = me.items.find((x) => x.uid === d.subjektUid);
       if (s) this.trigger(key, me, foeKey, foe, s, ev, true);
     }
     if (d.betaeubung) {
-      foe.betaeubt = Math.min(STUN_MAX, foe.betaeubt + d.betaeubung * m);
+      foe.betaeubt = Math.min(me.regeln?.betaeubungMax ?? STUN_MAX, foe.betaeubt + d.betaeubung * m); // Donnerhorn: länger
       ev.push({ type: 'status', side: foeKey, kind: 'betaeubung', amount: d.betaeubung * m });
     }
   }
@@ -189,6 +205,12 @@ export class Battle {
     const dmg = amount - blocked;
     target.hp -= dmg;
     ev.push({ type: 'damage', side: key, amount: dmg, blocked, kind });
+    // Feder des Feuervogels: einmal je Kampf mit halbem Leben wieder aufstehen
+    if (target.hp <= 0 && target.regeln?.wiederaufstehen && !target.aufgestanden) {
+      target.aufgestanden = true;
+      target.hp = Math.round(target.maxHp * target.regeln.wiederaufstehen);
+      ev.push({ type: 'heal', side: key, amount: target.hp, kind: 'wiederauf' });
+    }
   }
 
   checkEnd() {
