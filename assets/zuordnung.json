@@ -2274,7 +2274,19 @@
       "laufen/tier-rabe-sturm": "ui/laufen/tier-rabe-sturm.webp",
       "laufen/tier-rabe-bote": "ui/laufen/tier-rabe-bote.webp",
       "laufen/tier-falke-gold": "ui/laufen/tier-falke-gold.webp",
-      "laufen/tier-falke-waechter": "ui/laufen/tier-falke-waechter.webp"
+      "laufen/tier-falke-waechter": "ui/laufen/tier-falke-waechter.webp",
+      "helfer/eule-schneerune": "ui/helfer/eule-schneerune.webp",
+      "helfer/eule-sternenhut": "ui/helfer/eule-sternenhut.webp",
+      "helfer/igel-kristall": "ui/helfer/igel-kristall.webp",
+      "helfer/igel-ritter": "ui/helfer/igel-ritter.webp",
+      "helfer/pony-silbermaehne": "ui/helfer/pony-silbermaehne.webp",
+      "helfer/pony-schlachtross": "ui/helfer/pony-schlachtross.webp",
+      "helfer/fuchs-glut": "ui/helfer/fuchs-glut.webp",
+      "helfer/fuchs-wanderer": "ui/helfer/fuchs-wanderer.webp",
+      "helfer/rabe-sturm": "ui/helfer/rabe-sturm.webp",
+      "helfer/rabe-bote": "ui/helfer/rabe-bote.webp",
+      "helfer/falke-gold": "ui/helfer/falke-gold.webp",
+      "helfer/falke-waechter": "ui/helfer/falke-waechter.webp"
     },
     "symbole": {
       "gold": "ui/symbole/gold.webp",

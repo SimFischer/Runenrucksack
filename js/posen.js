@@ -5,7 +5,6 @@ import { mitSkin } from './skins.js';
 
 // Einzelne Posen sind kleiner oder höher gemalt als die anderen: [Vergrößerung, Verschiebung nach unten in %]
 const KORREKTUR = {
-  'helfer/adler': { 2: [1.3, 14] },
   'kampf/borga': { 2: [1.18, 0] },
   'kampf/schamane': { 2: [1.3, 0] },
   'kampf/stark-kleinwurzel': { 2: [1.15, 0] },
@@ -19,9 +18,9 @@ const BOGEN2 = {
 // Ganze Figur größer zeigen: Anführer und starke Orks überragen den Helden
 const GROESSE = { drachenwurm: 1.3, 'stark-duramar': 1.2, hoehlenork: 1.06, rammbock: 1.12, 'stark-aldamar': 1.18, kriegsherr: 1.24 };
 export const posenBild = (name) => { const f = G.BILDER.ui?.flaechen || {}, p = f[mitSkin(G.PROFIL, name, (x) => f[x])]; return p ? 'assets/' + p : null; }; // mit Skin aus dem Runenbeutel (js/skins.js)
-// Posen, die vorerst nicht gezeigt werden: der Adler hebt beim Helfen einen einzelnen Flügel nach vorn – das erinnert
-// an einen verbotenen Gruß. Bis das neue Bild da ist (PROMPTS-RUNENBEUTEL.md, Paket 5), hilft er aus der Standpose.
-export const ERSATZ = { 'helfer/adler': { 2: 0 } };
+// Posen, die vorerst nicht gezeigt werden sollen (Name: { Pose: Ersatzpose }). Der alte Adler mit einzeln gehobenem
+// Flügel ist seit dem 19.12.2026 ersetzt (helfer-adler.png, beide Flügel nach unten ausgebreitet).
+export const ERSATZ = {};
 export function setzePose(el, name, nr, um = false) {
   nr = ERSATZ[name]?.[nr] ?? nr;
   const id = name.split('/')[1], zwei = nr > 3;

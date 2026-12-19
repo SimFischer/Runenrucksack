@@ -114,7 +114,7 @@ function minispielWahl() {
   let ort = 'kleinwurzel', stufe = stufen[0], tier = 'igel';
   const box = ebene(`
     <h2>${sym('stern')} Minispiel ausprobieren</h2>
-    <p class="lk-text">„Die verstreuten Runen“ kommt im Spiel nach Tag ${RUNEN_MORGEN[0] - 1} und nach Tag ${RUNEN_MORGEN[1] - 1}. Hier können Sie jede Karte mit jeder Stufe ausprobieren. Es wird nichts gespeichert.</p>
+    <p class="lk-text">„Die verstreuten Runen“ kommt einmal je Reise: auf der ersten Reise in Kleinwurzel (nach Tag ${RUNEN_MORGEN[0] - 1}), auf der zweiten in der Hrossmark (nach Tag ${RUNEN_MORGEN[1] - 1}), dann abwechselnd. In Kapitel 2 geht es in die Zwergenmine. Hier können Sie jede Karte mit jeder Stufe ausprobieren. Es wird nichts gespeichert.</p>
     <div class="lk-zeile"><span class="lk-name"><b>Karte</b></span><span class="lk-wahl" data-gruppe="ort">${Object.values(KARTEN).map((k) => `<button class="btn small" data-wert="${k.id}">${k.name}</button>`).join('')}</span></div>
     <div class="lk-zeile"><span class="lk-name"><b>Stufe</b></span><span class="lk-wahl lk-stufen" data-gruppe="stufe">${stufen.map((s) => `<button class="btn small" data-wert="${s}">${STUFEN_NAMEN[s]}</button>`).join('')}</span></div>
     <div class="lk-zeile"><span class="lk-name"><b>Begleiter</b></span><span class="lk-wahl" data-gruppe="tier">${G.BEGLEITER.map((b) => `<button class="btn small" data-wert="${b.id}">${b.name}</button>`).join('')}</span></div>

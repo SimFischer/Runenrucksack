@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { newRun, finishBattle, regionOf, pickEnemy, isBossDay, CFG } from '../js/logic.js';
+import { newRun, finishBattle, regionOf, pickEnemy, isBossDay, CFG, runenTageFuer, RUNEN_ORT } from '../js/logic.js';
 
 const json = (f) => JSON.parse(readFileSync(new URL('../' + f, import.meta.url)));
 const ITEMS = json('items.json').items;
@@ -159,12 +159,19 @@ test('Wortfeld-Taschen: +2 Felder, passende Items darin +20 %', async () => {
   assert.equal(info.get(3).def.heilung, DEFS.apfel.heilung);
 });
 
-test('Das Minispiel bleibt besonders: genau einmal nach Tag 4 und einmal nach Tag 7', () => {
-  const run = newRun(ITEMS, REGIONS);
-  const tage = [];
-  while (!run.over) {
-    if (run.queue?.includes('runen')) tage.push(run.day);
-    finishBattle(run, ITEMS, REGIONS, true, 'Ork');
+test('Eine begehbare Welt je Reise: erst Kleinwurzel (Tag 5), dann Hrossmark (Tag 8), in Kapitel 2 die Zwergenmine', () => {
+  for (const [reise, soll] of [[0, [5]], [1, [8]], [2, [5]]]) {
+    const run = newRun(ITEMS, REGIONS);
+    run.runenTage = runenTageFuer(1, reise);
+    const tage = [];
+    while (!run.over) {
+      if (run.queue?.includes('runen')) tage.push(run.day);
+      finishBattle(run, ITEMS, REGIONS, true, 'Ork');
+    }
+    assert.deepEqual(tage, soll, `Reise ${reise + 1}`);
   }
-  assert.deepEqual(tage, [5, 8]);
+  assert.deepEqual(runenTageFuer(2, 0), [13]);
+  assert.deepEqual([5, 8, 13].map((t) => RUNEN_ORT[t]), ['kleinwurzel', 'hrossmark', 'zwergenmine']);
+  const main = readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
+  assert.match(main, /G\.run\.runenTage = runenTageFuer\(kapitel, G\.PROFIL\.reisenKapitel1 \|\| 0\)/);
 });

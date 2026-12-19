@@ -60,3 +60,40 @@ export function zeigeBeutelErklaerung(fertig = () => {}) {
 export function sollBeutelErklaeren(profil, run) {
   return !!run && !run.tutorial && !profil?.beutelErklaert && (run.beutel?.an || 0) > 0;
 }
+
+// Der erste Skin: Fenwick zeigt in drei Bildern, wo man Skins anzieht (Menü → Sammlung → Skins → Tragen).
+// skin: Eintrag aus js/skins.js; bildPfad: Bild des Skins (assets/…) oder leer
+export const SKIN_SCHRITTE = [
+  { titel: 'Dein erster Skin!', text: 'Ein Skin ist ein neues Aussehen für deine Figur oder dein Tier. Er bleibt für immer bei dir, auch im Heldencode.' },
+  { titel: 'So findest du ihn', text: 'Tippe oben rechts auf „Menü“ und dann auf „Sammlung“. Auf dem Startbildschirm geht es direkt über „Sammlung“.' },
+  { titel: 'Anziehen', text: 'Wähle oben den Reiter „Skins“. Bei jeder Figur stehen ihre Skins. Tippe auf „Tragen“. Mit „Normal“ bekommst du das alte Aussehen zurück.' },
+];
+function skinSzene(k, skin, bildPfad) {
+  const bildHtml = bildPfad ? `<img class="be-skin" src="${bildPfad}" alt="">` : '';
+  if (k === 0) return `<div class="be-buehne skin-neu">${bildHtml}<span class="be-glanz"></span></div>`;
+  if (k === 1) return `<div class="be-buehne weg"><span class="be-knopf">Menü</span><span class="be-pfeil"></span>
+    <span class="be-knopf gold">${sym('pokal')} Sammlung</span><i class="be-tipp"></i></div>`;
+  return `<div class="be-buehne tragen"><span class="be-reiter">Skins</span>
+    <div class="be-skinkarte">${bildHtml}<b>${skin.name}</b><span class="be-tragen"><span class="vorher">Tragen</span><span class="nachher">Getragen</span></span><i class="be-tipp"></i></div></div>`;
+}
+export function zeigeSkinErklaerung(skin, bildPfad, fertig = () => {}) {
+  let k = 0;
+  const zeichne = () => {
+    const s = SKIN_SCHRITTE[k], letzter = k === SKIN_SCHRITTE.length - 1;
+    openModal(`<div class="be-karte">
+      <h2>${s.titel}</h2>
+      ${skinSzene(k, skin, bildPfad)}
+      <div class="be-text"><img src="${k ? FENWICK.erklaert : FENWICK.jubelt}" alt=""><p>${s.text}</p></div>
+      <div class="be-punkte">${SKIN_SCHRITTE.map((_, i) => `<i class="${i === k ? 'an' : ''}"></i>`).join('')}</div>
+      <div class="row">${k ? '<button class="btn" data-be="zurueck">Zurück</button>' : ''}
+        <button class="btn primary" data-be="${letzter ? 'fertig' : 'weiter'}">${letzter ? 'Verstanden!' : 'Weiter'}</button></div>
+    </div>`, 'beutel-erklaerung');
+    document.querySelectorAll('[data-be]').forEach((b) => { b.onclick = () => {
+      const was = b.dataset.be;
+      if (was === 'fertig') { closeModal(); fertig(); return; }
+      k += was === 'weiter' ? 1 : -1;
+      zeichne();
+    }; });
+  };
+  zeichne();
+}

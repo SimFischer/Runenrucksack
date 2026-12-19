@@ -6,12 +6,12 @@
 
 // Stand der Pakete: Name: [Prüfsumme, Bytes] (trägt tools/packen.mjs ein)
 const STAND = {
-  'code': ['ee3f9a01dc', 2072665],
+  'code': ['1206d35f58', 2089661],
   'grund': ['78aa313fc8', 6736285],
   'geschichte': ['91a688fb69', 3015302],
   'wege': ['1393bd3dd7', 3108841],
   'kampf': ['fcbd4b1ca2', 6890078],
-  'helfer': ['b4a1ea7814', 1776320],
+  'helfer': ['24ca1217a6', 1772310],
   'karte-zwergenmine': ['1304ee4fcc', 5142734],
   'extra': ['c8588abc8a', 1798695],
   'laufen': ['83c250943e', 3603357],

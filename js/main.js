@@ -2,7 +2,7 @@
 import {
   CFG, herzenMax, income, baseHp, sellValue, newRun, reroll, finishBattle, wuerfelPreis, WUERFEL,
   HAENDLER, haendlerStufe, vertrauenKosten, vertrauenSperre, vertrauenErhoehen, SCHMIED, laufRng, seededRng, hashText, einstiegFaktor,
-  canPlace, overlapping, findSpot, sizeOf, shuffle, attachTasche, ownedCount, MAX_STERN, STERN_FAKTOR, preisVon,
+  canPlace, overlapping, findSpot, sizeOf, shuffle, attachTasche, ownedCount, MAX_STERN, STERN_FAKTOR, preisVon, runenTageFuer, RUNEN_ORT,
 } from './logic.js';
 import {
   GENUS, SIEGEL_BONUS, findFusions, wrongOrderNeighbor, canRotate, nextRot, isNoun, isRune, isVerb, runeBase, starDef, nextLevelId,
@@ -371,6 +371,11 @@ function startNewRun(h, b = null, extra = {}) {
     // Wege auf der Reisekarte; in den ersten beiden Läufen gabeln sie sich nur einmal je Gebiet
     wege: einstellungen()?.wege === false ? null : erzeugeWege(extra.woche ? seededRng(hashText(`${extra.woche.seed}|wege`)) : Math.random, !extra.woche && (G.PROFIL.stats?.laeufe || 0) < 2, kapitel),
     einstieg: extra.woche ? 1 : einstiegFaktor(G.PROFIL.stats?.laeufe || 0) });
+  // Eine begehbare Welt je Reise: in Kapitel 1 abwechselnd Kleinwurzel und Hrossmark, in Kapitel 2 die Zwergenmine
+  if (!G.run.tutorial) {
+    G.run.runenTage = runenTageFuer(kapitel, G.PROFIL.reisenKapitel1 || 0);
+    if (kapitel === 1) { G.PROFIL.reisenKapitel1 = (G.PROFIL.reisenKapitel1 || 0) + 1; saveProfil(); }
+  }
   if (G.PROFIL.neuImLaden?.length && !extra.woche) { delete G.PROFIL.neuImLaden; saveProfil(); }
   if (extra.woche) G.run.woche = extra.woche;
   // Runenbeutel aus Fenwicks Rückblick der letzten Reise (js/rueckblick.js): wartet gleich am Anfang
@@ -429,7 +434,7 @@ function continueFlow() {
   else next(); // z. B. „verschmelzen“ aus älteren Spielständen – Komposita entstehen jetzt sofort
 }
 
-// Minispiel „Die verstreuten Runen“: Tag 5 auf dem Marktplatz von Kleinwurzel, Tag 8 in der Hrossmark oder der Zwergenmine.
+// Minispiel „Die verstreuten Runen“: je Reise eine Welt (logic.js runenTage): Kleinwurzel, Hrossmark oder in Kapitel 2 die Zwergenmine.
 // Hat die Lehrkraft Wortarten und Fälle ausgeschaltet, fällt es aus.
 function zeigeRunenspiel(weiter, ort = null) {
   const run = G.run;
@@ -438,7 +443,7 @@ function zeigeRunenspiel(weiter, ort = null) {
   if (stand?.fertig) { fertig(); return; } // der Lohn ist schon gezahlt
   const stufe = stand?.stufe || runenStufe(run.day, (t) => themaAn(einstellungen(), t), lernStufe, einstellungen().klassenstufe);
   if (run.tutorial || !stufe || !G.WORTSCHATZ) { weiter(); return; }
-  ort ||= stand?.ort || (run.kapitel > 1 ? 'zwergenmine' : run.day < 6 ? 'kleinwurzel' : laufRng(run, 'runen')() < 0.5 ? 'hrossmark' : 'zwergenmine');
+  ort ||= stand?.ort || RUNEN_ORT[run.day] || (run.kapitel > 1 ? 'zwergenmine' : run.day < 6 ? 'kleinwurzel' : 'hrossmark');
   starteRunen(fertig, { ort, stufe, stand, bruecke: themaAn(einstellungen(), 'faelle'), hauptmenue: zumHauptmenue });
 }
 

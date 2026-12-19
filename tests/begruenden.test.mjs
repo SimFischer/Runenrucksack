@@ -102,8 +102,25 @@ test('Runenbeutel-Erklärung: einmal von selbst bei der ersten Rune, nie im Tuto
   assert.match(ui, /bereit \? oeffnen\(\) : zeigeBeutelErklaerung\(\)/);
 });
 
-test('Adler: die Pose mit dem gehobenen Flügel wird nicht gezeigt, bis das neue Bild da ist', () => {
+test('Adler: neuer Bogen ohne gehobenen Flügel; Satzzauber-Bögen für alle Tier-Skins', async () => {
   const p = readFileSync(new URL('../js/posen.js', import.meta.url), 'utf8');
-  assert.match(p, /ERSATZ = \{ 'helfer\/adler': \{ 2: 0 \} \}/);
-  assert.match(p, /nr = ERSATZ\[name\]\?\.\[nr\] \?\? nr;/);
+  assert.match(p, /export const ERSATZ = \{\};/);
+  const z = JSON.parse(readFileSync(new URL('../assets/zuordnung.json', import.meta.url), 'utf8'));
+  for (const s of SKINS.filter((x) => x.fuer !== 'held')) assert.ok(z.ui.flaechen['helfer/' + s.id], 'helfer/' + s.id);
+});
+
+test('Eintippen: Nomen erscheinen von selbst groß, nur wenn der Buchstabe stimmt', async () => {
+  const { grossWieLoesung } = await import('../js/aufgaben/formate/eintippen.js');
+  assert.equal(grossWieLoesung('drachenschuppe', 'Drachenschuppe'), 'Drachenschuppe');
+  assert.equal(grossWieLoesung('dr', 'Drachenschuppe'), 'Dr');
+  assert.equal(grossWieLoesung('trachen', 'Drachen'), 'trachen');
+  assert.equal(grossWieLoesung('schlage', 'schlage'), 'schlage');
+});
+
+test('Erster Skin: Fenwick zeigt einmal, wo man Skins anzieht', async () => {
+  const { SKIN_SCHRITTE } = await import('../js/beutel-erklaerung.js');
+  assert.equal(SKIN_SCHRITTE.length, 3);
+  assert.match(SKIN_SCHRITTE.map((s) => s.text).join(' '), /Sammlung.*Skins.*Tragen/s);
+  const ui = readFileSync(new URL('../js/runenbeutel-ui.js', import.meta.url), 'utf8');
+  assert.match(ui, /if \(!G\.PROFIL\.skinErklaert\) \{ G\.PROFIL\.skinErklaert = true;/);
 });

@@ -11,7 +11,7 @@ import { werte, SELTEN } from './halte.js';
 const NAME = { gewoehnlich: 'gewöhnlich', ...SELTEN };
 import { openModal, closeModal, fullName, iconHtml, bump, toast } from './ui.js';
 import { sym, bild, FENWICK } from './symbole.js';
-import { zeigeBeutelErklaerung, sollBeutelErklaeren } from './beutel-erklaerung.js';
+import { zeigeBeutelErklaerung, sollBeutelErklaeren, zeigeSkinErklaerung } from './beutel-erklaerung.js';
 
 const PAUSE = (ms) => new Promise((r) => setTimeout(r, ms));
 const ruhig = () => matchMedia('(prefers-reduced-motion: reduce)').matches || G.ohneUebergang;
@@ -70,6 +70,8 @@ const zielName = (s, nom = false) => {
   const b = G.BEGLEITER?.find((x) => x.id === s.ziel);
   return `${b?.artikel === 'der' && !nom ? 'den' : b?.artikel || 'das'} ${b?.name || 'Tier'}`;
 };
+// Pfad des gemalten Skin-Bilds (oder der normalen Figur)
+const skinPfad = (s) => { const p = s.fuer === 'held' ? G.BILDER.figuren?.[s.id] || G.BILDER.figuren?.[s.ziel] : G.BILDER.ui?.begleiter?.[s.id] || G.BILDER.ui?.begleiter?.[s.ziel]; return p ? 'assets/' + p : ''; };
 function skinBild(s) {
   // Das gemalte Bild dieses Skins; sonst die normale Figur mit Leuchten
   const eigen = s.fuer === 'held' ? G.BILDER.figuren?.[s.id] : G.BILDER.ui?.begleiter?.[s.id];
@@ -87,6 +89,22 @@ function vorderseite(x) {
 }
 const farbe = (sel) => (sel === 'skin' ? '#ffd34d' : G.RAR?.[sel]?.farbe || '#9a8f7a');
 
+// Funken: n leuchtende Punkte fliegen von der Mitte eines Elements nach außen (CSS rb-funke)
+const FUNKEN = { gewoehnlich: 10, selten: 16, episch: 26, legendaer: 40, skin: 56 };
+function funken(el, n, farbe, weit = 1) {
+  if (ruhig()) return;
+  const box = document.createElement('span');
+  box.className = 'rb-funken';
+  for (let i = 0; i < n; i++) {
+    const w = (i / n) * Math.PI * 2 + Math.random() * 0.4, r = (90 + Math.random() * 150) * weit;
+    const f = document.createElement('i');
+    f.style.cssText = `--dx:${Math.cos(w) * r}px;--dy:${Math.sin(w) * r - 30}px;--d:${0.7 + Math.random() * 0.7}s;--s:${4 + Math.random() * 7}px;--f:${i % 3 ? farbe : '#fff6c8'}`;
+    box.append(f);
+  }
+  el.append(box);
+  setTimeout(() => box.remove(), 1600);
+}
+
 export function zeigeBeutel(weiter) {
   const run = G.run;
   if (!run?.beutel?.bereit) { weiter(); return; }
@@ -100,23 +118,30 @@ export function zeigeBeutel(weiter) {
     <h2>Der Runenbeutel</h2>
     ${run.beutel.offen ? '' : `<p class="rb-fenwick"><img src="${FENWICK.erklaert}" alt=""><span><b>Fenwick:</b> „Die alten Runenschmiede haben ihre Schätze so verschnürt. Nur wer die Sprache sicher beherrscht, bekommt den Knoten auf. Gut gemacht!“</span></p>`}
     <p class="rb-hinweis">Fünf Runen leuchten, der Knoten ist aufgegangen. Tippe auf den Beutel!</p>
-    <button class="rb-beutel" aria-label="Beutel öffnen">${beutelBild(false)}</button>
+    <div class="rb-buehne"><span class="rb-strahlen"></span><span class="rb-ring"></span>
+      <span class="rb-orbit">${Array.from({ length: BEUTEL.runen }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</span>
+      <button class="rb-beutel" aria-label="Beutel öffnen">${beutelBild(false)}</button></div>
     <div class="rb-karten" hidden>${liste.map((x, i) => {
       const sel = seltenheitVon(x, G.DEFS);
-      return `<button class="rb-karte verdeckt ${sel === 'skin' ? 'r-skin' : 'r-' + sel}" data-i="${i}" style="--rar:${farbe(sel)}">
+      return `<button class="rb-karte verdeckt ${sel === 'skin' ? 'r-skin' : 'r-' + sel}" data-i="${i}" data-sel="${sel}" style="--rar:${farbe(sel)};--vonx:${(1 - i) * 245}px">
         <span class="rb-rueckseite${gemalt('runentafel-' + sel) ? ' tafel' : ''}">${gemalt('runentafel-' + sel) ? `<img class="rb-tafel" src="${bild('halte', 'runentafel-' + sel)}" alt="">` : kleinerBeutel(BEUTEL.runen)}<small>${sel === 'skin' ? 'Skin!' : NAME[sel] || ''}</small></span>
         <span class="rb-vorderseite enc-choice halt-item">${vorderseite(x)}</span></button>`;
     }).join('')}</div>
     <p class="feedback" hidden>Dafür ist in deinem Rucksack und im Lager kein Platz. Nimm etwas anderes oder das Gold.</p>
     <div class="row" hidden><button class="btn" data-gold>Lieber ${BEUTEL.gold} ${sym('gold')} nehmen</button></div></div>`, 'wide rb-modal');
-  const beutel = card.querySelector('.rb-beutel'), karten = card.querySelector('.rb-karten'), hinweis = card.querySelector('.rb-hinweis');
+  const beutel = card.querySelector('.rb-beutel'), karten = card.querySelector('.rb-karten'), hinweis = card.querySelector('.rb-hinweis'), buehne = card.querySelector('.rb-buehne');
+  // Öffnen in drei Schritten: Die fünf Runen kreisen und laden den Beutel auf, er platzt in Licht und Funken auf,
+  // dann fliegen die drei Runentafeln heraus
   beutel.onclick = async () => {
     if (beutel.classList.contains('auf')) return;
     beutel.classList.add('auf');
-    if (!ruhig()) await PAUSE(900);
+    hinweis.textContent = 'Die Runen erwachen …';
+    if (!ruhig()) { buehne.classList.add('laedt'); await PAUSE(1500); }
+    buehne.classList.add('platzt');
     beutel.innerHTML = beutelBild(true);
-    if (!ruhig()) await PAUSE(400);
-    beutel.hidden = true; karten.hidden = false;
+    funken(buehne, 48, '#ffd34d', 1.3);
+    if (!ruhig()) await PAUSE(1100);
+    buehne.hidden = true; karten.hidden = false;
     hinweis.textContent = 'Drei Dinge liegen im Beutel. Tippe sie an, um sie umzudrehen!';
   };
   const alleOffen = () => !card.querySelector('.rb-karte.verdeckt');
@@ -124,6 +149,9 @@ export function zeigeBeutel(weiter) {
     k.onclick = () => {
       if (k.classList.contains('verdeckt')) {
         k.classList.remove('verdeckt');
+        k.classList.add('enthuellt');
+        funken(k, FUNKEN[k.dataset.sel] || 12, farbe(k.dataset.sel), ['legendaer', 'skin'].includes(k.dataset.sel) ? 1.2 : 0.8);
+        if (['episch', 'legendaer', 'skin'].includes(k.dataset.sel)) k.classList.add('gross');
         if (k.classList.contains('r-skin')) k.classList.add('funkeln');
         if (alleOffen()) { hinweis.textContent = 'Such dir eins aus! Die anderen bleiben im Beutel.'; card.querySelector('.row').hidden = false; }
         return;
@@ -137,7 +165,10 @@ export function zeigeBeutel(weiter) {
         const ziele = (G.ACH?.erfolge || []).filter((e) => e.bedingung?.skins && !G.PROFIL.erfolge?.includes(e.id) && skinsVollstaendig(G.PROFIL, e.bedingung.skins));
         for (const e of ziele) { (G.PROFIL.erfolge ||= []).push(e.id); setTimeout(() => toast(`Neuer Erfolg: ${e.name}! ${e.bedingung.skins === s.ziel ? `${zielName(s, true).replace(/^./, (c) => c.toUpperCase())} trägt jetzt diesen Titel.` : ''}`), 900); }
         saveProfil();
-        fertig(G.PROFIL.skinWahl?.[s.ziel] === s.id ? `${s.name}! Ab jetzt trägt ${zielName(s, true)} ihn. In der Sammlung kannst du wechseln.` : `${s.name}! Er liegt jetzt in deiner Sammlung, unter Skins.`);
+        const text = G.PROFIL.skinWahl?.[s.ziel] === s.id ? `${s.name}! Ab jetzt trägt ${zielName(s, true)} ihn. In der Sammlung kannst du wechseln.` : `${s.name}! Er liegt jetzt in deiner Sammlung, unter Skins.`;
+        // Der allererste Skin: Fenwick zeigt, wo man Skins anzieht (js/beutel-erklaerung.js)
+        if (!G.PROFIL.skinErklaert) { G.PROFIL.skinErklaert = true; saveProfil(); zeigeSkinErklaerung(s, skinPfad(s), () => fertig(text)); }
+        else fertig(text);
         return;
       }
       if (gewinn(x.id)) fertig(`${fullName(G.DEFS[x.id])} ist jetzt bei dir.`);

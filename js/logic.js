@@ -377,7 +377,7 @@ export function finishBattle(run, items, regions, won, enemyName, rng = null) {
   // Ankunft im zweiten Gebiet: Unterklasse wählen
   if (regions[1] && run.day === regions[1].tage[0] && !run.unterklasse) run.queue.push('unterklasse');
   // Minispiel „Die verstreuten Runen“ am Morgen nach Tag 4 und Tag 7 (MINISPIEL.md)
-  if (RUNEN_MORGEN.includes(run.day)) run.queue.push('runen');
+  if (runenTage(run).includes(run.day)) run.queue.push('runen');
   if (run.day === TOR.tag) run.queue.push('tor'); // Rätseltor der Zwergenmine (js/raetseltor.js)
   // Wege auf der Reisekarte: zuerst den Halt für heute wählen. Nach dem Sieg über einen starken Ork davor noch die Beute.
   const mitWahl = run.wege?.plan[run.day];
@@ -389,7 +389,13 @@ export function finishBattle(run, items, regions, won, enemyName, rng = null) {
 
 // ---------- Gegner ----------
 
-export const RUNEN_MORGEN = [5, 8, 13]; // 13: Kapitel 2, in der Zwergenmine; nach Tag 4 (vor dem ersten Anführer) und nach Tag 7: selten, damit es etwas Besonderes bleibt
+// Die begehbaren Welten: je Reise genau eine, etwa in der Mitte. Kapitel 1 abwechselnd Kleinwurzel (Morgen von Tag 5)
+// und Hrossmark (Tag 8), Kapitel 2 die Zwergenmine (Tag 13). RUNEN_MORGEN: alle möglichen Tage (Karte, Schwierigkeit).
+export const RUNEN_MORGEN = [5, 8, 13];
+export const RUNEN_ORT = { 5: 'kleinwurzel', 8: 'hrossmark', 13: 'zwergenmine' };
+// reise: wie viele Reisen in Kapitel 1 das Kind schon begonnen hat (0 = die erste)
+export const runenTageFuer = (kapitel, reise = 0) => (kapitel > 1 ? [13] : [reise % 2 ? 8 : 5]);
+export const runenTage = (run) => run?.runenTage || runenTageFuer(run?.kapitel || 1);
 
 export const COMPOUNDS_FROM_DAY = 4; // ab diesem Tag bringen Orks auch Komposita mit
 // Gegnerstärke als durchgehende Kurve: Faktor auf das Gegner-Gold je Tag (1 = Grundformel). Boss-Tage sind eingerechnet,

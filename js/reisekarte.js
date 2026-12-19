@@ -1,7 +1,7 @@
 // Reisekarte: der gemalte Weg von Kleinwurzel bis vor den Dunkelturm. Jeden Morgen wandert die Heldenfigur
 // ein Stück weiter; über das Kartensymbol oben lässt sie sich jederzeit ansehen.
 import { G, region, figurBild, tagHeute, tageGesamt, skinGlanz } from './state.js';
-import { RUNEN_MORGEN, KAPITEL_TAGE } from './logic.js';
+import { runenTage, KAPITEL_TAGE } from './logic.js';
 import { runenStufe } from './runen.js';
 import { einstellungen } from './aufgaben/spiel.js';
 import { themaAn } from './aufgaben/wahl.js';
@@ -55,8 +55,8 @@ export function zeigeReisekarte(weiter, opts = {}) {
     return `<span class="reise-marke ${art}${boss ? ' boss' : ''}" style="left:${x}%;top:${y}%">${boss ? sym('kampf') : `<b>${tagHeute(t)}</b>`}</span>`;
   }).join('');
   // Besonderes auf dem Weg: ein leuchtender Runenstein
-  const runen = !mitRunen ? '' : RUNEN_MORGEN.filter(imKapitel).map((t) => `<span class="reise-rune ${t < tag ? 'war' : t === tag ? 'heute' : 'kommt'}" style="left:${RUNEN_ORTE[t][0]}%;top:${RUNEN_ORTE[t][1]}%"><img src="${bild('satzschmiede', 'wochenrune')}" alt=""></span>`).join('');
-  const naechste = mitRunen && RUNEN_MORGEN.find((t) => t >= tag && imKapitel(t));
+  const runen = !mitRunen ? '' : runenTage(G.run).filter(imKapitel).map((t) => `<span class="reise-rune ${t < tag ? 'war' : t === tag ? 'heute' : 'kommt'}" style="left:${RUNEN_ORTE[t][0]}%;top:${RUNEN_ORTE[t][1]}%"><img src="${bild('satzschmiede', 'wochenrune')}" alt=""></span>`).join('');
+  const naechste = mitRunen && runenTage(G.run).find((t) => t >= tag && imKapitel(t));
   const hinweis = !naechste ? '' : naechste === tag ? 'Unterwegs findest du verstreute Runen!' : `Nach Tag ${tagHeute(naechste) - 1} wartet etwas Besonderes auf dich.`;
   const von = opts.wandern && tag > von1 ? punkt(tag - 1) : punkt(tag), nach = punkt(tag);
   const el = document.createElement('div');

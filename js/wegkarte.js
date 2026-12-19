@@ -2,7 +2,7 @@
 import { vollbildSymbolKnopf } from './vollbild.js';
 import { G, region, tagHeute, tageGesamt } from './state.js';
 import { tagImKapitel } from './kapitel.js';
-import { RUNEN_MORGEN } from './logic.js';
+import { runenTage } from './logic.js';
 import { HALTE, PLAETZE, KARTE, wahlAn, erreichbar, geheWeg } from './wege.js';
 import { haltBild, ortBild } from './halte.js';
 import { themaAn } from './aufgaben/wahl.js';
@@ -67,7 +67,7 @@ export function zeigeWegkarte(weiter, opts = {}) {
       knoten.push(von === 'wahl' ? `<button class="${cls}" ${lage} data-bahn="${n.bahn}">${inhalt}</button>` : `<span class="${cls}" ${lage}>${inhalt}</span>`);
     }
   }
-  const runen = !opts.runen ? '' : RUNEN_MORGEN.filter((t) => t > tag1 && t <= letzter).map((t) => `<span class="reise-rune weg-rune ${t <= stand ? 'war' : ''}" style="${pro(RUNEN_PLATZ[t] || RUNEN_PLATZ[8])}"><img src="${bild('wege', 'runenstein')}" alt=""></span>`).join('');
+  const runen = !opts.runen ? '' : runenTage(G.run).filter((t) => t > tag1 && t <= letzter).map((t) => `<span class="reise-rune weg-rune ${t <= stand ? 'war' : ''}" style="${pro(RUNEN_PLATZ[t] || RUNEN_PLATZ[8])}"><img src="${bild('wege', 'runenstein')}" alt=""></span>`).join('');
 
   const el = document.createElement('div');
   el.className = `reise wegkarte${berg ? ' berg' : ''}`;

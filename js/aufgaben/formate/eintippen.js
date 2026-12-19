@@ -1,5 +1,7 @@
 // Ganzes Wort eintippen (nur auf Stufe 3, kurze Wörter) – mit der großen Bildschirmtastatur.
-// Groß- und Kleinschreibung zählt hier nicht: Es geht um die Buchstaben.
+// Groß- und Kleinschreibung zählt hier nicht: Es geht um die Buchstaben. Die Tastatur hat nur kleine Buchstaben;
+// wo das Wort groß beginnt (Nomen, Namen), erscheint der passende Buchstabe von selbst groß.
+export const grossWieLoesung = (text, loesung = '') => [...text].map((c, i) => (loesung[i] && loesung[i] !== c && loesung[i].toLowerCase() === c ? loesung[i] : c)).join('');
 import { tastatur } from './basis.js';
 
 export const normal = (s) => String(s).trim().toLowerCase();
@@ -13,7 +15,7 @@ export default {
     let text = '';
     const feld = document.createElement('div');
     feld.className = 'af-eingabe';
-    const zeichne = () => { feld.textContent = text; feld.insertAdjacentHTML('beforeend', '<span class="af-cursor"></span>'); };
+    const zeichne = () => { feld.textContent = grossWieLoesung(text, String(a.loesung || '')); feld.insertAdjacentHTML('beforeend', '<span class="af-cursor"></span>'); };
     zeichne();
     el.append(feld);
     tastatur(el, 'voll', {
