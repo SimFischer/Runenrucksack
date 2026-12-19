@@ -44,9 +44,19 @@ export function packeBeutel({ pool, legendaer = [], skins = { alle: [], eigene: 
 // Seltenheit eines Platzes im Beutel (für das Leuchten der verdeckten Karte)
 export const seltenheitVon = (x, defs) => (x.skin ? 'skin' : defs[x.id]?.seltenheit || 'selten');
 
-// Nach dem Öffnen: Runen wieder aus, der nächste Beutel kann beginnen
+// Ein Beutel als Fund in den begehbaren Welten (js/minispiel.js): die Aufgabe des Ortes ist geschafft.
+// Wartet schon ein Beutel, kommt der neue danach (extra). Die Runen an der Schnur bleiben, wie sie sind.
+export function schenkeBeutel(run) {
+  if (!run || run.tutorial) return;
+  const b = (run.beutel ||= { an: 0, offen: 0 });
+  if (b.bereit) b.extra = (b.extra || 0) + 1;
+  else { b.bereit = true; b.geschenkt = b.an; b.an = BEUTEL.runen; }
+}
+
+// Nach dem Öffnen: Runen wieder aus, der nächste Beutel kann beginnen. Ein geschenkter Beutel nimmt die Runen nicht weg.
 export function beutelGeleert(run) {
   const b = run.beutel;
-  b.an = 0; b.bereit = false; b.offen = (b.offen || 0) + 1;
-  delete b.inhalt; delete b.gemeldet;
+  b.an = b.geschenkt ?? 0; b.bereit = false; b.offen = (b.offen || 0) + 1;
+  delete b.inhalt; delete b.gemeldet; delete b.geschenkt;
+  if (b.extra) { b.extra--; if (!b.extra) delete b.extra; schenkeBeutel(run); }
 }

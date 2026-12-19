@@ -16,7 +16,8 @@ import { kampfPosen, nutzeBuehne, posenStart, kampfPose, kampfSchlag, kampfTreff
 import { frageImSpiel, freieThemen, einstellungen } from './aufgaben/spiel.js';
 import { themaAn } from './aufgaben/wahl.js';
 import { shopPool, rarityWeights, randomShopItem, addItem } from './logic.js';
-import { sym } from './symbole.js';
+import { sym, bild } from './symbole.js';
+import { zaehleBeutel, schenkeBeutel } from './runenbeutel.js';
 import { fullName, nameAkk, modal } from './ui.js';
 import { vollbildMenueKnopf, vollbildSymbolKnopf } from './vollbild.js';
 
@@ -420,6 +421,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
     if (s.rune.ziel === st.key) {
       s.zustand = 'fertig';
       if (!s.fehler) ersterVersuch++;
+      beutelRune(true, !s.fehler);
       nachricht(`Richtig! „<b>${s.rune.wort}</b>“ ist ${STATIONEN[s.rune.ziel].eins}.${s.fehler ? '' : ` ${sym('gold')} +1`}`, 'gut', 2600);
       zaehler();
       if (runenFertig()) {
@@ -429,12 +431,30 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
       }
     } else {
       s.fehler++;
+      beutelRune(false, false);
       s.zustand = 'liegt'; s.x = s.ox; s.y = s.oy; // der Stein fliegt an seinen Fundort zurück
       st.wackel = 0.5;
       sperre = 1;
       nachricht(`${falschText(s.rune, st.key)}<br><small>Der Stein ist an seinen Fundort zurückgeflogen.</small>`, 'falsch', 7000);
       zaehler();
     }
+  }
+
+  // ---------- Der Runenbeutel (js/runenbeutel.js) ----------
+  // Jede Rune, die gleich an der richtigen Station landet, lässt eine Rune an der Schnur leuchten, wie im Kampf.
+  // Wer die Aufgabe des Ortes schafft (Brücke, Schwert, in der Mine alle Runen), findet einen ganzen Beutel.
+  // Geöffnet wird er nach dem Minispiel (js/main.js).
+  let beutelFunde = 0;
+  function beutelRune(richtig, erster) {
+    if (probe || !G.run) return;
+    if (zaehleBeutel(G.run, richtig, erster)) setTimeout(() => { if (!vorbei) nachricht('Fünf Runen leuchten! Der Knoten am Runenbeutel ist aufgegangen. Du öffnest ihn nach der Suche.', 'gut', 5000); }, 2700);
+  }
+  function findeBeutel() {
+    if (probe || !G.run) return '';
+    schenkeBeutel(G.run);
+    beutelFunde++;
+    save();
+    return ' Dabei findest du einen <b>Runenbeutel</b>! Du öffnest ihn nach der Suche.';
   }
 
   // Die kaputte Brücke: Kasus, Numerus und Genus bestimmen (js/bruecke.js)
@@ -452,8 +472,9 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
           bruecke.deko.kaputt = false;
           karte.baukasten.neuMalen();
           welt.oeffneWeg(bruecke.luecke);
+          const funde = findeBeutel() && ' Zum Dank schenkt dir der Müller einen <b>Runenbeutel</b>. Du öffnest ihn nach der Suche.';
           if (runenFertig()) { ende(true); return; }
-          nachricht(`Die Brücke ist wieder ganz! Bring noch alle Runen zurück, dann bekommst du den <b>${fund.name}</b>.`, 'gut', 6000);
+          nachricht(`Die Brücke ist wieder ganz!${funde} Bring noch alle Runen zurück, dann bekommst du den <b>${fund.name}</b>.`, 'gut', 7000);
         }
         welt.schutz(2);
         welt.weiter();
@@ -524,13 +545,18 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
     const p = G.run && addItem(G.run, G.DEFS, fund.id);
     if (!p) schwert.gold += fund.preis; // kein Platz mehr: sein Wert in Gold
     if (G.run) G.run.reiterschwert = true;
+    const funde = findeBeutel();
     if (p && !probe) save();
     schwert.fertig = true;
     zaehler();
     zeigeSchmieden(el, {
       schmied: bauBild('schmied'), teile: schwert.teile.map((t) => bauBild(t.id)), schwert: 'assets/' + fund.bild,
       text: p ? `„Nimm es, du hast es verdient!“, sagt der Schmied. Das <b>Reiterschwert</b> gibt es nur in Hrossmark. Es liegt jetzt ${p.area === 'bag' ? 'in deinem Rucksack' : 'in deinem Lager'}.` : `Dein Rucksack und dein Lager sind voll. Der Schmied behält das Schwert und gibt dir dafür ${fund.preis} Gold.`,
-      zurueck: () => { if (runenFertig()) { ende(); return; } welt.schutz(2); welt.weiter(); },
+      zurueck: () => {
+        if (runenFertig()) { ende(); return; }
+        if (funde) nachricht(`Der Schmied gibt dir noch etwas:${funde.replace(' Dabei findest du', '')}`, 'gut', 6000);
+        welt.schutz(2); welt.weiter();
+      },
     });
   }
 
@@ -745,6 +771,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
     welt.pause();
     $q('.rs-nachricht').hidden = true;
     let lohn = goldJetzt();
+    if (alle && ort === 'zwergenmine') findeBeutel(); // in der Mine ist die Aufgabe: alle Runen zurück
     // Fundstück des Ortes: nur wenn alles geschafft ist. Ist kein Platz mehr, gibt es seinen Wert in Gold.
     const geschafft = alle && bruecke && !brueckeOffen() && fund && G.run; // das Schwert gibt der Schmied selbst aus
     const platz = geschafft && addItem(G.run, G.DEFS, fund.id);
@@ -760,6 +787,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
         <p>Du hast <b>${fertigZahl} von ${steine.length}</b> Runen an die richtige Station gebracht, <b>${ersterVersuch}</b> davon gleich beim ersten Versuch.</p>
         ${orksBesiegt ? `<p>Du hast ${orksBesiegt === 1 ? 'einen Ork' : `${orksBesiegt} Orks`} in die Flucht geschlagen.</p>` : ''}
         ${geschafft ? `<div class="rs-fund"><img src="assets/${fund.bild}" alt=""><p>${platz ? `Die Kleinwurzler schenken dir ${fund.artikel === 'der' ? 'den' : fund.artikel} <b>${fund.name}</b>! Ihn gibt es nur in ${karte.name}. Er heilt dich im Kampf und liegt jetzt ${platz.area === 'bag' ? 'in deinem Rucksack' : 'in deinem Lager'}.` : `Dein Rucksack und dein Lager sind voll. Statt des Geschenks bekommst du ${fund.preis} Gold mehr.`}</p></div>` : schwert?.fertig ? '<p>Der Schmied hat dir das <b>Reiterschwert</b> geschmiedet.</p>' : alle && schwertOffen() ? '<p>Das zerbrochene Schwert liegt noch in Hrossmark. Bring dem Schmied beim nächsten Mal alle drei Teile!</p>' : alle && brueckeOffen() ? `<p>Hilf beim nächsten Mal auch dem Müller an der Brücke, dann wartet ein besonderes Geschenk auf dich.</p>` : ''}
+        ${beutelFunde ? `<div class="rs-fund">${G.BILDER.ui?.halte?.['runenbeutel-zu'] ? `<img src="${bild('halte', 'runenbeutel-zu')}" alt="">` : ''}<p>Du hast ${beutelFunde === 1 ? 'einen <b>Runenbeutel</b>' : `<b>${beutelFunde} Runenbeutel</b>`} gefunden! Gleich darfst du ihn öffnen.</p></div>` : ''}
         <p class="rs-lohn">${sym('gold')} ${lohn} Gold</p>
         <button class="btn primary rs-weiter">Weiter</button>
       </div>`;

@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { BEUTEL, GEWICHT, zaehleBeutel, packeBeutel, beutelGeleert } from '../js/runenbeutel.js';
+import { BEUTEL, GEWICHT, zaehleBeutel, packeBeutel, beutelGeleert, schenkeBeutel } from '../js/runenbeutel.js';
 import { SKINS, SKIN, SKIN_BITS, skinFuer, moeglicheSkins, skinGefunden, mitSkin, skinsZuZahl, zahlZuSkins } from '../js/skins.js';
 import { heldencode, leseCode, ALPHABET, saeubern } from '../js/code.js';
 
@@ -103,4 +103,32 @@ test('Runenbeutel: Dateien im Service Worker, Antworten zählen in merkeAntwort'
   const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
   for (const f of ['js/runenbeutel.js', 'js/runenbeutel-ui.js', 'js/skins.js']) assert.ok(sw.includes(`'${f}'`), f);
   assert.match(readFileSync(new URL('../js/fortschritt.js', import.meta.url), 'utf8'), /zaehleBeutel\(run, richtig, ersterVersuch\)/);
+});
+
+test('Fund in den begehbaren Welten: ein geschenkter Beutel nimmt keine Runen weg, zwei warten nacheinander', () => {
+  const run = { beutel: { an: 2, offen: 0 } };
+  schenkeBeutel(run);
+  assert.equal(run.beutel.bereit, true);
+  assert.equal(run.beutel.an, BEUTEL.runen, 'zum Öffnen leuchten alle Runen');
+  schenkeBeutel(run); // zweiter Fund, während der erste noch wartet
+  assert.equal(run.beutel.extra, 1);
+  beutelGeleert(run);
+  assert.equal(run.beutel.bereit, true, 'der zweite Beutel wartet');
+  assert.equal(run.beutel.extra, undefined);
+  beutelGeleert(run);
+  assert.equal(run.beutel.bereit, false);
+  assert.equal(run.beutel.an, 2, 'die zwei Runen von vorher leuchten wieder');
+  assert.equal(run.beutel.offen, 2);
+  // Ein verdienter Beutel (fünf Runen) setzt danach auf null zurück
+  for (let i = 0; i < BEUTEL.runen; i++) zaehleBeutel(run, true, true);
+  beutelGeleert(run);
+  assert.equal(run.beutel.an, 0);
+  // Im Tutorial gibt es keine Beutel
+  const t = { tutorial: true };
+  schenkeBeutel(t);
+  assert.equal(t.beutel, undefined);
+  // Das Minispiel verschenkt Beutel bei Brücke, Schwert und in der Mine und zählt die Runen-Antworten
+  const mini = readFileSync(new URL('../js/minispiel.js', import.meta.url), 'utf8');
+  assert.equal((mini.match(/findeBeutel\(\)/g) || []).length - 1, 3, "Brücke, Schwert, Mine (ohne die Definition)");
+  assert.match(mini, /beutelRune\(true, !s\.fehler\)/);
 });
