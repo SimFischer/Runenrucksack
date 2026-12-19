@@ -9,7 +9,15 @@ import { sym, bild, FENWICK } from './symbole.js';
 import { saveProfil } from './state.js';
 import { uebungsThema, rueckblickText, uebungFertig, UEBUNG } from './rueckblick.js';
 import { frageImSpiel } from './aufgaben/spiel.js';
-import { GLUT, WACHT } from './glut.js';
+import { GLUT, WACHT, naechstesZiel } from './glut.js';
+
+// Neu freigeschaltete Spielteile (js/glut.js neueStufen): Bild, Titel, Text
+const artBild = () => { const b = G.BILDER?.ui?.artefakte?.feuervogelfeder; return b ? `<img class="feier-bild" src="assets/${b}" alt="">` : sym('stern', 'gross'); };
+const STUFEN = {
+  artefakte: { name: 'Artefakte', bild: artBild, text: 'Ab jetzt wählst du am Anfang jeder Reise ein Artefakt. Es verändert den ganzen Lauf. Nach jedem Anführer gibt es noch eins.' },
+  wacht: { name: 'Endlos-Wacht und Glutstufen', bild: () => sym('nacht', 'gross'), text: 'Nach einer geschafften Reise kannst du mit deinem Rucksack weiterkämpfen, Nacht für Nacht. Und vor der nächsten Reise wählst du eine Glutstufe: schwerer, aber mit mehr Lohn.' },
+};
+const stufenVon = (a) => Object.keys(STUFEN).filter((k) => a?.stufen?.[k]);
 
 const rangBalken = (r) => {
   const von = r.stufeAb ?? r.ab;
@@ -43,6 +51,7 @@ export function zeigeLaufende(run, abschluss, aktionen) {
     ...(a.erfolge || []).map((id) => { const e = G.ACH.erfolge.find((x) => x.id === id); return `<div class="frei-neu"><span class="frei-emoji">${sym('pokal')}</span><span><small>Neuer Erfolg!</small><b>${e.name}</b></span></div>`; }),
     ...a.frei.designs.map((id) => { const d = G.ACH.designs.find((x) => x.id === id); return `<div class="frei-neu"><span class="frei-emoji">${sym('truhe')}</span><span><small>Neues Rucksack-Design!</small><b>${d.name}</b></span></div>`; }),
     ...(a.frei.begleiter || []).map((id) => { const b = G.BEGLEITER.find((x) => x.id === id); return `<div class="frei-neu"><img src="assets/ui/begleiter/${id}.webp" alt=""><span><small>Neuer Begleiter!</small><b>${b.name}</b></span></div>`; }),
+    ...stufenVon(a).map((k) => `<div class="frei-neu"><span class="frei-emoji">${STUFEN[k].bild()}</span><span><small>Neu freigeschaltet!</small><b>${STUFEN[k].name}</b></span></div>`),
     ...(a.glutNeu ? [`<div class="frei-neu"><span class="frei-emoji glut-flamme">${sym('brand')}</span><span><small>Neue Glutstufe frei!</small><b>Glut ${a.glutNeu}: ${GLUT[a.glutNeu].text}</b></span></div>`] : []),
     ...paketeVon(a.frei.items || []).map(({ paket, ids }) => `<div class="frei-neu"><span><small>Neu im Laden!</small><b>${paket ? paket.name : G.DEFS[ids[0]].name}</b></span></div>`),
   ].join('') : '';
@@ -68,12 +77,15 @@ export function zeigeLaufende(run, abschluss, aktionen) {
           ${code ? `<div class="ende-code"><b>${sym('schloss')} Dein Heldencode</b><small>Damit holst du deinen Rang, deine Figuren, Designs und Skins zurück.</small>${codeKasten(code, true)}</div>` : ''}</div>
       </div>
       ${rueckblickHtml(run, uebung)}
+      ${a && !run.woche && !aktionen.wacht ? `<p class="ende-ziel">${sym('stern')} <b>Nächstes Ziel:</b> ${naechstesZiel(G.PROFIL)}</p>` : ''}
       ${aktionen.wacht ? `<p class="wacht-hinweis">${sym('nacht')} <b>Endlos-Wacht:</b> Behalte deinen Rucksack und kämpfe weiter, Nacht für Nacht. Die Orks werden immer stärker. Jede ${WACHT.waechterAlle}. Nacht kommt ein Wächter mit einem Runenbeutel.${G.PROFIL.wachtRekord ? ` Dein Rekord: ${G.PROFIL.wachtRekord} ${G.PROFIL.wachtRekord === 1 ? 'Nacht' : 'Nächte'}.` : ''}</p>` : ''}
       <div class="row">${aktionen.wacht ? '<button class="btn primary big" data-act="wacht">Endlos-Wacht</button>' : ''}<button class="btn ${aktionen.wacht ? '' : 'primary big'}" data-act="neu">Neuer Lauf</button><button class="btn" data-act="home">Zum Start</button></div>`,
   { neu: aktionen.neu, home: aktionen.home, ueben, ...(aktionen.wacht ? { wacht: aktionen.wacht } : {}) }, 'wide ende');
   if (code) kopierenAn(card, code);
   // Feiern nacheinander: neuer Rang, dann jede Freischaltung einzeln
-  const feiern = [...(a?.aufgestiegen ? [() => rangFeier(a.nachher, weiterFeiern)] : []), ...freischaltFeiern(a?.frei),
+  const feiern = [...(a?.aufgestiegen ? [() => rangFeier(a.nachher, weiterFeiern)] : []),
+    ...stufenVon(a).map((k) => () => feier({ titel: 'Neu freigeschaltet!', name: STUFEN[k].name, bildHtml: STUFEN[k].bild(), text: STUFEN[k].text }, weiterFeiern)),
+    ...freischaltFeiern(a?.frei),
     ...(a?.kapitelNeu ? [() => feier({ titel: `Kapitel ${a.kapitelNeu.nr} ist frei!`, name: a.kapitelNeu.name, bildHtml: `<img class="feier-bild breit" src="${hintergrundBild(a.kapitelNeu.bild)}" alt="">`, text: `${a.kapitelNeu.text} Du darfst drei Stücke aus deinem Rucksack mitnehmen.` }, weiterFeiern)] : [])];
   const weiterFeiern = () => feiern.shift()?.();
   if (feiern.length && !run.endeGefeiert) setTimeout(weiterFeiern, 700);

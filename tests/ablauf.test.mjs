@@ -121,7 +121,11 @@ test('Schicksalsrunen und Unterklassen wirken', async () => {
   assert.equal(playerContext({ hero: 'borga', unterklasse: 'wortweberin', fate: 'worte', day: 6 }, data).runeMult, 4);
 
   // Unterklasse wird bei der Ankunft in Hrossmark (Tag 6) gewählt.
+  const ohne = newRun(ITEMS, REGIONS); // erste Reise: noch keine Artefakte
+  for (let d = 1; d < 6; d++) finishBattle(ohne, ITEMS, REGIONS, true, 'Ork');
+  assert.ok(!ohne.queue.includes('artefakt-gross'));
   const run = newRun(ITEMS, REGIONS);
+  run.mitArtefakten = true;
   for (let d = 1; d < 6; d++) finishBattle(run, ITEMS, REGIONS, true, 'Ork');
   assert.equal(run.day, 6);
   // nach dem ersten Anführer zusätzlich ein Artefakt (js/artefakte.js)

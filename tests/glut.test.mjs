@@ -80,3 +80,18 @@ test('Wacht und Glut sind im Spiel verdrahtet', () => {
   assert.match(m, /wacht: wachtMoeglich\(G\.run\) \? beginneWacht : null/);
   assert.match(m, /glut: extra\.woche \? 0 :/);
 });
+
+test('Schritt für Schritt: Artefakte ab der zweiten Reise, Wacht nach dem ersten Sieg, immer ein nächstes Ziel', async () => {
+  const { artefakteFrei, wachtFrei, neueStufen, naechstesZiel } = await import('../js/glut.js');
+  const p = { stats: {} };
+  assert.ok(!artefakteFrei(p) && !wachtFrei(p));
+  assert.match(naechstesZiel(p), /erste Reise/);
+  const vorher = { artefakte: artefakteFrei(p), wacht: wachtFrei(p) };
+  assert.deepEqual(neueStufen(p, { over: 'lost' }, vorher), { artefakte: true, wacht: false });
+  assert.ok(artefakteFrei(p) && !wachtFrei(p));
+  assert.match(naechstesZiel(p), /ganze Reise/);
+  assert.deepEqual(neueStufen(p, { over: 'won' }, { artefakte: true, wacht: false }), { artefakte: false, wacht: true });
+  p.glutFrei = 1;
+  assert.match(naechstesZiel(p), /Glut 1/);
+  assert.deepEqual(neueStufen(p, { over: 'won', tutorial: true }, { artefakte: true, wacht: true }), {}, 'Tutorial zählt nicht');
+});

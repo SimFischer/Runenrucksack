@@ -1631,3 +1631,5 @@ body:has(#zauber) #tip-bubble, body:has(#kampf-ergebnis) #tip-bubble { display: 
 .rs-titel { min-width: 0; flex-shrink: 1; overflow: hidden }
 .rs-titel-text { overflow: hidden; text-overflow: ellipsis }
 @media (max-width: 1200px) { .rs-titel-lang { display: none } }
+.ende-ziel { margin: 6px 0 0 !important; width: 100%; box-sizing: border-box; text-align: center; padding: 8px 12px; border-radius: 10px; background: rgba(240, 185, 58, .16); border: 1px solid rgba(201, 162, 78, .6); font-family: Andika, "Andika New Basic", sans-serif; font-size: .95em }
+.ende-ziel .sym { width: 1.1em; height: 1.1em; vertical-align: -.2em }

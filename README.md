@@ -93,6 +93,12 @@ Kampf-Wirkungen gelten nur, wenn das Tier im Rucksack liegt (nicht im Lager). Lo
 - **Erklärung:** Leuchtet die erste Rune, erklärt Fenwick den Beutel einmal in vier bewegten Bildern (Runen leuchten, eine erlischt, der Knoten geht auf, drei Runentafeln drehen sich). Antippt man den Beutel, solange er zu ist, kommt die Erklärung wieder (`js/beutel-erklaerung.js`, Szenen `beutel-erklaerung-*`).
 - **Sammelziele:** Wer alle drei Skins einer Figur hat, bekommt einen Erfolg und die Figur einen Titel (z. B. „Meisterin der Esse“ für Borga). Der Titel steht in der Sammlung und bei der Figurenwahl. Dazu kommen Erfolge für alle Tier-Skins und für alle Skins (`achievements.json`, `bedingung.skins`).
 
+## Schritt für Schritt freischalten
+
+- Die erste Reise bleibt einfach: Rucksack, Laden und Kampf. Das Info-Feld zeigt nur Leben, Schaden und Block.
+- Nach der ersten Reise (gewonnen oder verloren) sind die **Artefakte** frei, nach der ersten geschafften Reise die **Endlos-Wacht** und die **Glutstufen** (js/glut.js: artefakteFrei, wachtFrei, neueStufen). Beides wird am Ende des Laufs mit „Neu freigeschaltet!“ gefeiert.
+- Am Ende jedes Laufs steht ein **nächstes Ziel** (naechstesZiel), zum Beispiel „Gewinne eine Reise auf Glut 2“.
+
 ## Rucksack in der freien Welt
 
 - In den freien Welten (Kleinwurzel, Hrossmark, Zwergenmine) steht oben der Knopf „Rucksack“. Die Welt hält an, und der gewohnte Rucksack-Bildschirm erscheint: umräumen, aus dem Lager holen, verkaufen, auch kaufen. „Zurück in die Welt“ führt genau dorthin zurück.

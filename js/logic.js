@@ -388,11 +388,11 @@ export function finishBattle(run, items, regions, won, enemyName, rng = null) {
   rollShop(run, items, regions, false, rng);
   for (const s of run.shop) if (s) s.locked = false;
   run.queue = [];
-  if (run.wacht) { if (won && warBoss) run.queue.push('artefakt-gross'); run.queue.push(briefAmMorgen(run, rng) ? 'brief' : 'begegnung'); return; }
+  if (run.wacht) { if (won && warBoss && run.mitArtefakten) run.queue.push('artefakt-gross'); run.queue.push(briefAmMorgen(run, rng) ? 'brief' : 'begegnung'); return; }
   if (isRegionStart(run.day, regions)) run.queue.push('gebiet');
   // Ankunft im zweiten Gebiet: Unterklasse wählen
   if (regions[1] && run.day === regions[1].tage[0] && !run.unterklasse) run.queue.push('unterklasse');
-  if (won && warBoss) run.queue.push('artefakt-gross'); // Schatz des Anführers (js/artefakte.js)
+  if (won && warBoss && run.mitArtefakten) run.queue.push('artefakt-gross'); // Schatz des Anführers (js/artefakte.js)
   // Minispiel „Die verstreuten Runen“ am Morgen nach Tag 4 und Tag 7 (MINISPIEL.md)
   if (runenTage(run).includes(run.day)) run.queue.push('runen');
   if (run.day === TOR.tag) run.queue.push('tor'); // Rätseltor der Zwergenmine (js/raetseltor.js)

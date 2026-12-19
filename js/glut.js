@@ -88,3 +88,23 @@ export function merkeWacht(profil, run) {
   profil.wachtRekord = s;
   return true;
 }
+
+// Schritt für Schritt freischalten (Simon, 19.12.2026): erst Rucksack, Laden, Kampf.
+// Artefakte ab der zweiten Reise, Endlos-Wacht und Glut nach dem ersten Sieg. Das Info-Feld ist bis dahin einfach.
+export const artefakteFrei = (profil) => !!profil?.artefakteFrei || (profil?.stats?.laeufe || 0) >= 1;
+export const wachtFrei = (profil) => !!profil?.wachtFrei || (profil?.glutFrei || 0) > 0;
+// Nach einem Lauf: was jetzt neu ist (und merken). vorher: { artefakte, wacht } vor dem Abschluss des Laufs
+export function neueStufen(profil, run, vorher) {
+  if (!run || run.tutorial || run.woche) return {};
+  profil.artefakteFrei = true;
+  if (run.over === 'won') profil.wachtFrei = true;
+  return { artefakte: !vorher.artefakte, wacht: run.over === 'won' && !vorher.wacht };
+}
+// Das nächste Ziel, am Ende jedes Laufs: eine klare Aussicht
+export function naechstesZiel(profil) {
+  if (!artefakteFrei(profil)) return 'Beende deine erste Reise. Dann wählst du ab der nächsten Reise ein Artefakt.';
+  if (!wachtFrei(profil)) return 'Schaffe eine ganze Reise. Dann warten die Endlos-Wacht und die erste Glutstufe.';
+  const g = profil.glutFrei || 0;
+  if (g < GLUT_MAX) return `Gewinne eine Reise auf Glut ${g}. Dann ist Glut ${g + 1} frei, und nach dem Sieg wartet ein Runenbeutel.`;
+  return `Schlage deinen Rekord in der Endlos-Wacht: ${profil.wachtRekord || 0} Nächte.`;
+}

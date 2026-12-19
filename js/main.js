@@ -5,7 +5,7 @@ import {
   canPlace, overlapping, findSpot, sizeOf, shuffle, attachTasche, ownedCount, MAX_STERN, STERN_FAKTOR, preisVon, runenTageFuer, RUNEN_ORT, rollShop,
 } from './logic.js';
 import { zeigeArtefaktWahl, artefaktLeiste, artefaktLeisteAn } from './artefakte-ui.js';
-import { GLUT, glutNachSieg, glutEinkommen, starteWacht, wachtMoeglich, merkeWacht, WACHT, istWaechter } from './glut.js';
+import { GLUT, glutNachSieg, glutEinkommen, starteWacht, wachtMoeglich, merkeWacht, WACHT, istWaechter, artefakteFrei, wachtFrei, neueStufen } from './glut.js';
 import {
   GENUS, SIEGEL_BONUS, findFusions, wrongOrderNeighbor, canRotate, nextRot, isNoun, isRune, isVerb, runeBase, starDef, nextLevelId,
 } from './grammar.js';
@@ -381,7 +381,7 @@ function startNewRun(h, b = null, extra = {}) {
   }
   if (G.PROFIL.neuImLaden?.length && !extra.woche) { delete G.PROFIL.neuImLaden; saveProfil(); }
   // Artefakt zum Start: eins aus drei (js/artefakte.js), nach Gebiet, Schicksalsrune usw.
-  if (!G.run.tutorial && G.ARTEFAKTE?.length) G.run.queue.push('artefakt');
+  if (!G.run.tutorial && G.ARTEFAKTE?.length && artefakteFrei(G.PROFIL)) { G.run.mitArtefakten = true; G.run.queue.push('artefakt'); } // ab der zweiten Reise
   if (extra.woche) G.run.woche = extra.woche;
   // Runenbeutel aus Fenwicks Rückblick der letzten Reise (js/rueckblick.js): wartet gleich am Anfang
   if (G.PROFIL.beutelGutschrift && !G.run.tutorial) { for (let i = 0; i < G.PROFIL.beutelGutschrift; i++) schenkeBeutel(G.run); delete G.PROFIL.beutelGutschrift; saveProfil(); }
@@ -984,9 +984,13 @@ function renderSummary(box) {
     [`${sym('block')} Block pro s`, fmt(perSec.block)],
     [`${sym('heilung')} Heilung pro s`, fmt(perSec.heilung)],
   ];
+  if (!artefakteFrei(G.PROFIL) && !run.wacht) { // erste Reise: nur das Wichtigste
+    rows.splice(0, rows.length, rows[0], [`${sym('kampf')} Schaden pro s`, fmt(perSec.schaden)], [`${sym('block')} Block`, `${startblock} + ${fmt(perSec.block)} pro s`]);
+  } else {
   if (glueck) rows.push([`${sym('glueck')} Glück`, `${glueck} %`]);
   if (perSec.gift) rows.push([`${sym('gift')} Gift pro s`, fmt(perSec.gift)]);
   if (perSec.brand) rows.push([`${sym('brand')} Brand pro s`, fmt(perSec.brand)]);
+  }
 
   const reg = region();
   const boss = G.ENEMIES.find((e) => e.id === reg.boss);
@@ -1897,11 +1901,13 @@ function battleOver(won, enemyName) {
     run.abgeschlossen = true;
     const war2 = kapitelFrei(G.PROFIL, 2);
     if (run.over === 'won' && !run.woche) G.PROFIL.rucksack = merkeRucksack(run, G.DEFS); // für die Lieblingsstücke im nächsten Kapitel
+    const vorher = { artefakte: artefakteFrei(G.PROFIL), wacht: wachtFrei(G.PROFIL) };
     G.abschluss = laufAbschluss(G.PROFIL, run, { achievements: G.ACH });
     G.abschluss.kapitelNeu = !war2 && kapitelFrei(G.PROFIL, 2) ? G.KAPITEL[1] : null;
     G.abschluss.erfolge = pruefeErfolge(G.PROFIL, fortschrittCtx());
     // Glutstufen (js/glut.js): Sieg schaltet die nächste frei; ab Glut 1 wartet nach dem Sieg ein Runenbeutel
     G.abschluss.glutNeu = glutNachSieg(G.PROFIL, run);
+    G.abschluss.stufen = neueStufen(G.PROFIL, run, vorher); // Artefakte, Endlos-Wacht: neu freigeschaltet?
     if (run.over === 'won' && run.glut > 0 && !run.woche) G.PROFIL.beutelGutschrift = (G.PROFIL.beutelGutschrift || 0) + 1;
     G.abschluss.frei = pruefeFreischaltungen(G.PROFIL, fortschrittCtx(), G.PROFIL.xp - (G.abschluss.xp?.gesamt || 0));
     // Neu im Laden: Im nächsten Lauf erscheint mindestens einer davon
@@ -1963,6 +1969,7 @@ function beginneWacht() {
   const run = G.run;
   starteWacht(run, herzenMax(run));
   rollShop(run, G.ITEMS, G.REGIONS, true);
+  run.mitArtefakten = true;
   run.queue.push('artefakt-gross'); // Lohn für die geschaffte Reise
   save();
   showGame();
