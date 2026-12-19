@@ -1437,3 +1437,21 @@ body:has(#zauber) #tip-bubble, body:has(#kampf-ergebnis) #tip-bubble { display: 
 .rb-rueckseite.tafel small { text-shadow: 0 1px 3px #000, 0 0 6px #000; }
 .rb-karte.r-skin .rb-rueckseite.tafel { background: none; }
 .rb-rueckseite.tafel small { color: #4a2c14; text-shadow: none; font-weight: 700; }
+/* Begründen (js/begruenden.js): drei Proben untereinander */
+.rs-begruenden .rs-saetze .btn.richtig { background: #3f7a3a; border-color: #2c5a28; color: #fff; }
+.rs-begruenden .rs-saetze .btn.falsch { background: #a8402c; border-color: #7a2e1e; color: #fff; }
+.rs-begruenden .rs-saetze .btn.blass { opacity: .55; }
+/* Fenwicks Rückblick am Ende der Reise (js/rueckblick.js) */
+.rueckblick { display: flex; gap: 10px; align-items: center; margin: 8px 0 0; padding: 6px 12px; border-radius: 12px; background: #fff6dc; border: 2px solid #d9b24a; text-align: left; }
+.rueckblick img { width: 44px; height: auto; flex: none; }
+.rueckblick p { margin: 0; flex: 1; font-size: 14px; line-height: 1.3; }
+.rueckblick .btn { margin: 0; flex: none; }
+/* Mit Fenwicks Rückblick: das Banner kleiner, damit der Lernbericht sichtbar bleibt */
+.modal-card.ende:has(.rueckblick) .ende-banner { width: min(330px, 55%); }
+.modal-card.ende:has(.rueckblick) .ende-banner span { font-size: 24px; }
+.modal-card.ende:has(.rueckblick) .ende-banner.niederlage { width: min(200px, 40%); }
+.modal-card.ende:has(.rueckblick) .ende-banner.niederlage span { font-size: 18px; }
+/* Titel aus den Sammelzielen der Skins */
+.sam-titel { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; padding: 1px 10px; border-radius: 999px; background: #f6d77a; color: #5a3a0a; font-size: 13px; font-weight: 700; }
+.sam-titel svg, .sam-titel img { width: 16px; height: 16px; }
+.figur-titel { font-size: 13px; font-weight: 700; color: #ffd77a; text-shadow: 0 1px 3px #000, 0 0 6px #000; margin-top: -2px; }

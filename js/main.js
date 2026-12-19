@@ -24,6 +24,8 @@ import { folge } from './posen.js';
 import { zeigeRaetseltor } from './raetseltor.js';
 import { zeigeHalt, zeigeBeute } from './halte.js';
 import { zeigeBeutel, beutelLeiste } from './runenbeutel-ui.js';
+import { schenkeBeutel } from './runenbeutel.js';
+import { skinTitel } from './skins.js';
 import { zeigeUebergang, nachtText, morgenText, schwebelicht, haendlerAufstellen, haendlerSagt } from './stimmung.js';
 import {
   $, fmt, fullName, genusChip, toast, bump, openModal, closeModal, modal, itemEl, buildGrid, drawItems, mergeAnimation, syncGold, iconHtml, baenderEinpassen,
@@ -269,6 +271,7 @@ function showHeroes() {
       <div class="figur-bild">${figurBild(h.id) ? `<img src="${figurBild(h.id)}" alt="">` : ''}${frei ? '' : `<span class="figur-schloss">${sym('schloss')}</span>`}</div>
       ${pokalAbzeichen(h.id)}
       <div class="figur-name">${frei ? h.kurz : '???'}</div>
+      ${frei && skinTitel(G.PROFIL, h.id, G.ACH.erfolge) ? `<div class="figur-titel">${skinTitel(G.PROFIL, h.id, G.ACH.erfolge)}</div>` : ''}
       <div class="figur-rolle">${frei ? h.rolle : bedingungText(h.freischaltung, fortschrittCtx())}</div>`;
     card.onclick = (e) => { e.stopPropagation(); zeigeFigur(h, frei); };
     box.append(card);
@@ -370,6 +373,8 @@ function startNewRun(h, b = null, extra = {}) {
     einstieg: extra.woche ? 1 : einstiegFaktor(G.PROFIL.stats?.laeufe || 0) });
   if (G.PROFIL.neuImLaden?.length && !extra.woche) { delete G.PROFIL.neuImLaden; saveProfil(); }
   if (extra.woche) G.run.woche = extra.woche;
+  // Runenbeutel aus Fenwicks Rückblick der letzten Reise (js/rueckblick.js): wartet gleich am Anfang
+  if (G.PROFIL.beutelGutschrift && !G.run.tutorial) { for (let i = 0; i < G.PROFIL.beutelGutschrift; i++) schenkeBeutel(G.run); delete G.PROFIL.beutelGutschrift; saveProfil(); }
   schaetzeLernstand(G.PROFIL, rangVon(G.PROFIL.xp, G.ACH.raenge).nr, G.THEMEN.themen.map((t) => t.id));
   selected = null;
   showGame();

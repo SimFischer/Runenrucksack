@@ -291,6 +291,62 @@
       "bedingung": {
         "rang": 5
       }
+    },
+    {
+      "id": "skins-borga",
+      "name": "Meisterin der Esse",
+      "text": "Finde alle drei Skins von Borga. Dann trägt Borga diesen Titel.",
+      "bedingung": {
+        "skins": "borga"
+      }
+    },
+    {
+      "id": "skins-eadrun",
+      "name": "Reiterin aller Winde",
+      "text": "Finde alle drei Skins von Eadrun. Dann trägt Eadrun diesen Titel.",
+      "bedingung": {
+        "skins": "eadrun"
+      }
+    },
+    {
+      "id": "skins-faelith",
+      "name": "Hüterin der Wälder",
+      "text": "Finde alle drei Skins von Faelith. Dann trägt Faelith diesen Titel.",
+      "bedingung": {
+        "skins": "faelith"
+      }
+    },
+    {
+      "id": "skins-theron",
+      "name": "Hauptmann der Wache",
+      "text": "Finde alle drei Skins von Theron. Dann trägt Theron diesen Titel.",
+      "bedingung": {
+        "skins": "theron"
+      }
+    },
+    {
+      "id": "skins-ysolde",
+      "name": "Ritterin des Lichts",
+      "text": "Finde alle drei Skins von Ysolde. Dann trägt Ysolde diesen Titel.",
+      "bedingung": {
+        "skins": "ysolde"
+      }
+    },
+    {
+      "id": "skins-tiere",
+      "name": "Die ganze Tierschar",
+      "text": "Finde alle Skins der Begleiter-Tiere.",
+      "bedingung": {
+        "skins": "tiere"
+      }
+    },
+    {
+      "id": "skins-alle",
+      "name": "Legendäre Sammlung",
+      "text": "Finde alle Skins aus den Runenbeuteln.",
+      "bedingung": {
+        "skins": "alle"
+      }
     }
   ]
 }

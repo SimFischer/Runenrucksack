@@ -466,6 +466,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
       bild: teile.mueller ? 'assets/' + teile.mueller : null,
       planke: teile.planke ? 'assets/' + teile.planke : null,
       gold: () => { bruecke.gold++; },
+      klasse: einstellungen().klassenstufe, rune: () => beutelRune(true, true),
       zurueck: () => {
         zaehler();
         if (!brueckeOffen()) {
@@ -531,6 +532,7 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
     zeigeSchwertaufgabe(el, t, {
       bild: t.figur ? bauBild(t.figur.bild) : null, teilBild: bauBild(t.id),
       gold: () => { schwert.gold++; },
+      klasse: einstellungen().klassenstufe, rune: () => beutelRune(true, true),
       zurueck: () => {
         zaehler();
         if (t.da) nachricht(schwertTeile() === 3 ? 'Du hast alle drei Teile! Lauf jetzt zum Schmied hinter dem Palisadenzaun.' : `Du hast ${schwertTeile()} von 3 Schwertteilen. Die anderen findest du auf der kleinen Karte.`, 'gut', 6000);

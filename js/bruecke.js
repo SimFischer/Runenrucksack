@@ -10,6 +10,7 @@ export const MERKMALE = [
 export const PLANKEN = 3;
 // Klasse 7 und 8 und Oberstufe: schwierigere Sätze (js/faelle-oben.js)
 import { SAETZE_OBEN, satzMitGruppe } from './faelle-oben.js';
+import { sollBegruenden, begruendungFuer, zeigeBegruendung } from './begruenden.js';
 // Zuerst stehen nur die Fachbegriffe da. Nach so vielen Fehlversuchen darf man sich Hilfe holen (Kasusfragen,
 // deutsche Begriffe und Tipps zum Satz) – freiwillig und für jede Planke neu.
 export const HILFE_AB = 2;
@@ -81,7 +82,8 @@ export function runduebers(pfad, b) {
 
 // Das Fenster. stand: { planken, fertig, fehler (Fehlversuche an dieser Planke), hilfeFrei } bleibt erhalten, wenn man zwischendurch weggeht.
 // zurueck(): Fenster ist zu (stand.fertig sagt, wie weit die Brücke ist). gold(): eine Planke gleich beim ersten Mal
-export function zeigeBruecke(el, stand, { bild = null, planke = null, gold, zurueck }) {
+// klasse: ab 7 fragt der Müller ab und zu, woran man es erkannt hat (js/begruenden.js); rune(): richtig begründet
+export function zeigeBruecke(el, stand, { bild = null, planke = null, gold, zurueck, klasse = 5, rune = () => {} }) {
   const box = document.createElement('div');
   box.className = 'rs-kampf rs-bruecke';
   el.appendChild(box);
@@ -112,6 +114,8 @@ export function zeigeBruecke(el, stand, { bild = null, planke = null, gold, zuru
       if (hilfen.length) { stand.fehler++; if (stand.fehler >= HILFE_AB) stand.hilfeFrei = true; for (const h of hilfen) delete wahl[h.id]; } else {
         if (!stand.fehler) gold();
         stand.fertig++; stand.fehler = 0; wahl = {}; hilfeAn = false;
+        const b = sollBegruenden(klasse, { schonGefragt: stand.begruendet || 0, letzte: stand.fertig >= PLANKEN }) && begruendungFuer(p);
+        if (b) { stand.begruendet = (stand.begruendet || 0) + 1; zeigeBegruendung(box, b, { wer: 'Der Müller', weiter: (gut) => { if (gut) rune(); zeichne(); } }); return; }
       }
       zeichne();
     };

@@ -45,6 +45,15 @@ export const SKINS = [
   S('falke', 'waechter', 'tier', 'Wächterfalke', 'Mit Lederhaube, kleinem Brustpanzer und Silberbeschlägen an den Flügeln.', 'grayscale(.5) contrast(1.15)', '#c9d6e8'),
 ];
 export const SKIN = Object.fromEntries(SKINS.map((s) => [s.id, s]));
+// Sammelziel (achievements.json, bedingung.skins): alle Skins einer Figur, aller Tiere ("tiere") oder alle ("alle")
+export function skinsVollstaendig(profil, ziel) {
+  const besitz = new Set(profil?.skins || []);
+  const teil = SKINS.filter((s) => (ziel === 'alle' ? true : ziel === 'tiere' ? s.fuer !== 'held' : s.ziel === ziel));
+  return teil.length > 0 && teil.every((s) => besitz.has(s.id));
+}
+// Titel einer Figur, wenn alle ihre Skins gefunden sind (Name des Erfolgs)
+export const skinTitel = (profil, ziel, erfolge = []) => (skinsVollstaendig(profil, ziel) ? erfolge.find((e) => e.bedingung?.skins === ziel)?.name || '' : '');
+
 export const SKIN_BITS = 29;
 
 // Getragener Skin einer Figur (ziel = Figur-id): nur, wenn er gefunden ist. profil: { skins, skinWahl }

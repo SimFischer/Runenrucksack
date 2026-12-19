@@ -3,6 +3,7 @@
 // Regeln und Sätze ohne Bildschirm (testbar); das Fenster dazu baut zeigeSchwertaufgabe.
 import { HILFE_AB, satzMitGruppe as S } from './bruecke.js';
 import { SAETZE_OBEN, NOMEN_OBEN, INSCHRIFTEN_OBEN } from './faelle-oben.js';
+import { sollBegruenden, begruendungFuer, zeigeBegruendung } from './begruenden.js';
 // Klassenstufe 5, 7 oder 11: in den höheren Klassen schwierigere Sätze, schwache Nomen und Inschriften
 const stufe = (klasse) => (klasse >= 11 ? 11 : klasse >= 7 ? 7 : 5);
 
@@ -145,7 +146,8 @@ export const klingeFrage = (s) => s.frage.replace(/^(Wer|Wen|Was) /, () => ({ N:
 
 // Das Fenster zu einem Schwertteil. teil bleibt erhalten, wenn man zwischendurch weggeht. gold(): eine Aufgabe gleich beim
 // ersten Mal richtig; zurueck(): Fenster ist zu (teil.da sagt, ob das Teil gefunden ist)
-export function zeigeSchwertaufgabe(el, teil, { bild, teilBild, gold, zurueck }) {
+// klasse: ab 7 fragt der Schmied nach der Klinge ab und zu, woran man es erkannt hat (js/begruenden.js); rune(): richtig begründet
+export function zeigeSchwertaufgabe(el, teil, { bild, teilBild, gold, zurueck, klasse = 5, rune = () => {} }) {
   const box = document.createElement('div');
   box.className = 'rs-kampf rs-bruecke rs-schwert';
   el.appendChild(box);
@@ -201,6 +203,9 @@ export function zeigeSchwertaufgabe(el, teil, { bild, teilBild, gold, zurueck })
         lob = richtig(a);
         teil.runde++; teil.fehler = 0; teil.hilfeFrei = false; hilfeAn = false; meldung = '';
         if (teil.runde >= teil.aufgaben.length) teil.da = true;
+        const anders = a.art === 'klinge' && a.saetze.find((x) => x.kasus === a.eins);
+        const b = anders && sollBegruenden(klasse, { schonGefragt: teil.begruendet || 0, letzte: teil.da }) && begruendungFuer(anders, { mitArtikel: false });
+        if (b) { teil.begruendet = (teil.begruendet || 0) + 1; wahl = {}; zeigeBegruendung(box, b, { wer: 'Der Schmied', weiter: (gut) => { if (gut) rune(); zeichne(); } }); return; }
       } else {
         teil.fehler++;
         if (teil.fehler >= HILFE_AB) teil.hilfeFrei = true;

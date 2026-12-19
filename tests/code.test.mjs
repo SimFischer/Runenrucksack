@@ -271,8 +271,8 @@ test('Klassen-Code: THEMEN-…, kurz, exakt dieselben Einstellungen, Tippfehler 
 
 test('Dichte Listen werden als Bitfeld gespeichert (voller Fortschritt bleibt abschreibbar)', () => {
   const p = voll();
-  // mit allen Regelkarten, vollem Lernstand und Klassen-Einstellungen (zusammen etwa 22 Byte mehr)
-  assert.ok(saeubern(alterHeldencode(p, REG)).length < 260, `voller Fortschritt: ${saeubern(alterHeldencode(p, REG)).length} Zeichen`);
+  // mit allen Regelkarten, vollem Lernstand und Klassen-Einstellungen (zusammen etwa 22 Byte mehr) — die alten Codes werden nur noch gelesen; die Sammelziele der Skins stehen weit hinten in registry.json
+  assert.ok(saeubern(alterHeldencode(p, REG)).length < 300, `voller Fortschritt: ${saeubern(alterHeldencode(p, REG)).length} Zeichen`);
   // Mischung: einzelne weit auseinander liegende Einträge bleiben Abstands-Listen
   const q = { ...neuesProfil(), buch: [BUCH.eintraege[0].id, BUCH.eintraege.at(-1).id] };
   assert.deepEqual(norm(leseAltenCode(alterHeldencode(q, REG), REG, DATA).profil), norm(q));

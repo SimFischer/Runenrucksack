@@ -702,6 +702,13 @@
   "thema:stil",
   "regel:stil-vergleich",
   "regel:stil-genitiv",
-  "regel:stil-bezug"
+  "regel:stil-bezug",
+  "erfolg:skins-borga",
+  "erfolg:skins-eadrun",
+  "erfolg:skins-faelith",
+  "erfolg:skins-theron",
+  "erfolg:skins-ysolde",
+  "erfolg:skins-tiere",
+  "erfolg:skins-alle"
  ]
 }

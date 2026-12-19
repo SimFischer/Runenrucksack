@@ -89,6 +89,15 @@ Kampf-Wirkungen gelten nur, wenn das Tier im Rucksack liegt (nicht im Lager). Lo
 - **Neue Skins nur hinten anhängen:** Die Reihenfolge in `js/skins.js` ist die Reihenfolge der Bits im Heldencode (Platz für 29).
 - Logik: `js/runenbeutel.js`, Anzeige: `js/runenbeutel-ui.js`, Tests: `tests/runenbeutel.test.mjs`, Szenen: `beutel-*`.
 
+- **Beutel in den begehbaren Welten:** Die fertige Brücke in Kleinwurzel, das geschmiedete Schwert in Hrossmark und die ganz erkundete Zwergenmine schenken je einen Runenbeutel (`schenkeBeutel`). Runen-Antworten dort zählen auch für den Knoten.
+- **Sammelziele:** Wer alle drei Skins einer Figur hat, bekommt einen Erfolg und die Figur einen Titel (z. B. „Meisterin der Esse“ für Borga). Der Titel steht in der Sammlung und bei der Figurenwahl. Dazu kommen Erfolge für alle Tier-Skins und für alle Skins (`achievements.json`, `bedingung.skins`).
+
+## Begründen und Rückblick
+
+- **Begründen statt raten** (ab Klasse 7, `js/begruenden.js`): Nach einer richtigen Planke an der Brücke oder einer richtigen Schwertaufgabe fragt der Müller oder der Schmied manchmal „Woran hast du es erkannt?“. Zur Wahl stehen drei Frageproben (wer oder was / wen oder was …) oder drei Artikelproben (der / die / das + Nomen). Richtig begründet: eine Rune extra am Runenbeutel. Je Aufgabe kommt die Frage mindestens einmal.
+- **Fenwicks Rückblick** (`js/rueckblick.js`): Am Ende der Reise nennt Fenwick das Thema mit den meisten Fehlern (ab zwei) und bietet fünf Übungsrunen an. Sie zählen für den Lernstand. Sind alle fünf gleich beim ersten Versuch richtig, wartet auf der nächsten Reise ein Runenbeutel. Diese Gutschrift liegt nur auf dem Gerät, nicht im Heldencode.
+- Tests: `tests/begruenden.test.mjs`, Szenen: `begruenden-*`, `rueckblick-*`, `titel-*`.
+
 ## Botschaften lesen (Leseverständnis)
 
 Ab Tag 2 kommt am Morgen mit 50 % Wahrscheinlichkeit (nie zweimal hintereinander) statt der Begegnung ein Brief. Er öffnet sich auf einer Pergamenttafel: links der Text (60–120 Wörter, Schwierigkeit 3 bis 180), rechts nacheinander 1–2 Fragen (Information finden, Schlussfolgern, Wortbedeutung, Reihenfolge, Widerspruch, Stimmung). Richtig: Gegenstand oder Gold aus dem Brief. Falsch: 1 Gold Trost, die Stelle im Text wird markiert („Hier steht es: …“).

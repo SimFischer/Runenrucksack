@@ -5,7 +5,7 @@
 import { G, save, saveProfil, skinGlanz } from './state.js';
 import { laufRng, shopPool } from './logic.js';
 import { BEUTEL, packeBeutel, seltenheitVon, beutelGeleert } from './runenbeutel.js';
-import { SKIN, moeglicheSkins, skinGefunden } from './skins.js';
+import { SKIN, moeglicheSkins, skinGefunden, skinsVollstaendig } from './skins.js';
 import { gewinn } from './encounters.js';
 import { werte, SELTEN } from './halte.js';
 const NAME = { gewoehnlich: 'gewöhnlich', ...SELTEN };
@@ -126,6 +126,9 @@ export function zeigeBeutel(weiter) {
       if (x.skin) {
         const s = SKIN[x.skin];
         skinGefunden(G.PROFIL, s.id, run); // bleibt im Profil und im Heldencode
+        // Sammelziel geschafft (achievements.json, bedingung.skins): der Erfolg gilt sofort, mit Titel
+        const ziele = (G.ACH?.erfolge || []).filter((e) => e.bedingung?.skins && !G.PROFIL.erfolge?.includes(e.id) && skinsVollstaendig(G.PROFIL, e.bedingung.skins));
+        for (const e of ziele) { (G.PROFIL.erfolge ||= []).push(e.id); setTimeout(() => toast(`Neuer Erfolg: ${e.name}! ${e.bedingung.skins === s.ziel ? `${zielName(s, true).replace(/^./, (c) => c.toUpperCase())} trägt jetzt diesen Titel.` : ''}`), 900); }
         saveProfil();
         fertig(G.PROFIL.skinWahl?.[s.ziel] === s.id ? `${s.name}! Ab jetzt trägt ${zielName(s, true)} ihn. In der Sammlung kannst du wechseln.` : `${s.name}! Er liegt jetzt in deiner Sammlung, unter Skins.`);
         return;

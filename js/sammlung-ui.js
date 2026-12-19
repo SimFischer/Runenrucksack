@@ -4,7 +4,7 @@ import { figurFrei, designFrei, bedingungText, rangVon, freieItems } from './for
 import { begleiterFrei } from './begleiter.js';
 import { toast, iconHtml } from './ui.js';
 import { sym } from './symbole.js';
-import { SKINS } from './skins.js';
+import { SKINS, skinTitel } from './skins.js';
 import { skinGlanz } from './state.js';
 
 export const fortschrittCtx = () => ({ achievements: G.ACH, buch: G.BUCH, heroes: G.HEROES, begleiter: G.BEGLEITER, items: G.ITEMS });
@@ -79,7 +79,8 @@ export function zeigeSammlung(zurueck = null) {
             <b>${s ? (da ? s.name : '???') : 'Normal'}</b><small>${s ? (da ? s.text : 'Liegt vielleicht in einem Runenbeutel.') : ''}</small>
             ${da ? `<button class="btn small ${an ? 'primary' : ''}" data-skin="${f.id}:${s ? s.id : ''}" ${an ? 'disabled' : ''}>${an ? 'Getragen' : 'Tragen'}</button>` : ''}</div>`;
         };
-        return `<div class="sam-skinreihe"><header>${f.name}</header><div>${karte(null)}${skins.map(karte).join('')}</div></div>`;
+        const titel = skinTitel(G.PROFIL, f.id, G.ACH.erfolge);
+        return `<div class="sam-skinreihe"><header>${f.name}${titel ? ` <span class="sam-titel">${sym('pokal')} ${titel}</span>` : ''}</header><div>${karte(null)}${skins.map(karte).join('')}</div></div>`;
       }).join('');
     } else {
       inhalt = G.ACH.erfolge.map((e) => {

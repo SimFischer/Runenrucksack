@@ -5,7 +5,10 @@ import { modal, iconHtml } from './ui.js';
 import { figurBild, hintergrundBild } from './state.js';
 import { codeKasten, kopierenAn, aktuellerHeldencode } from './code-ui.js';
 import { themenBericht } from './aufgaben/wahl.js';
-import { sym, bild } from './symbole.js';
+import { sym, bild, FENWICK } from './symbole.js';
+import { saveProfil } from './state.js';
+import { uebungsThema, rueckblickText, uebungFertig, UEBUNG } from './rueckblick.js';
+import { frageImSpiel } from './aufgaben/spiel.js';
 
 const rangBalken = (r) => {
   const von = r.stufeAb ?? r.ab;
@@ -43,20 +46,46 @@ export function zeigeLaufende(run, abschluss, aktionen) {
   ].join('') : '';
   document.getElementById('tip-bubble')?.remove(); // offene Erste-Mal-Tipps gehören zum Lauf
   const code = a ? aktuellerHeldencode() : null;
+  // Fenwicks Rückblick: fünf Übungsrunen zum Thema mit den meisten Fehlern (js/rueckblick.js)
+  const uebung = !run.tutorial && !run.rueckblick ? uebungsThema(themenBericht(run, G.PROFIL, G.THEMEN)) : null;
+  const ueben = async () => {
+    let erste = 0;
+    for (let i = 0; i < UEBUNG.aufgaben; i++) {
+      const e = await frageImSpiel({ kandidaten: [uebung.id], kopf: `Übungsrune ${i + 1} von ${UEBUNG.aufgaben}` });
+      if (e.abgebrochen) break;
+      if (e.richtig && e.ersterVersuch) erste++;
+    }
+    run.rueckblick = { name: uebung.name, ...uebungFertig(G.PROFIL, erste) };
+    saveProfil();
+    zeigeLaufende(run, abschluss, aktionen);
+  };
   const card = modal(`${kopf}
       <div class="ende-spalten">
         <div>${berichtHtml(run, a)}</div>
         <div>${xp}${frei ? `<div class="frei-liste">${frei}</div>` : ''}
           ${code ? `<div class="ende-code"><b>${sym('schloss')} Dein Heldencode</b><small>Damit holst du deinen Rang, deine Figuren, Designs und Skins zurück.</small>${codeKasten(code, true)}</div>` : ''}</div>
       </div>
+      ${rueckblickHtml(run, uebung)}
       <div class="row"><button class="btn primary big" data-act="neu">Neuer Lauf</button><button class="btn" data-act="home">Zum Start</button></div>`,
-  { neu: aktionen.neu, home: aktionen.home }, 'wide ende');
+  { neu: aktionen.neu, home: aktionen.home, ueben }, 'wide ende');
   if (code) kopierenAn(card, code);
   // Feiern nacheinander: neuer Rang, dann jede Freischaltung einzeln
   const feiern = [...(a?.aufgestiegen ? [() => rangFeier(a.nachher, weiterFeiern)] : []), ...freischaltFeiern(a?.frei),
     ...(a?.kapitelNeu ? [() => feier({ titel: `Kapitel ${a.kapitelNeu.nr} ist frei!`, name: a.kapitelNeu.name, bildHtml: `<img class="feier-bild breit" src="${hintergrundBild(a.kapitelNeu.bild)}" alt="">`, text: `${a.kapitelNeu.text} Du darfst drei Stücke aus deinem Rucksack mitnehmen.` }, weiterFeiern)] : [])];
   const weiterFeiern = () => feiern.shift()?.();
-  if (feiern.length) setTimeout(weiterFeiern, 700);
+  if (feiern.length && !run.endeGefeiert) setTimeout(weiterFeiern, 700);
+  run.endeGefeiert = true; // nach den Übungsrunen kommt das Fenster wieder, ohne Feiern
+}
+
+// Fenwicks Rückblick unter dem Lernbericht: das Angebot oder das Ergebnis der Übungsrunen
+function rueckblickHtml(run, uebung) {
+  const r = run.rueckblick;
+  if (r) return `<div class="rueckblick"><img src="${r.beutel ? FENWICK.jubelt : FENWICK.erklaert}" alt=""><p><b>Fenwick:</b> ${r.beutel
+    ? `„Alle ${UEBUNG.aufgaben} Übungsrunen gleich richtig! Auf deiner nächsten Reise wartet ein Runenbeutel auf dich.“`
+    : `„${r.ersteRichtig} von ${UEBUNG.aufgaben} gleich richtig. Gut geübt! Beim nächsten Mal klappt es noch besser.“`}</p></div>`;
+  if (!uebung) return '';
+  return `<div class="rueckblick"><img src="${FENWICK.tipp}" alt=""><p><b>Fenwick:</b> „${rueckblickText(uebung)}“</p>
+    <button class="btn primary" data-act="ueben">Übungsrunen starten</button></div>`;
 }
 
 // Lernbericht: Siege, neue Entdeckungen, „Das sitzt schon“ und „Das üben wir noch“ – freundlich, ohne Noten.

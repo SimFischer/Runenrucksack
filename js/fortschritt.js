@@ -4,6 +4,7 @@
 
 import { zuendeAn, setzeStein } from './kapitel.js';
 import { zaehleBeutel } from './runenbeutel.js';
+import { skinsVollstaendig } from './skins.js';
 
 export function neuesProfil() {
   return {
@@ -203,6 +204,7 @@ export function erfolgErfuellt(b, profil, ctx) {
     return b.alle ? n === passend.length && n > 0 : n >= b.min;
   }
   if (b.figurSiege) return (ctx.heroes || []).every((h) => profil.figurSiege.includes(h.id));
+  if (b.skins) return skinsVollstaendig(profil, b.skins); // Sammelziele der Skins (js/skins.js)
   return erfuellt(b, profil, ctx); // rang, buch, seite, gewonnen
 }
 
