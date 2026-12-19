@@ -19,7 +19,11 @@ const BOGEN2 = {
 // Ganze Figur größer zeigen: Anführer und starke Orks überragen den Helden
 const GROESSE = { drachenwurm: 1.3, 'stark-duramar': 1.2, hoehlenork: 1.06, rammbock: 1.12, 'stark-aldamar': 1.18, kriegsherr: 1.24 };
 export const posenBild = (name) => { const f = G.BILDER.ui?.flaechen || {}, p = f[mitSkin(G.PROFIL, name, (x) => f[x])]; return p ? 'assets/' + p : null; }; // mit Skin aus dem Runenbeutel (js/skins.js)
+// Posen, die vorerst nicht gezeigt werden: der Adler hebt beim Helfen einen einzelnen Flügel nach vorn – das erinnert
+// an einen verbotenen Gruß. Bis das neue Bild da ist (PROMPTS-RUNENBEUTEL.md, Paket 5), hilft er aus der Standpose.
+export const ERSATZ = { 'helfer/adler': { 2: 0 } };
 export function setzePose(el, name, nr, um = false) {
+  nr = ERSATZ[name]?.[nr] ?? nr;
   const id = name.split('/')[1], zwei = nr > 3;
   const [k, dy] = zwei ? [BOGEN2[id]?.[nr - 4] || 1, 0] : KORREKTUR[name]?.[nr] || [1, 0], f = k * (GROESSE[id] || 1);
   if (name.startsWith('kampf/')) el.style.backgroundImage = `url('${posenBild(zwei ? 'kampf2/' + id : name)}')`;

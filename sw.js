@@ -6,7 +6,7 @@
 
 // Stand der Pakete: Name: [Prüfsumme, Bytes] (trägt tools/packen.mjs ein)
 const STAND = {
-  'code': ['ca285ec6cf', 2063970],
+  'code': ['ee3f9a01dc', 2072665],
   'grund': ['78aa313fc8', 6736285],
   'geschichte': ['91a688fb69', 3015302],
   'wege': ['1393bd3dd7', 3108841],
@@ -267,6 +267,7 @@ const FILES = [
   'js/bruecke.js',
   'js/begruenden.js',
   'js/rueckblick.js',
+  'js/beutel-erklaerung.js',
   'js/fundstuecke.js',
   'js/runen.js',
   'js/runenbeutel.js',

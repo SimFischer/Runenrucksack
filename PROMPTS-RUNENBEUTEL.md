@@ -157,3 +157,43 @@ Pro Seltenheit anhängen:
 - episch: `Dark violet amethyst stone, rune and edge glow purple, small floating purple motes.`
 - legendär: `Polished stone with gold inlay along the border, rune and edge glow golden orange, strong golden light rays.`
 - skin: `Pearl-white moonstone with a silver rim, rune shimmers in shifting rainbow colours, sparkling stars around it, the most magical of all five.`
+
+## Paket 5: Satzzauber-Posen (Tier-Skins und neuer Adler)
+
+Im Satzzauber springen die Tiere mit vier Posen ins Bild: steht, greift an, hilft (heilt oder schützt), wird getroffen.
+Bisher gibt es diese Posen nur in der normalen Gestalt. Mit diesen Bildern erscheint im Satzzauber der Skin, den das Kind trägt.
+Einbauen: Bilder nach `assets/roh/ui/` legen, dann `node tools/zerschneide.mjs skins`.
+
+### 5a: Die 12 Tier-Skins (je Skin ein Auftrag)
+
+| Datei | Wie die Vorlage |
+|---|---|
+| `ui/helfer-<skin>.png` | das Tier in `assets/roh/ui/helfer-2.png` (Rabe, Falke, Eule, Pony) oder `helfer-1.png` (Fuchs, Igel): **eine** Reihe mit vier Posen |
+
+```text
+Redraw ONE row of my fantasy RPG for children aged 10 to 12: the <TIER> in its rare, legendary form <SKIN>. It must clearly be the SAME animal with the SAME four poses as in the original row: 1 stands calmly, 2 attacks, 3 helps (heals or protects), 4 is hit. Only the outfit changes, exactly as in its legendary form (see assets/ui/begleiter/<SKIN>.webp and assets/ui/laufen/tier-<SKIN>.webp in the repository SimFischer/Runenrucksack).
+
+STYLE AND LAYOUT: exactly as in assets/roh/ui/helfer-1.png and helfer-2.png in the repository: same drawing style, same size of the animal, four poses side by side in ONE row (1600 x 512, each pose 400 x 512), facing right, fully TRANSPARENT background, no lines between the cells. No text.
+
+POSE 3 (helps): the animal stays calm and friendly; soft golden light or small glowing runes float around it. NO single wing, paw or arm raised forward or upward.
+```
+
+Für `<SKIN>` und `<TIER>` dieselbe Liste wie in Paket 3. Die Beschreibung der Gestalt steht dort auch.
+
+### 5b: Neuer Adler (wichtig)
+
+Beim Helfen hebt der Adler bisher **einen einzelnen Flügel schräg nach vorn oben**. Das kann an einen verbotenen Gruß erinnern.
+Bis das neue Bild da ist, zeigt das Spiel stattdessen die ruhige Standpose (`ERSATZ` in `js/posen.js`). Nach dem Einbau dort den Eintrag löschen.
+
+| Datei | Wie die Vorlage |
+|---|---|
+| `ui/helfer-adler.png` | der Adler in `assets/roh/ui/helfer-3.png`: **eine** Reihe mit vier Posen |
+
+```text
+Redraw ONE row of my fantasy RPG for children aged 10 to 12: the eagle from assets/roh/ui/helfer-3.png (repository SimFischer/Runenrucksack). Keep poses 1, 2 and 4 exactly as they are. Only replace POSE 3 (the eagle helps: heals or protects).
+
+NEW POSE 3: the eagle sits upright with BOTH wings spread wide and low to the sides, like a protective shelter, symmetrical, wing tips pointing down and outwards. A soft golden shield of light glows in front of its chest. Head slightly lowered, calm and kind.
+IMPORTANT: NO single wing raised forward or upward, no gesture that looks like a raised arm or a salute.
+
+STYLE AND LAYOUT: same drawing style, same size, four poses side by side in ONE row (1600 x 512, each pose 400 x 512), facing right, fully TRANSPARENT background, no lines between the cells. No text.
+```

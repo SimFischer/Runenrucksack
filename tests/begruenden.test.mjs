@@ -90,3 +90,20 @@ test('Satzglieder Klasse 5: jeder Satz hat ein Subjekt, das Prädikat an zweiter
   for (const x of ['A', 'D', 'Z', 'O', 'G', 'W']) assert.ok(zahl(x) >= 5, `${x}: ${zahl(x)} Sätze`);
   assert.ok(saetze.filter((s) => s.glieder.filter((g) => g.rolle === 'P').length === 2).length >= 8);
 });
+
+test('Runenbeutel-Erklärung: einmal von selbst bei der ersten Rune, nie im Tutorial; Antippen des Beutels zeigt sie auch', async () => {
+  const { sollBeutelErklaeren, SCHRITTE } = await import('../js/beutel-erklaerung.js');
+  assert.equal(SCHRITTE.length, 4);
+  assert.equal(sollBeutelErklaeren({}, { beutel: { an: 0 } }), false);
+  assert.equal(sollBeutelErklaeren({}, { beutel: { an: 1 } }), true);
+  assert.equal(sollBeutelErklaeren({ beutelErklaert: true }, { beutel: { an: 1 } }), false);
+  assert.equal(sollBeutelErklaeren({}, { tutorial: true, beutel: { an: 1 } }), false);
+  const ui = readFileSync(new URL('../js/runenbeutel-ui.js', import.meta.url), 'utf8');
+  assert.match(ui, /bereit \? oeffnen\(\) : zeigeBeutelErklaerung\(\)/);
+});
+
+test('Adler: die Pose mit dem gehobenen Flügel wird nicht gezeigt, bis das neue Bild da ist', () => {
+  const p = readFileSync(new URL('../js/posen.js', import.meta.url), 'utf8');
+  assert.match(p, /ERSATZ = \{ 'helfer\/adler': \{ 2: 0 \} \}/);
+  assert.match(p, /nr = ERSATZ\[name\]\?\.\[nr\] \?\? nr;/);
+});

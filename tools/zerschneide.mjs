@@ -252,7 +252,11 @@ if (process.argv[2] === 'skins') {
     ? [{ datei: `laufen-${s.id}.png`, id: 'laufen/' + s.id, breite: 768, qualitaet: 0.85 },
       { datei: `kampf-${s.id}.png`, id: 'kampf/' + s.id, breite: 1920, qualitaet: 0.8, zeile: [0, 640] },
       { datei: `kampf2-${s.id}.png`, id: 'kampf2/' + s.id, breite: 1920, qualitaet: 0.8, zeile: [0, 640] }]
-    : [{ datei: `laufen-tier-${s.id}.png`, id: 'laufen/tier-' + s.id, breite: 768, qualitaet: 0.85 }]))
+    : [{ datei: `laufen-tier-${s.id}.png`, id: 'laufen/tier-' + s.id, breite: 768, qualitaet: 0.85 },
+      // Satzzauber: ein Streifen mit vier Posen (steht, greift an, hilft, wird getroffen), wie assets/ui/helfer/<tier>.webp
+      { datei: `helfer-${s.id}.png`, id: 'helfer/' + s.id, breite: 1600, qualitaet: 0.82 }]))
+    // Neuer Adler-Streifen (ohne gehobenen Flügel): helfer-adler.png ersetzt helfer/adler
+    .concat([{ datei: 'helfer-adler.png', id: 'helfer/adler', breite: 1600, qualitaet: 0.82 }])
     .filter((e) => existsSync(ROH + 'ui/' + e.datei));
   // Begleiter-Bild der Tier-Skins: assets/roh/begleiter-<skin-id>.png → ui/begleiter/<skin-id>.webp
   const tiere = SKINS.filter((s) => s.fuer !== 'held' && existsSync(ROH + `begleiter-${s.id}.png`))

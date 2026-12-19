@@ -11,6 +11,7 @@ import { werte, SELTEN } from './halte.js';
 const NAME = { gewoehnlich: 'gewöhnlich', ...SELTEN };
 import { openModal, closeModal, fullName, iconHtml, bump, toast } from './ui.js';
 import { sym, bild, FENWICK } from './symbole.js';
+import { zeigeBeutelErklaerung, sollBeutelErklaeren } from './beutel-erklaerung.js';
 
 const PAUSE = (ms) => new Promise((r) => setTimeout(r, ms));
 const ruhig = () => matchMedia('(prefers-reduced-motion: reduce)').matches || G.ohneUebergang;
@@ -42,7 +43,13 @@ export function beutelLeiste(el, oeffnen) {
   el.classList.toggle('bereit', !!b.bereit);
   el.innerHTML = `${kleinerBeutel(b.an)}<span class="rb-pips">${Array.from({ length: BEUTEL.runen }, (_, i) => `<i class="${i < b.an ? 'an' : ''}"></i>`).join('')}</span>`;
   el.setAttribute('aria-label', `Runenbeutel: ${b.an} von ${BEUTEL.runen} Runen leuchten`);
-  el.onclick = () => (G.run.beutel?.bereit ? oeffnen() : toast(`Runenbeutel: ${b.an} von ${BEUTEL.runen} Runen leuchten. Jede Aufgabe, die beim ersten Versuch stimmt, lässt eine Rune leuchten. Ein Fehler lässt eine erlöschen. Leuchten alle fünf, geht der Beutel auf.`));
+  // Noch zu: Fenwick erklärt den Beutel (js/beutel-erklaerung.js)
+  el.onclick = () => (G.run.beutel?.bereit ? oeffnen() : zeigeBeutelErklaerung());
+  // Die erste Rune leuchtet: einmal die Erklärung, sobald gerade kein Fenster und keine Aufgabe offen ist
+  if (sollBeutelErklaeren(G.PROFIL, run)) setTimeout(() => {
+    if (!sollBeutelErklaeren(G.PROFIL, G.run) || document.getElementById('modal')?.hidden === false || document.querySelector('.af-fenster')) return;
+    G.PROFIL.beutelErklaert = true; saveProfil(); zeigeBeutelErklaerung();
+  }, 900);
   if (b.bereit && !b.gemeldet) { b.gemeldet = true; save(); toast('Alle fünf Runen leuchten! Der Knoten am Runenbeutel ist aufgegangen.'); }
 }
 

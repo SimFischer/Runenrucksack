@@ -1459,3 +1459,41 @@ body:has(#zauber) #tip-bubble, body:has(#kampf-ergebnis) #tip-bubble { display: 
 .af-wort { align-items: baseline; }
 .af-luecke { height: auto; line-height: 1.15; padding-bottom: 2px; }
 .af-luecke:empty::before { content: '\00a0'; }
+/* Fenwick erklärt den Runenbeutel (js/beutel-erklaerung.js) */
+.modal-card.beutel-erklaerung { max-width: 620px; }
+.be-karte { text-align: center; }
+.be-karte h2 { margin: 0 0 6px; }
+.be-buehne { position: relative; height: 190px; display: flex; align-items: center; justify-content: center; gap: 18px; }
+.be-beutel { height: 150px; filter: drop-shadow(0 6px 8px rgba(0,0,0,.35)); }
+.be-runen { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; }
+.be-runen i { width: 22px; height: 22px; border-radius: 50%; background: #5b4a3a; border: 2px solid #2e2216; box-shadow: inset 0 2px 3px rgba(0,0,0,.5); }
+.be-runen i.an { animation: be-an .5s calc(var(--i) * .45s + .3s) both; }
+.be-runen i.aus { background: #ffd34d; animation: be-aus .6s 1s both; }
+@keyframes be-an { from { background: #5b4a3a; box-shadow: none; transform: scale(1); } 60% { transform: scale(1.35); } to { background: #ffd34d; box-shadow: 0 0 12px 4px rgba(255, 211, 77, .8); transform: scale(1); } }
+@keyframes be-aus { 0% { background: #ffd34d; box-shadow: 0 0 12px 4px rgba(255,211,77,.8); } 40% { transform: scale(1.25) rotate(8deg); } 100% { background: #5b4a3a; box-shadow: none; transform: scale(.9); } }
+.be-buehne.knoten .be-beutel { position: absolute; }
+.be-buehne.knoten .be-beutel:not(.auf) { animation: be-weg .4s 1.4s both, rb-wackel 1.4s both; }
+.be-buehne.knoten .be-beutel.auf { animation: be-her .7s 1.6s both; }
+.be-buehne.knoten .be-runen i { background: #ffd34d; box-shadow: 0 0 12px 4px rgba(255, 211, 77, .8); }
+@keyframes be-weg { to { opacity: 0; transform: scale(.9); } }
+@keyframes be-her { from { opacity: 0; transform: scale(.85); } 60% { transform: scale(1.1); filter: drop-shadow(0 0 26px #ffd34d); } to { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 14px #ffd34d); } }
+.be-tafel { position: relative; width: 108px; height: 160px; perspective: 600px; animation: be-schweben 2.4s calc(var(--i) * .3s) ease-in-out infinite alternate; }
+.be-tafel .be-rueck, .be-tafel .be-vorn { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 12px; }
+.be-tafel .be-rueck { object-fit: contain; filter: drop-shadow(0 0 10px rgba(255, 211, 77, .6)); animation: be-dreh1 .6s calc(var(--i) * .6s + 1s) both; }
+.be-tafel .be-vorn { display: flex; align-items: center; justify-content: center; background: #fff6dc; border: 3px solid #d9b24a; font-weight: 800; font-size: 17px; color: #4a2c14; animation: be-dreh2 .6s calc(var(--i) * .6s + 1s) both; }
+.be-tafel:nth-child(3) .be-vorn { background: radial-gradient(circle at 50% 40%, #ffe9a8, #e0a526); box-shadow: 0 0 18px 4px rgba(255, 211, 77, .8); }
+@keyframes be-dreh1 { from { transform: rotateY(0); } to { transform: rotateY(180deg); } }
+@keyframes be-dreh2 { from { transform: rotateY(-180deg); } to { transform: rotateY(0); } }
+@keyframes be-schweben { to { translate: 0 -6px; } }
+.be-text { display: flex; gap: 12px; align-items: center; text-align: left; margin: 8px 0 6px; }
+.be-text img { width: 70px; flex: none; }
+.be-text p { margin: 0; font-size: 16px; line-height: 1.4; }
+.be-punkte { display: flex; justify-content: center; gap: 8px; margin: 4px 0 10px; }
+.be-punkte i { width: 10px; height: 10px; border-radius: 50%; background: #d8c39a; }
+.be-punkte i.an { background: #8a5a10; }
+@media (prefers-reduced-motion: reduce) { .be-karte * { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; } }
+.be-tafel .be-vorn { flex-direction: column; gap: 6px; }
+.be-tafel .be-vorn small { font-size: 15px; }
+.be-tafel .be-bild { width: 64px; height: 64px; object-fit: contain; }
+.be-tafel .be-bild.skin { height: 96px; width: auto; }
+.be-tafel .be-gold { width: 56px; height: 56px; }

@@ -90,6 +90,7 @@ Kampf-Wirkungen gelten nur, wenn das Tier im Rucksack liegt (nicht im Lager). Lo
 - Logik: `js/runenbeutel.js`, Anzeige: `js/runenbeutel-ui.js`, Tests: `tests/runenbeutel.test.mjs`, Szenen: `beutel-*`.
 
 - **Beutel in den begehbaren Welten:** Die fertige Brücke in Kleinwurzel, das geschmiedete Schwert in Hrossmark und die ganz erkundete Zwergenmine schenken je einen Runenbeutel (`schenkeBeutel`). Runen-Antworten dort zählen auch für den Knoten.
+- **Erklärung:** Leuchtet die erste Rune, erklärt Fenwick den Beutel einmal in vier bewegten Bildern (Runen leuchten, eine erlischt, der Knoten geht auf, drei Runentafeln drehen sich). Antippt man den Beutel, solange er zu ist, kommt die Erklärung wieder (`js/beutel-erklaerung.js`, Szenen `beutel-erklaerung-*`).
 - **Sammelziele:** Wer alle drei Skins einer Figur hat, bekommt einen Erfolg und die Figur einen Titel (z. B. „Meisterin der Esse“ für Borga). Der Titel steht in der Sammlung und bei der Figurenwahl. Dazu kommen Erfolge für alle Tier-Skins und für alle Skins (`achievements.json`, `bedingung.skins`).
 
 ## Begründen und Rückblick

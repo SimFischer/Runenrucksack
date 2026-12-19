@@ -746,6 +746,18 @@ const BILDSCHIRME = [
       const { frageImSpiel } = await import(new URL('js/aufgaben/spiel.js', location.href).href);
       frageImSpiel({ kandidaten: ['steigerung'], format: 'buchstaben' }); await __s(600);
       const __t = [...document.querySelectorAll('.af-tastatur button')]; __t[0]?.click(); await __s(200); if (document.querySelectorAll('.af-luecke').length > 2) { __t[1]?.click(); await __s(200); }` },
+  // Fenwick erklärt den Runenbeutel (js/beutel-erklaerung.js): vier Bilder
+  { name: 'beutel-erklaerung-1', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const { zeigeBeutelErklaerung } = await import(new URL('js/beutel-erklaerung.js', location.href).href); zeigeBeutelErklaerung(); await __s(300);
+      for (let k = 1; k < 1; k++) { document.querySelector('[data-be="weiter"]').click(); await __s(200); } await __s(3800);` },
+  { name: 'beutel-erklaerung-2', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const { zeigeBeutelErklaerung } = await import(new URL('js/beutel-erklaerung.js', location.href).href); zeigeBeutelErklaerung(); await __s(300);
+      for (let k = 1; k < 2; k++) { document.querySelector('[data-be="weiter"]').click(); await __s(200); } await __s(3800);` },
+  { name: 'beutel-erklaerung-3', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const { zeigeBeutelErklaerung } = await import(new URL('js/beutel-erklaerung.js', location.href).href); zeigeBeutelErklaerung(); await __s(300);
+      for (let k = 1; k < 3; k++) { document.querySelector('[data-be="weiter"]').click(); await __s(200); } await __s(3800);` },
+  { name: 'beutel-erklaerung-4', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const { zeigeBeutelErklaerung } = await import(new URL('js/beutel-erklaerung.js', location.href).href); zeigeBeutelErklaerung(); await __s(300);
+      for (let k = 1; k < 4; k++) { document.querySelector('[data-be="weiter"]').click(); await __s(200); } await __s(3800);` },
+  { name: 'beutel-erklaerung-auto', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.run.beutel = { an: 1, offen: 0 }; delete __G.PROFIL.beutelErklaert; window.dispatchEvent(new Event('resize')); document.getElementById('stat-gold')?.click?.(); await __s(300);
+      const __ui = await import(new URL('js/runenbeutel-ui.js', location.href).href); __ui.beutelLeiste(document.getElementById('stat-beutel'), () => {}); await __s(2500);
+      if (!document.querySelector('.be-karte')) throw new Error('keine Erklärung bei der ersten Rune');` },
   { name: 'aufgabe-gross-neben', profil: PROFIL, ohneScroll: true, frei: ['#aufgabe .af-fenster', '#grid-bag'], schritte: `${LAUF}
       const { frageImSpiel } = await import(new URL('js/aufgaben/spiel.js', location.href).href);
       const items = [...document.querySelectorAll('#grid-bag .item')];
