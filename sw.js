@@ -6,7 +6,7 @@
 
 // Stand der Pakete: Name: [Prüfsumme, Bytes] (trägt tools/packen.mjs ein)
 const STAND = {
-  'code': ['f40b3dbedb', 2137659],
+  'code': ['49b911f95c', 2151988],
   'grund': ['17f8fdc90c', 7081261],
   'geschichte': ['91a688fb69', 3015302],
   'wege': ['1393bd3dd7', 3108841],
@@ -515,6 +515,9 @@ const FILES = [
   'js/begleiter.js',
   'js/botschaften.js',
   'js/brief-ui.js',
+  'js/fehlertext.js',
+  'js/fehlertext-ui.js',
+  'js/aufgaben/wiederholung.js',
   'js/wochenrune.js',
   'js/wochenrune-ui.js',
   'js/satzschmiede.js',

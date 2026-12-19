@@ -1633,3 +1633,16 @@ body:has(#zauber) #tip-bubble, body:has(#kampf-ergebnis) #tip-bubble { display: 
 @media (max-width: 1200px) { .rs-titel-lang { display: none } }
 .ende-ziel { margin: 6px 0 0 !important; width: 100%; box-sizing: border-box; text-align: center; padding: 8px 12px; border-radius: 10px; background: rgba(240, 185, 58, .16); border: 1px solid rgba(201, 162, 78, .6); font-family: Andika, "Andika New Basic", sans-serif; font-size: .95em }
 .ende-ziel .sym { width: 1.1em; height: 1.1em; vertical-align: -.2em }
+/* Fehlertext: Pips Schreibheft (js/fehlertext-ui.js) */
+.ft-saetze { margin: 6px 0 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 14px; }
+.ft-saetze li { line-height: 2; }
+.ft-wort { font: inherit; color: inherit; background: none; border: 0; border-bottom: 2px dashed transparent; border-radius: 6px; padding: 1px 2px; margin: 0 -1px; cursor: pointer; }
+.ft-heft { font-size: 21px; }
+@media (max-width: 1100px) { .ft-heft { font-size: 19px; } }
+.ft-wort:hover { background: rgba(240, 185, 58, .2); }
+.ft-wort.gewaehlt { background: #ffe08a; box-shadow: 0 0 0 2px #e0a526; }
+.ft-wort.verbessert { color: #1f7a33; font-weight: 700; border-bottom-color: #1f7a33; cursor: default; }
+.ft-wort.daneben { animation: ft-wackeln .4s; background: rgba(200, 60, 40, .18); }
+@keyframes ft-wackeln { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.ft-fenwick { display: flex; gap: 10px; align-items: center; text-align: left; margin: 0; }
+.ft-fenwick img { width: 64px; height: 64px; object-fit: contain; flex: none; }

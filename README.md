@@ -93,6 +93,11 @@ Kampf-Wirkungen gelten nur, wenn das Tier im Rucksack liegt (nicht im Lager). Lo
 - **Erklärung:** Leuchtet die erste Rune, erklärt Fenwick den Beutel einmal in vier bewegten Bildern (Runen leuchten, eine erlischt, der Knoten geht auf, drei Runentafeln drehen sich). Antippt man den Beutel, solange er zu ist, kommt die Erklärung wieder (`js/beutel-erklaerung.js`, Szenen `beutel-erklaerung-*`).
 - **Sammelziele:** Wer alle drei Skins einer Figur hat, bekommt einen Erfolg und die Figur einen Titel (z. B. „Meisterin der Esse“ für Borga). Der Titel steht in der Sammlung und bei der Figurenwahl. Dazu kommen Erfolge für alle Tier-Skins und für alle Skins (`achievements.json`, `bedingung.skins`).
 
+## Fehlertexte und Wiederholung mit Abstand
+
+- **Pips Schreibheft** (js/fehlertext.js, js/fehlertext-ui.js): Etwa jeder zweite Brief-Halt ist ein Fehlertext. Ist das Lesen ausgeschaltet, ist es immer einer. Pip, Fenwicks Lehrling, hat drei Sätze geschrieben, in jedem steckt ein Fehler aus einem anderen Thema der Klassenstufe (Rechtschreibung, Groß/klein, Fälle, das/dass, Stil). Das Kind tippt das falsche Wort an und wählt die richtige Schreibweise. Gold gibt es je Fehler, der gleich beim ersten Versuch verbessert wurde, dazu einen Bonus, wenn alles gleich richtig war. Jeder Satz zählt für Lernstand und Lernbericht wie eine Aufgabe.
+- **Wiederholung mit Abstand** (js/aufgaben/wiederholung.js): Ein Fehler wird je Thema im Profil gemerkt und kommt nach 1, 3 und 7 Tagen als neue Aufgabe wieder, auch in späteren Läufen. Gleich richtig führt zum nächsten Abstand, wieder falsch beginnt von vorn. Ein kurzer Hinweis sagt dem Kind, dass es eine Wiederholung ist.
+
 ## Schritt für Schritt freischalten
 
 - Die erste Reise bleibt einfach: Rucksack, Laden und Kampf. Das Info-Feld zeigt nur Leben, Schaden und Block.

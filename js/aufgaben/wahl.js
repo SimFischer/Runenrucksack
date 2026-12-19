@@ -8,6 +8,7 @@
 import { erzeugeInhalt, zufall } from './themen.js';
 import { FORMATE } from './formate/index.js';
 
+import { merkeWiederholung, faelligeWiederholung } from './wiederholung.js';
 export const ITEM_THEMEN = {
   nomen: ['mehrzahl', 'artikel', 'faelle'],
   kompositum: ['komposita'],
@@ -136,6 +137,9 @@ export function waehleAufgabe(opts) {
     else if (einst?.klassenstufe >= 7) format = null;
     else kandidaten = alle.filter((t) => (einst?.min?.[t] ?? 1) && [1, 2, 3].some((s) => mitFormat(t, s)));
   }
+  // Wiederholung mit Abstand (Tage, js/aufgaben/wiederholung.js): ein früherer Fehler zu einem dieser Themen ist wieder dran
+  const frueher = !wiederholung && !format && !opts.keineWiederholung && !run?.tutorial ? faelligeWiederholung(profil, kandidaten, opts.jetzt) : null;
+  if (frueher) wiederholung = { thema: frueher.thema, stufe: frueher.stufe, wort: frueher.wort, tage: true };
   const thema = wiederholung ? wiederholung.thema : zufall(kandidaten, rng);
   const stufe = wiederholung ? Math.min(wiederholung.stufe, maxStufe(einst, thema)) || 1
     : opts.stufe ? Math.min(opts.stufe, Math.max(1, maxStufe(einst, thema)))
@@ -151,13 +155,15 @@ export function waehleAufgabe(opts) {
   stand.formate = [...zuletzt, inhalt.format].slice(-4);
   const aufgabe = FORMATE[inhalt.format].erzeuge(inhalt, rng);
   if (wiederholung) stand.wiederholen = stand.wiederholen.filter((w) => w !== wiederholung);
+  if (wiederholung?.tage) aufgabe.ausFrueher = true;
   return aufgabe;
 }
 
 // Nach einer Antwort: Zähler, benutztes Wort, Lernstand, Wiederholung nach einem Fehler.
 // min: unterste Stufe des Themas in dieser Klassenstufe. ergebnis: { richtig, ersterVersuch }. Gibt { aufgestiegen } zurück.
-export function verbucheAufgabe({ run, profil, aufgabe, ergebnis, rng, min = 1 }) {
+export function verbucheAufgabe({ run, profil, aufgabe, ergebnis, rng, min = 1, jetzt }) {
   const stand = aufgabenStand(run);
+  if (!run.tutorial) merkeWiederholung(profil, aufgabe, !!(ergebnis.richtig && ergebnis.ersterVersuch), jetzt); // nach 1, 3, 7 Tagen wieder
   stand.zaehler++;
   (stand.benutzt[aufgabe.thema] ||= []).push(aufgabe.wort);
   profil.lernstand ||= {};

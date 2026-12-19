@@ -38,6 +38,7 @@ import { frageImSpiel, wortschatz, einstellungen, lernStufe } from './aufgaben/s
 import { BEGLEITER_PREFIX, begleiterFrei, istBegleiter } from './begleiter.js';
 import { stufenBereich, stufeFuer, aufgabenStand, schaetzeLernstand, themaAn } from './aufgaben/wahl.js';
 import { zeigeBrief } from './brief-ui.js';
+import { zeigeFehlertext } from './fehlertext-ui.js';
 import { wochenKnopfHtml, zeigeWochenStart, zeigeWochenErgebnis } from './wochenrune-ui.js';
 import { verbSatz, verbSatzInhalt, PERSONEN_FOLGE, kurzName } from './aufgaben/verbsatz.js';
 import { runEncounter } from './encounters.js';
@@ -454,7 +455,12 @@ function continueFlow() {
   else if (step === 'artefakt' || step === 'artefakt-gross') zeigeArtefaktWahl(step === 'artefakt-gross', next); // js/artefakte-ui.js
   else if (step === 'tor') zeigeRaetseltor(() => { render(); next(); }, { hauptmenue: zumHauptmenue });
   // Brief statt Begegnung – hat die Lehrkraft das Leseverständnis ausgeschaltet, kommt doch eine Begegnung
-  else if (step === 'brief') (themaAn(einstellungen(), 'lesen') && G.BOTSCHAFTEN?.length ? zeigeBrief(next, laufRng(G.run, 'brief')) : runEncounter(next, render));
+  else if (step === 'brief') {
+    // Brief oder Pips Schreibheft (Fehlertext, js/fehlertext.js) – etwa jeder zweite; ist das Lesen aus, immer der Fehlertext
+    const lesen = themaAn(einstellungen(), 'lesen') && G.BOTSCHAFTEN?.length, run = G.run;
+    const fehler = run.fehlertext?.tag === run.day || (run.brief?.tag !== run.day && (!lesen || laufRng(run, 'fehlertext')() < 0.5));
+    if (!(fehler && zeigeFehlertext(next))) (lesen ? zeigeBrief(next, laufRng(run, 'brief')) : runEncounter(next, render));
+  }
   else next(); // z. B. „verschmelzen“ aus älteren Spielständen – Komposita entstehen jetzt sofort
 }
 

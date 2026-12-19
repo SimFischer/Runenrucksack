@@ -60,6 +60,7 @@ export async function frageImSpiel(opts) {
   };
   const t = thema(erste.thema);
   emit('tipp', { key: 'stufen' });
+  if (erste.ausFrueher) toast(`Wiederholung: ${t?.name || 'Dieses Thema'} war vor ein paar Tagen schwierig. Jetzt klappt es bestimmt!`);
   if (opts.zielMarkieren) erste.zielMarkiert = true; // Begleiter Rabe
   // Begleiter Eule: einmal pro Lauf die passende Regel vorab zeigen
   const eule = run.begleiter === 'eule' && !run.euleGenutzt && erste.regel && !run.tutorial
