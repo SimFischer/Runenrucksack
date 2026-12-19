@@ -1,5 +1,7 @@
 # Prompts für die Freischalt-Feiern (Stand 19.12.2026)
 
+Geliefert und eingebaut (19.12.2026).
+
 Drei Bilder für die goldenen Fenster „Neu freigeschaltet!“ am Ende eines Laufs. Bis sie da sind, zeigt das Spiel die Feder des
 Feuervogels (Artefakte), den Mond (Endlos-Wacht) und die kleine Flamme (Glutstufe).
 

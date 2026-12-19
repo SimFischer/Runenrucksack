@@ -2632,6 +2632,11 @@
       "windstiefel": "ui/artefakte/windstiefel.webp",
       "klee": "ui/artefakte/klee.webp",
       "berserkerblut": "ui/artefakte/berserkerblut.webp"
+    },
+    "feiern": {
+      "artefakte": "ui/feiern/artefakte.webp",
+      "wacht": "ui/feiern/wacht.webp",
+      "glut": "ui/feiern/glut.webp"
     }
   }
 }

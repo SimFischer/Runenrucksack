@@ -6,8 +6,8 @@
 
 // Stand der Pakete: Name: [Prüfsumme, Bytes] (trägt tools/packen.mjs ein)
 const STAND = {
-  'code': ['9796f76180', 2137495],
-  'grund': ['04373bd378', 6991380],
+  'code': ['f40b3dbedb', 2137659],
+  'grund': ['17f8fdc90c', 7081261],
   'geschichte': ['91a688fb69', 3015302],
   'wege': ['1393bd3dd7', 3108841],
   'kampf': ['fcbd4b1ca2', 6890078],
@@ -116,6 +116,9 @@ const FILES = [
   'assets/ui/halte/runentafel-episch.webp',
   'assets/ui/halte/runentafel-legendaer.webp',
   'assets/ui/halte/runentafel-skin.webp',
+  'assets/ui/feiern/artefakte.webp',
+  'assets/ui/feiern/glut.webp',
+  'assets/ui/feiern/wacht.webp',
   'assets/ui/artefakte/berserkerblut.webp',
   'assets/ui/artefakte/klee.webp',
   'assets/ui/artefakte/lebensquell.webp',
