@@ -2613,7 +2613,13 @@
       "frostkrone": "ui/artefakte/frostkrone.webp",
       "donnerhorn": "ui/artefakte/donnerhorn.webp",
       "drachenatem": "ui/artefakte/drachenatem.webp",
-      "feuervogelfeder": "ui/artefakte/feuervogelfeder.webp"
+      "feuervogelfeder": "ui/artefakte/feuervogelfeder.webp",
+      "funke": "ui/artefakte/funke.webp",
+      "sippenbanner": "ui/artefakte/sippenbanner.webp",
+      "waffenbrueder": "ui/artefakte/waffenbrueder.webp",
+      "gelehrtenbrille": "ui/artefakte/gelehrtenbrille.webp",
+      "zauberfaden": "ui/artefakte/zauberfaden.webp",
+      "zwergenamboss": "ui/artefakte/zwergenamboss.webp"
     }
   }
 }
