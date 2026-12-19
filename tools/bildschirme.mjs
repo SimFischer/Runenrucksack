@@ -731,6 +731,21 @@ const BILDSCHIRME = [
       const { frageImSpiel } = await import(new URL('js/aufgaben/spiel.js', location.href).href);
       const items = [...document.querySelectorAll('#grid-bag .item')];
       frageImSpiel({ art: 'verb', format: 'luecke', anker: items[0], beteiligt: items.slice(0, 2), nein: 'Nicht verbinden' }); await __s(700);` },
+  // Satzglieder Klasse 5 (abgeglichen mit der Unterrichtsreihe): zweiteiliges Prädikat, Objekte, Adverbiale
+  { name: 'satzglieder-praedikat', profil: PROFIL, ohneScroll: true, frei: ['#aufgabe .af-fenster'], schritte: `${LAUF}
+      const { frageImSpiel } = await import(new URL('js/aufgaben/spiel.js', location.href).href);
+      let __k = 0; do { document.querySelector('#aufgabe')?.remove?.(); frageImSpiel({ kandidaten: ['satzglieder'], stufe: 1, format: 'fehler' }); await __s(500); } while (document.querySelectorAll('.af-tippwort').length < 4 && ++__k < 30);` },
+  { name: 'satzglieder-objekt', profil: PROFIL, ohneScroll: true, frei: ['#aufgabe .af-fenster'], schritte: `${LAUF}
+      const { frageImSpiel } = await import(new URL('js/aufgaben/spiel.js', location.href).href);
+      let __k = 0; do { document.querySelector('#aufgabe')?.remove?.(); frageImSpiel({ kandidaten: ['satzglieder'], stufe: 2, format: 'auswahl' }); await __s(500); } while (false && ++__k < 30);` },
+  { name: 'satzglieder-adverbiale', profil: PROFIL, ohneScroll: true, frei: ['#aufgabe .af-fenster'], schritte: `${LAUF}
+      const { frageImSpiel } = await import(new URL('js/aufgaben/spiel.js', location.href).href);
+      let __k = 0; do { document.querySelector('#aufgabe')?.remove?.(); frageImSpiel({ kandidaten: ['satzglieder'], stufe: 3, format: 'ordnen' }); await __s(500); } while (false && ++__k < 30);` },
+  // Buchstaben-Lücken: eingetippte Buchstaben auf der Schriftlinie
+  { name: 'buchstaben-linie', profil: PROFIL, ohneScroll: true, frei: ['#aufgabe .af-fenster'], schritte: `${LAUF}
+      const { frageImSpiel } = await import(new URL('js/aufgaben/spiel.js', location.href).href);
+      frageImSpiel({ kandidaten: ['steigerung'], format: 'buchstaben' }); await __s(600);
+      const __t = [...document.querySelectorAll('.af-tastatur button')]; __t[0]?.click(); await __s(200); if (document.querySelectorAll('.af-luecke').length > 2) { __t[1]?.click(); await __s(200); }` },
   { name: 'aufgabe-gross-neben', profil: PROFIL, ohneScroll: true, frei: ['#aufgabe .af-fenster', '#grid-bag'], schritte: `${LAUF}
       const { frageImSpiel } = await import(new URL('js/aufgaben/spiel.js', location.href).href);
       const items = [...document.querySelectorAll('#grid-bag .item')];

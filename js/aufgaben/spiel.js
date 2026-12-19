@@ -47,7 +47,7 @@ export async function frageImSpiel(opts) {
   const ws = wortschatz();
   const itemNomen = opts.itemWort ? ws.nomen.find((n) => n.wort === opts.itemWort) : null;
   const waehle = (extra = {}) => waehleAufgabe({ themen: G.THEMEN, ws, profil: G.PROFIL, einst: einstellungen(), run, rng, art: opts.art, kandidaten: opts.kandidaten,
-    bereich: opts.bereich, format: opts.format, felder: felderJetzt(), itemNomen, ...extra });
+    bereich: opts.bereich, format: opts.format, stufe: opts.stufe, felder: felderJetzt(), itemNomen, ...extra });
   const erste = opts.inhalt ? FORMATE[opts.inhalt.format].erzeuge(opts.inhalt, rng) : waehle();
   // Nach einem Fehlversuch: neue Aufgabe zum selben Thema auf derselben Stufe, mit anderem Wort und möglichst
   // anderem Format (nicht bei festen Inhalten wie der Speisekarte, nicht im Tutorial)

@@ -1455,3 +1455,7 @@ body:has(#zauber) #tip-bubble, body:has(#kampf-ergebnis) #tip-bubble { display: 
 .sam-titel { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; padding: 1px 10px; border-radius: 999px; background: #f6d77a; color: #5a3a0a; font-size: 13px; font-weight: 700; }
 .sam-titel svg, .sam-titel img { width: 16px; height: 16px; }
 .figur-titel { font-size: 13px; font-weight: 700; color: #ffd77a; text-shadow: 0 1px 3px #000, 0 0 6px #000; margin-top: -2px; }
+/* Buchstaben-Lücken: eingetippte Buchstaben stehen auf derselben Schriftlinie wie die festen (statt darunter) */
+.af-wort { align-items: baseline; }
+.af-luecke { height: auto; line-height: 1.15; padding-bottom: 2px; }
+.af-luecke:empty::before { content: '\00a0'; }

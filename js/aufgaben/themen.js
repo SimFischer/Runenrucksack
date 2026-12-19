@@ -24,6 +24,30 @@ function nimmFrisch(liste, ctx, n = 3, schluessel = (x) => 'n:' + x.wort) {
 // ---------- Hilfen ----------
 const PRON = { ich: 'ich', du: 'du', er: 'er/sie/es', wir: 'wir', ihr: 'ihr', sie: 'sie (viele)' }; // „sie“ allein wäre auch eine: sie hat / sie haben
 const ART_GROSS = { der: 'Der', die: 'Die', das: 'Das' };
+// Satzglied-Sätze aus wortschatz.satzglieder: „{S:Borga} {P:hat} {A:eine Axt} {P:geschmiedet}.“
+export const gliederSatz = (str) => {
+  const glieder = [...str.matchAll(/\{([SPADZOGW]):([^}]+)\}/g)].map((m) => ({ rolle: m[1], text: m[2] }));
+  return { glieder, text: glieder.map((g) => g.text).join(' ') + '.' };
+};
+const OBJEKT = { A: { name: 'Akkusativobjekt', frage: 'Wen oder was?' }, D: { name: 'Dativobjekt', frage: 'Wem?' } };
+const ADVERBIAL = { Z: { name: 'der Zeit', frage: 'Wann?' }, O: { name: 'des Ortes', frage: 'Wo? Wohin?' }, G: { name: 'des Grundes', frage: 'Warum?' }, W: { name: 'der Art und Weise', frage: 'Wie?' } };
+// Umstellprobe mit drei Satzgliedern (wortschatz.saetze): das dritte Satzglied an den Anfang
+function umstellprobe(ws, format, ctx) {
+  const { rng } = ctx;
+  const glied = (g) => g.woerter.map((w) => w.wort).join(' ');
+  const drei = ws.saetze.filter((s) => s.glieder.length === 3 && s.glieder[1].rolle === 'praedikat');
+  const s = waehle(drei, (x) => 's:' + satzText(x), ctx);
+  const [a, p, b] = s.glieder.map(glied);
+  const klein = (t) => (s.glieder[0].woerter[0].wortart === 'nomen' ? t : t.charAt(0).toLowerCase() + t.slice(1));
+  const neuAnfang = gross(b);
+  const richtig = `${neuAnfang} ${p} ${klein(a)}.`;
+  if (format === 'auswahl') {
+    return { format, frage: `Umstellprobe: Welcher Satz ist richtig umgestellt? (${satzText(s)})`, optionen: mische([richtig, `${neuAnfang} ${klein(a)} ${p}.`, `${gross(klein(a))} ${b.charAt(0).toLowerCase() + b.slice(1)} ${p}.`], rng),
+      richtig, wort: 's:' + satzText(s), regel: 'satz-umstellen', merke: `${ws.regelText('satz-umstellen')} Richtig: ${richtig}` };
+  }
+  return { format: 'ordnen', modus: 'reihenfolge', frage: `Stelle den Satz um. Beginne mit „${neuAnfang}“.`, karten: [neuAnfang, p, klein(a)], fest: 1, loesung: [neuAnfang, p, klein(a)],
+    wort: 's:' + satzText(s), regel: 'satz-umstellen', merke: `${ws.regelText('satz-umstellen')} Richtig: ${richtig}` };
+}
 const satzText = (s) => s.glieder.map((g) => g.woerter.map((w) => w.wort).join(' ')).join(' ') + '.';
 const wortListe = (s) => s.glieder.flatMap((g) => g.woerter);
 
@@ -272,7 +296,7 @@ const THEMEN = {
     if (format === 'paare') {
       const v = waehle(quelle, (x) => 'v:' + x.infinitiv, ctx);
       const ps = mische(['ich', 'du', 'er', 'wir'].filter((p, i, a) => a.findIndex((q) => v.praesens[q] === v.praesens[p]) === i), rng).slice(0, 4);
-      return { format, frage: `Verbinde: Wer macht was? (${v.infinitiv})`, paare: ps.map((p) => [PRON[p], v.praesens[p]]), wort: 'v:' + v.infinitiv, regel,
+      return { format, frage: `Verbinde im Präsens: Wer macht was? (${v.infinitiv})`, paare: ps.map((p) => [PRON[p], v.praesens[p]]), wort: 'v:' + v.infinitiv, regel,
         merke: `${v.infinitiv}: ich ${v.praesens.ich}, du ${v.praesens.du}, er ${v.praesens.er}, wir ${v.praesens.wir}.` };
     }
     const v = waehle(quelle, (x) => 'v:' + x.infinitiv, ctx);
@@ -282,11 +306,11 @@ const THEMEN = {
     const richtig = v.praesens[p];
     const merke = `${ws.regelText(regel)} Hier: ${PRON[p]} ${richtig}.`;
     const basis = { wort: 'v:' + v.infinitiv, regel, merke };
-    if (format === 'buchstaben') return { ...basis, format, frage: `${PRON[p]} … (${v.infinitiv}): Ergänze die fehlenden Buchstaben.`, ...luecken(richtig, v.infinitiv, rng), vorsatz: PRON[p] };
-    if (format === 'eintippen') return { ...basis, format, frage: `Schreibe die Form: ${PRON[p]} … (${v.infinitiv})`, loesung: richtig };
+    if (format === 'buchstaben') return { ...basis, format, frage: `${PRON[p]} … (${v.infinitiv}, Präsens): Ergänze die fehlenden Buchstaben.`, ...luecken(richtig, v.infinitiv, rng), vorsatz: PRON[p] };
+    if (format === 'eintippen') return { ...basis, format, frage: `Schreibe die Präsensform: ${PRON[p]} … (${v.infinitiv})`, loesung: richtig };
     const falsch = falscheFormen(v, p);
-    if (format === 'auswahl') return { ...basis, format, frage: `Welche Form passt? (${v.infinitiv})`, text: `${PRON[p]} <span class="blank">___</span>`, optionen: optionen(richtig, falsch, rng), richtig };
-    return { ...basis, format: 'luecke', frage: `Welche Form passt? (${v.infinitiv})`, satz: rahmenSatz(v, r).luecke, optionen: optionen(richtig, falsch, rng), richtig };
+    if (format === 'auswahl') return { ...basis, format, frage: `Welche Präsensform passt? (${v.infinitiv})`, text: `${PRON[p]} <span class="blank">___</span>`, optionen: optionen(richtig, falsch, rng), richtig };
+    return { ...basis, format: 'luecke', frage: `Welche Präsensform passt? (${v.infinitiv})`, satz: rahmenSatz(v, r).luecke, optionen: optionen(richtig, falsch, rng), richtig };
   },
 
   zeitformen(stufe, format, ctx) {
@@ -397,28 +421,54 @@ const THEMEN = {
       merke: `${k.bestimmungswort} + ${k.grundwort} = ${k.wort}: Das Grundwort steht hinten und bestimmt, was es ist.` };
   },
 
+  // Satzglieder (Klasse 5, abgeglichen mit der Unterrichtsreihe): Stufe 1 Subjekt und Prädikat (auch zweiteilig),
+  // Stufe 2 Dativ- und Akkusativobjekt und die Umstellprobe, Stufe 3 adverbiale Bestimmungen (Zeit, Ort, Grund, Art und Weise).
+  // Sätze: wortschatz.satzglieder ({S:…} {P:…} …), für Subjekt und Umstellprobe auch wortschatz.saetze.
   satzglieder(stufe, format, ctx) {
     const { ws, rng } = ctx;
-    const glied = (g) => g.woerter.map((w) => w.wort).join(' ');
-    if (stufe <= 2) {
-      const rolle = stufe === 1 ? 'subjekt' : 'praedikat';
-      const s = waehle(ws.saetze, (x) => 's:' + satzText(x), ctx);
-      return { format: 'ordnen', modus: 'antippen', frage: stufe === 1 ? 'Tippe auf das Subjekt. Frage: Wer oder was tut etwas?' : 'Tippe auf das Prädikat – das Verb im Satz.',
-        karten: s.glieder.map(glied), richtig: s.glieder.findIndex((g) => g.rolle === rolle), wort: 's:' + satzText(s), regel: stufe === 1 ? 'satz-subjekt' : 'satz-praedikat',
-        merke: stufe === 1 ? `Wer oder was ${glied(s.glieder.find((g) => g.rolle === 'praedikat'))}? – ${glied(s.glieder.find((g) => g.rolle === 'subjekt'))}.` : ws.regelText('satz-praedikat') };
+    const liste = (ws.satzglieder || []).map(gliederSatz);
+    const passend = (f) => liste.filter(f);
+    const nimmSatz = (f) => waehle(passend(f), (x) => 's:' + x.text, ctx);
+    if (stufe === 1) {
+      if (format === 'fehler' || rng() < 0.5) {
+        // Prädikat: alle Teile antippen (hat … geschmiedet, räumt … auf)
+        const s = nimmSatz((x) => true);
+        const p = s.glieder.filter((g) => g.rolle === 'P').map((g) => g.text).join(' … ');
+        const zwei = s.glieder.filter((g) => g.rolle === 'P').length > 1;
+        return { format: 'fehler', modus: 'markieren', frage: 'Tippe das Prädikat an. Es kann aus zwei Teilen bestehen. Dann tippst du beide an.', woerter: s.glieder.map((g) => g.text), satzEnde: '.',
+          ziele: s.glieder.map((g, i) => (g.rolle === 'P' ? i : -1)).filter((i) => i >= 0), wort: 's:' + s.text, regel: 'satz-praedikat',
+          merke: `Das Prädikat ist „${p}“.${zwei ? ' Es hat zwei Teile: Der gebeugte Teil steht an zweiter Stelle, der andere am Ende.' : ''} ${ws.regelText('satz-praedikat')}` };
+      }
+      const s = nimmSatz((x) => true);
+      const subj = s.glieder.find((g) => g.rolle === 'S').text;
+      return { format: 'ordnen', modus: 'antippen', frage: 'Tippe auf das Subjekt. Frage: Wer oder was?', karten: s.glieder.map((g) => g.text),
+        richtig: s.glieder.findIndex((g) => g.rolle === 'S'), wort: 's:' + s.text, regel: 'satz-subjekt', merke: `Wer oder was? – „${subj}“. Das ist das Subjekt.` };
     }
-    const drei = ws.saetze.filter((s) => s.glieder.length === 3 && s.glieder[1].rolle === 'praedikat');
-    const s = waehle(drei, (x) => 's:' + satzText(x), ctx);
-    const [a, p, b] = s.glieder.map(glied);
-    const klein = (t) => (s.glieder[0].woerter[0].wortart === 'nomen' ? t : t.charAt(0).toLowerCase() + t.slice(1));
-    const neuAnfang = gross(b);
-    const richtig = `${neuAnfang} ${p} ${klein(a)}.`;
+    if (stufe === 2) {
+      if (format === 'ordnen' && rng() < 0.35) return umstellprobe(ws, format, ctx);
+      const s = nimmSatz((x) => x.glieder.some((g) => g.rolle === 'A' || g.rolle === 'D'));
+      const objekte = s.glieder.filter((g) => g.rolle === 'A' || g.rolle === 'D');
+      const o = zufall(objekte, rng);
+      const merke = `${OBJEKT[o.rolle].frage} – „${o.text}“. Das ist das ${OBJEKT[o.rolle].name}.`;
+      if (format === 'auswahl') {
+        const i = s.glieder.indexOf(o);
+        return { format, frage: 'Welches Satzglied ist markiert?', text: s.glieder.map((g, k) => (k === i ? `<b class="markiert">${g.text}</b>` : g.text)).join(' ') + '.',
+          optionen: mische(['Subjekt', 'Prädikat', 'Dativobjekt', 'Akkusativobjekt'], rng), richtig: OBJEKT[o.rolle].name, wort: 's:' + s.text, regel: 'satz-objekt', merke };
+      }
+      return { format: 'ordnen', modus: 'antippen', frage: `Tippe auf das ${OBJEKT[o.rolle].name}. Frage: ${OBJEKT[o.rolle].frage}`, karten: s.glieder.map((g) => g.text),
+        richtig: s.glieder.indexOf(o), wort: 's:' + s.text, regel: 'satz-objekt', merke };
+    }
+    const s = nimmSatz((x) => x.glieder.some((g) => ADVERBIAL[g.rolle]));
+    const ad = zufall(s.glieder.filter((g) => ADVERBIAL[g.rolle]), rng);
+    const art = ADVERBIAL[ad.rolle];
+    const merke = `${art.frage} – „${ad.text}“. Das ist eine adverbiale Bestimmung ${art.name}.`;
     if (format === 'auswahl') {
-      return { format, frage: `Umstellprobe: Welcher Satz ist richtig umgestellt? (${satzText(s)})`, optionen: mische([richtig, `${neuAnfang} ${klein(a)} ${p}.`, `${gross(klein(a))} ${b.charAt(0).toLowerCase() + b.slice(1)} ${p}.`], rng),
-        richtig, wort: 's:' + satzText(s), regel: 'satz-umstellen', merke: `${ws.regelText('satz-umstellen')} Richtig: ${richtig}` };
+      const i = s.glieder.indexOf(ad);
+      return { format, frage: 'Welche adverbiale Bestimmung ist markiert?', text: s.glieder.map((g, k) => (k === i ? `<b class="markiert">${g.text}</b>` : g.text)).join(' ') + '.',
+        optionen: mische(Object.values(ADVERBIAL).map((x) => `${x.name} (${x.frage})`), rng), richtig: `${art.name} (${art.frage})`, wort: 's:' + s.text, regel: 'satz-adverbiale', merke };
     }
-    return { format: 'ordnen', modus: 'reihenfolge', frage: `Stelle den Satz um. Beginne mit „${neuAnfang}“.`, karten: [neuAnfang, p, klein(a)], fest: 1, loesung: [neuAnfang, p, klein(a)],
-      wort: 's:' + satzText(s), regel: 'satz-umstellen', merke: `${ws.regelText('satz-umstellen')} Richtig: ${richtig}` };
+    return { format: 'ordnen', modus: 'antippen', frage: `Tippe auf die adverbiale Bestimmung ${art.name}. Frage: ${art.frage}`, karten: s.glieder.map((g) => g.text),
+      richtig: s.glieder.indexOf(ad), wort: 's:' + s.text, regel: 'satz-adverbiale', merke };
   },
 
   // Wörtliche Rede: Sprecher und Sätze aus wortschatz.rede. Stufe 1: Was wird gesprochen? Stufe 2: Begleitsatz vorn

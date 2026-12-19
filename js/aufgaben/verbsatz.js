@@ -65,11 +65,11 @@ export function verbSatzInhalt({ verbDef, subjDef, stern, defs, ws, person, figu
     merke: `${ws?.regelText ? ws.regelText(regel) + ' ' : ''}Hier: ${wer} ${s.form}. „${s.satz}“`,
     satzVoll: s.satz,
   };
-  if (stufe >= 3) return { ...basis, format: 'eintippen', frage: `Schreibe die passende Form von „${verbDef.name}“: ${s.luecke}`, loesung: s.form };
+  if (stufe >= 3) return { ...basis, format: 'eintippen', frage: `Schreibe die passende Form von „${verbDef.name}“ im Präsens: ${s.luecke}`, loesung: s.form };
   const falsch = v ? falscheFormen(v, person) : [...(verbDef.formen.falschEr || []), ...(verbDef.formen.falschSie || [])].filter((x) => x !== s.form);
   const anzahl = stufe === 1 ? 2 : 3;
   const auswahl = [];
   for (const f of falsch) if (f !== s.form && !auswahl.includes(f) && auswahl.length < anzahl) auswahl.push(f);
   const optionen = [s.form, ...auswahl].sort(() => rng() - 0.5);
-  return { ...basis, format: 'luecke', frage: `Welche Form von „${verbDef.name}“ passt?`, satz: s.luecke, optionen, richtig: s.form };
+  return { ...basis, format: 'luecke', frage: `Welche Präsensform von „${verbDef.name}“ passt?`, satz: s.luecke, optionen, richtig: s.form };
 }

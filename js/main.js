@@ -888,7 +888,7 @@ function grammarNotes(base, ana, ref) {
   }
   if (isRune(base)) {
     const parts = Object.entries(base.adjektiv.bonus || {}).map(([k, v]) => {
-      const label = STAT_ROWS.find((r) => r[0] === k)?.[1].split(' ').slice(1).join(' ') || k;
+      const label = STAT_ROWS.find((r) => r[0] === k)?.[1].replace(/<[^>]*>/g, '').trim() || k; // nur der Name, ohne Symbol-Bild
       return k === 'tempo' ? `+${fmt(v)} % ${label}` : `+${fmt(v)} ${label}`;
     });
     if (base.adjektiv.bonusProzent) parts.push(`alle Wirkungen +${base.adjektiv.bonusProzent} %`);

@@ -69,3 +69,24 @@ test('Sammelziele: alle Skins einer Figur geben einen Erfolg mit Titel', () => {
   assert.equal(skinsVollstaendig({ skins: SKINS.map((s) => s.id) }, 'alle'), true);
   for (const h of ['borga', 'eadrun', 'faelith', 'theron', 'ysolde']) assert.ok(ach.erfolge.some((e) => e.bedingung?.skins === h), h);
 });
+
+test('Satzglieder Klasse 5: jeder Satz hat ein Subjekt, das Prädikat an zweiter Stelle und höchstens zwei Prädikatsteile', async () => {
+  const { gliederSatz } = await import('../js/aufgaben/themen.js');
+  const ws = JSON.parse(readFileSync(new URL('../wortschatz.json', import.meta.url), 'utf8'));
+  const saetze = ws.satzglieder.map(gliederSatz);
+  assert.ok(saetze.length >= 40);
+  for (const s of saetze) {
+    const r = s.glieder.map((g) => g.rolle);
+    assert.equal(r.filter((x) => x === 'S').length, 1, s.text);
+    assert.equal(r[1], 'P', `Prädikat an zweiter Stelle: ${s.text}`);
+    const p = r.filter((x) => x === 'P').length;
+    assert.ok(p <= 2, s.text);
+    if (p === 2) assert.equal(r.at(-1), 'P', `der zweite Teil steht am Ende: ${s.text}`);
+    assert.equal(s.glieder.map((g) => g.text).join(' ') + '.', s.text);
+    assert.match(s.text, /^[A-ZÄÖÜ]/);
+  }
+  // genug Übungsmaterial je Stufe: Dativ- und Akkusativobjekte, zweiteilige Prädikate, alle vier Adverbiale
+  const zahl = (x) => saetze.filter((s) => s.glieder.some((g) => g.rolle === x)).length;
+  for (const x of ['A', 'D', 'Z', 'O', 'G', 'W']) assert.ok(zahl(x) >= 5, `${x}: ${zahl(x)} Sätze`);
+  assert.ok(saetze.filter((s) => s.glieder.filter((g) => g.rolle === 'P').length === 2).length >= 8);
+});

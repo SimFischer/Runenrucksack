@@ -709,6 +709,8 @@
   "erfolg:skins-theron",
   "erfolg:skins-ysolde",
   "erfolg:skins-tiere",
-  "erfolg:skins-alle"
+  "erfolg:skins-alle",
+  "regel:satz-objekt",
+  "regel:satz-adverbiale"
  ]
 }

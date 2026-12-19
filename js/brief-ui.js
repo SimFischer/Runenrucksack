@@ -30,13 +30,13 @@ function briefHeute(rng) {
 // Belohnung geben: Gegenstand in Rucksack oder Lager (kein Platz: stattdessen 2 Gold), oder Gold
 function gib(b) {
   const run = G.run;
-  if (b.typ === 'gold') { run.gold += b.menge; bump('stat-gold'); return `${b.menge} ${sym('gold', 'klein')}`; }
+  if (b.typ === 'gold') { run.gold += b.menge; bump('stat-gold'); return { gold: b.menge }; }
   const d = G.DEFS[b.id];
   const p = placeNew(run, G.DEFS, b.id);
-  if (p) { emit('neuesItem', { uid: p.uid }); return fullName(d); }
+  if (p) { emit('neuesItem', { uid: p.uid }); return { text: fullName(d) }; }
   run.gold += 2;
   bump('stat-gold');
-  return `2 ${sym('gold', 'klein')} (kein Platz für ${fullName(d)})`;
+  return { gold: 2, text: `kein Platz für ${fullName(d)}, dafür Gold` };
 }
 
 // rng: Zufall für die Briefwahl (Rune der Woche: fester Zufall)
@@ -133,7 +133,10 @@ function lesen(box, brief, fertig, rng) {
     save();
     if (v.aufgestiegen) toast(`Leseverständnis: Du liest schon sicher – jetzt kommen Briefe der Stufe ${'★'.repeat(v.stufe)}!`);
     box.remove();
-    toast(`Aus dem Brief: ${erhalten.join(', ')}`);
+    // Kurze Meldung als reiner Text (toast zeigt kein HTML): Gegenstände und das Gold zusammengezählt
+    const gold = erhalten.reduce((s, e) => s + (e.gold || 0), 0);
+    const teile = [...erhalten.filter((e) => e.text).map((e) => e.text), ...(gold ? [`${gold} Gold`] : [])];
+    if (teile.length) toast(`Aus dem Brief: ${teile.length > 1 ? `${teile.slice(0, -1).join(', ')} und ${teile.at(-1)}` : teile[0]}.`);
     emit('briefFertig', { id: brief.id, alleRichtig: r.alleRichtig });
     fertig();
   };
