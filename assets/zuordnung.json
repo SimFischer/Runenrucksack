@@ -2370,7 +2370,12 @@
       "haendler": "ui/halte/haendler.webp",
       "beute": "ui/halte/beute.webp",
       "runenbeutel-zu": "ui/halte/runenbeutel-zu.webp",
-      "runenbeutel-auf": "ui/halte/runenbeutel-auf.webp"
+      "runenbeutel-auf": "ui/halte/runenbeutel-auf.webp",
+      "runentafel-gewoehnlich": "ui/halte/runentafel-gewoehnlich.webp",
+      "runentafel-selten": "ui/halte/runentafel-selten.webp",
+      "runentafel-episch": "ui/halte/runentafel-episch.webp",
+      "runentafel-legendaer": "ui/halte/runentafel-legendaer.webp",
+      "runentafel-skin": "ui/halte/runentafel-skin.webp"
     },
     "stark": {
       "kleinwurzel": "ui/stark/kleinwurzel.webp",

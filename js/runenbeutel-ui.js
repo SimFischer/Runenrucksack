@@ -95,7 +95,7 @@ export function zeigeBeutel(weiter) {
     <div class="rb-karten" hidden>${liste.map((x, i) => {
       const sel = seltenheitVon(x, G.DEFS);
       return `<button class="rb-karte verdeckt ${sel === 'skin' ? 'r-skin' : 'r-' + sel}" data-i="${i}" style="--rar:${farbe(sel)}">
-        <span class="rb-rueckseite">${kleinerBeutel(BEUTEL.runen)}<small>${sel === 'skin' ? 'Skin!' : NAME[sel] || ''}</small></span>
+        <span class="rb-rueckseite${gemalt('runentafel-' + sel) ? ' tafel' : ''}">${gemalt('runentafel-' + sel) ? `<img class="rb-tafel" src="${bild('halte', 'runentafel-' + sel)}" alt="">` : kleinerBeutel(BEUTEL.runen)}<small>${sel === 'skin' ? 'Skin!' : NAME[sel] || ''}</small></span>
         <span class="rb-vorderseite enc-choice halt-item">${vorderseite(x)}</span></button>`;
     }).join('')}</div>
     <p class="feedback" hidden>Dafür ist in deinem Rucksack und im Lager kein Platz. Nimm etwas anderes oder das Gold.</p>

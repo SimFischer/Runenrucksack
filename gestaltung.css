@@ -1430,3 +1430,10 @@ body:has(#zauber) #tip-bubble, body:has(#kampf-ergebnis) #tip-bubble { display: 
 .rb-klein-bild { object-fit: contain; }
 .rb-beutel .rb-bild { object-fit: contain; }
 .rb-pips { top: 62%; }
+/* Runentafeln als Rückseite: die Tafel selbst leuchtet, kein Kasten */
+.rb-rueckseite.tafel { background: none; border: 0; box-shadow: none; animation: none; gap: 4px; }
+.rb-rueckseite.tafel .rb-tafel { height: 200px; width: auto; filter: drop-shadow(0 0 10px var(--rar)); animation: rb-tafelschein 1.8s ease-in-out infinite; }
+@keyframes rb-tafelschein { 50% { filter: drop-shadow(0 0 22px var(--rar)); transform: translateY(-4px); } }
+.rb-rueckseite.tafel small { text-shadow: 0 1px 3px #000, 0 0 6px #000; }
+.rb-karte.r-skin .rb-rueckseite.tafel { background: none; }
+.rb-rueckseite.tafel small { color: #4a2c14; text-shadow: none; font-weight: 700; }

@@ -260,6 +260,16 @@ if (process.argv[2] === 'skins') {
   chrome.close();
   process.exit(0);
 }
+// Runentafeln (Rückseiten der Fundstücke im Runenbeutel): node tools/zerschneide.mjs runentafeln
+if (process.argv[2] === 'runentafeln') {
+  const z = JSON.parse(readFileSync('assets/zuordnung.json', 'utf8'));
+  const liste = ['gewoehnlich', 'selten', 'episch', 'legendaer', 'skin'].map((s) => ({ datei: `runentafel-${s}.png`, id: 'halte/runentafel-' + s, breite: 400, qualitaet: 0.85 }));
+  await schneideEinzeln(liste, z);
+  for (const e of liste) { z.ui.halte[e.id.slice(6)] = z.ui.flaechen[e.id]; delete z.ui.flaechen[e.id]; }
+  writeFileSync('assets/zuordnung.json', JSON.stringify(z, null, 2) + '\n');
+  chrome.close();
+  process.exit(0);
+}
 if (process.argv[2] === 'ui') {
   await zerschneideUi();
   chrome.close();
