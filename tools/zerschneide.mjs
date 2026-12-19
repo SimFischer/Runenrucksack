@@ -254,9 +254,13 @@ if (process.argv[2] === 'skins') {
       { datei: `kampf2-${s.id}.png`, id: 'kampf2/' + s.id, breite: 1920, qualitaet: 0.8, zeile: [0, 640] }]
     : [{ datei: `laufen-tier-${s.id}.png`, id: 'laufen/tier-' + s.id, breite: 768, qualitaet: 0.85 }]))
     .filter((e) => existsSync(ROH + 'ui/' + e.datei));
-  await schneideEinzeln(liste, z);
+  // Begleiter-Bild der Tier-Skins: assets/roh/begleiter-<skin-id>.png → ui/begleiter/<skin-id>.webp
+  const tiere = SKINS.filter((s) => s.fuer !== 'held' && existsSync(ROH + `begleiter-${s.id}.png`))
+    .map((s) => ({ datei: `../begleiter-${s.id}.png`, id: 'begleiter/' + s.id, breite: 360, qualitaet: 0.85, zuschneiden: true }));
+  await schneideEinzeln([...liste, ...tiere], z);
+  for (const e of tiere) { z.ui.begleiter[e.id.slice(10)] = z.ui.flaechen[e.id]; delete z.ui.flaechen[e.id]; }
   writeFileSync('assets/zuordnung.json', JSON.stringify(z, null, 2) + '\n');
-  console.log(`${liste.length} Skin-Bögen`);
+  console.log(`${liste.length} Skin-Bögen, ${tiere.length} Begleiter-Bilder`);
   chrome.close();
   process.exit(0);
 }

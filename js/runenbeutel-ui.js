@@ -2,7 +2,7 @@
 // Oben in der Leiste hängt der Beutel mit seinen fünf Runen. Sind alle an, öffnet er sich nach dem nächsten Schritt der Reise
 // (oder sofort per Antippen): Knoten aufziehen, drei verdeckte Karten leuchten in ihrer Seltenheit, umdrehen, eine behalten.
 // Bilder (wenn gemalt): assets/ui/halte/runenbeutel-zu.webp und runenbeutel-auf.webp, sonst ein gezeichneter Beutel.
-import { G, save, saveProfil, figurBild, bildFuer, skinGlanz } from './state.js';
+import { G, save, saveProfil, skinGlanz } from './state.js';
 import { laufRng, shopPool } from './logic.js';
 import { BEUTEL, packeBeutel, seltenheitVon, beutelGeleert } from './runenbeutel.js';
 import { SKIN, moeglicheSkins, skinGefunden } from './skins.js';
@@ -64,8 +64,10 @@ const zielName = (s, nom = false) => {
   return `${b?.artikel === 'der' && !nom ? 'den' : b?.artikel || 'das'} ${b?.name || 'Tier'}`;
 };
 function skinBild(s) {
-  const src = s.fuer === 'held' ? figurBild(s.ziel) : bildFuer(G.DEFS['begleiter-' + s.ziel] || {});
-  const glanz = skinGlanz(s.ziel, s);
+  // Das gemalte Bild dieses Skins; sonst die normale Figur mit Leuchten
+  const eigen = s.fuer === 'held' ? G.BILDER.figuren?.[s.id] : G.BILDER.ui?.begleiter?.[s.id];
+  const src = eigen ? 'assets/' + eigen : s.fuer === 'held' ? G.BILDER.figuren?.[s.ziel] && 'assets/' + G.BILDER.figuren[s.ziel] : G.BILDER.ui?.begleiter?.[s.ziel] && 'assets/' + G.BILDER.ui.begleiter[s.ziel];
+  const glanz = eigen ? '' : skinGlanz(s.ziel, s);
   return src ? `<img class="ic big rb-skin-bild" src="${src}" alt="" style="filter:${glanz || 'none'}">` : '';
 }
 function vorderseite(x) {

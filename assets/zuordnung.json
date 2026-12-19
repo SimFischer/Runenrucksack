@@ -2262,7 +2262,19 @@
       "kampf2/ysolde-drachenritterin": "ui/kampf2/ysolde-drachenritterin.webp",
       "laufen/ysolde-frostritterin": "ui/laufen/ysolde-frostritterin.webp",
       "kampf/ysolde-frostritterin": "ui/kampf/ysolde-frostritterin.webp",
-      "kampf2/ysolde-frostritterin": "ui/kampf2/ysolde-frostritterin.webp"
+      "kampf2/ysolde-frostritterin": "ui/kampf2/ysolde-frostritterin.webp",
+      "laufen/tier-eule-schneerune": "ui/laufen/tier-eule-schneerune.webp",
+      "laufen/tier-eule-sternenhut": "ui/laufen/tier-eule-sternenhut.webp",
+      "laufen/tier-igel-kristall": "ui/laufen/tier-igel-kristall.webp",
+      "laufen/tier-igel-ritter": "ui/laufen/tier-igel-ritter.webp",
+      "laufen/tier-pony-silbermaehne": "ui/laufen/tier-pony-silbermaehne.webp",
+      "laufen/tier-pony-schlachtross": "ui/laufen/tier-pony-schlachtross.webp",
+      "laufen/tier-fuchs-glut": "ui/laufen/tier-fuchs-glut.webp",
+      "laufen/tier-fuchs-wanderer": "ui/laufen/tier-fuchs-wanderer.webp",
+      "laufen/tier-rabe-sturm": "ui/laufen/tier-rabe-sturm.webp",
+      "laufen/tier-rabe-bote": "ui/laufen/tier-rabe-bote.webp",
+      "laufen/tier-falke-gold": "ui/laufen/tier-falke-gold.webp",
+      "laufen/tier-falke-waechter": "ui/laufen/tier-falke-waechter.webp"
     },
     "symbole": {
       "gold": "ui/symbole/gold.webp",
@@ -2344,7 +2356,19 @@
       "rabe": "ui/begleiter/rabe.webp",
       "fuchs": "ui/begleiter/fuchs.webp",
       "igel": "ui/begleiter/igel.webp",
-      "falke": "ui/begleiter/falke.webp"
+      "falke": "ui/begleiter/falke.webp",
+      "eule-schneerune": "ui/begleiter/eule-schneerune.webp",
+      "eule-sternenhut": "ui/begleiter/eule-sternenhut.webp",
+      "igel-kristall": "ui/begleiter/igel-kristall.webp",
+      "igel-ritter": "ui/begleiter/igel-ritter.webp",
+      "pony-silbermaehne": "ui/begleiter/pony-silbermaehne.webp",
+      "pony-schlachtross": "ui/begleiter/pony-schlachtross.webp",
+      "fuchs-glut": "ui/begleiter/fuchs-glut.webp",
+      "fuchs-wanderer": "ui/begleiter/fuchs-wanderer.webp",
+      "rabe-sturm": "ui/begleiter/rabe-sturm.webp",
+      "rabe-bote": "ui/begleiter/rabe-bote.webp",
+      "falke-gold": "ui/begleiter/falke-gold.webp",
+      "falke-waechter": "ui/begleiter/falke-waechter.webp"
     },
     "satzschmiede": {
       "amboss": "ui/satzschmiede/amboss.webp",
