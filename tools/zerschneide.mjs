@@ -278,6 +278,21 @@ if (process.argv[2] === 'runentafeln') {
   chrome.close();
   process.exit(0);
 }
+// Artefakte (PROMPTS-ARTEFAKTE.md): node tools/zerschneide.mjs artefakte – nur die Bilder, die schon da sind
+if (process.argv[2] === 'artefakte') {
+  const z = JSON.parse(readFileSync('assets/zuordnung.json', 'utf8'));
+  const ids = JSON.parse(readFileSync('artefakte.json', 'utf8')).artefakte.map((a) => a.id);
+  const liste = ids.filter((id) => existsSync(ROH + 'ui/artefakt-' + id + '.png'))
+    .map((id) => ({ datei: `artefakt-${id}.png`, id: 'artefakte/' + id, breite: 256, zuschneiden: true, qualitaet: 0.85 }));
+  mkdirSync('assets/ui/artefakte', { recursive: true });
+  await schneideEinzeln(liste, z);
+  z.ui.artefakte ||= {};
+  for (const e of liste) { z.ui.artefakte[e.id.slice(10)] = z.ui.flaechen[e.id]; delete z.ui.flaechen[e.id]; }
+  writeFileSync('assets/zuordnung.json', JSON.stringify(z, null, 2) + '\n');
+  console.log(`${liste.length} von ${ids.length} Artefakt-Bildern`);
+  chrome.close();
+  process.exit(0);
+}
 if (process.argv[2] === 'ui') {
   await zerschneideUi();
   chrome.close();

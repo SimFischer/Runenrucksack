@@ -8,6 +8,9 @@ import { artefaktAngebot, nimmArtefakt } from './artefakte.js';
 const farbe = (a) => G.RAR?.[a.seltenheit]?.farbe || '#9a8f7a';
 // Bild eines Artefakts: Symbol oder Gegenstandsbild (item:<id>)
 export function artefaktBild(a) {
+  // Gemaltes Bild (PROMPTS-ARTEFAKTE.md, assets/ui/artefakte/), sonst Symbol
+  const gemalt = G.BILDER?.ui?.artefakte?.[a.id];
+  if (gemalt) return `<img class="artefakt-bild" src="assets/${gemalt}" alt="" draggable="false">`;
   if (a.symbol?.startsWith('item:')) { const d = G.DEFS[a.symbol.slice(5)]; return d ? iconHtml(d, 'af-item') : sym('stern'); }
   return sym(a.symbol || 'stern');
 }
