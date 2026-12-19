@@ -2625,7 +2625,13 @@
       "wortkrone": "ui/artefakte/wortkrone.webp",
       "geldbeutel": "ui/artefakte/geldbeutel.webp",
       "zinsstein": "ui/artefakte/zinsstein.webp",
-      "gluckswuerfel": "ui/artefakte/gluckswuerfel.webp"
+      "gluckswuerfel": "ui/artefakte/gluckswuerfel.webp",
+      "turmschild": "ui/artefakte/turmschild.webp",
+      "lebensquell": "ui/artefakte/lebensquell.webp",
+      "riesenguertel": "ui/artefakte/riesenguertel.webp",
+      "windstiefel": "ui/artefakte/windstiefel.webp",
+      "klee": "ui/artefakte/klee.webp",
+      "berserkerblut": "ui/artefakte/berserkerblut.webp"
     }
   }
 }
