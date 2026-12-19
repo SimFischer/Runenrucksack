@@ -468,7 +468,17 @@ function zeigeRunenspiel(weiter, ort = null) {
   const stufe = stand?.stufe || runenStufe(run.day, (t) => themaAn(einstellungen(), t), lernStufe, einstellungen().klassenstufe);
   if (run.tutorial || !stufe || !G.WORTSCHATZ) { weiter(); return; }
   ort ||= stand?.ort || RUNEN_ORT[run.day] || (run.kapitel > 1 ? 'zwergenmine' : run.day < 6 ? 'kleinwurzel' : 'hrossmark');
-  starteRunen(fertig, { ort, stufe, stand, bruecke: themaAn(einstellungen(), 'faelle'), hauptmenue: zumHauptmenue });
+  starteRunen(fertig, { ort, stufe, stand, bruecke: themaAn(einstellungen(), 'faelle'), hauptmenue: zumHauptmenue, rucksack: rucksackAusWelt });
+}
+
+// Aus der freien Welt kurz in den Rucksack: derselbe Bildschirm wie sonst, nur führt der große Knopf zurück in die Welt
+export function rucksackAusWelt(zurueck) {
+  const b = $('btn-fight'), alt = b.innerHTML, altKlick = b.onclick;
+  document.body.classList.add('aus-welt');
+  render();
+  b.innerHTML = `${sym('karte')} Zurück in die Welt`;
+  b.onclick = () => { b.innerHTML = alt; b.onclick = altKlick; document.body.classList.remove('aus-welt'); $('toast').hidden = true; save(); zurueck(); };
+  toast('Tippe einen Gegenstand an, um ihn zu verkaufen. Ziehe ihn, um ihn umzuräumen.');
 }
 
 function applyTheme() {

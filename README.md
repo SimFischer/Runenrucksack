@@ -93,6 +93,11 @@ Kampf-Wirkungen gelten nur, wenn das Tier im Rucksack liegt (nicht im Lager). Lo
 - **Erklärung:** Leuchtet die erste Rune, erklärt Fenwick den Beutel einmal in vier bewegten Bildern (Runen leuchten, eine erlischt, der Knoten geht auf, drei Runentafeln drehen sich). Antippt man den Beutel, solange er zu ist, kommt die Erklärung wieder (`js/beutel-erklaerung.js`, Szenen `beutel-erklaerung-*`).
 - **Sammelziele:** Wer alle drei Skins einer Figur hat, bekommt einen Erfolg und die Figur einen Titel (z. B. „Meisterin der Esse“ für Borga). Der Titel steht in der Sammlung und bei der Figurenwahl. Dazu kommen Erfolge für alle Tier-Skins und für alle Skins (`achievements.json`, `bedingung.skins`).
 
+## Rucksack in der freien Welt
+
+- In den freien Welten (Kleinwurzel, Hrossmark, Zwergenmine) steht oben der Knopf „Rucksack“. Die Welt hält an, und der gewohnte Rucksack-Bildschirm erscheint: umräumen, aus dem Lager holen, verkaufen, auch kaufen. „Zurück in die Welt“ führt genau dorthin zurück.
+- Ist bei einer Truhe alles voll, bleibt der Fund in der Truhe. Ein Fenster bietet „Rucksack öffnen“ an; nach dem Verkaufen kommt der Fund sofort hinein. Wer ihn liegen lässt, kann später wiederkommen.
+
 ## Artefakte
 
 - Artefakte (artefakte.json, js/artefakte.js) verändern einen ganzen Lauf, etwa „Ewige Glut“ (Brand verlischt nicht), „Banner der Sippe“ (gleiche Kräfte nebeneinander stärken sich) oder „Hammer des Runenschmieds“ (Adjektiv-Runen doppelt stark). So lohnen sich verschiedene Rucksäcke.

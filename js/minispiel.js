@@ -171,7 +171,7 @@ function maleStation(g, x, y, figur) {
 // bruecke: false → die Brücke ist ganz (Lehrkraft hat die Fälle ausgeschaltet)
 // stand: zwischengespeicherter Stand (G.run.runenStand), hauptmenue(): verlässt das Spiel über „Anhalten“
 // fertig(lohn) – nach dem Abschlussfenster. opts: { ort, stufe, probe: true → kein Gold, nichts speichern (Lehrkraft) }
-export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = false, bruecke: mitBruecke = true, stand = null, hauptmenue = null } = {}) {
+export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = false, bruecke: mitBruecke = true, stand = null, hauptmenue = null, rucksack = null } = {}) {
   // die gemalte Karte in Kacheln (assets/zuordnung.json → ui.welt); fehlt sie, zeichnet die Welt den Platzhalter
   const kw = G.BILDER.ui?.welt?.[ort];
   const karte = { ...KARTEN[ort], bild: null, kacheln: kw ? { ...kw, pfad: 'assets/' + kw.pfad } : null };
@@ -233,9 +233,10 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   el.className = 'runenspiel';
   el.innerHTML = `
     <div class="rs-oben">
-      <div class="rs-titel">${sym('stern')} Die verstreuten Runen · ${karte.name}</div>
+      <div class="rs-titel">${sym('stern')} <span class="rs-titel-text"><span class="rs-titel-lang">Die verstreuten Runen · </span>${karte.name}</span></div>
       <div class="rs-zaehler"></div>
       ${vollbildSymbolKnopf()}
+      ${rucksack && !probe ? `<button class="btn rs-rucksack">${sym('truhe')} Rucksack</button>` : ''}
       <button class="btn rs-pause">Anhalten</button>
     </div>
     <div class="rs-nachricht" hidden></div>
@@ -344,7 +345,8 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
       zeit += dt;
       if (sperre > 0) sperre -= dt;
       for (const s of stationen) if (s.wackel > 0) s.wackel -= dt;
-      const truhe = truhen.find((t) => !t.offen && Math.hypot(t.x - P.x, t.y - P.y) < 90);
+      for (const t of truhen) if (t.gefragt && Math.hypot(t.x - P.x, t.y - P.y) > 160) t.gefragt = false; // erst weggehen, dann fragt sie wieder
+      const truhe = truhen.find((t) => !t.offen && !t.gefragt && Math.hypot(t.x - P.x, t.y - P.y) < 90);
       if (truhe) oeffne(truhe);
       if (geheim && !geheim.offen && beimGeheimnis(P)) return;
       if (brueckeOffen()) {
@@ -376,9 +378,23 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
   function oeffne(t) {
     t.offen = true;
     const pool = G.run && G.ITEMS ? shopPool(G.run, G.ITEMS, G.REGIONS).filter((d) => d.art !== 'tasche') : [];
-    const def = pool.length ? randomShopItem(pool, rarityWeights((G.run.day || 1) + 2), Math.random) : null;
+    const def = t.fund ? G.DEFS[t.fund] : pool.length ? randomShopItem(pool, rarityWeights((G.run.day || 1) + 2), Math.random) : null;
     const p = def && addItem(G.run, G.DEFS, def.id);
+    if (!p && def && rucksack && !probe) { // alles voll: Der Fund bleibt in der Truhe, bis Platz ist
+      Object.assign(t, { offen: false, fund: def.id, gefragt: true });
+      merke();
+      welt.pause();
+      modal(`<div class="big-emoji">${sym('truhe', 'gross')}</div><h2>Kein Platz mehr</h2>
+        <p>In der Truhe liegt ${nameAkk(def)}. Dein Rucksack und dein Lager sind aber voll.</p>
+        <p>Öffne deinen Rucksack und verkaufe etwas. Dann kommt der Fund hinein.</p>
+        <div class="row"><button class="btn primary big" data-act="packen">Rucksack öffnen</button><button class="btn big" data-act="lassen">Liegen lassen</button></div>`, {
+        packen: () => zumRucksack(() => oeffne(t)),
+        lassen: () => { nachricht('Die Truhe bleibt zu. Komm wieder, wenn du Platz hast.', '', 3500); welt.weiter(); },
+      });
+      return;
+    }
     if (!p) { nachricht('Hier ist nichts mehr drin – oder dein Rucksack und dein Lager sind schon voll.', '', 3500); return; }
+    delete t.fund;
     merke();
     const ding = ['verb', 'siegel', 'rune'].includes(def.art) ? nameAkk(def) : fullName(def); // Schriftrolle, Siegel, Rune: gleiche Form
     const wo = p.area === 'bag' ? 'in deinen Rucksack' : 'in dein Lager';
@@ -799,6 +815,15 @@ export function starteRunen(fertig, { ort = 'kleinwurzel', stufe = 1, probe = fa
       fertig(lohn);
     };
   }
+  // Rucksack: Die Welt hält an, der normale Rucksack-Bildschirm kommt (umräumen, aus dem Lager holen, verkaufen, kaufen)
+  function zumRucksack(danach) {
+    if (vorbei || !rucksack) return;
+    welt.pause();
+    merke();
+    el.style.display = 'none';
+    rucksack(() => { el.style.display = ''; zaehler(); merke(); if (danach) danach(); else welt.weiter(); });
+  }
+  if (rucksack && !probe) $q('.rs-rucksack').onclick = () => zumRucksack();
   // Anhalten: Die Orks bleiben stehen. Von hier geht es weiter, ins Hauptmenü (mit gespeichertem Stand) oder ans Ende
   $q('.rs-pause').onclick = () => {
     if (vorbei) return;
