@@ -1,6 +1,6 @@
 # Prompts für die Artefakte (Stand 19.12.2026)
 
-Geliefert und eingebaut: Paket 1 (Elemente) und Paket 3 (Kampf und Rucksack), 19.12.2026. Es fehlen noch Paket 2 und Paket 4.
+Geliefert und eingebaut: Paket 1 (Elemente), Paket 3 (Kampf und Rucksack) und Paket 4 (Grammatik und Gold), 19.12.2026. Es fehlt noch Paket 2.
 
 Die 24 Artefakte (artefakte.json) zeigten bisher nur ein Symbol aus dem Spiel. Mit diesen Prompts entsteht für jedes ein eigenes,
 gemaltes Bild. Es erscheint im Auswahlfenster (groß, im runden Medaillon) und klein im Info-Feld.

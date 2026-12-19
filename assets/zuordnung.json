@@ -2619,7 +2619,13 @@
       "waffenbrueder": "ui/artefakte/waffenbrueder.webp",
       "gelehrtenbrille": "ui/artefakte/gelehrtenbrille.webp",
       "zauberfaden": "ui/artefakte/zauberfaden.webp",
-      "zwergenamboss": "ui/artefakte/zwergenamboss.webp"
+      "zwergenamboss": "ui/artefakte/zwergenamboss.webp",
+      "runenhammer": "ui/artefakte/runenhammer.webp",
+      "siegelring": "ui/artefakte/siegelring.webp",
+      "wortkrone": "ui/artefakte/wortkrone.webp",
+      "geldbeutel": "ui/artefakte/geldbeutel.webp",
+      "zinsstein": "ui/artefakte/zinsstein.webp",
+      "gluckswuerfel": "ui/artefakte/gluckswuerfel.webp"
     }
   }
 }
