@@ -12,10 +12,12 @@ import { frageImSpiel } from './aufgaben/spiel.js';
 import { GLUT, WACHT, naechstesZiel } from './glut.js';
 
 // Neu freigeschaltete Spielteile (js/glut.js neueStufen): Bild, Titel, Text
-const artBild = () => { const b = G.BILDER?.ui?.artefakte?.feuervogelfeder; return b ? `<img class="feier-bild" src="assets/${b}" alt="">` : sym('stern', 'gross'); };
+// Eigene Feier-Bilder (PROMPTS-FEIERN.md, assets/ui/feiern/), sonst ein vorhandenes Bild
+const feierBild = (id, sonst) => { const b = G.BILDER?.ui?.feiern?.[id]; return b ? `<img class="feier-bild" src="assets/${b}" alt="">` : sonst(); };
+const artBild = () => feierBild('artefakte', () => { const b = G.BILDER?.ui?.artefakte?.feuervogelfeder; return b ? `<img class="feier-bild" src="assets/${b}" alt="">` : sym('stern', 'gross'); });
 const STUFEN = {
   artefakte: { name: 'Artefakte', bild: artBild, text: 'Ab jetzt wählst du am Anfang jeder Reise ein Artefakt. Es verändert den ganzen Lauf. Nach jedem Anführer gibt es noch eins.' },
-  wacht: { name: 'Endlos-Wacht und Glutstufen', bild: () => sym('nacht', 'gross'), text: 'Nach einer geschafften Reise kannst du mit deinem Rucksack weiterkämpfen, Nacht für Nacht. Und vor der nächsten Reise wählst du eine Glutstufe: schwerer, aber mit mehr Lohn.' },
+  wacht: { name: 'Endlos-Wacht und Glutstufen', bild: () => feierBild('wacht', () => sym('nacht', 'gross')), text: 'Nach einer geschafften Reise kannst du mit deinem Rucksack weiterkämpfen, Nacht für Nacht. Und vor der nächsten Reise wählst du eine Glutstufe: schwerer, aber mit mehr Lohn.' },
 };
 const stufenVon = (a) => Object.keys(STUFEN).filter((k) => a?.stufen?.[k]);
 
@@ -85,6 +87,7 @@ export function zeigeLaufende(run, abschluss, aktionen) {
   // Feiern nacheinander: neuer Rang, dann jede Freischaltung einzeln
   const feiern = [...(a?.aufgestiegen ? [() => rangFeier(a.nachher, weiterFeiern)] : []),
     ...stufenVon(a).map((k) => () => feier({ titel: 'Neu freigeschaltet!', name: STUFEN[k].name, bildHtml: STUFEN[k].bild(), text: STUFEN[k].text }, weiterFeiern)),
+    ...(a?.glutNeu && !a.stufen?.wacht ? [() => feier({ titel: 'Neue Glutstufe frei!', name: `Glut ${a.glutNeu}`, bildHtml: feierBild('glut', () => sym('brand', 'gross')), text: `${GLUT[a.glutNeu].text} Wähle sie vor der nächsten Reise. Nach dem Sieg wartet ein Runenbeutel.` }, weiterFeiern)] : []),
     ...freischaltFeiern(a?.frei),
     ...(a?.kapitelNeu ? [() => feier({ titel: `Kapitel ${a.kapitelNeu.nr} ist frei!`, name: a.kapitelNeu.name, bildHtml: `<img class="feier-bild breit" src="${hintergrundBild(a.kapitelNeu.bild)}" alt="">`, text: `${a.kapitelNeu.text} Du darfst drei Stücke aus deinem Rucksack mitnehmen.` }, weiterFeiern)] : [])];
   const weiterFeiern = () => feiern.shift()?.();

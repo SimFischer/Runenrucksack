@@ -293,6 +293,20 @@ if (process.argv[2] === 'artefakte') {
   chrome.close();
   process.exit(0);
 }
+// Feier-Bilder (PROMPTS-FEIERN.md): node tools/zerschneide.mjs feiern – nur die, die schon da sind
+if (process.argv[2] === 'feiern') {
+  const z = JSON.parse(readFileSync('assets/zuordnung.json', 'utf8'));
+  const liste = ['artefakte', 'wacht', 'glut'].filter((id) => existsSync(ROH + 'ui/feier-' + id + '.png'))
+    .map((id) => ({ datei: `feier-${id}.png`, id: 'feiern/' + id, breite: 420, zuschneiden: true, qualitaet: 0.85 }));
+  mkdirSync('assets/ui/feiern', { recursive: true });
+  await schneideEinzeln(liste, z);
+  z.ui.feiern ||= {};
+  for (const e of liste) { z.ui.feiern[e.id.slice(7)] = z.ui.flaechen[e.id]; delete z.ui.flaechen[e.id]; }
+  writeFileSync('assets/zuordnung.json', JSON.stringify(z, null, 2) + '\n');
+  console.log(`${liste.length} von 3 Feier-Bildern`);
+  chrome.close();
+  process.exit(0);
+}
 if (process.argv[2] === 'ui') {
   await zerschneideUi();
   chrome.close();

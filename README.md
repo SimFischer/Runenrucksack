@@ -97,6 +97,7 @@ Kampf-Wirkungen gelten nur, wenn das Tier im Rucksack liegt (nicht im Lager). Lo
 
 - Die erste Reise bleibt einfach: Rucksack, Laden und Kampf. Das Info-Feld zeigt nur Leben, Schaden und Block.
 - Nach der ersten Reise (gewonnen oder verloren) sind die **Artefakte** frei, nach der ersten geschafften Reise die **Endlos-Wacht** und die **Glutstufen** (js/glut.js: artefakteFrei, wachtFrei, neueStufen). Beides wird am Ende des Laufs mit „Neu freigeschaltet!“ gefeiert.
+- Auch eine neue Glutstufe bekommt ein eigenes Feier-Fenster. Eigene Feier-Bilder: PROMPTS-FEIERN.md, `node tools/zerschneide.mjs feiern`.
 - Am Ende jedes Laufs steht ein **nächstes Ziel** (naechstesZiel), zum Beispiel „Gewinne eine Reise auf Glut 2“.
 
 ## Rucksack in der freien Welt
