@@ -124,3 +124,11 @@ test('Erster Skin: Fenwick zeigt einmal, wo man Skins anzieht', async () => {
   const ui = readFileSync(new URL('../js/runenbeutel-ui.js', import.meta.url), 'utf8');
   assert.match(ui, /if \(!G\.PROFIL\.skinErklaert\) \{ G\.PROFIL\.skinErklaert = true;/);
 });
+
+test('Wörtliche Rede gehört erst zu Klasse 7 und 8', async () => {
+  const themen = JSON.parse(readFileSync(new URL('../themen.json', import.meta.url), 'utf8'));
+  const { minStufe } = await import('../js/aufgaben/wahl.js');
+  const rede = themen.themen.find((t) => t.id === 'rede');
+  assert.equal(minStufe(rede, 5), 0);
+  assert.equal(minStufe(rede, 7), 1);
+});

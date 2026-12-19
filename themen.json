@@ -113,7 +113,7 @@
         { "id": "satz-umstellen", "text": "Umstellprobe: Wörter, die beim Umstellen zusammenbleiben, sind ein Satzglied. Das Prädikat bleibt an zweiter Stelle." },
         { "id": "satz-objekt", "text": "Objekte findest du mit Fragen: Wem? – das Dativobjekt: Ich gebe dem Igel einen Apfel. Wen oder was? – das Akkusativobjekt: einen Apfel." },
         { "id": "satz-adverbiale", "text": "Adverbiale Bestimmungen sagen mehr über das Geschehen: Wann? – Zeit. Wo? Wohin? – Ort. Warum? – Grund. Wie? – Art und Weise." } ] },
-    { "id": "rede", "klassen": { "5": 1, "7": 3 }, "name": "Wörtliche Rede", "emoji": "💬", "stufen": [
+    { "id": "rede", "klassen": { "7": 1 }, "name": "Wörtliche Rede", "emoji": "💬", "stufen": [
         { "text": "Erkennen, was gesprochen wird", "formate": ["auswahl", "sortieren"] },
         { "text": "Begleitsatz vorn: Doppelpunkt und Anführungszeichen", "formate": ["auswahl", "luecke"] },
         { "text": "Begleitsatz hinten: Komma", "formate": ["auswahl", "luecke"] } ],

@@ -23,11 +23,12 @@ export function felderJetzt() {
   return Object.entries(G.WORTSCHATZ.wortfelder).filter(([, f]) => f.gebiete?.includes(r.id)).map(([id]) => id);
 }
 
-// Themen für Aufgaben ohne Gegenstand (Halte, Truhen): alle eingeschalteten, in der Oberstufe ohne die Themen der Unterstufe. In Aldamar geht es in Klasse 5 und 6 oft um wörtliche Rede
+// Themen für Aufgaben ohne Gegenstand (Halte, Truhen): alle eingeschalteten, in der Oberstufe ohne die Themen der Unterstufe. In Aldamar geht es in Klasse 7 und 8 oft um wörtliche Rede
+// (sie gehört erst zu Klasse 7, Entscheidung vom 19.12.2026)
 export function freieThemen() {
   const einst = einstellungen(), alle = G.THEMEN.themen.filter((t) => !t.spiel && themaAn(einst, t.id));
   const schwer = einst.klassenstufe >= 11 ? alle.filter((t) => !minStufe(t)) : [], an = (schwer.length ? schwer : alle).map((t) => t.id);
-  return region().mauer && einst.klassenstufe === 5 && an.includes('rede') && Math.random() < 0.5 ? ['rede'] : an;
+  return region().mauer && einst.klassenstufe === 7 && an.includes('rede') && Math.random() < 0.5 ? ['rede'] : an;
 }
 
 // Regeln der Lernauswertung (fortschritt.js) je Thema – für Lernbericht und Erfahrung
