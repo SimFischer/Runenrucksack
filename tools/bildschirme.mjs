@@ -471,6 +471,10 @@ const BILDSCHIRME = [
       window.__rs = __m.starteRunen(() => {}, { ort: 'kleinwurzel', stufe: 1, probe: true }); await __s(1500);` },
   { name: 'skin-fuchs-runen', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.PROFIL.skins = ['fuchs-wanderer']; __G.PROFIL.skinWahl = { fuchs: 'fuchs-wanderer' }; __G.run.begleiter = 'fuchs'; const __m = await import(new URL('js/minispiel.js', location.href).href);
       window.__rs = __m.starteRunen(() => {}, { ort: 'kleinwurzel', stufe: 1, probe: true }); await __s(1500);` },
+  { name: 'skin-rabe-runen', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.PROFIL.skins = ['rabe-sturm']; __G.PROFIL.skinWahl = { rabe: 'rabe-sturm' }; __G.run.begleiter = 'rabe'; const __m = await import(new URL('js/minispiel.js', location.href).href);
+      window.__rs = __m.starteRunen(() => {}, { ort: 'kleinwurzel', stufe: 1, probe: true }); await __s(1500);` },
+  { name: 'skin-falke-runen', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.PROFIL.skins = ['falke-waechter']; __G.PROFIL.skinWahl = { falke: 'falke-waechter' }; __G.run.begleiter = 'falke'; const __m = await import(new URL('js/minispiel.js', location.href).href);
+      window.__rs = __m.starteRunen(() => {}, { ort: 'kleinwurzel', stufe: 1, probe: true }); await __s(1500);` },
   { name: 'halt-beute', profil: PROFIL, ohneScroll: true, schritte: `${WEGE} run.beute = ['speer', 'horn', 'hammer']; __h.zeigeBeute(() => {}, () => {}); await __s(500);` },
   { name: 'kampf-stark', profil: PROFIL, ohneScroll: true, schritte: `${WEGE} run.day = 3; run.queue = []; run.elite = { tag: 3, falle: true }; (await import(new URL('js/battle-ui.js', location.href).href)).startNight(() => {}); await __s(900);` },
   { name: 'zauber-legen', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} __G.ohneUebergang = true; await __zaubere(1);` },
