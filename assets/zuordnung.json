@@ -2606,6 +2606,14 @@
       "festschmaus": "ui/fundstuecke/festschmaus.webp",
       "reiterschwert": "ui/fundstuecke/reiterschwert.webp",
       "zwergenruestung": "ui/fundstuecke/zwergenruestung.webp"
+    },
+    "artefakte": {
+      "ewige-glut": "ui/artefakte/ewige-glut.webp",
+      "schlangenzahn": "ui/artefakte/schlangenzahn.webp",
+      "frostkrone": "ui/artefakte/frostkrone.webp",
+      "donnerhorn": "ui/artefakte/donnerhorn.webp",
+      "drachenatem": "ui/artefakte/drachenatem.webp",
+      "feuervogelfeder": "ui/artefakte/feuervogelfeder.webp"
     }
   }
 }
