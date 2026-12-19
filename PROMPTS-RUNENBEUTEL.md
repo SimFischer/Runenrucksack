@@ -141,3 +141,19 @@ Einsetzen:
 - **rabe, rabe-bote** (Königlicher Botenrabe): A royal messenger: a small red cape with gold trim, a leather letter bag with a wax seal, a tiny golden ring on one leg.
 - **falke, falke-gold** (Goldfalke): Golden feathers like on an old royal banner, a warm glow, a golden leather cap.
 - **falke, falke-waechter** (Wächterfalke): A guardian falcon: a leather hood with silver rivets, a small leather breastplate, silver guards on the front of the wings.
+
+## Paket 4: Runentafeln (die verdeckten Fundstücke im Beutel)
+
+Fünf Bilder, eines pro Seltenheit. Sie bilden die Rückseite der drei verdeckten Karten. Das Kind tippt sie an, sie drehen sich um und zeigen den Gegenstand oder den Skin.
+Format: Hochformat 4:5 (zum Beispiel 800 × 1000 px), PNG mit durchsichtigem Hintergrund, die Tafel füllt das Bild fast ganz aus.
+Dateinamen: `assets/roh/ui/runentafel-gewoehnlich.png`, `-selten.png`, `-episch.png`, `-legendaer.png`, `-skin.png`
+
+Gemeinsamer Teil für alle fünf:
+> A small carved stone tablet, slightly rounded rectangle, portrait orientation, seen straight from the front, fantasy storybook style matching a hand-painted leather rune pouch with grey rune stones and glowing amber runes. A single large rune is carved in the centre. A thin braided cord from the pouch is knotted around the top edge. Soft magical glow around the edges in the colour named below. No text, no letters, no numbers. Transparent background, no shadow on the ground.
+
+Pro Seltenheit anhängen:
+- gewöhnlich: `Plain grey river stone, rune glows faint warm white, almost no aura.`
+- selten: `Blue-grey slate, rune and edge glow bright sky blue, a few small blue sparks.`
+- episch: `Dark violet amethyst stone, rune and edge glow purple, small floating purple motes.`
+- legendär: `Polished stone with gold inlay along the border, rune and edge glow golden orange, strong golden light rays.`
+- skin: `Pearl-white moonstone with a silver rim, rune shimmers in shifting rainbow colours, sparkling stars around it, the most magical of all five.`
