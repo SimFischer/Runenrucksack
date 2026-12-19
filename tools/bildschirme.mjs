@@ -431,6 +431,24 @@ const BILDSCHIRME = [
       if (!document.querySelector('#fighter-player .f-pose').style.backgroundImage.includes('eadrun-sturmkriegerin')) throw new Error('Skin fehlt im Kampf');` },
   { name: 'skin-eadrun-runen', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.PROFIL.skins = ['eadrun-nachtreiterin']; __G.PROFIL.skinWahl = { eadrun: 'eadrun-nachtreiterin' }; __G.run.hero = 'eadrun'; const __m = await import(new URL('js/minispiel.js', location.href).href);
       window.__rs = __m.starteRunen(() => {}, { ort: 'kleinwurzel', stufe: 1, probe: true }); await __s(1500);` },
+  // Gemalte Skins (Theron)
+  { name: 'skin-theron-stern', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.PROFIL.skins = ['theron-sternwacht']; __G.PROFIL.skinWahl = { theron: 'theron-sternwacht' }; __G.run.hero = 'theron'; (await import(new URL('js/battle-ui.js', location.href).href)).startNight(() => {}); await __s(1500);
+      if (!document.querySelector('#fighter-player .f-pose').style.backgroundImage.includes('theron-sternwacht')) throw new Error('Skin fehlt im Kampf');` },
+  { name: 'skin-theron-garde', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.PROFIL.skins = ['theron-koenigsgarde']; __G.PROFIL.skinWahl = { theron: 'theron-koenigsgarde' }; __G.run.hero = 'theron'; (await import(new URL('js/battle-ui.js', location.href).href)).startNight(() => {}); await __s(1500);
+      if (!document.querySelector('#fighter-player .f-pose').style.backgroundImage.includes('theron-koenigsgarde')) throw new Error('Skin fehlt im Kampf');` },
+  { name: 'skin-theron-schatten', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.PROFIL.skins = ['theron-schattenhauptmann']; __G.PROFIL.skinWahl = { theron: 'theron-schattenhauptmann' }; __G.run.hero = 'theron'; (await import(new URL('js/battle-ui.js', location.href).href)).startNight(() => {}); await __s(1500);
+      if (!document.querySelector('#fighter-player .f-pose').style.backgroundImage.includes('theron-schattenhauptmann')) throw new Error('Skin fehlt im Kampf');` },
+  { name: 'skin-theron-runen', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.PROFIL.skins = ['theron-koenigsgarde']; __G.PROFIL.skinWahl = { theron: 'theron-koenigsgarde' }; __G.run.hero = 'theron'; const __m = await import(new URL('js/minispiel.js', location.href).href);
+      window.__rs = __m.starteRunen(() => {}, { ort: 'kleinwurzel', stufe: 1, probe: true }); await __s(1500);` },
+  // Gemalte Skins (Faelith)
+  { name: 'skin-faelith-mond', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.PROFIL.skins = ['faelith-mondsilber']; __G.PROFIL.skinWahl = { faelith: 'faelith-mondsilber' }; __G.run.hero = 'faelith'; (await import(new URL('js/battle-ui.js', location.href).href)).startNight(() => {}); await __s(1500);
+      if (!document.querySelector('#fighter-player .f-pose').style.backgroundImage.includes('faelith-mondsilber')) throw new Error('Skin fehlt im Kampf');` },
+  { name: 'skin-faelith-herbst', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.PROFIL.skins = ['faelith-herbstlaub']; __G.PROFIL.skinWahl = { faelith: 'faelith-herbstlaub' }; __G.run.hero = 'faelith'; (await import(new URL('js/battle-ui.js', location.href).href)).startNight(() => {}); await __s(1500);
+      if (!document.querySelector('#fighter-player .f-pose').style.backgroundImage.includes('faelith-herbstlaub')) throw new Error('Skin fehlt im Kampf');` },
+  { name: 'skin-faelith-stern', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.PROFIL.skins = ['faelith-sternenbogen']; __G.PROFIL.skinWahl = { faelith: 'faelith-sternenbogen' }; __G.run.hero = 'faelith'; (await import(new URL('js/battle-ui.js', location.href).href)).startNight(() => {}); await __s(1500);
+      if (!document.querySelector('#fighter-player .f-pose').style.backgroundImage.includes('faelith-sternenbogen')) throw new Error('Skin fehlt im Kampf');` },
+  { name: 'skin-faelith-runen', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.PROFIL.skins = ['faelith-herbstlaub']; __G.PROFIL.skinWahl = { faelith: 'faelith-herbstlaub' }; __G.run.hero = 'faelith'; const __m = await import(new URL('js/minispiel.js', location.href).href);
+      window.__rs = __m.starteRunen(() => {}, { ort: 'kleinwurzel', stufe: 1, probe: true }); await __s(1500);` },
   { name: 'halt-beute', profil: PROFIL, ohneScroll: true, schritte: `${WEGE} run.beute = ['speer', 'horn', 'hammer']; __h.zeigeBeute(() => {}, () => {}); await __s(500);` },
   { name: 'kampf-stark', profil: PROFIL, ohneScroll: true, schritte: `${WEGE} run.day = 3; run.queue = []; run.elite = { tag: 3, falle: true }; (await import(new URL('js/battle-ui.js', location.href).href)).startNight(() => {}); await __s(900);` },
   { name: 'zauber-legen', profil: PROFIL, ohneScroll: true, schritte: `${ZAUBER} __G.ohneUebergang = true; await __zaubere(1);` },

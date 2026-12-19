@@ -2099,7 +2099,13 @@
     "borga-steinwacht": "figur-borga-steinwacht.webp",
     "eadrun-sonnenross": "figur-eadrun-sonnenross.webp",
     "eadrun-nachtreiterin": "figur-eadrun-nachtreiterin.webp",
-    "eadrun-sturmkriegerin": "figur-eadrun-sturmkriegerin.webp"
+    "eadrun-sturmkriegerin": "figur-eadrun-sturmkriegerin.webp",
+    "theron-sternwacht": "figur-theron-sternwacht.webp",
+    "theron-koenigsgarde": "figur-theron-koenigsgarde.webp",
+    "theron-schattenhauptmann": "figur-theron-schattenhauptmann.webp",
+    "faelith-mondsilber": "figur-faelith-mondsilber.webp",
+    "faelith-herbstlaub": "figur-faelith-herbstlaub.webp",
+    "faelith-sternenbogen": "figur-faelith-sternenbogen.webp"
   },
   "bosse": {
     "pluenderer": "boss-pluenderer.webp",
@@ -2226,7 +2232,25 @@
       "kampf2/eadrun-nachtreiterin": "ui/kampf2/eadrun-nachtreiterin.webp",
       "laufen/eadrun-sturmkriegerin": "ui/laufen/eadrun-sturmkriegerin.webp",
       "kampf/eadrun-sturmkriegerin": "ui/kampf/eadrun-sturmkriegerin.webp",
-      "kampf2/eadrun-sturmkriegerin": "ui/kampf2/eadrun-sturmkriegerin.webp"
+      "kampf2/eadrun-sturmkriegerin": "ui/kampf2/eadrun-sturmkriegerin.webp",
+      "laufen/theron-sternwacht": "ui/laufen/theron-sternwacht.webp",
+      "kampf/theron-sternwacht": "ui/kampf/theron-sternwacht.webp",
+      "kampf2/theron-sternwacht": "ui/kampf2/theron-sternwacht.webp",
+      "laufen/theron-koenigsgarde": "ui/laufen/theron-koenigsgarde.webp",
+      "kampf/theron-koenigsgarde": "ui/kampf/theron-koenigsgarde.webp",
+      "kampf2/theron-koenigsgarde": "ui/kampf2/theron-koenigsgarde.webp",
+      "laufen/theron-schattenhauptmann": "ui/laufen/theron-schattenhauptmann.webp",
+      "kampf/theron-schattenhauptmann": "ui/kampf/theron-schattenhauptmann.webp",
+      "kampf2/theron-schattenhauptmann": "ui/kampf2/theron-schattenhauptmann.webp",
+      "laufen/faelith-mondsilber": "ui/laufen/faelith-mondsilber.webp",
+      "kampf/faelith-mondsilber": "ui/kampf/faelith-mondsilber.webp",
+      "kampf2/faelith-mondsilber": "ui/kampf2/faelith-mondsilber.webp",
+      "laufen/faelith-herbstlaub": "ui/laufen/faelith-herbstlaub.webp",
+      "kampf/faelith-herbstlaub": "ui/kampf/faelith-herbstlaub.webp",
+      "kampf2/faelith-herbstlaub": "ui/kampf2/faelith-herbstlaub.webp",
+      "laufen/faelith-sternenbogen": "ui/laufen/faelith-sternenbogen.webp",
+      "kampf/faelith-sternenbogen": "ui/kampf/faelith-sternenbogen.webp",
+      "kampf2/faelith-sternenbogen": "ui/kampf2/faelith-sternenbogen.webp"
     },
     "symbole": {
       "gold": "ui/symbole/gold.webp",

@@ -1,6 +1,6 @@
 # Prompts für den Runenbeutel und die legendären Skins (Stand 18.12.2026)
 
-Geliefert und eingebaut: Paket 1 (Beutel, 18.12.2026) und die Skins von Borga und Eadrun (19.12.2026). Neue Skins: Bilder nach assets/roh/ und assets/roh/ui/ legen, dann `node tools/bilder.mjs skins` und `node tools/zerschneide.mjs skins`. Ein Skin lässt die normale Figur
+Geliefert und eingebaut: Paket 1 (Beutel, 18.12.2026) und die Skins von Borga, Eadrun, Theron und Faelith (19.12.2026). Neue Skins: Bilder nach assets/roh/ und assets/roh/ui/ legen, dann `node tools/bilder.mjs skins` und `node tools/zerschneide.mjs skins`. Ein Skin lässt die normale Figur
 in seiner Farbe leuchten. Sobald Bilder da sind, baue ich sie ein; jeder Skin zeigt dann sein eigenes Aussehen.
 
 **Wichtig:** Ein Skin ist eine **andere Rüstung oder Kleidung**, nicht nur eine andere Farbe. Gesicht, Haare, Körper, Größe und
