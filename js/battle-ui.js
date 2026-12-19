@@ -10,6 +10,7 @@ import { merkeAntwort, laufStand } from './fortschritt.js';
 import { frageImSpiel } from './aufgaben/spiel.js';
 import { eliteHeute, eliteFaktor, ELITE_NAME } from './wege.js';
 import { ZAUBER, zauberAn } from './satzzauber.js';
+import { glutKraft, wachtKraft, wachtNacht, wachtGegner } from './glut.js';
 import { zeigeSatzzauber } from './satzzauber-ui.js';
 import { einstellungen } from './aufgaben/spiel.js';
 import { $, fmt, buildGrid, drawItems, openModal, closeModal, toast } from './ui.js';
@@ -63,8 +64,10 @@ export function startNight(done) {
   const tut = run.tutorial && G.ENEMIES.find((e) => e.id === G.TUTORIAL.uebungsgegner);
   // Rune der Woche: fester Zufall für Gegner und Kampf (laufRng), sonst Math.random
   const rng = tut ? seededRng(G.TUTORIAL.start.zufall) : laufRng(run, 'kampf');
-  const foeDef = tut || pickEnemy(run.day, G.REGIONS, G.ENEMIES, laufRng(run, 'gegner'));
-  const best = bestandVon(run), stark = !tut && !foeDef.boss && eliteHeute(run); // starker Ork (js/wege.js)
+  // Endlos-Wacht (js/glut.js): jede fünfte Nacht ein Wächter, sonst ein Ork des letzten Gebiets
+  const foeDef = tut || (run.wacht ? wachtGegner(run, reg, G.ENEMIES) : pickEnemy(run.day, G.REGIONS, G.ENEMIES, laufRng(run, 'gegner')));
+  if (run.wacht) run.wacht.waechterHeute = !!foeDef.waechter;
+  const best = bestandVon(run), stark = !tut && !run.wacht && !foeDef.boss && eliteHeute(run); // starker Ork (js/wege.js)
   zauber = zauberAn(run, einstellungen()) ? { status: 'laedt' } : null;
   const ausgleich = zauber ? ZAUBER.ausgleich : 1;
   enemy = tut
@@ -86,9 +89,12 @@ export function startNight(done) {
   selfHit = ctx.selbstschaden;
   const bauGegner = (kraft = 1, zufall = rng) => makeFighter(enemy.name, enemy.items, G.DEFS, run.day, { rng: zufall, klug: enemy.klug, kraft, faehigkeit: bossFaehigkeit(enemy, run.day) });
   // Wäre der Kampf schon entschieden, wird der Ork wütend (js/herausforderung.js)
-  enemy.kraft = tut || run.woche ? 1 : orkKraft(() => bauSpieler(Math.random), (k) => bauGegner(k, Math.random), enemy.boss ? 'boss' : stark ? 'stark' : 'nacht', run.day);
+  // In der Endlos-Wacht nicht: Dort wachsen die Orks jede Nacht (wachtKraft), und ein guter Rucksack hält länger durch.
+  const art = enemy.boss ? 'boss' : stark ? 'stark' : 'nacht';
+  enemy.kraft = tut || run.woche || run.wacht ? 1 : orkKraft(() => bauSpieler(Math.random), (k) => bauGegner(k, Math.random), art, run.day);
   enemy.wuetend = enemy.kraft >= WUETEND_AB;
-  const foe = bauGegner(enemy.kraft);
+  // Glutstufe und Wacht machen den Ork zusätzlich stärker (js/glut.js)
+  const foe = bauGegner(enemy.kraft * (tut ? 1 : glutKraft(run, art)) * (run.wacht ? wachtKraft(wachtNacht(run)) : 1));
   if (run.dunkel) foe.hp = Math.round(foe.maxHp * lichtFaktor(run)); // Laternen in der Mine (js/kapitel.js)
   player.block += mauerBlock(run, player.maxHp); // Steine in der Stadtmauer von Aldamar
   battle = new Battle(player, foe);
@@ -100,7 +106,7 @@ export function startNight(done) {
   const kampfCols = Math.max(playerGrid.cols, enemyGrid.cols, 4);
   bcell = cellSize(kampfCols, Math.max(playerGrid.rows, enemyGrid.rows, 3));
 
-  $('battle-title').innerHTML = `${sym('nacht')} ${enemy.wuetend && !enemy.boss && !enemy.stark ? '' : `${reg.name} · `}Nacht ${tagHeute()}${enemy.boss ? ' · Anführer!' : enemy.stark ? ' · Starker Ork!' : enemy.wuetend ? ' · Wütender Ork!' : ''}`;
+  $('battle-title').innerHTML = run.wacht ? `${sym('nacht')} Endlos-Wacht · Nacht ${wachtNacht(run)}${foeDef.waechter ? ' · Wächter!' : ''}` : `${sym('nacht')} ${enemy.wuetend && !enemy.boss && !enemy.stark ? '' : `${reg.name} · `}Nacht ${tagHeute()}${enemy.boss ? ' · Anführer!' : enemy.stark ? ' · Starker Ork!' : enemy.wuetend ? ' · Wütender Ork!' : ''}`;
   $('fighter-enemy').classList.toggle('wuetend', enemy.wuetend);
   $('battle-gold').innerHTML = `${sym('gold')}${run.gold}`;
   $('fighter-enemy').classList.toggle('stark', !!enemy.stark);

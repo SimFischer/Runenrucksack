@@ -1580,3 +1580,28 @@ body:has(#zauber) #tip-bubble, body:has(#kampf-ergebnis) #tip-bubble { display: 
 .be-buehne.tragen .be-tipp { left: 50%; bottom: 0; margin-left: -22px; animation: be-tipp-tragen 3s ease-in-out infinite; }
 @keyframes be-tipp-tragen { 0%, 25% { opacity: 0; transform: scale(1.4); } 35%, 45% { opacity: 1; transform: scale(.7); } 55%, 100% { opacity: 0; } }
 .be-buehne.tragen { height: 215px; margin-top: 4px; }
+/* Glutstufen und Endlos-Wacht (js/glut.js) */
+.heroes-wrap { position: relative; }
+.glut-wahl { position: absolute; top: 4px; right: 8px; display: flex; align-items: center; gap: 8px; padding: 6px 10px; max-width: 330px; z-index: 3; }
+.glut-wahl .btn.rund.klein { width: 40px; height: 40px; min-width: 40px; padding: 0; font-size: 26px; line-height: 1; }
+.glut-mitte { display: flex; flex-direction: column; align-items: center; text-align: center; font-family: Andika, sans-serif; }
+.glut-mitte small { font-size: 13px; line-height: 1.25; }
+.glut-mitte .glut-lohn { color: #7a4fa0; font-weight: 700; }
+.glut-stufe { font-family: var(--titel); font-size: 22px; color: #8a3a00; }
+.glut-stufe.g0 { color: #6b5a44; }
+.glut-stufe:not(.g0) { text-shadow: 0 0 8px rgba(255, 140, 40, .7); }
+.stat-glut { display: inline-flex; align-items: center; gap: 2px; margin-left: 6px; font-weight: 800; color: #ffb347; }
+.stat-glut .sym { width: 18px; height: 18px; }
+.stat-tag.wacht { color: #c9b6ff; }
+.wacht-hinweis { font-family: Andika, sans-serif; font-size: 15px; margin: 6px auto 0; max-width: 760px; text-align: center; }
+.wacht-hinweis .sym { width: 20px; height: 20px; vertical-align: -4px; }
+.modal-card.wacht { text-align: center; max-width: 560px; }
+.wacht-ende p { font-family: Andika, sans-serif; font-size: 17px; }
+.wacht-zahl { display: flex; flex-direction: column; align-items: center; margin: 4px 0 6px; }
+.wacht-zahl b { font-family: var(--titel); font-size: 72px; line-height: 1; color: #8a5a10; text-shadow: 0 0 18px rgba(255, 211, 77, .8); animation: be-skin-da .9s cubic-bezier(.3, 1.6, .5, 1) both; }
+.wacht-glut .sym { width: 20px; height: 20px; vertical-align: -4px; }
+.frei-emoji.glut-flamme .sym { width: 34px; height: 34px; }
+/* Glut-Wahl sichtbar: Titel nach links, damit sich beides nicht überdeckt */
+.heroes-wrap:has(.glut-wahl:not([hidden])) .figuren-titel { text-align: left; padding-left: 14px; font-size: clamp(30px, 4vw, 46px); }
+#heroes.mit-glut .figuren-titel { align-self: flex-start; text-align: left; padding-left: 14px; font-size: clamp(30px, 3.6vw, 44px); }
+@media (max-width: 1100px) { .stat-glut { display: none; } }

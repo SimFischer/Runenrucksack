@@ -24,14 +24,15 @@ export function zaehleBeutel(run, richtig, ersterVersuch) {
 // skins: { alle, eigene } aus moeglicheSkins (js/skins.js); ein Skin ist zur Hälfte einer für den eigenen Helden oder das eigene Tier.
 // Ergebnis: [{ id } | { skin }]
 export const GEWICHT = { gewoehnlich: 38, selten: 32, episch: 20, legendaer: 7, skin: 3 };
-export function packeBeutel({ pool, legendaer = [], skins = { alle: [], eigene: [] } }, rng = Math.random) {
+// gewicht: anderes Gewicht je Seltenheit (Glutstufen, js/glut.js)
+export function packeBeutel({ pool, legendaer = [], skins = { alle: [], eigene: [] }, gewicht = GEWICHT }, rng = Math.random) {
   const listen = {
     gewoehnlich: mische(pool.filter((d) => d.seltenheit === 'gewoehnlich'), rng), selten: mische(pool.filter((d) => d.seltenheit === 'selten'), rng),
     episch: mische(pool.filter((d) => d.seltenheit === 'episch'), rng), legendaer: mische(legendaer, rng),
   };
   const inhalt = [];
   for (let platz = 0; platz < BEUTEL.auswahl; platz++) {
-    const frei = Object.entries(GEWICHT).filter(([k]) => (k === 'skin' ? skins.alle.length && !inhalt.some((x) => x.skin) : listen[k].length));
+    const frei = Object.entries(gewicht).filter(([k]) => (k === 'skin' ? skins.alle.length && !inhalt.some((x) => x.skin) : listen[k].length));
     if (!frei.length) break;
     let r = rng() * frei.reduce((s, [, w]) => s + w, 0), art = frei[0][0];
     for (const [k, w] of frei) { if (r < w) { art = k; break; } r -= w; }

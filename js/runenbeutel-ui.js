@@ -4,7 +4,8 @@
 // Bilder (wenn gemalt): assets/ui/halte/runenbeutel-zu.webp und runenbeutel-auf.webp, sonst ein gezeichneter Beutel.
 import { G, save, saveProfil, skinGlanz } from './state.js';
 import { laufRng, shopPool } from './logic.js';
-import { BEUTEL, packeBeutel, seltenheitVon, beutelGeleert } from './runenbeutel.js';
+import { BEUTEL, packeBeutel, seltenheitVon, beutelGeleert, GEWICHT } from './runenbeutel.js';
+import { glutGewicht, glutVon } from './glut.js';
 import { SKIN, moeglicheSkins, skinGefunden, skinsVollstaendig } from './skins.js';
 import { gewinn } from './encounters.js';
 import { werte, SELTEN } from './halte.js';
@@ -59,6 +60,7 @@ function inhalt(run) {
     pool: shopPool(run, G.ITEMS, G.REGIONS).filter((d) => ['gewoehnlich', 'selten', 'episch'].includes(d.seltenheit) && d.art !== 'tasche'),
     legendaer: G.ITEMS.filter((d) => d.seltenheit === 'legendaer' && d.art !== 'tasche'),
     skins: moeglicheSkins(G.PROFIL, run),
+    gewicht: glutGewicht(GEWICHT, glutVon(run)), // höhere Glut: öfter legendär und Skin
   }, laufRng(run, 'beutel', b.offen || 0));
   save();
   return b.inhalt;

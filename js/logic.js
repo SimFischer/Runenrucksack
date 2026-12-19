@@ -1,8 +1,10 @@
 // Spielregeln ohne Darstellung: Raster, Laden, Lauf-Zustand, Gebiete, Gegner.
 
 import { TOR } from './raetsel.js';
+import { glutWerte, glutVon, glutPreis, glutWuerfel, glutEinkommen } from './glut.js';
 
-export const herzenMax = (run) => (run?.kapitel > 1 ? KAPITEL2.herzen : CFG.hearts);
+// Herzen zu Beginn (Glutstufe 5: eins weniger, js/glut.js)
+export const herzenMax = (run) => Math.max(1, (run?.kapitel > 1 ? KAPITEL2.herzen : CFG.hearts) + glutWerte(glutVon(run)).herzen);
 
 export const CFG = {
   bagCols: 4, bagRows: 3,
@@ -28,7 +30,7 @@ export const briefAmMorgen = (run, rng = Math.random) => run.day >= BRIEF.abTag 
 // Neu würfeln: die ersten Würfe pro Tag sind billig, jeder weitere teurer. Der Zähler beginnt jeden Tag neu.
 export const WUERFEL = { billig: 3, preis: 1, teuer: 2 };
 // Kostenlose Würfe (Begleiter Fuchs) kommen zuerst und zählen nicht zu den billigen.
-export const wuerfelPreis = (run) => (run.freiWuerfe > 0 ? 0 : (run.wuerfe || 0) < WUERFEL.billig ? WUERFEL.preis : WUERFEL.teuer);
+export const wuerfelPreis = (run) => (run.freiWuerfe > 0 ? 0 : ((run.wuerfe || 0) < WUERFEL.billig ? WUERFEL.preis : WUERFEL.teuer) + glutWuerfel(run));
 export const ARMOR_BONUS = 0.15; // Rüstungsfehler richtig verbessert: Gegner startet mit 15 % weniger Leben
 export const baseHp = (day) => { const d = kraftTag(day) - 1; return Math.round(60 + 14 * d + 2.5 * d ** 2); };
 // Sternstufen: Zwei gleiche Gegenstände verbinden sich sofort zu einem der nächsten Stufe.
@@ -44,7 +46,7 @@ export const SAMMEL_GEWICHT = 2.5;
 export const ownedCount = (run, id) => run.items.filter((p) => p.id === id && sternOf(p) === 1).length;
 // Rabatt vom Händler (Begegnung): die nächsten Käufe je 2 Gold billiger, mindestens 1 Gold.
 export const RABATT = { kaeufe: 3, gold: 2 };
-export const preisVon = (run, def) => (run?.rabatt > 0 && def.art !== 'tasche' ? Math.max(1, def.preis - RABATT.gold) : def.preis);
+export const preisVon = (run, def) => (run?.rabatt > 0 && def.art !== 'tasche' ? Math.max(1, def.preis - RABATT.gold) : def.preis) + glutPreis(run);
 export const sellValue = (def, stern = 1) => Math.max(1, Math.floor((def.preis * STERN_FAKTOR[stern]) / 2));
 
 // Händler-Vertrauen (wie in Oaken Tower): 5 Stufen, jeder Lauf beginnt auf Stufe 1. Jede Stufe verschiebt die
@@ -252,6 +254,8 @@ export function newRun(items, regions, opts = {}) {
     ...(opts.wege ? { wege: opts.wege } : {}), // Wege auf der Reisekarte (js/wege.js); ohne: Begegnung oder Brief
     einstieg: opts.einstieg ?? 1, // leichtere Gegner in den ersten Läufen (EINSTIEG)
   };
+  // Glutstufe (js/glut.js): weniger Startgold, weniger Herzen
+  if (opts.glut > 0) { run.glut = opts.glut; run.gold = Math.max(0, run.gold + glutWerte(opts.glut).startGold); run.hearts = herzenMax(run); }
   if (regions[0].dunkel) run.dunkel = true; // Laternen (js/kapitel.js)
   if (regions[0].mauer) run.mauer = true;
   if (kapitel > 1) {
@@ -362,10 +366,19 @@ export function finishBattle(run, items, regions, won, enemyName, rng = null) {
   for (const p of run.items) delete p.glanz; // Glanz gilt nur für einen Kampf
   if (won) { run.wins++; run.gold += run.siegGold || 0; } // Begleiter Rabe: Gold je Sieg
   else { run.hearts--; run.losses++; }
-  if (run.hearts <= 0) { run.over = 'lost'; return; }
-  if (run.day >= regions.at(-1).tage[1]) { run.over = 'won'; return; }
-  run.day++;
-  run.gold += income(run.day) + (run.goldBonus || 0);
+  // Endlos-Wacht (js/glut.js): Der Tag bleibt, die Nächte zählen weiter. Ohne Herzen ist die Wacht vorbei.
+  if (run.wacht) {
+    run.wacht.nacht++;
+    if (won) run.wacht.siege++;
+    if (won && run.wacht.waechterHeute) run.wacht.beutel = (run.wacht.beutel || 0) + 1;
+    delete run.wacht.waechterHeute;
+    if (run.hearts <= 0) { run.over = 'wacht'; return; }
+  } else {
+    if (run.hearts <= 0) { run.over = 'lost'; return; }
+    if (run.day >= regions.at(-1).tage[1]) { run.over = 'won'; return; }
+    run.day++;
+  }
+  run.gold += Math.max(1, income(run.day) + (run.goldBonus || 0) + glutEinkommen(run));
   run.wuerfe = 0;
   run.freiWuerfe = run.freiWuerfeProTag || 0;
   for (const art of ['dunkel', 'mauer']) if (regionOf(run.day, regions)[art]) run[art] = true; else delete run[art];
@@ -373,6 +386,7 @@ export function finishBattle(run, items, regions, won, enemyName, rng = null) {
   rollShop(run, items, regions, false, rng);
   for (const s of run.shop) if (s) s.locked = false;
   run.queue = [];
+  if (run.wacht) { run.queue.push(briefAmMorgen(run, rng) ? 'brief' : 'begegnung'); return; }
   if (isRegionStart(run.day, regions)) run.queue.push('gebiet');
   // Ankunft im zweiten Gebiet: Unterklasse wählen
   if (regions[1] && run.day === regions[1].tage[0] && !run.unterklasse) run.queue.push('unterklasse');

@@ -2,8 +2,9 @@
 import {
   CFG, herzenMax, income, baseHp, sellValue, newRun, reroll, finishBattle, wuerfelPreis, WUERFEL,
   HAENDLER, haendlerStufe, vertrauenKosten, vertrauenSperre, vertrauenErhoehen, SCHMIED, laufRng, seededRng, hashText, einstiegFaktor,
-  canPlace, overlapping, findSpot, sizeOf, shuffle, attachTasche, ownedCount, MAX_STERN, STERN_FAKTOR, preisVon, runenTageFuer, RUNEN_ORT,
+  canPlace, overlapping, findSpot, sizeOf, shuffle, attachTasche, ownedCount, MAX_STERN, STERN_FAKTOR, preisVon, runenTageFuer, RUNEN_ORT, rollShop,
 } from './logic.js';
+import { GLUT, glutNachSieg, glutEinkommen, starteWacht, wachtMoeglich, merkeWacht, WACHT, istWaechter } from './glut.js';
 import {
   GENUS, SIEGEL_BONUS, findFusions, wrongOrderNeighbor, canRotate, nextRot, isNoun, isRune, isVerb, runeBase, starDef, nextLevelId,
 } from './grammar.js';
@@ -50,7 +51,7 @@ import {
 import { zeigeSammlung, wendeDesignAn, fortschrittCtx, zeigeDesignWahl } from './sammlung-ui.js';
 import { pfadItems } from './pakete.js';
 import { zeigeBuch, meldeNeu, meldeErfolg } from './buch-ui.js';
-import { zeigeLaufende } from './ende-ui.js';
+import { zeigeLaufende, zeigeWachtEnde } from './ende-ui.js';
 import { zeigeCode, zeigeEingabe, uebernehmen, neuBeginnen } from './code-ui.js';
 import { zeigeLehrkraft } from './lehrkraft-ui.js';
 import { zeigeVorgeschichte, vorgeschichteFalls, merkeSeite, zeigeSeite } from './geschichte.js';
@@ -370,7 +371,8 @@ function startNewRun(h, b = null, extra = {}) {
     // Die ersten Läufe sind leichter (nicht bei der Rune der Woche, die für alle gleich ist)
     // Wege auf der Reisekarte; in den ersten beiden Läufen gabeln sie sich nur einmal je Gebiet
     wege: einstellungen()?.wege === false ? null : erzeugeWege(extra.woche ? seededRng(hashText(`${extra.woche.seed}|wege`)) : Math.random, !extra.woche && (G.PROFIL.stats?.laeufe || 0) < 2, kapitel),
-    einstieg: extra.woche ? 1 : einstiegFaktor(G.PROFIL.stats?.laeufe || 0) });
+    einstieg: extra.woche ? 1 : einstiegFaktor(G.PROFIL.stats?.laeufe || 0),
+    glut: extra.woche ? 0 : Math.min(G.PROFIL.glutWahl || 0, G.PROFIL.glutFrei || 0) });
   // Eine begehbare Welt je Reise: in Kapitel 1 abwechselnd Kleinwurzel und Hrossmark, in Kapitel 2 die Zwergenmine
   if (!G.run.tutorial) {
     G.run.runenTage = runenTageFuer(kapitel, G.PROFIL.reisenKapitel1 || 0);
@@ -388,8 +390,26 @@ function startNewRun(h, b = null, extra = {}) {
   continueFlow();
 }
 
+// Glutstufe wählen (js/glut.js): oben rechts auf dem Bildschirm der Figurenwahl, sobald Stufe 1 frei ist
+function zeichneGlut() {
+  const el = $('glut-wahl'), frei = G.PROFIL.glutFrei || 0;
+  el.hidden = !frei;
+  $('heroes').classList.toggle('mit-glut', !!frei);
+  if (!frei) return;
+  const g = Math.min(G.PROFIL.glutWahl || 0, frei);
+  el.innerHTML = `<button class="btn rund klein" data-glut="-1" aria-label="Glut niedriger"${g ? '' : ' disabled'}>&lsaquo;</button>
+    <div class="glut-mitte"><b class="glut-stufe g${g}">Glut ${g}</b><small>${g ? GLUT[g].text + (g > 1 ? ' Und alles davor.' : '') : 'Die Reise wie immer.'}</small>
+    ${g ? '<small class="glut-lohn">Im Runenbeutel öfter Skins. Nach dem Sieg wartet ein Runenbeutel.</small>' : ''}</div>
+    <button class="btn rund klein" data-glut="1" aria-label="Glut höher"${g < frei ? '' : ' disabled'}>&rsaquo;</button>`;
+  el.querySelectorAll('[data-glut]').forEach((b) => { b.onclick = (e) => {
+    e.stopPropagation();
+    G.PROFIL.glutWahl = Math.max(0, Math.min(frei, g + +b.dataset.glut)); saveProfil(); zeichneGlut();
+  }; });
+}
+
 function showScreen(name) {
   for (const id of ['start', 'heroes', 'game', 'battle']) $(id).hidden = id !== name;
+  if (name === 'heroes') zeichneGlut();
   schwebelicht({ game: 'tag', battle: 'nacht' }[name] || null);
 }
 
@@ -578,7 +598,7 @@ function renderTop() {
   $('stat-hero').innerHTML = `${hero() && figurBild(hero().id) ? `<img class="stat-bild" src="${figurBild(hero().id)}" alt="" style="filter:${skinGlanz(hero().id) || 'none'}">` : ''}${hero()?.kurz || ''}`;
   $('stat-hero').title = [c.unterklasse?.name, c.fate?.name].filter(Boolean).join(' · ');
   $('stat-hero').hidden = !hero();
-  $('stat-day').innerHTML = `${sym('karte')}<span class="stat-gebiet">${reg.name}</span> <span class="stat-tag">${sym('tag')}${tagHeute()}/${tageGesamt()}</span>${run.dunkel ? lichtHtml(run) : run.mauer ? mauerHtml(run) : ''}`;
+  $('stat-day').innerHTML = `${sym('karte')}<span class="stat-gebiet">${reg.name}</span> ${run.wacht ? `<span class="stat-tag wacht">${sym('nacht')}Wacht ${run.wacht.nacht + 1}</span>` : `<span class="stat-tag">${sym('tag')}${tagHeute()}/${tageGesamt()}</span>`}${run.glut ? `<span class="stat-glut" title="Glutstufe">${sym('brand')}${run.glut}</span>` : ''}${run.dunkel ? lichtHtml(run) : run.mauer ? mauerHtml(run) : ''}`;
   $('game').style.setProperty('--dunkel', run.dunkel ? 1 - lichtHeute(run) / LICHT.max : 0);
   lichtVorher = lichtHeute(run);
   steineVorher = steineHeute(run);
@@ -962,8 +982,9 @@ function renderSummary(box) {
     ${ctx.unterklasse ? `<p class="gram"><b>${ctx.unterklasse.name}</b>: ${ctx.unterklasse.text}</p>` : ''}
     ${ctx.fate ? `<p class="gram">${sym('stern')} <b>Schicksalsrune</b>: ${ctx.fate.text}</p>` : ''}
     <ul class="stats">${rows.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('')}</ul>
-    ${run.day === reg.tage[1] ? `<p class="gram bad">${sym('kampf')} <b>Heute Nacht: ${boss.name}!</b></p>` : `<p class="muted">${sym('kampf')} ${boss.name} am ${tagHeute(reg.tage[1])}. Tag</p>`}
-    <p class="muted">${tagHeute() < tageGesamt() ? `${sym('tag')} Morgen +${income(run.day + 1) + (run.goldBonus || 0)} ${sym('gold')}` : 'Letzter Tag der Reise!'}</p>`;
+    ${run.wacht ? (istWaechter(run.wacht.nacht + 1) ? `<p class="gram bad">${sym('kampf')} <b>Heute Nacht: ein Wächter!</b> Besiegst du ihn, bekommst du einen Runenbeutel.</p>` : `<p class="muted">${sym('kampf')} Nächster Wächter in Nacht ${Math.ceil((run.wacht.nacht + 1) / WACHT.waechterAlle) * WACHT.waechterAlle}</p>`)
+      : run.day === reg.tage[1] ? `<p class="gram bad">${sym('kampf')} <b>Heute Nacht: ${boss.name}!</b></p>` : `<p class="muted">${sym('kampf')} ${boss.name} am ${tagHeute(reg.tage[1])}. Tag</p>`}
+    <p class="muted">${run.wacht ? `${sym('nacht')} Endlos-Wacht · Rekord: ${G.PROFIL.wachtRekord || 0}` : tagHeute() < tageGesamt() ? `${sym('tag')} Morgen +${income(run.day + 1) + (run.goldBonus || 0)} ${sym('gold')}` : 'Letzter Tag der Reise!'}</p>`;
 }
 
 // ---------- Aktionen ----------
@@ -1329,7 +1350,7 @@ function openMenu(imKampf = false) {
   const knopf = (act, symbol, text) => `<button class="btn menue-symbol" data-act="${act}">${sym(symbol, 'gross')}<span>${text}</span></button>`;
   modal(`
     <h2>Menü</h2>
-    <p class="menue-status">${region().name} · Tag ${tagHeute()} · ${run.wins} Siege · ${run.hearts} Herzen${l.richtig + l.falsch ? ` · Aufgaben: ${l.richtig} richtig, ${l.falsch} daneben` : ''}</p>
+    <p class="menue-status">${region().name} · ${run.wacht ? `Endlos-Wacht, Nacht ${run.wacht.nacht + 1}` : `Tag ${tagHeute()}`}${run.glut ? ` · Glut ${run.glut}` : ''} · ${run.wins} Siege · ${run.hearts} Herzen${l.richtig + l.falsch ? ` · Aufgaben: ${l.richtig} richtig, ${l.falsch} daneben` : ''}</p>
     <div class="menue-haupt">
       <button class="btn primary big" data-act="weiter">Weiterspielen</button>
       ${run.tutorial ? '' : '<button class="btn big" data-act="haupt">Zum Hauptmenü</button>'}
@@ -1853,7 +1874,7 @@ let letzteNachtGewonnen = true;
 function battleOver(won, enemyName) {
   const run = G.run;
   letzteNachtGewonnen = won;
-  const seite = won && !run.tutorial && run.day === region().tage[1] && merkeSeite(G.PROFIL, region().id);
+  const seite = won && !run.tutorial && !run.wacht && run.day === region().tage[1] && merkeSeite(G.PROFIL, region().id);
   if (seite) { run.seite = seite; saveProfil(); }
   finishBattle(run, G.ITEMS, G.REGIONS, won, enemyName);
   if (run.over && !run.tutorial && !run.abgeschlossen) {
@@ -1863,9 +1884,19 @@ function battleOver(won, enemyName) {
     G.abschluss = laufAbschluss(G.PROFIL, run, { achievements: G.ACH });
     G.abschluss.kapitelNeu = !war2 && kapitelFrei(G.PROFIL, 2) ? G.KAPITEL[1] : null;
     G.abschluss.erfolge = pruefeErfolge(G.PROFIL, fortschrittCtx());
+    // Glutstufen (js/glut.js): Sieg schaltet die nächste frei; ab Glut 1 wartet nach dem Sieg ein Runenbeutel
+    G.abschluss.glutNeu = glutNachSieg(G.PROFIL, run);
+    if (run.over === 'won' && run.glut > 0 && !run.woche) G.PROFIL.beutelGutschrift = (G.PROFIL.beutelGutschrift || 0) + 1;
     G.abschluss.frei = pruefeFreischaltungen(G.PROFIL, fortschrittCtx(), G.PROFIL.xp - (G.abschluss.xp?.gesamt || 0));
     // Neu im Laden: Im nächsten Lauf erscheint mindestens einer davon
     if (G.abschluss.frei.items.length) G.PROFIL.neuImLaden = [...G.abschluss.frei.items];
+    saveProfil();
+  }
+  // Endlos-Wacht: Wächter besiegt gibt einen Runenbeutel; ohne Herzen ist die Wacht vorbei (Rekord nur auf dem Gerät)
+  if (run.wacht?.beutel) { for (let i = 0; i < run.wacht.beutel; i++) schenkeBeutel(run); delete run.wacht.beutel; }
+  if (run.over === 'wacht' && run.wacht.rekordAlt === undefined) {
+    run.wacht.rekordAlt = G.PROFIL.wachtRekord || 0;
+    run.wacht.neuerRekord = merkeWacht(G.PROFIL, run);
     saveProfil();
   }
   save();
@@ -1881,8 +1912,16 @@ function afterBattle() {
   showGame();
   // Der Morgen graut – danach Begegnung, Gebiet usw. und der Händler grüßt
   const reg = region();
+  const gold = Math.max(1, income(G.run.day) + (G.run.goldBonus || 0) + glutEinkommen(G.run));
+  if (G.run.wacht) { // Endlos-Wacht: keine Reisekarte, der Tag bleibt
+    const n = G.run.wacht.nacht, bisWaechter = WACHT.waechterAlle - (n % WACHT.waechterAlle);
+    zeigeUebergang('morgen', { titel: `Endlos-Wacht: ${n} ${n === 1 ? 'Nacht' : 'Nächte'} überstanden`,
+      unter: `${letzteNachtGewonnen ? 'Die Orks weichen zurück.' : 'Das war knapp.'} ${bisWaechter === 1 ? 'Heute Nacht kommt ein Wächter!' : `Noch ${bisWaechter} Nächte bis zum Wächter.`} · +${gold} Gold` },
+      hintergrundBild(reg.id), () => { continueFlow(); haendlerSagt('morgen'); });
+    return;
+  }
   // … dann die Reisekarte: Die Figur wandert ein Stück weiter
-  zeigeUebergang('morgen', morgenText(reg.name, letzteNachtGewonnen, tagHeute(), tageGesamt(), income(G.run.day)), hintergrundBild(reg.id), () => {
+  zeigeUebergang('morgen', morgenText(reg.name, letzteNachtGewonnen, tagHeute(), tageGesamt(), gold), hintergrundBild(reg.id), () => {
     const los = () => { continueFlow(); haendlerSagt('morgen'); };
     if (G.run.queue.includes('weg')) { los(); return; } // die Karte kommt gleich mit der Wahl des Wegs
     zeigeReisekarte(los, { held: hero(), wandern: true, auto: 3400 });
@@ -1892,13 +1931,26 @@ function afterBattle() {
 function showRunEnd() {
   // Rune der Woche: zuerst Punkte und Ergebnis-Siegel, danach der normale Abschluss
   if (G.run.woche && !G.run.wocheGezeigt) { G.run.wocheGezeigt = true; zeigeWochenErgebnis(G.run, showRunEnd); return; }
+  if (G.run.over === 'wacht') { zeigeWachtEnde(G.run, { neu: neuerLauf, home: () => { G.run = null; showStart(); } }); return; }
   zeigeLaufende(G.run, G.abschluss, {
+    wacht: wachtMoeglich(G.run) ? beginneWacht : null,
     neu: neuerLauf,
     home: () => {
       G.run = null;
       showStart();
     },
   });
+}
+
+// Endlos-Wacht beginnt (js/glut.js): gleicher Rucksack, Herzen voll, ein frischer Laden; die Orks wachsen jede Nacht
+function beginneWacht() {
+  const run = G.run;
+  starteWacht(run, herzenMax(run));
+  rollShop(run, G.ITEMS, G.REGIONS, true);
+  save();
+  showGame();
+  zeigeUebergang('morgen', { titel: 'Die Endlos-Wacht beginnt', unter: `Wie viele Nächte hältst du die Orks auf? Jede ${WACHT.waechterAlle}. Nacht kommt ein Wächter.` },
+    hintergrundBild(region().id), () => { continueFlow(); haendlerSagt('morgen'); });
 }
 
 boot();

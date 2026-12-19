@@ -9,6 +9,7 @@ import { sym, bild, FENWICK } from './symbole.js';
 import { saveProfil } from './state.js';
 import { uebungsThema, rueckblickText, uebungFertig, UEBUNG } from './rueckblick.js';
 import { frageImSpiel } from './aufgaben/spiel.js';
+import { GLUT, WACHT } from './glut.js';
 
 const rangBalken = (r) => {
   const von = r.stufeAb ?? r.ab;
@@ -18,7 +19,7 @@ const rangBalken = (r) => {
     <small>${r.naechster ? `noch ${r.bisNaechster} Erfahrung bis ${r.naechster.name}` : 'Höchster Rang erreicht!'}</small></span></div>`;
 };
 
-// abschluss: Ergebnis von laufAbschluss(). aktionen: { neu, home }
+// abschluss: Ergebnis von laufAbschluss(). aktionen: { neu, home, wacht (Endlos-Wacht beginnen, nur nach einem Sieg) }
 export function zeigeLaufende(run, abschluss, aktionen) {
   const won = run.over === 'won';
   const stars = sym('stern').repeat(run.wins >= tageGesamt() * 0.8 ? 3 : run.wins >= tageGesamt() * 0.6 ? 2 : 1);
@@ -42,6 +43,7 @@ export function zeigeLaufende(run, abschluss, aktionen) {
     ...(a.erfolge || []).map((id) => { const e = G.ACH.erfolge.find((x) => x.id === id); return `<div class="frei-neu"><span class="frei-emoji">${sym('pokal')}</span><span><small>Neuer Erfolg!</small><b>${e.name}</b></span></div>`; }),
     ...a.frei.designs.map((id) => { const d = G.ACH.designs.find((x) => x.id === id); return `<div class="frei-neu"><span class="frei-emoji">${sym('truhe')}</span><span><small>Neues Rucksack-Design!</small><b>${d.name}</b></span></div>`; }),
     ...(a.frei.begleiter || []).map((id) => { const b = G.BEGLEITER.find((x) => x.id === id); return `<div class="frei-neu"><img src="assets/ui/begleiter/${id}.webp" alt=""><span><small>Neuer Begleiter!</small><b>${b.name}</b></span></div>`; }),
+    ...(a.glutNeu ? [`<div class="frei-neu"><span class="frei-emoji glut-flamme">${sym('brand')}</span><span><small>Neue Glutstufe frei!</small><b>Glut ${a.glutNeu}: ${GLUT[a.glutNeu].text}</b></span></div>`] : []),
     ...paketeVon(a.frei.items || []).map(({ paket, ids }) => `<div class="frei-neu"><span><small>Neu im Laden!</small><b>${paket ? paket.name : G.DEFS[ids[0]].name}</b></span></div>`),
   ].join('') : '';
   document.getElementById('tip-bubble')?.remove(); // offene Erste-Mal-Tipps gehören zum Lauf
@@ -66,8 +68,9 @@ export function zeigeLaufende(run, abschluss, aktionen) {
           ${code ? `<div class="ende-code"><b>${sym('schloss')} Dein Heldencode</b><small>Damit holst du deinen Rang, deine Figuren, Designs und Skins zurück.</small>${codeKasten(code, true)}</div>` : ''}</div>
       </div>
       ${rueckblickHtml(run, uebung)}
-      <div class="row"><button class="btn primary big" data-act="neu">Neuer Lauf</button><button class="btn" data-act="home">Zum Start</button></div>`,
-  { neu: aktionen.neu, home: aktionen.home, ueben }, 'wide ende');
+      ${aktionen.wacht ? `<p class="wacht-hinweis">${sym('nacht')} <b>Endlos-Wacht:</b> Behalte deinen Rucksack und kämpfe weiter, Nacht für Nacht. Die Orks werden immer stärker. Jede ${WACHT.waechterAlle}. Nacht kommt ein Wächter mit einem Runenbeutel.${G.PROFIL.wachtRekord ? ` Dein Rekord: ${G.PROFIL.wachtRekord} ${G.PROFIL.wachtRekord === 1 ? 'Nacht' : 'Nächte'}.` : ''}</p>` : ''}
+      <div class="row">${aktionen.wacht ? '<button class="btn primary big" data-act="wacht">Endlos-Wacht</button>' : ''}<button class="btn ${aktionen.wacht ? '' : 'primary big'}" data-act="neu">Neuer Lauf</button><button class="btn" data-act="home">Zum Start</button></div>`,
+  { neu: aktionen.neu, home: aktionen.home, ueben, ...(aktionen.wacht ? { wacht: aktionen.wacht } : {}) }, 'wide ende');
   if (code) kopierenAn(card, code);
   // Feiern nacheinander: neuer Rang, dann jede Freischaltung einzeln
   const feiern = [...(a?.aufgestiegen ? [() => rangFeier(a.nachher, weiterFeiern)] : []), ...freischaltFeiern(a?.frei),
@@ -173,4 +176,18 @@ export function rangFeier(r, weiter = null) {
   funken(box);
   document.body.append(box);
   box.querySelector('button').onclick = () => { box.remove(); weiter?.(); };
+}
+
+// Ende der Endlos-Wacht (js/glut.js): Wie viele Nächte gehalten, Rekord, dann neuer Lauf oder Start
+export function zeigeWachtEnde(run, aktionen) {
+  const w = run.wacht, s = w.siege, n = (x) => `${x} ${x === 1 ? 'Nacht' : 'Nächte'}`;
+  modal(`<div class="ende-banner${w.neuerRekord ? '' : ' niederlage'}"><img src="${bild('banner', w.neuerRekord ? 'sieg' : 'niederlage')}" alt=""><span>${w.neuerRekord ? 'Neuer Rekord!' : 'Die Wacht ist vorbei'}</span></div>
+    <div class="wacht-ende">
+      <div class="wacht-zahl"><b>${s}</b><small>${s === 1 ? 'Nacht' : 'Nächte'} gehalten</small></div>
+      <p>Du hast in der Endlos-Wacht ${n(s)} gegen die Orks gewonnen${w.nacht > s ? ` und ${n(w.nacht - s)} verloren` : ''}.
+        ${w.neuerRekord ? (w.rekordAlt ? `Dein alter Rekord waren ${n(w.rekordAlt)}.` : 'Das ist dein erster Rekord.') : `Dein Rekord: ${n(G.PROFIL.wachtRekord || 0)}.`}</p>
+      ${run.glut ? `<p class="wacht-glut">${sym('brand')} auf Glut ${run.glut}</p>` : ''}
+    </div>
+    <div class="row"><button class="btn primary big" data-act="neu">Neuer Lauf</button><button class="btn" data-act="home">Zum Start</button></div>`,
+  { neu: aktionen.neu, home: aktionen.home }, 'ende wacht');
 }

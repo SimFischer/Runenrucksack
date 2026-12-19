@@ -93,6 +93,12 @@ Kampf-Wirkungen gelten nur, wenn das Tier im Rucksack liegt (nicht im Lager). Lo
 - **Erklärung:** Leuchtet die erste Rune, erklärt Fenwick den Beutel einmal in vier bewegten Bildern (Runen leuchten, eine erlischt, der Knoten geht auf, drei Runentafeln drehen sich). Antippt man den Beutel, solange er zu ist, kommt die Erklärung wieder (`js/beutel-erklaerung.js`, Szenen `beutel-erklaerung-*`).
 - **Sammelziele:** Wer alle drei Skins einer Figur hat, bekommt einen Erfolg und die Figur einen Titel (z. B. „Meisterin der Esse“ für Borga). Der Titel steht in der Sammlung und bei der Figurenwahl. Dazu kommen Erfolge für alle Tier-Skins und für alle Skins (`achievements.json`, `bedingung.skins`).
 
+## Glutstufen und Endlos-Wacht
+
+- **Glutstufen 1–10** (js/glut.js): Wer eine Reise gewinnt, schaltet die nächste Stufe frei. Gewählt wird sie oben rechts bei der Figurenwahl. Jede Stufe legt eine Erschwernis auf die vorigen (mehr Leben der Orks, teurerer Händler, weniger Startgold, ein Herz weniger …). Die Lernaufgaben werden nie schwerer. Lohn: Im Runenbeutel liegen öfter legendäre Dinge und Skins, und nach einer gewonnenen Reise ab Glut 1 wartet am Anfang der nächsten Reise ein Runenbeutel.
+- **Endlos-Wacht**: Nach dem Sieg über den letzten Anführer kann man mit demselben Rucksack weiterkämpfen, Nacht für Nacht. Die Orks werden jede Nacht stärker (ohne den Ausgleich der wütenden Orks: ein guter Rucksack hält länger). Jede fünfte Nacht kommt ein Wächter; wer ihn besiegt, bekommt einen Runenbeutel. Sind die Herzen weg, endet die Wacht; der Rekord (gewonnene Nächte) wird gespeichert.
+- Glutstufe und Wacht-Rekord bleiben nur auf dem Gerät, nicht im Heldencode. Bei der Rune der Woche gibt es beides nicht.
+
 ## Begründen und Rückblick
 
 - **Begründen statt raten** (ab Klasse 7, `js/begruenden.js`): Nach einer richtigen Planke an der Brücke oder einer richtigen Schwertaufgabe fragt der Müller oder der Schmied manchmal „Woran hast du es erkannt?“. Zur Wahl stehen drei Frageproben (wer oder was / wen oder was …) oder drei Artikelproben (der / die / das + Nomen). Richtig begründet: eine Rune extra am Runenbeutel. Je Aufgabe kommt die Frage mindestens einmal.
