@@ -2105,7 +2105,10 @@
     "theron-schattenhauptmann": "figur-theron-schattenhauptmann.webp",
     "faelith-mondsilber": "figur-faelith-mondsilber.webp",
     "faelith-herbstlaub": "figur-faelith-herbstlaub.webp",
-    "faelith-sternenbogen": "figur-faelith-sternenbogen.webp"
+    "faelith-sternenbogen": "figur-faelith-sternenbogen.webp",
+    "ysolde-lichtritterin": "figur-ysolde-lichtritterin.webp",
+    "ysolde-drachenritterin": "figur-ysolde-drachenritterin.webp",
+    "ysolde-frostritterin": "figur-ysolde-frostritterin.webp"
   },
   "bosse": {
     "pluenderer": "boss-pluenderer.webp",
@@ -2250,7 +2253,16 @@
       "kampf2/faelith-herbstlaub": "ui/kampf2/faelith-herbstlaub.webp",
       "laufen/faelith-sternenbogen": "ui/laufen/faelith-sternenbogen.webp",
       "kampf/faelith-sternenbogen": "ui/kampf/faelith-sternenbogen.webp",
-      "kampf2/faelith-sternenbogen": "ui/kampf2/faelith-sternenbogen.webp"
+      "kampf2/faelith-sternenbogen": "ui/kampf2/faelith-sternenbogen.webp",
+      "laufen/ysolde-lichtritterin": "ui/laufen/ysolde-lichtritterin.webp",
+      "kampf/ysolde-lichtritterin": "ui/kampf/ysolde-lichtritterin.webp",
+      "kampf2/ysolde-lichtritterin": "ui/kampf2/ysolde-lichtritterin.webp",
+      "laufen/ysolde-drachenritterin": "ui/laufen/ysolde-drachenritterin.webp",
+      "kampf/ysolde-drachenritterin": "ui/kampf/ysolde-drachenritterin.webp",
+      "kampf2/ysolde-drachenritterin": "ui/kampf2/ysolde-drachenritterin.webp",
+      "laufen/ysolde-frostritterin": "ui/laufen/ysolde-frostritterin.webp",
+      "kampf/ysolde-frostritterin": "ui/kampf/ysolde-frostritterin.webp",
+      "kampf2/ysolde-frostritterin": "ui/kampf2/ysolde-frostritterin.webp"
     },
     "symbole": {
       "gold": "ui/symbole/gold.webp",
