@@ -107,7 +107,8 @@ function funken(el, n, farbe, weit = 1) {
   setTimeout(() => box.remove(), 1600);
 }
 
-export function zeigeBeutel(weiter) {
+// aufgedeckt: zurück aus dem Rucksack (Platz geschafft): gleich die drei aufgedeckten Karten
+export function zeigeBeutel(weiter, aufgedeckt = false) {
   const run = G.run;
   if (!run?.beutel?.bereit) { weiter(); return; }
   const liste = inhalt(run);
@@ -129,7 +130,7 @@ export function zeigeBeutel(weiter) {
         <span class="rb-rueckseite${gemalt('runentafel-' + sel) ? ' tafel' : ''}">${gemalt('runentafel-' + sel) ? `<img class="rb-tafel" src="${bild('halte', 'runentafel-' + sel)}" alt="">` : kleinerBeutel(BEUTEL.runen)}<small>${sel === 'skin' ? 'Skin!' : NAME[sel] || ''}</small></span>
         <span class="rb-vorderseite enc-choice halt-item">${vorderseite(x)}</span></button>`;
     }).join('')}</div>
-    <p class="feedback" hidden>Dafür ist in deinem Rucksack und im Lager kein Platz. Nimm etwas anderes oder das Gold.</p>
+    <div class="rb-platz" hidden><p class="feedback"></p><button class="btn primary" data-platz>Im Rucksack Platz schaffen</button></div>
     <div class="row" hidden><button class="btn" data-gold>Lieber ${BEUTEL.gold} ${sym('gold')} nehmen</button></div></div>`, 'wide rb-modal');
   const beutel = card.querySelector('.rb-beutel'), karten = card.querySelector('.rb-karten'), hinweis = card.querySelector('.rb-hinweis'), buehne = card.querySelector('.rb-buehne');
   // Öffnen in drei Schritten: Die fünf Runen kreisen und laden den Beutel auf, er platzt in Licht und Funken auf,
@@ -147,6 +148,18 @@ export function zeigeBeutel(weiter) {
     hinweis.textContent = 'Drei Dinge liegen im Beutel. Tippe sie an, um sie umzudrehen!';
   };
   const alleOffen = () => !card.querySelector('.rb-karte.verdeckt');
+  if (aufgedeckt) {
+    beutel.classList.add('auf'); buehne.hidden = true; karten.hidden = false;
+    card.querySelectorAll('.rb-karte').forEach((k) => { k.classList.replace('verdeckt', 'enthuellt'); if (['episch', 'legendaer', 'skin'].includes(k.dataset.sel)) k.classList.add('gross'); });
+    hinweis.textContent = 'Such dir eins aus! Die anderen bleiben im Beutel.';
+    card.querySelector('.row').hidden = false;
+  }
+  // Kein Platz für das Gewählte: erst im Rucksack verkaufen oder umräumen, dann zurück zum Beutel (er wartet)
+  card.querySelector('[data-platz]').onclick = async () => {
+    closeModal();
+    const { rucksackAusWelt } = await import('./main.js');
+    rucksackAusWelt(() => zeigeBeutel(weiter, true), 'Zurück zum Runenbeutel');
+  };
   card.querySelectorAll('.rb-karte').forEach((k) => {
     k.onclick = () => {
       if (k.classList.contains('verdeckt')) {
@@ -174,7 +187,11 @@ export function zeigeBeutel(weiter) {
         return;
       }
       if (gewinn(x.id)) fertig(`${fullName(G.DEFS[x.id])} ist jetzt bei dir.`);
-      else card.querySelector('.feedback').hidden = false;
+      else {
+        const d = G.DEFS[x.id], felder = d.w * d.h, p = card.querySelector('.rb-platz');
+        p.querySelector('.feedback').textContent = `${fullName(d).replace(/^./, (c) => c.toUpperCase())} braucht ${felder === 1 ? 'ein freies Feld' : `${felder} freie Felder (${d.w} × ${d.h})`}, im Rucksack und im Lager ist dafür kein Platz. Verkaufe oder verschiebe etwas, dann komm zurück. Der Beutel wartet auf dich.`;
+        p.hidden = false;
+      }
     };
   });
   card.querySelector('[data-gold]').onclick = () => { run.gold += BEUTEL.gold; bump('stat-gold'); fertig(''); };

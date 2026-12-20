@@ -1646,3 +1646,4 @@ body:has(#zauber) #tip-bubble, body:has(#kampf-ergebnis) #tip-bubble { display: 
 @keyframes ft-wackeln { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 .ft-fenwick { display: flex; gap: 10px; align-items: center; text-align: left; margin: 0; }
 .ft-fenwick img { width: 64px; height: 64px; object-fit: contain; flex: none; }
+.rb-platz { display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 560px; margin: 6px auto 0; text-align: center; }

@@ -1438,9 +1438,8 @@ body[data-design] #grid-bag { background: rgba(0, 0, 0, .12); }
 
 /* Verstärkungen zwischen Nachbarn (Eule, Pony, Igel, Artefakte): kurzer grüner Pfeil mit Zahl */
 .rune-lines.link-lines { z-index: 4; }
-.link-zahl { filter: drop-shadow(0 1px 2px #000); }
-.link-zahl rect, .link-zahl polygon { fill: rgb(22, 52, 16); stroke: #8ff07a; stroke-width: 1.5; stroke-linejoin: round; }
-.link-zahl.gegenseitig rect { fill: rgba(60, 45, 10, .94); stroke: #ffd65a; }
-.link-zahl.gegenseitig text { fill: #fff3c4; }
-.link-zahl text { fill: #eaffdf; font-family: var(--font); font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.link-staerke line { stroke: #9ff58a; stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 1 7; filter: drop-shadow(0 0 3px #2f9a1c); animation: linkflow .9s linear infinite; }
+@keyframes linkflow { to { stroke-dashoffset: -16; } }
+.link-staerke circle { fill: #c9ffb8; filter: drop-shadow(0 0 4px #4fd43a); }
+.link-staerke.gegenseitig line { stroke: #ffd65a; filter: drop-shadow(0 0 3px #b8860b); animation: none; }
 .item .kraft-stufe { position: absolute; right: 4px; z-index: 3; color: var(--glow); text-shadow: 0 0 3px #000, 0 0 5px #000; line-height: 1; pointer-events: none; }
