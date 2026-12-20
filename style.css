@@ -1435,3 +1435,12 @@ body[data-design] #grid-bag { background: rgba(0, 0, 0, .12); }
 .regel-karte.dunkel small { color: var(--ink-soft); }
 .item.glanz { box-shadow: 0 0 0 3px #fff6b0, 0 0 16px 4px #ffd23f; }
 .item.glanz::after { content: '✨'; position: absolute; top: -8px; left: -6px; font-size: 18px; font-family: var(--emoji); pointer-events: none; }
+
+/* Verstärkungen zwischen Nachbarn (Eule, Pony, Igel, Artefakte): kurzer grüner Pfeil mit Zahl */
+.rune-lines.link-lines { z-index: 4; }
+.link-zahl { filter: drop-shadow(0 1px 2px #000); }
+.link-zahl rect, .link-zahl polygon { fill: rgb(22, 52, 16); stroke: #8ff07a; stroke-width: 1.5; stroke-linejoin: round; }
+.link-zahl.gegenseitig rect { fill: rgba(60, 45, 10, .94); stroke: #ffd65a; }
+.link-zahl.gegenseitig text { fill: #fff3c4; }
+.link-zahl text { fill: #eaffdf; font-family: var(--font); font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.item .kraft-stufe { position: absolute; right: 4px; z-index: 3; color: var(--glow); text-shadow: 0 0 3px #000, 0 0 5px #000; line-height: 1; pointer-events: none; }

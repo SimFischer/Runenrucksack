@@ -38,6 +38,11 @@ export function nachbarn(p, placed, defs) {
     .some(([x, y]) => mein.some(([a, b]) => Math.abs(a - x) + Math.abs(b - y) === 1)));
 }
 
+// Verstärkungen für die Anzeige im Rucksack: info.links = [{ von, zu, kurz, gegenseitig }] (Linie mit Pfeil und Zahl)
+export function merkeLink(info, von, zu, kurz, gegenseitig = false) {
+  (info.links ||= []).push({ von, zu, kurz, gegenseitig });
+}
+
 // Wirkung auf die Nachbarn im Rucksack (für evaluateBag). info: Map uid → { def, base, boni }.
 // applyMod und isNoun kommen von außen, damit es keine Kreis-Importe gibt.
 export function begleiterAufNachbarn(info, placed, defs, { applyMod, isNoun }) {
@@ -51,13 +56,17 @@ export function begleiterAufNachbarn(info, placed, defs, { applyMod, isNoun }) {
       if (w.nachbarNomenProzent && isNoun(i.base)) {
         i.def = applyMod(i.def, { prozent: w.nachbarNomenProzent });
         i.boni.push(`${d.name}: +${w.nachbarNomenProzent} %`);
+        merkeLink(info, p.uid, q.uid, `+${w.nachbarNomenProzent} %`);
       }
       if (w.nachbarTempo && i.def.abklingzeit > 0) {
         i.def = applyMod(i.def, { abklingzeit: -w.nachbarTempo });
         i.boni.push(`${d.name}: ${w.nachbarTempo} % schneller`);
+        merkeLink(info, p.uid, q.uid, `${w.nachbarTempo} % schneller`);
       }
     }
     if (w.startblock && nb.length) {
+      // Der Igel wird durch seine Nachbarn aktiv: Linien zu ihnen, die Zahl nur einmal
+      nb.forEach((q, k) => merkeLink(info, q.uid, p.uid, k ? '' : `+${w.startblock} Block`));
       const i = info.get(p.uid);
       i.def = { ...i.def, startblock: (i.def.startblock || 0) + w.startblock };
       i.boni.push(`${d.name}: +${w.startblock} Startblock`);

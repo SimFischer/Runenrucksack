@@ -6,7 +6,7 @@
 // Vorher eine Grammatik-Frage: Kompositum → Artikel, Nomen → Mehrzahl, Verben → Präteritum, Runen → Steigerung.
 import { MAX_STERN, sternOf, bagGrid, STORE_GRID, findSpot, shuffle, SCHMIED, schmiedKosten } from './logic.js';
 import { isRune, runeBase, nextLevelId, pluralOf, compoundId } from './grammar.js';
-import { istSockelTeil, sockelUebertragen } from './sockel.js';
+import { istSockelTeil, sockelUebertragen, sockelVon } from './sockel.js';
 import { rahmenSatz } from './aufgaben/saetze.js';
 
 export { pluralOf };
@@ -167,6 +167,12 @@ export function findeVerbindung(run, defs, recipes, check) {
       : partnerOf(run.items, defs, p);
     if (alt) return { typ: 'paar', neu: p, alt };
   }
+  // Rune oder Kristall auf einen Gegenstand gezogen, in dem dasselbe schon steckt (check.innen: uid) → steigern
+  if (check.innen) {
+    const h = run.items.find((q) => q.uid === check.innen);
+    const w = h && innenSteigern(p, h, defs);
+    if (w) return { typ: 'innen', neu: p, host: h, ...w };
+  }
   // Kristall auf einen Träger gezogen (check.auf: uid des Trägers) → Kompositum
   if (check.auf && recipes) {
     const t = run.items.find((q) => q.uid === check.auf);
@@ -185,7 +191,31 @@ export function kompositumAus(k, t, defs, recipes) {
 }
 
 export function fuehreAus(run, a, defs) {
+  if (a.typ === 'innen') return innenAusfuehren(run, a, defs);
   return a.typ === 'kompositum' ? applyFusion(run, a, defs) : mergePair(run, a.neu, a.alt, defs);
+}
+
+// Steigern im Gegenstand, ohne erst etwas herauszunehmen: eine Rune auf ein Nomen ziehen, in dem dieselbe Rune
+// (gleiche Stufe) steckt („scharf“ auf das scharfe Feuerschwert → schärfer), oder einen Kristall auf ein Kompositum
+// mit derselben Kraft und Stufe (Feuer auf das Feuerschwert → Feuer ★★). → { rune: Index } | { kraft: true } | null
+export function innenSteigern(neu, host, defs) {
+  const nd = defs[neu?.id], hd = defs[host?.id];
+  if (!nd || !hd || (neu.uid !== undefined && neu.uid === host.uid)) return null;
+  if (isRune(nd)) {
+    const k = sockelVon(host).runen.indexOf(nd.id);
+    return k >= 0 && canMerge(nd) ? { rune: k } : null;
+  }
+  if (nd.art === 'kraft' && hd.teile?.kraft === nd.id && sternOf(neu) === (host.kraftStern || 1) && sternOf(neu) < MAX_STERN) return { kraft: true };
+  return null;
+}
+// Für die Frage: so tun, als lägen zwei gleiche nebeneinander (Rune → Steigerung, Kristall → Mehrzahl)
+export const innenAlsPaar = (a) => ({ typ: 'paar', neu: a.neu, alt: a.kraft ? { id: a.neu.id, stern: a.host.kraftStern || 1 } : { id: sockelVon(a.host).runen[a.rune] } });
+export function innenAusfuehren(run, a, defs) {
+  run.items = run.items.filter((p) => p.uid !== a.neu.uid);
+  const h = a.host;
+  if (a.kraft) h.kraftStern = (h.kraftStern || 1) + 1;
+  else { const s = sockelVon(h); h.sockel = { ...s, runen: s.runen.map((id, i) => (i === a.rune ? nextLevelId(defs[id]) : id)) }; }
+  return h;
 }
 
 const hasNewUmlaut = (sg, pl) => [...'äöüÄÖÜ'].some((u) => pl.includes(u) && !sg.includes(u));
@@ -194,6 +224,7 @@ const blank = '<span class="blank">___</span>';
 // Die Frage vor dem Verbinden: { art, wort, titel, prompt, options, correct, explain, kurz } –
 // oder null, wenn keine Frage nötig ist (Superlativ → Krone). ws (Wortschatz): Verben bekommen ihren eigenen Satz.
 export function frageFuer(a, defs, rng = Math.random, ws = null) {
+  if (a.typ === 'innen') return frageFuer(innenAlsPaar(a), defs, rng, ws);
   if (a.typ === 'kompositum') {
     const kd = defs[a.kraft.id], td = defs[a.traeger.id], cd = defs[a.id];
     return {
@@ -259,9 +290,10 @@ export function frageFuer(a, defs, rng = Math.random, ws = null) {
 // (beim Kauf: Gold zurück).
 export function nichtVerbinden(run, defs, a) {
   // Gekaufter Kristall, der doch nicht verbunden wird: Der Kauf wird zurückgenommen
-  if (a.typ === 'kompositum') {
-    if (a.kraft.area !== 'neu') return true;
-    run.items = run.items.filter((p) => p !== a.kraft);
+  if (a.typ === 'kompositum' || a.typ === 'innen') {
+    const k = a.typ === 'innen' ? a.neu : a.kraft;
+    if (k.area !== 'neu') return true;
+    run.items = run.items.filter((p) => p !== k);
     return false;
   }
   if (a.typ !== 'paar' || a.neu.area !== 'neu') return true;

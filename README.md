@@ -93,6 +93,11 @@ Kampf-Wirkungen gelten nur, wenn das Tier im Rucksack liegt (nicht im Lager). Lo
 - **Erklärung:** Leuchtet die erste Rune, erklärt Fenwick den Beutel einmal in vier bewegten Bildern (Runen leuchten, eine erlischt, der Knoten geht auf, drei Runentafeln drehen sich). Antippt man den Beutel, solange er zu ist, kommt die Erklärung wieder (`js/beutel-erklaerung.js`, Szenen `beutel-erklaerung-*`).
 - **Sammelziele:** Wer alle drei Skins einer Figur hat, bekommt einen Erfolg und die Figur einen Titel (z. B. „Meisterin der Esse“ für Borga). Der Titel steht in der Sammlung und bei der Figurenwahl. Dazu kommen Erfolge für alle Tier-Skins und für alle Skins (`achievements.json`, `bedingung.skins`).
 
+## Verstärkungen sehen und im Gegenstand steigern
+
+- **Verstärkungen sichtbar** (js/ui.js, verstaerkungZeichnen): Wer einen Nachbarn stärker macht, zeigt es mit einem grünen Schildchen mit Spitze über der gemeinsamen Kante, darauf die Zahl (Eule „+10 %“ auf Nomen, Pony „10 % schneller“, Igel „+3 Block“ von seinen Nachbarn). Gegenseitige Verstärkungen durch Artefakte (gleiche Kraft, Waffen nebeneinander) haben ein goldenes Schildchen ohne Spitze. Die Daten kommen aus evaluateBag (info.links).
+- **Im Gegenstand steigern** (js/sterne.js, innenSteigern): Eine Rune auf ein Nomen ziehen, in dem dieselbe Rune in derselben Stufe steckt („scharf“ auf das scharfe Feuerschwert), steigert die eingesetzte Rune (schärfer). Ein Kristall auf ein Kompositum mit derselben Kraft und Stufe (Feuer auf das Feuerschwert) steigert die Kraft (★★, sichtbar als kleine Sterne unter dem Kraft-Abzeichen). Vorher kommt die Aufgabe wie beim Verbinden zweier gleicher Gegenstände.
+
 ## Fehlertexte und Wiederholung mit Abstand
 
 - **Pips Schreibheft** (js/fehlertext.js, js/fehlertext-ui.js): Etwa jeder zweite Brief-Halt ist ein Fehlertext. Ist das Lesen ausgeschaltet, ist es immer einer. Pip, Fenwicks Lehrling, hat drei Sätze geschrieben, in jedem steckt ein Fehler aus einem anderen Thema der Klassenstufe (Rechtschreibung, Groß/klein, Fälle, das/dass, Stil). Das Kind tippt das falsche Wort an und wählt die richtige Schreibweise. Gold gibt es je Fehler, der gleich beim ersten Versuch verbessert wurde, dazu einen Bonus, wenn alles gleich richtig war. Jeder Satz zählt für Lernstand und Lernbericht wie eine Aufgabe.

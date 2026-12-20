@@ -25,7 +25,7 @@ export function kannEinsetzen(host, defs, teilId, extraRunen = 0) {
   }
   if (!isRune(td)) return { ok: false, grund: 'art', text: 'Nur Siegel und Runen passen in einen Sockel.' };
   if (!runeFits(td, hd)) return { ok: false, grund: 'passt', text: `„${td.name}“ passt nur zu ${td.adjektiv.passtText}.` };
-  if (s.runen.some((id) => runeBase(defs[id]) === runeBase(td))) return { ok: false, grund: 'doppelt', text: 'Dieses Adjektiv steckt schon darin.' };
+  if (s.runen.some((id) => runeBase(defs[id]) === runeBase(td))) return { ok: false, grund: 'doppelt', text: 'Dieses Adjektiv steckt schon darin. Steigern geht nur mit derselben Stufe.' };
   if (s.runen.length >= pl.runen) return { ok: false, grund: 'voll', text: 'Alle Adjektiv-Sockel sind besetzt.' };
   return { ok: true };
 }

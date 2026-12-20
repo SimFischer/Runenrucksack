@@ -73,11 +73,15 @@ export const istWaffe = (d) => d.art === 'traeger' || !!d.teile?.traeger;
 export function nachbarBoni(info, placed, nachbarnVon, n = {}, applyMod) {
   if (!n.gleicheKraft && !n.traeger) return;
   for (const p of placed) {
-    const i = info.get(p.uid), d = i.base, nb = nachbarnVon(p).map((q) => info.get(q.uid)?.base).filter(Boolean);
+    const i = info.get(p.uid), d = i.base, nbP = nachbarnVon(p).filter((q) => info.get(q.uid)), nb = nbP.map((q) => info.get(q.uid).base);
     const k = kraftVon(d);
+    // Für die Anzeige: Linie zwischen beiden (gegenseitig, die Zahl gilt je Nachbar)
+    const link = (pruef, prozent) => nbP.forEach((q, j) => { if (pruef(nb[j])) (info.links ||= []).push({ von: q.uid, zu: p.uid, kurz: `+${prozent} %`, gegenseitig: true }); });
     const gleich = k && n.gleicheKraft ? nb.filter((x) => kraftVon(x) === k).length : 0;
+    if (gleich) link((x) => kraftVon(x) === k, n.gleicheKraft);
     if (gleich) { i.def = applyMod(i.def, { prozent: n.gleicheKraft * gleich }); i.boni.push(`${n.gleicheKraftName}: ${gleich} Nachbar${gleich > 1 ? 'n' : ''} mit derselben Kraft, +${n.gleicheKraft * gleich} %`); }
     const waffen = istWaffe(d) && n.traeger ? nb.filter(istWaffe).length : 0;
+    if (waffen) link(istWaffe, n.traeger);
     if (waffen) { i.def = applyMod(i.def, { prozent: n.traeger * waffen }); i.boni.push(`${n.traegerName}: ${waffen} Waffe${waffen > 1 ? 'n' : ''} daneben, +${n.traeger * waffen} %`); }
   }
 }

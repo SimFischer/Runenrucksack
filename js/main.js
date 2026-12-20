@@ -11,7 +11,7 @@ import {
 } from './grammar.js';
 import {
   canMerge, compoundPartner, placeNew, findeVerbindung, fuehreAus, frageFuer, sameKind, nichtVerbinden, kompositumAus,
-  schmiedZiel, schmiedPreis, schmiedSperre, schmiedAufwerten,
+  schmiedZiel, schmiedPreis, schmiedSperre, schmiedAufwerten, innenSteigern, innenAlsPaar,
 } from './sterne.js';
 import {
   G, loadData, save, loadRun, placedOf, itemsIn, gridOf, region, hero, playerCtx, emit, onEvent, figurBild, hintergrundBild, setPref, saveProfil,
@@ -915,6 +915,7 @@ function grammarNotes(base, ana, ref) {
     out.push({ html: `${k.name} + ${t.name} = ${base.name}. Das letzte Wort bestimmt den Artikel: ${fullName(t)} → ${fullName(base)}.` });
     const ks = ref.uid ? placedOf(ref.uid)?.kraftStern || 1 : 1;
     if (ks > 1) out.push({ cls: 'ok', html: `Aus einem ${'★'.repeat(ks)}-Kristall: Die Kraft wirkt ${fmt(STERN_FAKTOR[ks])}-fach.` });
+    if (ref.uid && ks < MAX_STERN) out.push({ html: `Zieh noch einen ${ks > 1 ? '★'.repeat(ks) + '-' : ''}${k.name}-Kristall darauf, dann steigt die Kraft auf ${'★'.repeat(ks + 1)}.` });
   }
   if (base.art === 'kraft') {
     const fus = null, wrong = null; // Kristalle werden auf den Träger gezogen (kein Legen nebeneinander mehr)
@@ -1251,9 +1252,11 @@ function zieleZeigen(def) {
   const kristall = !!G.RECIPES.komposita.kraefte[def.id];
   const teil = istSockelTeil(def);
   if (!kristall && !teil) return;
+  const gezogen = drag?.ref?.uid ? placedOf(drag.ref.uid) : { id: def.id };
   for (const p of G.run.items.filter((q) => q.area === 'bag' || q.area === 'store')) {
     const el = itemNode(p.uid);
     if (!el) continue;
+    if (!G.run.tutorial && innenSteigern(gezogen, p, G.DEFS)) { el.classList.add('ziel-passt'); continue; } // dasselbe steckt schon darin: steigern
     if (kristall) { if (kompositumAus({ id: def.id }, p, G.DEFS, G.RECIPES)) el.classList.add('ziel-passt'); continue; }
     if (!isNoun(G.DEFS[p.id])) continue;
     const ok = kannEinsetzen(p, G.DEFS, def.id, extraRunen()).ok;
@@ -1273,7 +1276,7 @@ function partnerZeigen(id) {
 
 // Kristall auf einen Träger gezogen (aus Laden, Lager oder Rucksack): Aufgabe, dann sofort das Kompositum.
 // Aus dem Laden wird er dabei gekauft; bei „Nicht verbinden“ wird der Kauf zurückgenommen.
-function aufTraeger(ref, traegerUid) {
+function aufTraeger(ref, traegerUid, wie = 'auf') {
   const run = G.run;
   let uid = ref.uid, kauf = null;
   if (ref.src === 'shop') {
@@ -1288,8 +1291,8 @@ function aufTraeger(ref, traegerUid) {
     kauf = { slot: ref.slot, id: def.id, preis, rabatt };
     uid = p.uid;
   }
-  emit('aufTraeger', { kraft: placedOf(uid).id, traeger: placedOf(traegerUid).id });
-  pruefe({ uid, auf: traegerUid, kauf });
+  if (wie === 'auf') emit('aufTraeger', { kraft: placedOf(uid).id, traeger: placedOf(traegerUid).id });
+  pruefe({ uid, [wie]: traegerUid, kauf });
   render();
 }
 
@@ -1511,16 +1514,17 @@ function askMerge(a, c) {
   const q = frageFuer(a, G.DEFS, Math.random, wortschatz());
   if (a.typ === 'paar') emit('tipp', { key: isRune(G.DEFS[a.alt.id]) ? 'steigerung' : 'sterne' });
   if (!q) { doMerge(a); return; } // Superlativ → Krone: ohne neue Frage
+  const b = a.typ === 'innen' ? innenAlsPaar(a) : a; // im Gegenstand steigern: wie zwei gleiche
   let kopf;
   if (a.typ === 'kompositum') {
     const kd = G.DEFS[a.kraft.id], td = G.DEFS[a.traeger.id], cd = G.DEFS[a.id];
     kopf = `<span class="quick-eq">${iconHtml(kd, 'ic small')}<b>+</b>${iconHtml(td, 'ic small')}<b>=</b><span class="glowing quick-goal" style="--glow:${cd.leuchten}">${iconHtml(td, 'ic small')}</span></span>`;
   } else {
-    const d = G.DEFS[a.alt.id];
-    kopf = `<span class="quick-eq">${iconHtml(d, 'ic small')}<b>+</b>${iconHtml(d, 'ic small')}<b>=</b><em class="goal-stars">${'★'.repeat(sternVon(a.alt) + 1)}</em></span>`;
+    const d = G.DEFS[b.alt.id];
+    kopf = `<span class="quick-eq">${iconHtml(d, 'ic small')}<b>+</b>${iconHtml(d, 'ic small')}<b>=</b><em class="goal-stars">${'★'.repeat(sternVon(b.alt) + 1)}</em></span>`;
   }
-  const anchor = itemNode(a.typ === 'kompositum' ? a.traeger.uid : a.alt.uid);
-  const beteiligt = (a.typ === 'kompositum' ? [a.kraft, a.traeger] : [a.alt, a.neu]).map((p) => p && itemNode(p.uid));
+  const anchor = itemNode(a.typ === 'kompositum' ? a.traeger.uid : a.typ === 'innen' ? a.host.uid : a.alt.uid);
+  const beteiligt = (a.typ === 'kompositum' ? [a.kraft, a.traeger] : a.typ === 'innen' ? [a.host, a.neu] : [a.alt, a.neu]).map((p) => p && itemNode(p.uid));
   if (run.tutorial) {
     // Abbrechen: Der neue Gegenstand geht zurück in den Laden, der Schritt beginnt neu.
     const neu = a.typ === 'kompositum' ? a.kraft : a.neu;
@@ -1528,9 +1532,9 @@ function askMerge(a, c) {
       nein: () => { closeQuick(); zurueckInLaden(run, neu, G.DEFS); merging = false; render(); tutorialAbgebrochen('Kein Problem – der Gegenstand liegt wieder im Laden. Probier es noch einmal.'); } });
     return;
   }
-  const d = G.DEFS[a.typ === 'kompositum' ? a.traeger.id : a.alt.id];
+  const d = G.DEFS[a.typ === 'kompositum' ? a.traeger.id : b.alt.id];
   const art = a.typ === 'kompositum' ? 'kompositum' : isRune(d) ? 'rune' : d.art === 'verb' ? 'verb' : 'nomen';
-  const ziel = a.typ === 'kompositum' ? 2 : sternVon(a.alt) + 1;
+  const ziel = a.typ === 'kompositum' ? 2 : sternVon(b.alt) + 1;
   const frage = () => frageImSpiel({ art, bereich: stufenBereich(ziel), anker: anchor, beteiligt, kopf, itemWort: art === 'nomen' ? d.name : null, nein: 'Nicht verbinden', trotzdem: true });
   (async () => {
     let r = await frage();
@@ -1551,7 +1555,7 @@ function dontMerge(a, c) {
       run.gold += c.kauf.preis;
       if (c.kauf.rabatt) run.rabatt = (run.rabatt || 0) + 1;
       if (!run.shop[c.kauf.slot]) run.shop[c.kauf.slot] = { id: c.kauf.id, locked: false };
-      toast(a.typ === 'kompositum' ? 'Nicht verbunden – der Kauf wurde zurückgenommen.' : 'Kein Platz – der Kauf wurde zurückgenommen.');
+      toast(a.typ !== 'paar' ? 'Nicht verbunden – der Kauf wurde zurückgenommen.' : 'Kein Platz – der Kauf wurde zurückgenommen.');
     } else toast('Kein Platz – das Item bleibt beim Händler.');
   } else if (a.typ === 'paar') {
     if (a.neu.area === 'store' && c?.kauf) toast('Ins Lager gelegt');
@@ -1566,6 +1570,10 @@ const GEWINN = [['schaden', 'Schaden'], ['block', 'Block'], ['heilung', 'Heilung
   ['regeneration', 'Heilung'], ['leben', 'Leben'], ['startblock', 'Startblock'], ['tempo', 'Tempo'], ['glueck', 'Glück']];
 function gewinnText(a, p) {
   const nd = G.DEFS[p.id];
+  if (a.typ === 'innen') {
+    const s = a.kraft ? p.kraftStern : G.DEFS[sockelVon(p).runen[a.rune]].stufe;
+    return `+${Math.round((STERN_FAKTOR[s] / STERN_FAKTOR[s - 1] - 1) * 100)} % ${a.kraft ? 'Kraft' : 'Wirkung'}`;
+  }
   if (a.typ === 'kompositum') {
     const alt = starDef(G.DEFS[a.traeger.id], p.stern || 1), neu = starDef(nd, p.stern || 1, p.kraftStern || 1);
     const k = GEWINN.find(([key]) => (neu[key] || 0) > (alt[key] || 0));
@@ -1581,7 +1589,7 @@ function gewinnText(a, p) {
 
 function doMerge(a, glanz = false) {
   const run = G.run;
-  const teile = a.typ === 'kompositum' ? [a.kraft, a.traeger] : [a.neu, a.alt];
+  const teile = a.typ === 'kompositum' ? [a.kraft, a.traeger] : a.typ === 'innen' ? [a.neu, a.host] : [a.neu, a.alt];
   const from = teile.map((p) => itemNode(p.uid)?.getBoundingClientRect()).filter(Boolean);
   const icon = iconHtml(G.DEFS[teile[0].id], 'fly-img');
   closeQuick();
@@ -1591,14 +1599,15 @@ function doMerge(a, glanz = false) {
   render();
   const nd = G.DEFS[p.id];
   const st = sternVon(p);
-  const gross = st >= 4;
+  const gross = a.typ !== 'innen' && st >= 4;
   if (a.typ === 'kompositum') laufStand(run).komposita++;
   if (gross) laufStand(run).sterne4++;
   const ziel = itemNode(p.uid)?.getBoundingClientRect();
   if (ziel) setTimeout(() => folge('verschmelzen', ziel.left + ziel.width / 2, ziel.top + ziel.height / 2, Math.max(ziel.width, ziel.height) * (gross ? 2.6 : 2), { ms: 800 }), 260);
-  mergeAnimation(from, itemNode(p.uid), { icon, sterne: a.typ === 'kompositum' ? 0 : st, gewinn: gewinnText(a, p), gross });
+  mergeAnimation(from, itemNode(p.uid), { icon, sterne: a.typ === 'paar' ? st : 0, gewinn: gewinnText(a, p), gross });
   if (gross) toast(isRune(nd) ? `${nd.name}! Die Rune trägt jetzt die Krone.` : `★★★★ ${nd.name} – legendär!`);
-  if (gross) { /* Feier-Toast steht oben */ } else if (a.typ === 'kompositum') toast(`${fullName(nd)} ist entstanden!`);
+  if (a.typ === 'innen') toast(a.kraft ? `${G.DEFS[a.neu.id].name} im ${nd.name} gesteigert: jetzt ${'★'.repeat(p.kraftStern)}!` : `Rune gesteigert: ${bagInfo.get(p.uid)?.phrase || G.DEFS[sockelVon(p).runen[a.rune]].name}!`);
+  else if (gross) { /* Feier-Toast steht oben */ } else if (a.typ === 'kompositum') toast(`${fullName(nd)} ist entstanden!`);
   else toast(isRune(nd) ? `Rune gesteigert: ${nd.name}${nd.krone ? ' mit Krone' : ''}!` : `${'★'.repeat(p.stern)} ${nd.name}: jetzt viel stärker!`);
   if (glanz) setTimeout(() => toast(`${nd.name} glänzt: +${GLANZ_BONUS} % im nächsten Kampf!`), 1300);
   emit('verschmolzen', { id: p.id, stern: sternVon(p), art: a.typ });
@@ -1813,6 +1822,8 @@ function evaluate(area, x, y, s) {
   const hit = overlapping(list, G.DEFS, x, y, s.w, s.h);
   const me = selfUid ? placedOf(selfUid) : { id: drag.def.id };
   if (hit.length === 1 && sameKind(hit[0], me) && canMerge(drag.def, sternVon(me))) return { status: 'merge', mit: hit[0].uid };
+  // Rune oder Kristall auf einen Gegenstand, in dem dasselbe schon steckt: dort steigern
+  if (hit.length === 1 && !G.run.tutorial && innenSteigern(me, hit[0], G.DEFS)) return { status: 'innen', host: hit[0].uid };
   // Kristall auf einen Träger: Kompositum
   if (hit.length === 1 && kompositumAus({ id: drag.def.id }, hit[0], G.DEFS, G.RECIPES)) return { status: 'kompositum', traeger: hit[0].uid };
   // Siegel und Runen: auf ein Nomen ziehen und dort einsetzen – im Rucksack belegen sie kein Feld
@@ -1868,6 +1879,7 @@ function drop(d) {
   }
   if (t.status === 'sockel') { setzeEin(d.ref, t.host); return; }
   if (t.status === 'kompositum') { aufTraeger(d.ref, t.traeger); return; }
+  if (t.status === 'innen') { aufTraeger(d.ref, t.host, 'innen'); return; }
   if (t.status === 'merge') {
     // Direkt auf ein gleiches Item gelegt: beide verbinden sich.
     if (d.ref.src === 'shop') { buy(d.ref.slot, null, null, t.mit); return; }

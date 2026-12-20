@@ -253,6 +253,57 @@ const BILDSCHIRME = [
   { name: 'ende-ziel', profil: { ...PROFIL, stats: {} }, ohneScroll: true, schritte: `${LAUF} const { zeigeLaufende } = await import(new URL('js/ende-ui.js', location.href).href); const { laufAbschluss } = await import(new URL('js/fortschritt.js', location.href).href); Object.assign(__G.run, { day: 4, wins: 3, over: 'lost', endeGefeiert: true }); zeigeLaufende(__G.run, { ...laufAbschluss(__G.PROFIL, __G.run, { achievements: __G.ACH }), aufgestiegen: false, stufen: { artefakte: true } }, { neu() {}, home() {} }); await __s(1800);` },
   { name: 'feier-wacht', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const { zeigeLaufende } = await import(new URL('js/ende-ui.js', location.href).href); const { laufAbschluss } = await import(new URL('js/fortschritt.js', location.href).href); Object.assign(__G.run, { day: 4, wins: 3, over: 'lost' }); zeigeLaufende(__G.run, { ...laufAbschluss(__G.PROFIL, __G.run, { achievements: __G.ACH }), aufgestiegen: false, stufen: { wacht: true } }, { neu() {}, home() {} }); await __s(1800);` },
   { name: 'feier-glut', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const { zeigeLaufende } = await import(new URL('js/ende-ui.js', location.href).href); const { laufAbschluss } = await import(new URL('js/fortschritt.js', location.href).href); Object.assign(__G.run, { day: 4, wins: 3, over: 'won' }); zeigeLaufende(__G.run, { ...laufAbschluss(__G.PROFIL, __G.run, { achievements: __G.ACH }), aufgestiegen: false, glutNeu: 2 }, { neu() {}, home() {} }); await __s(1800);` },
+  // Verstärkungen im Rucksack: Eule und Igel mit Linien zu den Nachbarn, Feuerschwert mit gesteigerter Kraft (★★)
+  { name: 'verstaerkung', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.run.items = [
+      { uid: 961, id: 'begleiter-eule', area: 'bag', x: 1, y: 1, rot: 0 }, { uid: 962, id: 'feuer+schwert', area: 'bag', x: 0, y: 0, rot: 0, kraftStern: 2, sockel: { siegel: 'siegel-das', runen: ['rune-scharf@2'] } },
+      { uid: 963, id: 'dolch', area: 'bag', x: 2, y: 1, rot: 0 }, { uid: 964, id: 'begleiter-igel', area: 'bag', x: 3, y: 0, rot: 0 }, { uid: 965, id: 'apfel', area: 'bag', x: 3, y: 1, rot: 0 },
+      { uid: 966, id: 'rune-scharf', area: 'store', x: 0, y: 0, rot: 0 }, { uid: 967, id: 'feuer', area: 'store', x: 1, y: 0, rot: 0 }];
+      window.dispatchEvent(new Event('resize')); await __s(600);` },
+  // Im Gegenstand steigern: „scharf“ auf das scharfe Feuerschwert, Feuer auf das Feuerschwert – es kommt die Aufgabe
+  { name: 'innen-rune', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.run.items = [
+      { uid: 962, id: 'feuer+schwert', area: 'bag', x: 0, y: 0, rot: 0, sockel: { siegel: 'siegel-das', runen: ['rune-scharf'] } },
+      { uid: 966, id: 'rune-scharf', area: 'store', x: 0, y: 0, rot: 0 }, { uid: 967, id: 'feuer', area: 'store', x: 1, y: 0, rot: 0 }];
+      window.dispatchEvent(new Event('resize')); await __s(500);
+      const __zieh = async (von, nach) => { const a = document.querySelector('#store [data-tut="item-' + von + '"]') || document.querySelector('[data-tut="item-' + von + '"]'), b = document.querySelector('[data-tut="item-' + nach + '"]');
+        const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(), o = (x, y) => ({ clientX: x, clientY: y, bubbles: true, pointerId: 1, pointerType: 'mouse', isPrimary: true, button: 0 });
+        a.dispatchEvent(new PointerEvent('pointerdown', o(ra.left + ra.width / 2, ra.top + ra.height / 2)));
+        for (let k = 1; k <= 8; k++) { window.dispatchEvent(new PointerEvent('pointermove', o(ra.left + ra.width / 2 + (rb.left + rb.width / 2 - ra.left - ra.width / 2) * k / 8, ra.top + ra.height / 2 + (rb.top + rb.height * 0.4 - ra.top - ra.height / 2) * k / 8))); await __s(40); }
+        window.dispatchEvent(new PointerEvent('pointerup', o(rb.left + rb.width / 2, rb.top + rb.height * 0.4))); await __s(900); }; await __zieh('rune-scharf', 'feuer+schwert');
+      if (!document.querySelector('#aufgabe:not([hidden]), .quick:not([hidden])')) throw new Error('keine Aufgabe');` },
+  { name: 'innen-rune-fertig', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.run.items = [
+      { uid: 962, id: 'feuer+schwert', area: 'bag', x: 0, y: 0, rot: 0, sockel: { siegel: 'siegel-das', runen: ['rune-scharf'] } },
+      { uid: 966, id: 'rune-scharf', area: 'store', x: 0, y: 0, rot: 0 }, { uid: 967, id: 'feuer', area: 'store', x: 1, y: 0, rot: 0 }];
+      window.dispatchEvent(new Event('resize')); await __s(500);
+      const __zieh = async (von, nach) => { const a = document.querySelector('#store [data-tut="item-' + von + '"]') || document.querySelector('[data-tut="item-' + von + '"]'), b = document.querySelector('[data-tut="item-' + nach + '"]');
+        const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(), o = (x, y) => ({ clientX: x, clientY: y, bubbles: true, pointerId: 1, pointerType: 'mouse', isPrimary: true, button: 0 });
+        a.dispatchEvent(new PointerEvent('pointerdown', o(ra.left + ra.width / 2, ra.top + ra.height / 2)));
+        for (let k = 1; k <= 8; k++) { window.dispatchEvent(new PointerEvent('pointermove', o(ra.left + ra.width / 2 + (rb.left + rb.width / 2 - ra.left - ra.width / 2) * k / 8, ra.top + ra.height / 2 + (rb.top + rb.height * 0.4 - ra.top - ra.height / 2) * k / 8))); await __s(40); }
+        window.dispatchEvent(new PointerEvent('pointerup', o(rb.left + rb.width / 2, rb.top + rb.height * 0.4))); await __s(900); }; await __zieh('rune-scharf', 'feuer+schwert');
+      const { FORMATE: __F } = await import(new URL('js/aufgaben/formate/index.js', location.href).href); for (const k in __F) __F[k].pruefe = () => ({ richtig: true });
+      for (let k = 0; k < 40 && !document.querySelector('[data-weiter]'); k++) { const __alle = [...document.querySelectorAll('.af-karte button, #aufgabe button')].filter((x) => !x.disabled && x.offsetParent && !x.matches('[data-nein]')); const b = (k % 3 === 2 && __alle.find((x) => /Fertig|Prüfen|Fertig/.test(x.textContent))) || __alle[(k * 7) % Math.max(1, __alle.length)]; if (!b) break; b.click(); await __s(120); }
+      document.querySelector('[data-weiter]').click(); await __s(1400);` },
+  { name: 'innen-kraft', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.run.items = [
+      { uid: 962, id: 'feuer+schwert', area: 'bag', x: 0, y: 0, rot: 0, sockel: { siegel: 'siegel-das', runen: ['rune-scharf'] } },
+      { uid: 966, id: 'rune-scharf', area: 'store', x: 0, y: 0, rot: 0 }, { uid: 967, id: 'feuer', area: 'store', x: 1, y: 0, rot: 0 }];
+      window.dispatchEvent(new Event('resize')); await __s(500);
+      const __zieh = async (von, nach) => { const a = document.querySelector('#store [data-tut="item-' + von + '"]') || document.querySelector('[data-tut="item-' + von + '"]'), b = document.querySelector('[data-tut="item-' + nach + '"]');
+        const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(), o = (x, y) => ({ clientX: x, clientY: y, bubbles: true, pointerId: 1, pointerType: 'mouse', isPrimary: true, button: 0 });
+        a.dispatchEvent(new PointerEvent('pointerdown', o(ra.left + ra.width / 2, ra.top + ra.height / 2)));
+        for (let k = 1; k <= 8; k++) { window.dispatchEvent(new PointerEvent('pointermove', o(ra.left + ra.width / 2 + (rb.left + rb.width / 2 - ra.left - ra.width / 2) * k / 8, ra.top + ra.height / 2 + (rb.top + rb.height * 0.4 - ra.top - ra.height / 2) * k / 8))); await __s(40); }
+        window.dispatchEvent(new PointerEvent('pointerup', o(rb.left + rb.width / 2, rb.top + rb.height * 0.4))); await __s(900); }; await __zieh('feuer', 'feuer+schwert');
+      if (!document.querySelector('#aufgabe:not([hidden]), .quick:not([hidden])')) throw new Error('keine Aufgabe');` },
+  { name: 'innen-kraft-fertig', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} __G.run.items = [
+      { uid: 962, id: 'feuer+schwert', area: 'bag', x: 0, y: 0, rot: 0, sockel: { siegel: 'siegel-das', runen: ['rune-scharf'] } },
+      { uid: 966, id: 'rune-scharf', area: 'store', x: 0, y: 0, rot: 0 }, { uid: 967, id: 'feuer', area: 'store', x: 1, y: 0, rot: 0 }];
+      window.dispatchEvent(new Event('resize')); await __s(500);
+      const __zieh = async (von, nach) => { const a = document.querySelector('#store [data-tut="item-' + von + '"]') || document.querySelector('[data-tut="item-' + von + '"]'), b = document.querySelector('[data-tut="item-' + nach + '"]');
+        const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(), o = (x, y) => ({ clientX: x, clientY: y, bubbles: true, pointerId: 1, pointerType: 'mouse', isPrimary: true, button: 0 });
+        a.dispatchEvent(new PointerEvent('pointerdown', o(ra.left + ra.width / 2, ra.top + ra.height / 2)));
+        for (let k = 1; k <= 8; k++) { window.dispatchEvent(new PointerEvent('pointermove', o(ra.left + ra.width / 2 + (rb.left + rb.width / 2 - ra.left - ra.width / 2) * k / 8, ra.top + ra.height / 2 + (rb.top + rb.height * 0.4 - ra.top - ra.height / 2) * k / 8))); await __s(40); }
+        window.dispatchEvent(new PointerEvent('pointerup', o(rb.left + rb.width / 2, rb.top + rb.height * 0.4))); await __s(900); }; await __zieh('feuer', 'feuer+schwert');
+      const { FORMATE: __F } = await import(new URL('js/aufgaben/formate/index.js', location.href).href); for (const k in __F) __F[k].pruefe = () => ({ richtig: true });
+      for (let k = 0; k < 40 && !document.querySelector('[data-weiter]'); k++) { const __alle = [...document.querySelectorAll('.af-karte button, #aufgabe button')].filter((x) => !x.disabled && x.offsetParent && !x.matches('[data-nein]')); const b = (k % 3 === 2 && __alle.find((x) => /Fertig|Prüfen|Fertig/.test(x.textContent))) || __alle[(k * 7) % Math.max(1, __alle.length)]; if (!b) break; b.click(); await __s(120); }
+      document.querySelector('[data-weiter]').click(); await __s(1400);` },
   { name: 'fehlertext', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __f = await import(new URL('js/fehlertext-ui.js', location.href).href); __f.zeigeFehlertext(() => {}); await __s(500);` },
   { name: 'fehlertext-verbessern', profil: PROFIL, ohneScroll: true, schritte: `${LAUF} const __f = await import(new URL('js/fehlertext-ui.js', location.href).href); __f.zeigeFehlertext(() => {}); await __s(500); const __ft = __G.run.fehlertext; document.querySelector('.ft-wort[data-s="0"][data-w="' + __ft.saetze[0].ziel + '"]').click(); await __s(200); [...document.querySelectorAll('[data-o]')].find((b) => b.dataset.o === __ft.saetze[0].richtig).click(); await __s(200); document.querySelector('.ft-wort[data-s="1"][data-w="' + __ft.saetze[1].ziel + '"]').click(); await __s(400);` },
   { name: 'fehlertext-7', profil: { ...PROFIL, klassenstufe: 7 }, ohneScroll: true, schritte: `${LAUF} const __f = await import(new URL('js/fehlertext-ui.js', location.href).href); __f.zeigeFehlertext(() => {}); await __s(500);` },

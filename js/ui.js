@@ -437,6 +437,17 @@ export function drawItems(gridEl, grid, placed, size, info, area) {
     const i = info?.get(p.uid);
     if (i?.verb && i.verb.status !== 'ok') it.classList.add('idle');
     if (isNoun(def)) sockelZeichnen(it, p, def, size);
+    if (p.kraftStern > 1 && def.teile?.kraft) {
+      // Kompositum mit gesteigerter Kraft: kleine Sterne in der Farbe der Kraft
+      const k = document.createElement('span');
+      k.className = 'kraft-stufe';
+      k.style.setProperty('--glow', def.leuchten || '#ffd65a');
+      k.style.fontSize = Math.max(9, Math.round(size * 0.15)) + 'px';
+      k.style.top = Math.max(11, Math.round(size * 0.24)) + 8 + 'px'; // unter dem Kraft-Abzeichen
+      k.textContent = '★'.repeat(p.kraftStern);
+      k.title = `${G.DEFS[def.teile.kraft]?.name || 'Kraft'} ${'★'.repeat(p.kraftStern)}`;
+      it.append(k);
+    }
     if (fusing.has(p.uid)) it.classList.add('fuses');
     if (p.fluch) {
       it.classList.add('cursed');
@@ -452,6 +463,7 @@ export function drawItems(gridEl, grid, placed, size, info, area) {
   }
 
   if (info) drawRuneLines(gridEl, grid, placed, size, info);
+  if (info?.links?.length) verstaerkungZeichnen(gridEl, grid, placed, size, info.links);
   baenderEinpassen(gridEl);
   return els;
 }
@@ -509,6 +521,56 @@ function drawRuneLines(gridEl, grid, placed, size, info) {
     if (cls) l.classList.add(cls);
     Object.entries({ x1, y1, x2, y2 }).forEach(([k, v]) => l.setAttribute(k, v));
     svg.append(l);
+  }
+  gridEl.append(svg);
+}
+
+// Verstärkungen zwischen Nachbarn (Eule, Pony, Igel, Artefakte): ein Schildchen mit Spitze über der gemeinsamen Kante,
+// darauf die Zahl („+10 %“). Gegenseitige Verstärkungen (gleiche Kraft, Waffen) ohne Spitze, nur einmal.
+function verstaerkungZeichnen(gridEl, grid, placed, size, links) {
+  const NS = 'http://www.w3.org/2000/svg', byUid = new Map(placed.map((p) => [p.uid, p]));
+  const zellen = (p) => {
+    const d = G.DEFS[p.id], w = (p.rot || 0) % 2 ? d.h : d.w, h = (p.rot || 0) % 2 ? d.w : d.h, out = [];
+    for (let dy = 0; dy < h; dy++) for (let dx = 0; dx < w; dx++) out.push([p.x + dx, p.y + dy]);
+    return out;
+  };
+  const mitte = (z) => [z.reduce((s, c) => s + c[0], 0) / z.length, z.reduce((s, c) => s + c[1], 0) / z.length];
+  const svg = document.createElementNS(NS, 'svg');
+  svg.classList.add('rune-lines', 'link-lines');
+  svg.setAttribute('width', grid.cols * size);
+  svg.setAttribute('height', grid.rows * size);
+  const gesehen = new Set();
+  for (const l of links) {
+    const a = byUid.get(l.von), b = byUid.get(l.zu);
+    if (!a || !b) continue;
+    const key = l.gegenseitig ? [Math.min(a.uid, b.uid), Math.max(a.uid, b.uid), l.kurz].join() : [a.uid, b.uid, l.kurz].join();
+    if (gesehen.has(key)) continue;
+    gesehen.add(key);
+    // Das Paar benachbarter Felder, das der Mitte zwischen beiden Gegenständen am nächsten liegt
+    const za = zellen(a), zb = zellen(b), ma = mitte(za), mb = mitte(zb), m = [(ma[0] + mb[0]) / 2, (ma[1] + mb[1]) / 2];
+    let best = null;
+    for (const p of za) for (const q of zb) {
+      if (Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) !== 1) continue;
+      const dd = ((p[0] + q[0]) / 2 - m[0]) ** 2 + ((p[1] + q[1]) / 2 - m[1]) ** 2;
+      if (!best || dd < best.dd) best = { p, q, dd };
+    }
+    if (!best) continue;
+    // Schildchen auf der gemeinsamen Kante, die Spitze zeigt auf den verstärkten Gegenstand. Senkrecht etwas tiefer,
+    // damit die Beschriftung des oberen Gegenstands lesbar bleibt.
+    const dx = best.q[0] - best.p[0], dy = best.q[1] - best.p[1];
+    const cx = ((best.p[0] + best.q[0]) / 2 + 0.5) * size, cy = ((best.p[1] + best.q[1]) / 2 + 0.5 + (dy ? 0.2 : 0)) * size;
+    const fs = Math.max(9, Math.round(size * (size >= 44 ? 0.16 : 0.2))), text = size >= 44 ? l.kurz : '';
+    const h = fs * 1.5, w = text ? text.length * fs * 0.56 + fs * 0.9 : h, sp = l.gegenseitig ? 0 : h * 0.55;
+    // Pille mit der Zahl, dazu eine Spitze an der Seite, die zum verstärkten Gegenstand zeigt
+    const g = document.createElementNS(NS, 'g');
+    g.classList.add('link-zahl');
+    if (l.gegenseitig) g.classList.add('gegenseitig');
+    const mx = cx - dx * (sp / 2), my = cy - dy * (sp / 2); // die ganze Form (mit Spitze) mittig auf der Kante
+    const rx = mx + dx * (w / 2), ry = my + dy * (h / 2), q = h * 0.42; // Mitte der Seite mit der Spitze
+    const spitze = sp ? `<polygon points="${rx + dy * q},${ry + dx * q} ${rx + dx * sp},${ry + dy * sp} ${rx - dy * q},${ry - dx * q}"/>` : '';
+    g.innerHTML = spitze + `<rect x="${mx - w / 2}" y="${my - h / 2}" width="${w}" height="${h}" rx="${h / 2}"/>` +
+      (text ? `<text x="${mx}" y="${my}" font-size="${fs}">${text}</text>` : '');
+    svg.append(g);
   }
   gridEl.append(svg);
 }
