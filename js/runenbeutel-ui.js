@@ -130,8 +130,8 @@ export function zeigeBeutel(weiter, aufgedeckt = false) {
         <span class="rb-rueckseite${gemalt('runentafel-' + sel) ? ' tafel' : ''}">${gemalt('runentafel-' + sel) ? `<img class="rb-tafel" src="${bild('halte', 'runentafel-' + sel)}" alt="">` : kleinerBeutel(BEUTEL.runen)}<small>${sel === 'skin' ? 'Skin!' : NAME[sel] || ''}</small></span>
         <span class="rb-vorderseite enc-choice halt-item">${vorderseite(x)}</span></button>`;
     }).join('')}</div>
-    <div class="rb-platz" hidden><p class="feedback"></p><button class="btn primary" data-platz>Im Rucksack Platz schaffen</button></div>
-    <div class="row" hidden><button class="btn" data-gold>Lieber ${BEUTEL.gold} ${sym('gold')} nehmen</button></div></div>`, 'wide rb-modal');
+    <p class="feedback" hidden></p>
+    <div class="row" hidden><button class="btn primary" data-platz hidden>Im Rucksack Platz schaffen</button><button class="btn" data-gold>Lieber ${BEUTEL.gold} ${sym('gold')} nehmen</button></div></div>`, 'wide rb-modal');
   const beutel = card.querySelector('.rb-beutel'), karten = card.querySelector('.rb-karten'), hinweis = card.querySelector('.rb-hinweis'), buehne = card.querySelector('.rb-buehne');
   // Öffnen in drei Schritten: Die fünf Runen kreisen und laden den Beutel auf, er platzt in Licht und Funken auf,
   // dann fliegen die drei Runentafeln heraus
@@ -188,9 +188,9 @@ export function zeigeBeutel(weiter, aufgedeckt = false) {
       }
       if (gewinn(x.id)) fertig(`${fullName(G.DEFS[x.id])} ist jetzt bei dir.`);
       else {
-        const d = G.DEFS[x.id], felder = d.w * d.h, p = card.querySelector('.rb-platz');
-        p.querySelector('.feedback').textContent = `${fullName(d).replace(/^./, (c) => c.toUpperCase())} braucht ${felder === 1 ? 'ein freies Feld' : `${felder} freie Felder (${d.w} × ${d.h})`}, im Rucksack und im Lager ist dafür kein Platz. Verkaufe oder verschiebe etwas, dann komm zurück. Der Beutel wartet auf dich.`;
-        p.hidden = false;
+        const d = G.DEFS[x.id], felder = d.w * d.h, p = card.querySelector('.feedback');
+        p.textContent = `${fullName(d).replace(/^./, (c) => c.toUpperCase())} braucht ${felder === 1 ? 'ein freies Feld' : `${felder} freie Felder (${d.w} × ${d.h})`}. Schaff erst Platz, der Beutel wartet auf dich.`;
+        p.hidden = card.querySelector('[data-platz]').hidden = false;
       }
     };
   });

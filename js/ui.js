@@ -558,7 +558,9 @@ function verstaerkungZeichnen(gridEl, grid, placed, size, links) {
     // Gepunktete Linie von Feld zu Feld über die Kante (wie bei den Verb-Rollen), die Punkte fließen zum verstärkten
     // Gegenstand; dort ein kleiner Lichtpunkt. Die Zahlen stehen im Info-Feld.
     const [x1, y1, x2, y2] = [best.p[0] + 0.5, best.p[1] + 0.5, best.q[0] + 0.5, best.q[1] + 0.5].map((v) => v * size);
-    const k = 0.22, sx = x1 + (x2 - x1) * k, sy = y1 + (y2 - y1) * k, ex = x2 - (x2 - x1) * k, ey = y2 - (y2 - y1) * k;
+    // Senkrecht endet sie oben an der Kante: Dort steht der Name des oberen Gegenstands
+    const ka = y2 > y1 ? 0.47 : 0.22, kb = y2 < y1 ? 0.47 : 0.22;
+    const sx = x1 + (x2 - x1) * ka, sy = y1 + (y2 - y1) * ka, ex = x2 - (x2 - x1) * kb, ey = y2 - (y2 - y1) * kb;
     const g = document.createElementNS(NS, 'g');
     g.classList.add('link-staerke');
     if (l.gegenseitig) g.classList.add('gegenseitig');

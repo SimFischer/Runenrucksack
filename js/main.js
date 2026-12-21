@@ -480,11 +480,11 @@ function zeigeRunenspiel(weiter, ort = null) {
 // Aus der freien Welt kurz in den Rucksack: derselbe Bildschirm wie sonst, nur führt der große Knopf zurück in die Welt
 // knopf: Beschriftung des Kampf-Knopfs, solange man im Rucksack ist (aus der Welt oder vom Runenbeutel)
 export function rucksackAusWelt(zurueck, knopf = `${sym('karte')} Zurück in die Welt`) {
-  const b = $('btn-fight'), alt = b.innerHTML, altKlick = b.onclick;
+  const b = $('btn-fight'), alt = b.innerHTML, altKlick = b.onclick, schonWelt = document.body.classList.contains('aus-welt');
   document.body.classList.add('aus-welt');
   render();
   b.innerHTML = knopf;
-  b.onclick = () => { b.innerHTML = alt; b.onclick = altKlick; document.body.classList.remove('aus-welt'); $('toast').hidden = true; save(); zurueck(); };
+  b.onclick = () => { b.innerHTML = alt; b.onclick = altKlick; document.body.classList.toggle('aus-welt', schonWelt); $('toast').hidden = true; save(); zurueck(); };
   toast('Tippe einen Gegenstand an, um ihn zu verkaufen. Ziehe ihn, um ihn umzuräumen.');
 }
 

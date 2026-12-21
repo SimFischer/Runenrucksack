@@ -95,7 +95,8 @@ Kampf-Wirkungen gelten nur, wenn das Tier im Rucksack liegt (nicht im Lager). Lo
 
 ## Verstärkungen sehen und im Gegenstand steigern
 
-- **Verstärkungen sichtbar** (js/ui.js, verstaerkungZeichnen): Wer einen Nachbarn stärker macht, zeigt es mit einem grünen Schildchen mit Spitze über der gemeinsamen Kante, darauf die Zahl (Eule „+10 %“ auf Nomen, Pony „10 % schneller“, Igel „+3 Block“ von seinen Nachbarn). Gegenseitige Verstärkungen durch Artefakte (gleiche Kraft, Waffen nebeneinander) haben ein goldenes Schildchen ohne Spitze. Die Daten kommen aus evaluateBag (info.links).
+- **Verstärkungen sichtbar** (js/ui.js, verstaerkungZeichnen): Wer einen Nachbarn stärker macht, zeigt es wie die Verb-Rollen mit einer gepunkteten Linie über die gemeinsame Kante. Die Punkte fließen zum verstärkten Gegenstand (Eule zu Nomen, Pony zu Nachbarn, Nachbarn zum Igel). Gegenseitige Verstärkungen durch Artefakte sind golden und fließen nicht. Die Zahlen stehen im Info-Feld. Die Daten kommen aus evaluateBag (info.links).
+- **Runenbeutel ohne Platz** (js/runenbeutel-ui.js): Passt das gewählte Stück nicht, führt „Im Rucksack Platz schaffen“ in den Rucksack. Dort heißt der Kampf-Knopf „Zurück zum Runenbeutel“, und die drei Karten liegen danach offen da.
 - **Im Gegenstand steigern** (js/sterne.js, innenSteigern): Eine Rune auf ein Nomen ziehen, in dem dieselbe Rune in derselben Stufe steckt („scharf“ auf das scharfe Feuerschwert), steigert die eingesetzte Rune (schärfer). Ein Kristall auf ein Kompositum mit derselben Kraft und Stufe (Feuer auf das Feuerschwert) steigert die Kraft (★★, sichtbar als kleine Sterne unter dem Kraft-Abzeichen). Vorher kommt die Aufgabe wie beim Verbinden zweier gleicher Gegenstände.
 
 ## Fehlertexte und Wiederholung mit Abstand
