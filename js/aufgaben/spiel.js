@@ -35,6 +35,7 @@ export function freieThemen() {
 export const REGEL_GRUPPE = {
   artikel: 'artikel', komposita: 'artikel', faelle: 'artikel', mehrzahl: 'mehrzahl', personalformen: 'personalform', zeitformen: 'praeteritum', steigerung: 'steigerung',
   verlaengerung: 'rechtschreibung', ableitung: 'rechtschreibung', doppel: 'rechtschreibung', ie: 'rechtschreibung', tzck: 'rechtschreibung',
+  slaute: 'rechtschreibung', satzbau: 'satzglieder', pronomen: 'wortarten', wortbildung: 'wortarten',
   grossklein: 'rechtschreibung', wortarten: 'wortarten', satzglieder: 'satzglieder', rede: 'rede', wortfelder: 'wortfelder',
   passiv: 'personalform', konjunktiv: 'personalform', zeiten: 'praeteritum', dass: 'rechtschreibung', nebensatz: 'satzglieder', adverbiale: 'satzglieder', attribute: 'satzglieder',
   stilmittel: 'wortfelder', fremdwort: 'wortfelder', satzgefuege: 'satzglieder', nominalstil: 'satzglieder', indirekt: 'personalform', komma: 'rechtschreibung', stil: 'rechtschreibung',

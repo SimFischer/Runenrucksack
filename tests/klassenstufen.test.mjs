@@ -73,7 +73,7 @@ test('Einstellungen der Lehrkraft gelten auch in Klasse 7 und 8', () => {
 test('Rätseltor und Runenspiel finden in jeder Klassenstufe genug Stoff', () => {
   for (const { id: k } of KLASSENSTUFEN) {
     const e = einstellungenFuer(THEMEN, null, k);
-    const w = waehleRaetsel((t) => e.themen[t] > 0 && e.min[t] === 1, [], seededRng(3));
+    const w = waehleRaetsel((t) => e.themen[t] > 0 && (k === 5 || e.min[t] === 1), [], seededRng(3));
     assert.equal(w.length, TOR.raetsel);
     for (const x of w) assert.ok(ids(k).includes(RAETSEL.find((r) => r.id === x.id).t));
   }

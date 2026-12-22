@@ -1657,8 +1657,8 @@ function askVerb(p) {
     });
     return;
   }
-  // Ab Klasse 7 sind Personalformen zu leicht: Dann kommt eine Aufgabe zu Passiv, Zeitformen oder Konjunktiv
-  frageImSpiel({ ...(einstellungen().klassenstufe >= 7 ? { art: 'verb' } : { inhalt }), anker: itemNode(p.uid), beteiligt, kopf, nein: 'So lassen (wirkt nur halb)' }).then((r) => store(!!r.richtig));
+  // Sitzen die Personalformen (Stufe 3) oder ab Klasse 7 kommt stattdessen eine Aufgabe zu Zeitformen, Satzgliedern, Passiv …
+  frageImSpiel({ ...(einstellungen().klassenstufe >= 7 || inhalt.stufe >= 3 ? { art: 'verb' } : { inhalt }), anker: itemNode(p.uid), beteiligt, kopf, nein: 'So lassen (wirkt nur halb)' }).then((r) => store(!!r.richtig));
 }
 
 // ---------- Ziehen, Tippen, Drehen ----------

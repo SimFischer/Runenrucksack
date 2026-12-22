@@ -36,8 +36,9 @@ test('Standard ohne Klassen-Code: alle Themen bis Stufe 3; die Lehrkraft kann be
   assert.equal(stufeFuer({ lernstand: {} }, null, 'artikel', stufenBereich(4)), 3, '★★★★ fragt ohne Klasse Stufe 3');
   assert.equal(stufeFuer({ lernstand: {} }, { themen: { artikel: 2 } }, 'artikel', stufenBereich(4)), 2, 'die Lehrkraft begrenzt');
   const einst = { themen: { mehrzahl: 0, faelle: 0, artikel: 1 } };
+  assert.ok(!ITEM_THEMEN.nomen.includes('artikel'), 'einzelne Artikel sind für Klasse 5 zu leicht für jedes Nomen');
   for (let k = 0; k < 30; k++) {
-    const a = waehleAufgabe(basis({ einst, art: 'nomen', bereich: [1, 3], rng: seededRng(k) }));
+    const a = waehleAufgabe(basis({ einst, kandidaten: ['mehrzahl', 'artikel'], bereich: [1, 3], rng: seededRng(k) }));
     assert.equal(a.thema, 'artikel', 'Mehrzahl ist aus');
     assert.equal(a.stufe, 1, 'Artikel höchstens Stufe 1');
   }

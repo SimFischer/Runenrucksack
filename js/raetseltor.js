@@ -16,7 +16,7 @@ export function zeigeRaetseltor(weiter, { hauptmenue = null, probe = false } = {
   const run = G.run;
   if (run.tor?.tag !== run.day) {
     const einst = einstellungen(); // Rätsel gibt es nur zu Themen, die in dieser Klassenstufe neu sind (ab Stufe 1)
-    const fragen = run.tutorial ? [] : waehleRaetsel((t) => themaAn(einst, t) && einst.min[t] === 1, G.PROFIL.torGesehen, probe ? Math.random : laufRng(run, 'raetseltor'));
+    const fragen = run.tutorial ? [] : waehleRaetsel((t) => themaAn(einst, t) && (einst.klassenstufe === 5 || einst.min[t] === 1), G.PROFIL.torGesehen, probe ? Math.random : laufRng(run, 'raetseltor'));
     if (!fragen.length) { weiter(); return; }
     run.tor = { tag: run.day, fragen, nr: 0, versuch: 0, geloest: [], lohn: 0 };
   }

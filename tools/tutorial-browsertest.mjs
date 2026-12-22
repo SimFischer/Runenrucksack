@@ -120,7 +120,9 @@ await bereit();
 console.log(`Tutorial-Test bei ${W}×${H} auf ${URL_}`);
 
 try {
-  await tap('#btn-first'); await expect('Meister Fenwick');
+  await tap('#btn-first'); await sleep(500); await ev(`document.querySelector('[data-klasse="5"]')?.click()`); await sleep(900);
+  for (let i = 0; i < 10; i++) { await ev(`document.querySelector('.ge-weiter')?.click()`); await sleep(450); } // Klasse wählen, Geschichte weitertippen
+  await sleep(900); await expect('Meister Fenwick');
   await tap('#tut-next'); await expect('dein Gold');
   await tap('#btn-fight'); check(await ev('document.getElementById("battle").hidden'), 'Zum Kampf ist noch gesperrt');
   await tap('#tut-next'); await expect('Zieh das Schwert');

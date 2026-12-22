@@ -47,3 +47,13 @@ In der ersten Fassung stand hier, 7 Ortsangaben seien als Objekt markiert. Das w
 3. Neues kleines Thema **Satzarten und Satzreihe/Satzgefüge** für Klasse 5.
 4. „Des Grundes“ in der Satzschmiede ergänzen.
 5. Danach dasselbe für 7/8 und die Oberstufe, sobald du Material dazu hast.
+
+## 6. Niveau angehoben (22.12.2026)
+
+Abgeglichen mit den Fachanforderungen Deutsch (Sek I, Jahrgang 5/6) und dem Rechtschreib-Grundwortschatz Schleswig-Holstein. **Der Grundwortschatz gilt nur für Klasse 1 bis 4.** Eine Liste für 5/6 enthält er nicht. Seine Wörter gelten im Spiel deshalb als bekannt.
+
+- **Nach dem Tutorial beginnen 13 Themen auf Stufe 2:** Artikel, Mehrzahl, Wortarten, Großschreibung, Personalformen, Steigerung, Komposita, Wortfelder und fünf Rechtschreib-Themen.
+- **Vier neue Themen:** Satzreihe und Satzgefüge (mit Satzarten und Kommas), Pronomen, Wortbausteine, s/ss/ß.
+- **Neu in bekannten Themen:** Nachsilben und Genus, Fremdwort-Plurale, Imperativ, finites und infinites Verb, Futur I, „als“ und „wie“, Adjektivendungen, Verben und Adjektive als Nomen, Tageszeiten, Wo?/Wohin?, das genaue Wort.
+- **Erledigt aus Abschnitt 3:** Punkte 1 bis 7 (Ausrufesatz sowie Entscheidungs- und Ergänzungsfrage fehlen noch). Offen: 8 Deklinationstabelle.
+- **Bewusst nicht:** Wörtliche Rede steht in den Fachanforderungen für 5/6, bleibt im Spiel aber bei 7/8 (Entscheidung vom 19.12.2026). Plusquamperfekt und Futur II kommen erst ab 7.

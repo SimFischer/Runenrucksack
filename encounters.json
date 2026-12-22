@@ -46,7 +46,7 @@
       "emoji": "🐴",
       "gebiete": ["hrossmark"],
       "thema": "satzglieder",
-      "text": "„Meine Pferde verstehen nur ordentliche Sätze. Bring meine Wortkarten in die richtige Reihenfolge, dann zeige ich dir, wie man schneller liest!“",
+      "text": "„Meine Pferde wollen immer neue Sätze hören. Stell zwei Sätze für mich um, dann zeige ich dir, wie man schneller liest!“",
       "aufgabe": { "typ": "satzordnen", "anzahl": 2 },
       "ab7": { "text": "„Meine Pferde verstehen nur genaue Angaben: Wann? Wo? Wie? Warum? Hilf mir zweimal, dann zeige ich dir, wie man schneller liest!“", "aufgabe": { "typ": "thema", "themen": ["adverbiale", "satzglieder"], "anzahl": 2 } },
       "ab11": { "text": "„Ein Bote hat mir alles erzählt, aber ich muss es genau weitergeben. Hilf mir zweimal, dann zeige ich dir, wie man schneller liest!“", "aufgabe": { "typ": "thema", "themen": ["indirekt", "satzgefuege"], "anzahl": 2 } },

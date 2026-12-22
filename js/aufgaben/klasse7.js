@@ -27,8 +27,8 @@ export const aktivSatz = (z, zeit) => {
 };
 
 // ---------- Zeitformen ----------
-const WERDEN = { ich: 'werde', du: 'wirst', er: 'wird', wir: 'werden', ihr: 'werdet', sie: 'werden' };
-const WUERDE = { ich: 'würde', du: 'würdest', er: 'würde', wir: 'würden', ihr: 'würdet', sie: 'würden' };
+export const WERDEN = { ich: 'werde', du: 'wirst', er: 'wird', wir: 'werden', ihr: 'werdet', sie: 'werden' };
+export const WUERDE = { ich: 'würde', du: 'würdest', er: 'würde', wir: 'würden', ihr: 'würdet', sie: 'würden' };
 const HV_PRAET = { haben: { praeteritum: 'hatte' }, sein: { praeteritum: 'war' } };
 export const ZEITEN = ['Präsens', 'Präteritum', 'Perfekt', 'Plusquamperfekt', 'Futur I', 'Futur II'];
 const hvVon = (v) => (v.hilfsverb === 'sein' ? 'sein' : 'haben');

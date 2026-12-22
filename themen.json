@@ -1,17 +1,18 @@
 {
   "_hinweis": "Themen der Aufgaben mit je drei Stufen (leicht → schwer). stufen: Beschreibung und die Aufgabenformate, die auf dieser Stufe vorkommen. regeln: die Regelkarten (Merkhilfen), die ein Kind nach einer Aufgabe sieht und im Buch der Wörter sammelt – neue nur hinten anhängen. Formate: auswahl, luecke, buchstaben, eintippen, baukasten, sortieren, fehler, ordnen, passtnicht, regel, paare. spiel: Thema mit eigenem Spiel statt Aufgaben (botschaften: Briefe lesen) – ohne Formate, aber mit Lernstand und Klassen-Einstellung. klassen: unterste Stufe je Klassenstufe (5 = Klasse 5 und 6, 7 = Klasse 7 und 8); ohne Angabe kommt das Thema nur in Klasse 5 und 6 vor.",
   "themen": [
-    { "id": "artikel", "name": "Artikel und Genus", "emoji": "🟢", "stufen": [
+    { "id": "artikel", "name": "Artikel und Genus", "emoji": "🟢", "klassen": { "5": 2 }, "stufen": [
         { "text": "häufige Alltagsnomen", "formate": ["auswahl", "luecke", "sortieren"] },
-        { "text": "weniger bekannte Nomen", "formate": ["auswahl", "luecke", "sortieren"] },
-        { "text": "Komposita: das Grundwort bestimmt den Artikel", "formate": ["auswahl", "regel", "sortieren"] } ],
+        { "text": "Nachsilben verraten den Artikel: -heit, -nis, -ling", "formate": ["auswahl", "sortieren", "regel"] },
+        { "text": "lange Komposita: das Grundwort bestimmt den Artikel", "formate": ["auswahl", "regel", "sortieren"] } ],
       "regeln": [
         { "id": "artikel-lernen", "text": "Jedes Nomen hat einen Artikel: der, die oder das. Lerne Nomen immer mit Artikel." },
-        { "id": "artikel-grundwort", "text": "Bei zusammengesetzten Nomen bestimmt das letzte Wort den Artikel: das Feuer + der Wurm → der Feuerwurm." } ] },
-    { "id": "mehrzahl", "name": "Mehrzahl", "emoji": "👥", "stufen": [
+        { "id": "artikel-grundwort", "text": "Bei zusammengesetzten Nomen bestimmt das letzte Wort den Artikel: das Feuer + der Wurm → der Feuerwurm." },
+        { "id": "artikel-nachsilbe", "text": "Die Nachsilbe verrät oft den Artikel. Nomen auf -ung, -heit, -keit, -schaft, -ion und -tät: die. Nomen auf -ling: der. Nomen auf -chen und -ment: das." } ] },
+    { "id": "mehrzahl", "name": "Mehrzahl", "emoji": "👥", "klassen": { "5": 2 }, "stufen": [
         { "text": "-e, -n, -en", "formate": ["luecke", "auswahl", "paare", "regel"] },
-        { "text": "Umlaut und -er", "formate": ["buchstaben", "eintippen", "luecke", "paare", "regel"] },
-        { "text": "unverändert, -s und Sonderfälle", "formate": ["eintippen", "buchstaben", "regel"] } ],
+        { "text": "schwierige Plurale: Bündnisse, Schluchten, Stacheln", "formate": ["eintippen", "auswahl", "paare"] },
+        { "text": "Fremdwörter und Wörter mit zwei Pluralen", "formate": ["eintippen", "auswahl", "paare", "luecke"] } ],
       "regeln": [
         { "id": "mehrzahl-e", "text": "Viele Nomen bekommen in der Mehrzahl ein -e: der Hund – die Hunde." },
         { "id": "mehrzahl-n", "text": "Nomen auf -e bekommen in der Mehrzahl oft ein -n: die Blume – die Blumen." },
@@ -21,90 +22,102 @@
         { "id": "mehrzahl-gleich", "text": "Manche Nomen bleiben in der Mehrzahl gleich – nur der Artikel ändert sich: der Keller – die Keller." },
         { "id": "mehrzahl-s", "text": "Nomen auf a, i, o, u oder y bekommen oft ein -s: das Auto – die Autos." },
         { "id": "mehrzahl-in", "text": "Nomen auf -in verdoppeln das n: die Königin – die Königinnen." },
-        { "id": "mehrzahl-nis", "text": "Nomen auf -nis und -is verdoppeln das s: das Zeugnis – die Zeugnisse." } ] },
-    { "id": "wortarten", "klassen": { "5": 1, "7": 3, "11": 3 }, "name": "Wortarten", "emoji": "🧩", "stufen": [
+        { "id": "mehrzahl-nis", "text": "Nomen auf -nis und -is verdoppeln das s: das Zeugnis – die Zeugnisse." },
+        { "id": "mehrzahl-fremd", "text": "Viele Fremdwörter bilden den Plural mit -en, -ien oder -a statt mit -s: das Museum, die Museen – das Stadion, die Stadien – das Lexikon, die Lexika." },
+        { "id": "mehrzahl-doppelt", "text": "Manche Nomen haben zwei Bedeutungen und dazu zwei Plurale: die Bank – die Bänke oder die Banken." } ] },
+    { "id": "wortarten", "klassen": { "5": 2, "7": 3, "11": 3 }, "name": "Wortarten", "emoji": "🧩", "stufen": [
         { "text": "Wortarten in Einzelwörtern", "formate": ["sortieren", "auswahl", "passtnicht"] },
-        { "text": "Wortarten im Satz", "formate": ["auswahl", "fehler"] },
-        { "text": "dasselbe Wort in verschiedener Funktion", "formate": ["auswahl", "sortieren"] } ],
+        { "text": "Wortarten im Satz, auch Pronomen und Präpositionen", "formate": ["auswahl", "fehler"] },
+        { "text": "Adverb, Konjunktion und Wörter mit zwei Wortarten", "formate": ["auswahl", "sortieren", "fehler"] } ],
       "regeln": [
         { "id": "wortart-nomen", "text": "Nomen bezeichnen Menschen, Tiere, Dinge und Gedanken. Sie haben einen Artikel und werden großgeschrieben." },
         { "id": "wortart-verb", "text": "Verben sagen, was jemand tut oder was geschieht. Man kann sie beugen: ich laufe, du läufst." },
         { "id": "wortart-adjektiv", "text": "Adjektive sagen, wie etwas ist. Man kann die meisten steigern: schnell, schneller, am schnellsten." },
         { "id": "wortart-klein", "text": "Artikel (der, ein), Pronomen (ich, er, wir) und Präpositionen (in, auf, über) sind kurze Begleiter und Wegweiser im Satz." },
-        { "id": "wortart-funktion", "text": "Steht ein Artikel oder „beim“ davor, wird ein Verb zum Nomen: das Laufen, beim Lesen." } ] },
-    { "id": "grossklein", "klassen": { "5": 1, "7": 3, "11": 3 }, "name": "Groß- und Kleinschreibung", "emoji": "🔠", "stufen": [
+        { "id": "wortart-funktion", "text": "Steht ein Artikel oder „beim“ davor, wird ein Verb zum Nomen: das Laufen, beim Lesen." },
+        { "id": "wortart-unveraenderlich", "text": "Adverbien (heute, dort, leider), Präpositionen (hinter, ohne) und Konjunktionen (und, denn, weil) verändern ihre Form nie. Adverbien sagen, wann, wo oder wie etwas geschieht. Konjunktionen verbinden Wörter und Sätze." } ] },
+    { "id": "grossklein", "klassen": { "5": 2, "7": 3, "11": 3 }, "name": "Groß- und Kleinschreibung", "emoji": "🔠", "stufen": [
         { "text": "Nomen erkennen", "formate": ["auswahl", "sortieren"] },
-        { "text": "Satzanfang und Nomen im Satz", "formate": ["fehler"] },
-        { "text": "Nominalisierungen nach Artikel", "formate": ["sortieren", "luecke", "fehler"] } ],
+        { "text": "Nomen im Satz, auch Gefühle und Gedanken", "formate": ["fehler"] },
+        { "text": "Verben und Adjektive als Nomen, Tageszeiten", "formate": ["sortieren", "luecke", "fehler"] } ],
       "regeln": [
         { "id": "gross-nomen", "text": "Nomen schreibt man groß. Probe: Kann man „der, die oder das“ davorsetzen?" },
         { "id": "gross-satzanfang", "text": "Das erste Wort eines Satzes schreibt man immer groß." },
-        { "id": "gross-nominalisierung", "text": "Steht „das“ oder „beim“ vor einem Verb, wird es zum Nomen und groß geschrieben: das Lesen." } ] },
-    { "id": "personalformen", "name": "Personalformen", "emoji": "🙋", "stufen": [
+        { "id": "gross-nominalisierung", "text": "Steht „das“ oder „beim“ vor einem Verb, wird es zum Nomen und groß geschrieben: das Lesen." },
+        { "id": "gross-abstrakt", "text": "Auch Wörter für Gefühle, Gedanken und Zustände sind Nomen: der Mut, die Angst, das Glück. Probe: Kann man einen Artikel davorsetzen?" },
+        { "id": "gross-adjektiv", "text": "Nach etwas, nichts, viel, wenig und alles wird ein Adjektiv zum Nomen: etwas Gutes, nichts Neues, alles Schöne." },
+        { "id": "gross-zeit", "text": "Tageszeiten: am Abend, heute Abend, eines Morgens schreibt man groß. Abends, morgens und nachts schreibt man klein." } ] },
+    { "id": "personalformen", "name": "Personalformen", "emoji": "🙋", "klassen": { "5": 2 }, "stufen": [
         { "text": "regelmäßige Verben", "formate": ["luecke", "paare", "buchstaben"] },
-        { "text": "Vokalwechsel bei du und er: fährst, liest", "formate": ["buchstaben", "eintippen", "luecke"] },
-        { "text": "sein, haben, werden und andere unregelmäßige", "formate": ["eintippen", "buchstaben", "paare"] } ],
+        { "text": "Vokalwechsel (du fährst) und Imperativ (Lies!)", "formate": ["buchstaben", "eintippen", "luecke", "auswahl"] },
+        { "text": "finites und infinites Verb, schwierige Formen", "formate": ["eintippen", "fehler", "auswahl"] } ],
       "regeln": [
         { "id": "person-endung", "text": "Die Endung des Verbs zeigt, wer etwas tut: ich spiel-e, du spiel-st, er spiel-t, wir spiel-en." },
         { "id": "person-vokal", "text": "Manche Verben ändern bei du und er/sie/es ihren Vokal: fahren – du fährst – er fährt." },
-        { "id": "person-sein", "text": "sein, haben und werden muss man auswendig lernen: ich bin, du bist, er ist – ich habe, du hast, er hat." } ] },
+        { "id": "person-sein", "text": "sein, haben und werden muss man auswendig lernen: ich bin, du bist, er ist – ich habe, du hast, er hat." },
+        { "id": "person-imperativ", "text": "Wechselt bei „du“ das e zu i oder ie, dann auch im Imperativ: du liest – Lies! Du gibst – Gib! „Lese!“ und „Gebe!“ sind falsch." },
+        { "id": "person-finit", "text": "Das finite Verb ist gebeugt und passt zum Subjekt: du möchtest, sie hat. Infinite Verben sind nicht gebeugt: der Infinitiv (lesen) und das Partizip II (gelesen)." } ] },
     { "id": "zeitformen", "name": "Zeitformen", "emoji": "⏳", "stufen": [
-        { "text": "Präteritum regelmäßig", "formate": ["luecke", "paare", "regel"] },
-        { "text": "Präteritum unregelmäßig", "formate": ["luecke", "paare", "buchstaben"] },
-        { "text": "Perfekt mit haben oder sein, Zeitform erkennen", "formate": ["luecke", "auswahl"] } ],
+        { "text": "Präteritum der starken Verben", "formate": ["luecke", "paare", "buchstaben", "eintippen"] },
+        { "text": "Perfekt und Futur bilden", "formate": ["luecke", "eintippen"] },
+        { "text": "vier Zeitformen erkennen und Sätze umformen", "formate": ["auswahl", "sortieren"] } ],
       "regeln": [
         { "id": "zeit-te", "text": "Regelmäßige Verben bilden das Präteritum mit -te: spielen – er spielte." },
         { "id": "zeit-stark", "text": "Unregelmäßige Verben ändern im Präteritum ihren Vokal: schlagen – er schlug, finden – er fand." },
         { "id": "zeit-perfekt", "text": "Das Perfekt bildet man mit haben oder sein und dem Partizip: Er hat geschlagen. Er ist gelaufen." },
-        { "id": "zeit-erkennen", "text": "Präsens: jetzt (er reitet). Präteritum: erzählte Vergangenheit (er ritt). Perfekt: haben/sein + Partizip (er ist geritten)." } ] },
-    { "id": "steigerung", "name": "Steigerung", "emoji": "📈", "stufen": [
+        { "id": "zeit-erkennen", "text": "Präsens: er reitet. Präteritum: er ritt. Perfekt: haben oder sein und Partizip II, er ist geritten. Futur: werden und Infinitiv, er wird reiten." },
+        { "id": "zeit-futur", "text": "Das Futur bildet man mit „werden“ und dem Infinitiv: Morgen wird Eadrun zur Burg reiten." } ] },
+    { "id": "steigerung", "name": "Steigerung", "emoji": "📈", "klassen": { "5": 2 }, "stufen": [
         { "text": "regelmäßig", "formate": ["luecke", "buchstaben", "regel"] },
-        { "text": "mit Umlaut und Zweifelsfällen", "formate": ["buchstaben", "eintippen", "luecke"] },
-        { "text": "unregelmäßig, im Satz mit Endung", "formate": ["eintippen", "buchstaben"] } ],
+        { "text": "mit Umlaut, dazu „als“ oder „wie“", "formate": ["buchstaben", "eintippen", "luecke"] },
+        { "text": "unregelmäßige Formen und Adjektivendungen im Satz", "formate": ["eintippen", "luecke"] } ],
       "regeln": [
         { "id": "steigerung-regel", "text": "Steigern: schnell – schneller – am schnellsten. Komparativ mit -er, Superlativ mit am …sten." },
         { "id": "steigerung-umlaut", "text": "Viele kurze Adjektive bekommen beim Steigern einen Umlaut: alt – älter – am ältesten." },
-        { "id": "steigerung-unregel", "text": "Einige Adjektive sind unregelmäßig: gut – besser – am besten, viel – mehr – am meisten." } ] },
-    { "id": "verlaengerung", "name": "Verlängerungsprobe d/t, b/p, g/k", "emoji": "🔍", "stufen": [
+        { "id": "steigerung-unregel", "text": "Einige Adjektive sind unregelmäßig: gut – besser – am besten, viel – mehr – am meisten. Bei Adjektiven auf -el und -er fällt im Komparativ oft ein e weg: dunkel – dunkler, teuer – teurer." },
+        { "id": "steigerung-als", "text": "Nach dem Komparativ steht „als“: größer als der Turm. Sind zwei gleich, steht „wie“: so groß wie der Turm." },
+        { "id": "adjektiv-endung", "text": "Ein Adjektiv vor dem Nomen richtet sich nach Kasus, Numerus und Genus: ein starker Ritter, einem starken Ritter, starke Ritter." } ] },
+    { "id": "verlaengerung", "name": "Verlängerungsprobe d/t, b/p, g/k", "emoji": "🔍", "klassen": { "5": 2 }, "stufen": [
         { "text": "häufige Wörter", "formate": ["sortieren", "auswahl"] },
-        { "text": "Buchstaben ergänzen und Wörter schreiben", "formate": ["buchstaben", "fehler", "eintippen"] },
+        { "text": "schwierige Wörter: Abschied, Geduld, Rückzug", "formate": ["buchstaben", "fehler", "luecke"] },
         { "text": "ganze Wörter und Sätze", "formate": ["eintippen", "fehler"] } ],
       "regeln": [
         { "id": "verlaengern", "text": "Am Wortende hört man d und t, b und p, g und k gleich. Verlängere das Wort: Hund – Hunde, darum d." } ] },
-    { "id": "ableitung", "name": "Ableitung ä/e und äu/eu", "emoji": "🌿", "stufen": [
+    { "id": "ableitung", "name": "Ableitung ä/e und äu/eu", "emoji": "🌿", "klassen": { "5": 2 }, "stufen": [
         { "text": "häufige Wörter", "formate": ["auswahl"] },
-        { "text": "Buchstaben ergänzen und Wörter schreiben", "formate": ["buchstaben", "fehler", "eintippen"] },
-        { "text": "ganze Wörter und Sätze", "formate": ["fehler", "eintippen"] } ],
+        { "text": "schwierige Wörter: Gebäude, häufig, Erklärung", "formate": ["buchstaben", "fehler", "luecke"] },
+        { "text": "ganze Wörter und Sätze", "formate": ["eintippen", "fehler"] } ],
       "regeln": [
         { "id": "ableiten", "text": "Suche ein verwandtes Wort mit a oder au: Gärtner kommt von Garten, Räuber von rauben – darum ä und äu." } ] },
-    { "id": "doppel", "name": "Doppelkonsonant", "emoji": "✌️", "stufen": [
+    { "id": "doppel", "name": "Doppelkonsonant", "emoji": "✌️", "klassen": { "5": 2 }, "stufen": [
         { "text": "häufige Wörter", "formate": ["auswahl"] },
-        { "text": "Buchstaben ergänzen und Wörter schreiben", "formate": ["buchstaben", "fehler", "eintippen"] },
+        { "text": "schwierige Wörter: Galopp, Terrasse, Appetit", "formate": ["buchstaben", "fehler", "luecke"] },
         { "text": "ganze Wörter und Sätze", "formate": ["eintippen", "fehler"] } ],
       "regeln": [
         { "id": "doppel-kurz", "text": "Nach einem kurzen, betonten Vokal folgen oft zwei gleiche Mitlaute: Ham-mer, Kis-sen, Bet-ten. Sprich langsam in Silben." } ] },
-    { "id": "ie", "name": "Langes i: ie", "emoji": "🐝", "stufen": [
+    { "id": "ie", "name": "Langes i: ie", "emoji": "🐝", "klassen": { "5": 2 }, "stufen": [
         { "text": "häufige Wörter", "formate": ["auswahl"] },
-        { "text": "Buchstaben ergänzen und Wörter schreiben", "formate": ["buchstaben", "fehler", "eintippen"] },
+        { "text": "Verben auf -ieren und Ausnahmen wie Maschine", "formate": ["buchstaben", "fehler", "luecke"] },
         { "text": "ganze Wörter und Sätze", "formate": ["eintippen", "fehler"] } ],
       "regeln": [
-        { "id": "ie-lang", "text": "Ein lang gesprochenes i schreibt man meistens ie: Biene, Spiegel, Brief." } ] },
-    { "id": "tzck", "name": "tz und ck", "emoji": "🪝", "stufen": [
+        { "id": "ie-lang", "text": "Ein lang gesprochenes i schreibt man meistens ie: Frieden, marschieren. Ausnahmen sind viele Fremdwörter: Maschine, Ruine, Medizin." } ] },
+    { "id": "tzck", "name": "tz und ck", "emoji": "🪝", "klassen": { "5": 2 }, "stufen": [
         { "text": "häufige Wörter", "formate": ["auswahl"] },
-        { "text": "Buchstaben ergänzen und Wörter schreiben", "formate": ["buchstaben", "fehler", "eintippen"] },
+        { "text": "tz und ck, auch nach l, n, r: merken, winzig", "formate": ["buchstaben", "fehler", "luecke"] },
         { "text": "ganze Wörter und Sätze", "formate": ["eintippen", "fehler"] } ],
       "regeln": [
-        { "id": "tzck-kurz", "text": "Nach einem kurzen Vokal schreibt man tz statt zz und ck statt kk: Katze, Decke." } ] },
-    { "id": "komposita", "name": "Komposita", "emoji": "🔗", "stufen": [
+        { "id": "tzck-kurz", "text": "Nach einem kurzen Vokal schreibt man tz und ck: plötzlich, entdecken. Nach l, n, r und nach ei, au, eu steht nur z oder k: stolz, merken, heizen." } ] },
+    { "id": "komposita", "name": "Komposita", "emoji": "🔗", "klassen": { "5": 2 }, "stufen": [
         { "text": "zusammensetzen", "formate": ["baukasten", "auswahl"] },
-        { "text": "Artikel bestimmen", "formate": ["auswahl", "regel"] },
+        { "text": "aus welchen Wortarten ein Kompositum besteht", "formate": ["auswahl", "sortieren", "eintippen"] },
         { "text": "Fugenelemente -s-, -n-, -en-", "formate": ["baukasten"] } ],
       "regeln": [
         { "id": "kompositum-bauen", "text": "Ein Kompositum besteht aus Bestimmungswort und Grundwort und wird zusammengeschrieben: Feuer + Schwert = Feuerschwert." },
         { "id": "kompositum-artikel", "text": "Das letzte Wort (Grundwort) bestimmt den Artikel: der Apfel + der Baum = der Apfelbaum, die Sonne + die Blume = die Sonnenblume." },
-        { "id": "kompositum-fuge", "text": "Zwischen den Wörtern steht manchmal ein Fugenelement: Geburt-s-tag, Sonne-n-blume, Held-en-schwert." } ] },
+        { "id": "kompositum-fuge", "text": "Zwischen den Wörtern steht manchmal ein Fugenelement: Geburt-s-tag, Sonne-n-blume, Held-en-schwert." },
+        { "id": "kompositum-wortart", "text": "Das Bestimmungswort vorn kann ein Nomen (Burggraben), ein Verb (Schreibtisch) oder ein Adjektiv (Hochsitz) sein. Das Grundwort hinten bestimmt die Wortart: steinhart ist ein Adjektiv." } ] },
     { "id": "satzglieder", "klassen": { "5": 1, "7": 2, "11": 3 }, "name": "Satzglieder", "emoji": "🧱", "stufen": [
-        { "text": "Subjekt und Prädikat (auch zweiteilig) finden", "formate": ["ordnen", "fehler"] },
+        { "text": "Subjekt und Prädikat in langen Sätzen finden", "formate": ["ordnen", "fehler"] },
         { "text": "Objekte: Wem? Wen oder was? Umstellprobe", "formate": ["ordnen", "auswahl"] },
         { "text": "Adverbiale Bestimmungen: Wann? Wo? Warum? Wie?", "formate": ["ordnen", "auswahl"] } ],
       "regeln": [
@@ -124,7 +137,7 @@
     { "id": "faelle", "klassen": { "5": 1, "7": 2, "11": 3 }, "name": "Die vier Fälle", "emoji": "🔍", "stufen": [
         { "text": "Fall-Fragen: Wer oder was? Wessen? Wem? Wen oder was?", "formate": ["auswahl", "ordnen"] },
         { "text": "Den Fall im Satz bestimmen", "formate": ["auswahl", "ordnen"] },
-        { "text": "Den Artikel im richtigen Fall einsetzen", "formate": ["luecke", "fehler"] } ],
+        { "text": "Artikel im richtigen Fall, auch nach Präpositionen (Wo? Wohin?)", "formate": ["luecke", "fehler"] } ],
       "regeln": [
         { "id": "fall-fragen", "text": "Den Fall findest du mit einer Frage: Wer oder was? – Nominativ. Wessen? – Genitiv. Wem? – Dativ. Wen oder was? – Akkusativ." },
         { "id": "fall-bestimmen", "text": "Stell die Fall-Frage. Sie verrät dir den Fall: Wem hilft die Ritterin? – dem Schmied. Das ist der Dativ." },
@@ -132,14 +145,16 @@
         { "id": "fall-nominativ", "text": "Nominativ, der 1. Fall: Wer oder was? Er zeigt, wer etwas tut: Der Zwerg schmiedet." },
         { "id": "fall-genitiv", "text": "Genitiv, der 2. Fall: Wessen? Er zeigt oft, wem etwas gehört: der Helm des Ritters." },
         { "id": "fall-dativ", "text": "Dativ, der 3. Fall: Wem? Wem hilft man, wem gibt man etwas? Ich helfe dem Zwerg." },
-        { "id": "fall-akkusativ", "text": "Akkusativ, der 4. Fall: Wen oder was? Wir besiegen den Ork." } ] },
-    { "id": "wortfelder", "name": "Wortfelder und Wortfamilien", "emoji": "🌳", "stufen": [
+        { "id": "fall-akkusativ", "text": "Akkusativ, der 4. Fall: Wen oder was? Wir besiegen den Ork." },
+        { "id": "fall-praeposition", "text": "Nach in, an, auf, unter, neben, vor und über fragt man: Wohin? Dann steht der Akkusativ (in den Wald). Wo? Dann steht der Dativ (in dem Wald)." } ] },
+    { "id": "wortfelder", "name": "Wortfelder und Wortfamilien", "emoji": "🌳", "klassen": { "5": 2 }, "stufen": [
         { "text": "Wort passt nicht ins Wortfeld", "formate": ["passtnicht"] },
-        { "text": "Wortfamilie erkennen", "formate": ["passtnicht"] },
-        { "text": "Wortfamilie mit ähnlichen Wörtern", "formate": ["passtnicht"] } ],
+        { "text": "Wortfelder und das genaue Wort", "formate": ["passtnicht", "luecke"] },
+        { "text": "Wortfamilien mit ähnlichen Wörtern, das genaue Wort", "formate": ["passtnicht", "luecke"] } ],
       "regeln": [
-        { "id": "wortfeld", "text": "Ein Wortfeld sind Wörter zu einem Thema: Stall, Sattel, Huf und Zügel gehören zum Wortfeld Pferd." },
-        { "id": "wortfamilie", "text": "Eine Wortfamilie hat denselben Wortstamm: fahr- in fahren, Fahrer, Fahrt und Fahrrad." } ] },
+        { "id": "wortfeld", "text": "Ein Wortfeld sind Wörter derselben Wortart mit ähnlicher Bedeutung: schleichen, humpeln und stolzieren gehören zum Wortfeld „gehen“." },
+        { "id": "wortfamilie", "text": "Eine Wortfamilie hat denselben Wortstamm: fahr- in fahren, Fahrer, Fahrt und Fahrrad." },
+        { "id": "wortfeld-genau", "text": "Die Wörter eines Wortfelds bedeuten Ähnliches, aber nicht genau dasselbe. Wähle das Wort, das am besten zur Situation passt." } ] },
     { "id": "lesen", "klassen": { "5": 1, "7": 2, "11": 3 }, "name": "Leseverständnis", "emoji": "📜", "spiel": "botschaften", "stufen": [
         { "text": "Briefe mit Informationen zum Finden", "formate": [] },
         { "text": "Briefe mit Wortbedeutungen aus dem Zusammenhang", "formate": [] },
@@ -256,6 +271,43 @@
       "regeln": [
         { "id": "stil-vergleich", "text": "Nach dem Komparativ steht „als“, bei Gleichheit „wie“: höher als der Turm, so hoch wie der Turm." },
         { "id": "stil-genitiv", "text": "Einige Verben und Präpositionen verlangen den Genitiv: gedenken, sich enthalten, wegen, während." },
-        { "id": "stil-bezug", "text": "Frage immer, worauf sich ein Wort bezieht: Das Verb richtet sich nach dem Subjekt, das Pronomen nach seinem Nomen." } ] }
+        { "id": "stil-bezug", "text": "Frage immer, worauf sich ein Wort bezieht: Das Verb richtet sich nach dem Subjekt, das Pronomen nach seinem Nomen." } ] },
+    { "id": "satzbau", "klassen": { "5": 1 }, "name": "Satzreihe und Satzgefüge", "stufen": [
+        { "text": "Satzarten, Hauptsatz und Nebensatz", "formate": ["auswahl", "sortieren"] },
+        { "text": "Satzreihe oder Satzgefüge, die passende Konjunktion", "formate": ["auswahl", "sortieren", "luecke"] },
+        { "text": "Kommas setzen", "formate": ["auswahl", "luecke"] } ],
+      "regeln": [
+        { "id": "bau-art", "text": "Im Aussagesatz steht das finite Verb an zweiter Stelle. Im Aufforderungssatz steht es am Anfang. Fragesätze beginnen mit einem Fragewort oder mit dem finiten Verb." },
+        { "id": "bau-neben", "text": "Im Hauptsatz steht das finite Verb an zweiter Stelle, im Nebensatz am Ende. Ein Nebensatz kann nicht allein stehen." },
+        { "id": "bau-reihe", "text": "Eine Satzreihe besteht aus Hauptsätzen. Sie sind oft mit und, oder, aber, denn oder doch verbunden." },
+        { "id": "bau-gefuege", "text": "Ein Satzgefüge besteht aus einem Hauptsatz und mindestens einem Nebensatz. Konjunktionen wie weil, obwohl, als, wenn und dass leiten den Nebensatz ein." },
+        { "id": "bau-konj", "text": "Nach denn, aber und doch folgt ein Hauptsatz: denn die Orks kommen. Nach weil, obwohl und damit rückt das finite Verb ans Ende: weil die Orks kommen." },
+        { "id": "bau-komma", "text": "Zwischen Hauptsatz und Nebensatz steht ein Komma. Auch vor aber, denn und doch steht ein Komma." },
+        { "id": "bau-aufzaehlung", "text": "Die Teile einer Aufzählung trennt man durch Kommas. Vor „und“ und „oder“ steht dabei kein Komma." } ] },
+    { "id": "pronomen", "klassen": { "5": 1 }, "name": "Pronomen", "stufen": [
+        { "text": "Personal-, Possessiv- und Demonstrativpronomen", "formate": ["auswahl", "sortieren"] },
+        { "text": "Nomen durch Pronomen ersetzen", "formate": ["luecke"] },
+        { "text": "die passende Form, wer oder was gemeint ist", "formate": ["luecke", "auswahl"] } ],
+      "regeln": [
+        { "id": "pron-art", "text": "Personalpronomen stehen für ein Nomen: ich, ihm, uns. Possessivpronomen zeigen, wem etwas gehört: mein, euer. Demonstrativpronomen zeigen auf etwas: dieser, jene, derselbe." },
+        { "id": "pron-ersatz", "text": "Ein Personalpronomen steht im selben Kasus wie das Nomen, das es ersetzt: Ich helfe dem Zwerg – ich helfe ihm. Ich sehe den Zwerg – ich sehe ihn." },
+        { "id": "pron-form", "text": "Possessiv- und Demonstrativpronomen vor einem Nomen richten sich nach Kasus, Numerus und Genus dieses Nomens." },
+        { "id": "pron-bezug", "text": "Ein Pronomen steht für ein Nomen, das vorher genannt wurde. Setze das Nomen ein und prüfe, ob der Satz einen Sinn ergibt." } ] },
+    { "id": "wortbildung", "klassen": { "5": 1 }, "name": "Wortbausteine", "stufen": [
+        { "text": "Nachsilben für Nomen und Adjektive", "formate": ["auswahl", "sortieren"] },
+        { "text": "Adjektive mit -ig, -lich und -isch bilden", "formate": ["auswahl", "eintippen"] },
+        { "text": "Wortstamm und Vorsilbe", "formate": ["auswahl", "luecke"] } ],
+      "regeln": [
+        { "id": "bildung-nomen", "text": "Die Nachsilben -heit, -keit, -ung, -schaft, -nis, -tum und -ling machen ein Wort zum Nomen. Nomen schreibt man groß." },
+        { "id": "bildung-adjektiv", "text": "Die Nachsilben -ig, -lich, -isch, -bar, -sam, -los und -haft machen ein Wort zum Adjektiv. Ob -ig oder -lich, hörst du beim Verlängern: riesig – riesige, friedlich – friedliche." },
+        { "id": "bildung-stamm", "text": "Der Wortstamm ist der Baustein, den alle Wörter einer Wortfamilie gemeinsam haben. Vorsilben stehen davor, Nachsilben dahinter: Ver-folg-ung." },
+        { "id": "bildung-vorsilbe", "text": "Vorsilben wie be-, ent-, er-, ver- und zer- verändern die Bedeutung eines Verbs: laufen, entlaufen, verlaufen." } ] },
+    { "id": "slaute", "klassen": { "5": 1 }, "name": "s, ss oder ß", "stufen": [
+        { "text": "ss oder ß in einzelnen Wörtern", "formate": ["auswahl", "luecke"] },
+        { "text": "Buchstaben ergänzen und Fehler finden", "formate": ["buchstaben", "fehler", "luecke"] },
+        { "text": "Verbformen: fließen, floss, geflossen", "formate": ["luecke", "fehler"] } ],
+      "regeln": [
+        { "id": "slaut-regel", "text": "Nach einem kurzen Vokal steht ss: Engpass. Nach einem langen Vokal und nach ei, ie, au, äu und eu steht ß: Straße, draußen. Klingt das s beim Verlängern weich, schreibt man s: Beweis – Beweise." },
+        { "id": "slaut-wechsel", "text": "In einer Wortfamilie wechseln ss und ß, wenn der Vokal kurz oder lang wird: fließen – floss – geflossen, essen – aß – gegessen." } ] }
   ]
 }

@@ -37,7 +37,7 @@ export default {
       for (const k of a.karten) {
         const karte = document.createElement('div');
         karte.className = 'af-karte' + (gewaehlt === k.nr ? ' gewaehlt' : '');
-        karte.innerHTML = k.text;
+        karte.innerHTML = `<span>${k.text}</span>`; // ein Block: sonst fehlen die Leerzeichen neben dem markierten Wort
         const ort = lage[k.nr] ? kisten.find((b) => b.dataset.kiste === lage[k.nr]).querySelector('.af-kiste-inhalt') : ablage;
         ort.append(karte);
         ziehbar(karte, {

@@ -1,7 +1,6 @@
 // Welche Aufgabe kommt? (ohne Darstellung, testbar)
-// - Das Item bestimmt das Thema (nicht das Wort): Nomen → Mehrzahl oder Artikel, Komposita → Komposita,
-//   Verben → Personalformen oder Zeitformen, Runen → Steigerung, Siegel → Artikel oder Fälle,
-//   Ork-Rüstung → Rechtschreibung oder ein Artikel im falschen Fall.
+// - Das Item bestimmt das Thema (nicht das Wort): siehe ITEM_THEMEN. Nomen → Fälle, Plural, Pronomen, Verben → Zeitformen,
+//   Satzglieder, Satzbau, Runen → Adjektive, Ork-Rüstung → Rechtschreibung oder ein Artikel im falschen Fall.
 // - Die Item-Stufe bestimmt die Mindeststufe der Aufgabe: ★★ ab 1, ★★★ ab 2, ★★★★ = 3 (oder zwei Aufgaben).
 // - Der Lernstand des Kindes (pro Thema) bestimmt die Stufe – auch über den Bereich des Items hinaus, damit
 //   sichere Kinder nicht mit leichten Aufgaben unterfordert werden; die Lehrkraft kann begrenzen.
@@ -10,13 +9,15 @@ import { FORMATE } from './formate/index.js';
 
 import { merkeWiederholung, faelligeWiederholung } from './wiederholung.js';
 export const ITEM_THEMEN = {
-  nomen: ['mehrzahl', 'artikel', 'faelle'],
-  kompositum: ['komposita'],
-  verb: ['personalformen', 'zeitformen'],
-  rune: ['steigerung'],
-  siegel: ['artikel', 'faelle'],
-  ork: ['verlaengerung', 'ableitung', 'doppel', 'ie', 'tzck', 'faelle'],
+  nomen: ['faelle', 'mehrzahl', 'grossklein', 'pronomen'],
+  kompositum: ['komposita', 'wortbildung', 'artikel'],
+  verb: ['zeitformen', 'personalformen', 'satzglieder', 'satzbau'],
+  rune: ['steigerung', 'wortbildung', 'wortarten', 'wortfelder'],
+  siegel: ['faelle', 'pronomen', 'artikel'],
+  ork: ['verlaengerung', 'ableitung', 'doppel', 'ie', 'tzck', 'slaute', 'faelle'],
 };
+// Tutorial: leichte Aufgaben zum Einstieg, immer Stufe 1
+export const ITEM_THEMEN_TUTORIAL = { nomen: ['mehrzahl', 'artikel'], kompositum: ['komposita'], verb: ['personalformen'], rune: ['steigerung'], siegel: ['artikel'] };
 
 // Klasse 7 und 8: dieselben Gegenstände, andere Themen
 export const ITEM_THEMEN_7 = {
@@ -42,7 +43,7 @@ const itemThemen = (klasse) => (klasse >= 11 ? ITEM_THEMEN_11 : klasse >= 7 ? IT
 // Klassenstufen, wählbar beim ersten Start (js/klassenwahl.js). In themen.json steht je Thema, ab welcher Stufe es in
 // welcher Klassenstufe vorkommt: klassen { "5": 1, "7": 2 }. Ohne Angabe gehört es nur zu Klasse 5 und 6.
 export const KLASSENSTUFEN = [
-  { id: 5, name: 'Klasse 5 und 6', text: 'Artikel, Mehrzahl, Wortarten, Fälle, Rechtschreibung' },
+  { id: 5, name: 'Klasse 5 und 6', text: 'Fälle, Satzglieder, Satzgefüge, Zeitformen, Pronomen, Rechtschreibung' },
   { id: 7, name: 'Klasse 7 und 8', text: 'Aktiv und Passiv, Zeitformen, Konjunktiv, das oder dass, Kommas' },
   { id: 11, name: 'Oberstufe', text: 'Rhetorische Mittel, Satzgefüge, Nominalstil, indirekte Rede, Fremdwörter' },
 ];
@@ -109,12 +110,13 @@ export function aufgabenStand(run) {
 // bereich, rng, felder, itemNomen, format (erzwingen), nurThemen (z. B. für Begegnungen),
 // stufe (feste Stufe), nichtFormat (anderes Format als …), keineWiederholung (z. B. Ersatz nach einem Fehlversuch) }
 export function waehleAufgabe(opts) {
-  const { themen, ws, profil, einst, run, rng } = opts;
+  const { themen, ws, profil, run, rng } = opts;
+  const einst = run?.tutorial && opts.einst ? { ...opts.einst, min: {} } : opts.einst; // im Tutorial auch die leichteste Stufe
   let { format } = opts;
   const stand = aufgabenStand(run);
   // Themen mit eigenem Spiel (Briefe, Satzschmiede) haben keine Aufgaben-Erzeuger
   const alle = themen.themen.filter((t) => !t.spiel).map((t) => t.id);
-  let kandidaten = opts.kandidaten || themenFuer(opts.art, einst, alle);
+  let kandidaten = opts.kandidaten || (run?.tutorial && !(einst?.klassenstufe >= 7) && ITEM_THEMEN_TUTORIAL[opts.art]) || themenFuer(opts.art, einst, alle);
   kandidaten = kandidaten.filter((t) => themaAn(einst, t));
   if (!kandidaten.length) kandidaten = alle.filter((t) => themaAn(einst, t));
   if (!kandidaten.length) kandidaten = ['artikel'];

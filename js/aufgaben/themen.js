@@ -9,6 +9,8 @@ import { mitLuecke, rahmenSatz, praeteritum, hilfsverbForm, artikelSatz, woerter
 import { zufall, mische, nimm, waehle, optionen } from './zufall.js';
 import { KLASSE7 } from './klasse7.js';
 import { OBERSTUFE } from './oberstufe.js';
+import { KLASSE5, AB_STUFE } from './klasse5.js';
+import { GLIEDER_5, FAELLE_5, GERICHTE, UMSTELLEN } from './klasse5-saetze.js';
 
 export { zufall, mische };
 
@@ -31,22 +33,14 @@ export const gliederSatz = (str) => {
 };
 const OBJEKT = { A: { name: 'Akkusativobjekt', frage: 'Wen oder was?' }, D: { name: 'Dativobjekt', frage: 'Wem?' } };
 const ADVERBIAL = { Z: { name: 'der Zeit', frage: 'Wann?' }, O: { name: 'des Ortes', frage: 'Wo? Wohin?' }, G: { name: 'des Grundes', frage: 'Warum?' }, W: { name: 'der Art und Weise', frage: 'Wie?' } };
-// Umstellprobe mit drei Satzgliedern (wortschatz.saetze): das dritte Satzglied an den Anfang
+// Umstellprobe (klasse5-saetze.js: UMSTELLEN): eine adverbiale Bestimmung wandert an den Anfang, das finite Verb bleibt an Stelle 2
 function umstellprobe(ws, format, ctx) {
-  const { rng } = ctx;
-  const glied = (g) => g.woerter.map((w) => w.wort).join(' ');
-  const drei = ws.saetze.filter((s) => s.glieder.length === 3 && s.glieder[1].rolle === 'praedikat');
-  const s = waehle(drei, (x) => 's:' + satzText(x), ctx);
-  const [a, p, b] = s.glieder.map(glied);
-  const klein = (t) => (s.glieder[0].woerter[0].wortart === 'nomen' ? t : t.charAt(0).toLowerCase() + t.slice(1));
-  const neuAnfang = gross(b);
-  const richtig = `${neuAnfang} ${p} ${klein(a)}.`;
-  if (format === 'auswahl') {
-    return { format, frage: `Umstellprobe: Welcher Satz ist richtig umgestellt? (${satzText(s)})`, optionen: mische([richtig, `${neuAnfang} ${klein(a)} ${p}.`, `${gross(klein(a))} ${b.charAt(0).toLowerCase() + b.slice(1)} ${p}.`], rng),
-      richtig, wort: 's:' + satzText(s), regel: 'satz-umstellen', merke: `${ws.regelText('satz-umstellen')} Richtig: ${richtig}` };
-  }
-  return { format: 'ordnen', modus: 'reihenfolge', frage: `Stelle den Satz um. Beginne mit „${neuAnfang}“.`, karten: [neuAnfang, p, klein(a)], fest: 1, loesung: [neuAnfang, p, klein(a)],
-    wort: 's:' + satzText(s), regel: 'satz-umstellen', merke: `${ws.regelText('satz-umstellen')} Richtig: ${richtig}` };
+  const { rng } = ctx, s = waehle(UMSTELLEN, (x) => 's:' + x.join(' '), ctx), [a, p, subj, ...rest] = s;
+  const vorn = a.charAt(0).toLowerCase() + a.slice(1), satz = `${gross(subj)} ${p} ${vorn} ${rest.join(' ')}.`, richtig = s.join(' ') + '.';
+  const basis = { wort: 's:' + s.join(' '), regel: 'satz-umstellen', merke: `${ws.regelText('satz-umstellen')} Richtig: ${richtig}` };
+  if (format === 'auswahl') return { ...basis, format, frage: `Umstellprobe: Welcher Satz ist richtig umgestellt? (${satz})`, richtig,
+    optionen: mische([richtig, `${[a, subj, p, ...rest].join(' ')}.`, `${[a, subj, ...rest, p].join(' ')}.`], rng) };
+  return { ...basis, format: 'ordnen', modus: 'reihenfolge', frage: `Stelle um: „${satz}“ Beginne mit „${a}“.`, karten: [...s], fest: 1, loesung: [...s] };
 }
 const satzText = (s) => s.glieder.map((g) => g.woerter.map((w) => w.wort).join(' ')).join(' ') + '.';
 const wortListe = (s) => s.glieder.flatMap((g) => g.woerter);
@@ -315,7 +309,7 @@ const THEMEN = {
 
   zeitformen(stufe, format, ctx) {
     const { ws, rng } = ctx;
-    if (stufe === 3) {
+    if (stufe >= 2) {
       const quelle = ws.verben.filter((v) => v.hilfsverb !== 'beide' && !['sein', 'werden', 'sterben'].includes(v.infinitiv));
       const v = waehle(quelle, (x) => 'v:' + x.infinitiv, ctx);
       const r = zufall(v.rahmen, rng);
@@ -332,8 +326,8 @@ const THEMEN = {
       return { format: 'luecke', frage: 'haben oder sein?', satz: s.luecke, optionen: mische(formen, rng), richtig: s.form,
         wort: 'v:' + v.infinitiv, regel: 'zeit-perfekt', merke: `${ws.regelText('zeit-perfekt')} Hier: ${s.satz}` };
     }
-    const quelle = ws.verben.filter((v) => (stufe === 1 ? !v.unregelmaessig : v.unregelmaessig) && v.infinitiv !== 'sterben');
-    const regel = stufe === 1 ? 'zeit-te' : 'zeit-stark';
+    const quelle = ws.verben.filter((v) => v.unregelmaessig && v.infinitiv !== 'sterben');
+    const regel = 'zeit-stark';
     if (format === 'regel') {
       const bsp = nimmFrisch(ws.verben.filter((v) => !v.unregelmaessig), ctx, 3, (v) => 'v:' + v.infinitiv);
       return { format, frage: 'Schau dir die Beispiele an. Welche Regel stimmt?', beispiele: bsp.map((v) => `${v.infinitiv} – er ${v.praeteritum}`), wort: 'v:' + bsp[0].infinitiv, regel: 'zeit-te',
@@ -426,7 +420,7 @@ const THEMEN = {
   // Sätze: wortschatz.satzglieder ({S:…} {P:…} …), für Subjekt und Umstellprobe auch wortschatz.saetze.
   satzglieder(stufe, format, ctx) {
     const { ws, rng } = ctx;
-    const liste = (ws.satzglieder || []).map(gliederSatz);
+    const liste = (stufe === 1 || rng() < 0.7 ? GLIEDER_5 : ws.satzglieder).map((x) => gliederSatz(x.replace(/\.$/, '')));
     const passend = (f) => liste.filter(f);
     const nimmSatz = (f) => waehle(passend(f), (x) => 's:' + x.text, ctx);
     if (stufe === 1) {
@@ -504,7 +498,7 @@ const THEMEN = {
   // Stufe 3: den Artikel im richtigen Fall einsetzen oder den falschen Artikel verbessern (auch auf der Ork-Rüstung).
   faelle(stufe, format, ctx) {
     const { ws, rng } = ctx;
-    const saetze = ws.faelle.map(fallSatz);
+    const saetze = (rng() < 0.75 ? FAELLE_5 : ws.faelle).map(fallSatz);
     if (stufe === 3) {
       const mitLuecke = saetze.filter((x) => x.teile.some((t) => t.luecke));
       const satz = waehle(mitLuecke, (x) => 'f:' + x.text, ctx);
@@ -684,7 +678,9 @@ export function fehlerSatz(n, falsch, rng) {
   return { woerter: w, ziele: [i], korrektur: { [i]: n.wort }, optionen: mische([n.wort, falsch], rng), satzEnde: ende };
 }
 
-Object.assign(THEMEN, KLASSE7, OBERSTUFE);
+Object.assign(THEMEN, KLASSE7, OBERSTUFE, KLASSE5);
+// Klasse 5 und 6: schwierigere Fassungen; gibt eine Fassung null zurück, gilt der Erzeuger von oben
+for (const [id, neu] of Object.entries(AB_STUFE)) { const alt = THEMEN[id]; THEMEN[id] = (s, f, c) => neu(s, f, c) || alt(s, f, c); }
 
 // ---------- Öffentlich ----------
 
@@ -714,43 +710,24 @@ export function erzeugeInhalt(themen, thema, stufe, ctx, format = null) {
 
 // ---------- Besondere Aufgaben für Begegnungen und die Ork-Rüstung ----------
 
-// Rechtschreib-Phänomen → Thema und Regel (für Speisekarte und Lernstand)
-const PHAENOMEN_THEMA = {
-  'auslaut-d': ['verlaengerung', 'verlaengern'], 'auslaut-b': ['verlaengerung', 'verlaengern'], 'auslaut-g': ['verlaengerung', 'verlaengern'],
-  doppelkonsonant: ['doppel', 'doppel-kurz'], 'ß': ['doppel', 'doppel-kurz'], ie: ['ie', 'ie-lang'], 'dehnungs-h': ['ie', 'ie-lang'],
-  ck: ['tzck', 'tzck-kurz'], tz: ['tzck', 'tzck-kurz'], 'ä-ableitung': ['ableitung', 'ableiten'], 'äu-ableitung': ['ableitung', 'ableiten'],
-};
-
-// Auf der Speisekarte stehen nur Gerichte – keine Leute, kein Geschirr
-const KEIN_GERICHT = new Set(['Glas', 'Schüssel', 'Pfanne', 'Koch', 'Köchin', 'Bäcker', 'Bäckerei', 'Teig', 'Zeit', 'Fass', 'Wirt', 'Wirtin', 'Speise', 'Gans', 'Huhn', 'Hahn']);
-
 // Wirtin: Speisekarte mit 2–3 falsch geschriebenen Gerichten (alle antippen, dann „Fertig“).
+const GERICHT_REGEL = { doppel: 'doppel-kurz', ie: 'ie-lang', slaute: 'slaut-regel', ableitung: 'ableiten', tzck: 'tzck-kurz', verlaengerung: 'verlaengern' };
 export function speisekarteInhalt(ctx) {
-  const { ws, rng } = ctx;
-  const formen = bereit(ws);
-  const essen = ws.nomen.filter((n) => n.wortfeld === 'essen' && !n.grundwort && n.wort.length >= 4 && !KEIN_GERICHT.has(n.wort));
-  const fehlerVon = (n) => n.phaenomene.find((p) => PHAENOMEN_THEMA[p] && sichererSchreibfehler(n.wort, p, formen));
-  const mitFehler = mische(essen.filter(fehlerVon), rng).slice(0, 2 + Math.floor(rng() * 2)).map((n) => ({ n, p: fehlerVon(n) }));
-  const rest = mische(essen.filter((n) => !mitFehler.some((m) => m.n === n)), rng).slice(0, 6 - mitFehler.length);
-  const gerichte = mische([...mitFehler.map(({ n, p }) => ({ n, falsch: sichererSchreibfehler(n.wort, p, formen) })), ...rest.map((n) => ({ n }))], rng);
-  const [thema, regel] = PHAENOMEN_THEMA[mitFehler[0].p];
-  const hilfen = [...new Set(mitFehler.map(({ n, p }) => merkhilfe(p, n)).filter(Boolean))];
+  const { rng } = ctx;
+  const falsch = nimm(GERICHTE.filter((g) => g.falsch), 2 + Math.floor(rng() * 2), rng);
+  const rest = nimm(GERICHTE.filter((g) => !falsch.includes(g)), 6 - falsch.length, rng);
+  const gerichte = mische([...falsch, ...rest], rng);
   return {
-    format: 'fehler', modus: 'markieren', frage: `Auf der Speisekarte sind ${mitFehler.length} Wörter falsch geschrieben. Tippe sie an.`,
-    woerter: gerichte.map((g) => g.falsch || g.n.wort), ziele: gerichte.map((g, i) => (g.falsch ? i : -1)).filter((i) => i >= 0),
-    wort: 'n:' + mitFehler[0].n.wort, regel, thema, stufe: 2, speisekarte: true,
-    merke: 'Richtig: ' + mitFehler.map(({ n }) => n.wort).join(', ') + '. ' + hilfen.join(' '),
+    format: 'fehler', modus: 'markieren', frage: `Auf der Speisekarte sind ${falsch.length} Wörter falsch geschrieben. Tippe sie an.`,
+    woerter: gerichte.map((g) => (falsch.includes(g) ? g.falsch : g.wort)), ziele: gerichte.map((g, i) => (falsch.includes(g) ? i : -1)).filter((i) => i >= 0),
+    wort: 'n:' + falsch[0].wort, regel: GERICHT_REGEL[falsch[0].thema], thema: falsch[0].thema, stufe: 2, speisekarte: true,
+    merke: 'Richtig: ' + falsch.map((g) => `${g.wort} (${g.hilfe})`).join(', ') + '.',
   };
 }
 
-// Pferdehirtin: Satzglieder in die richtige Reihenfolge bringen (3 Satzglieder: das großgeschriebene zuerst, das Verb an Stelle 2).
+// Pferdehirtin: Sätze umstellen
 export function satzOrdnenInhalt(ctx) {
-  const { ws } = ctx;
-  const drei = ws.saetze.filter((s) => s.glieder.length === 3 && s.glieder[1].rolle === 'praedikat');
-  const s = waehle(drei, (x) => 's:' + satzText(x), ctx);
-  const karten = s.glieder.map((g) => g.woerter.map((w) => w.wort).join(' '));
-  return { format: 'ordnen', modus: 'reihenfolge', frage: 'Bringe die Satzglieder in die richtige Reihenfolge. Das erste Satzglied beginnt mit einem Großbuchstaben.', karten, fest: 0, loesung: karten,
-    wort: 's:' + satzText(s), regel: 'satz-praedikat', thema: 'satzglieder', stufe: 2, merke: `${ws.regelText('satz-praedikat')} Richtig: ${satzText(s)}` };
+  return { ...umstellprobe(ctx.ws, 'ordnen', ctx), thema: 'satzglieder', stufe: 2 };
 }
 
 // Kobold: Name des Geschenks mit fehlenden Buchstaben (dort, wo der Kobold den Fehler versteckt hat).

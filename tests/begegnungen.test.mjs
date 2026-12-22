@@ -55,7 +55,7 @@ test('Begegnungs-Aufgaben lassen sich erzeugen und haben genau eine Lösung', ()
     const a = FORMATE.fehler.erzeuge(speisekarteInhalt({ ws: WS, rng, felder: [], benutzt: new Set() }), rng);
     assert.ok(a.ziele.length >= 2 && a.ziele.length <= 3, 'Speisekarte: 2–3 Fehler');
     assert.ok(FORMATE.fehler.pruefe(a, FORMATE.fehler.loesung(a)).richtig);
-    assert.ok(['verlaengerung', 'doppel', 'ie', 'tzck', 'ableitung'].includes(a.thema), a.thema);
+    assert.ok(['verlaengerung', 'doppel', 'ie', 'tzck', 'ableitung', 'slaute'].includes(a.thema), a.thema);
     const o = FORMATE.ordnen.erzeuge(satzOrdnenInhalt({ ws: WS, rng, felder: [], benutzt: new Set() }), rng);
     assert.equal(o.modus, 'reihenfolge');
     assert.ok(FORMATE.ordnen.pruefe(o, FORMATE.ordnen.loesung(o)).richtig);
