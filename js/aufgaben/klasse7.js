@@ -157,6 +157,10 @@ export const KLASSE7 = {
       woerter[i] = konj ? 'das' : 'dass';
       return { ...basis, format, modus: 'verbessern', frage: '„das“ oder „dass“? Ein Wort ist falsch. Tippe es an und verbessere es.', woerter, ziele: [i], korrektur: { [i]: richtig }, optionen: ['das', 'dass'], satzEnde: z.satz.at(-1) };
     }
+    if (format === 'auswahl') {
+      const probe = { k: 'keins von beiden', r: '„welches“' }[z.art] || '„dieses“';
+      return { ...basis, format, frage: 'Mach die Ersatzprobe: Was passt in die Lücke?', text: z.satz.replace('___', '…'), optionen: ['„dieses“', '„welches“', 'keins von beiden'], richtig: probe };
+    }
     return { ...basis, format: 'luecke', frage: '„das“ oder „dass“? Mach die Ersatzprobe mit „dieses“ oder „welches“.', satz: z.satz, optionen: ['das', 'dass'], richtig };
   },
 

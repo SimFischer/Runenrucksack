@@ -111,6 +111,14 @@ export const DASS = tabelle(`
   1|a|Die Zwerge suchen ___ Gold im Berg.
   1|a|Eadrun sattelt ___ Pferd.
   1|a|Im Wald steht ___ kleine Haus.
+  1|k|Der Zwerg behauptet, ___ er nie müde wird.
+  1|k|Alle merken, ___ der Zauber wirkt.
+  1|k|Ich verspreche dir, ___ wir pünktlich ankommen.
+  1|k|Die Wirtin fürchtet, ___ das Brot nicht reicht.
+  1|a|Der Troll bewacht ___ Lager am Fluss.
+  1|a|Morgen beginnt ___ Fest im Dorf.
+  1|a|Wer hat ___ Seil an den Baum gebunden?
+  1|a|Der Nebel verdeckt ___ ganze Tal.
   2|r|Das Schwert, ___ im Stein steckt, ist alt.
   2|r|Ich kenne das Dorf, ___ am Bach liegt.
   2|r|Das Lied, ___ die Elfe singt, ist traurig.
@@ -125,6 +133,14 @@ export const DASS = tabelle(`
   2|k|Der Bote meldet, ___ die Brücke gesperrt ist.
   2|k|Mich wundert, ___ der Troll uns hilft.
   2|k|Wir hoffen, ___ die Mauer hält.
+  2|k|Hast du gehört, ___ der Schatz verschwunden ist?
+  2|k|Fenwick vermutet, ___ der Brief gefälscht ist.
+  2|k|Mir gefällt, ___ alle mithelfen.
+  2|r|Das Boot, ___ am Ufer liegt, hat ein Loch.
+  2|r|Sie öffnet das Tor, ___ lange verschlossen war.
+  2|r|Das Amulett, ___ Borga trägt, leuchtet im Dunkeln.
+  2|d|Der Schmied kann ___ bis morgen reparieren.
+  2|d|Wer hat dir ___ erzählt?
   3|k|Das Schwert ist so schwer, ___ Theron es kaum heben kann.
   3|k|Die Zwerge graben, ohne ___ jemand sie hört.
   3|k|Das Beste ist, ___ wir gewonnen haben.
@@ -136,6 +152,12 @@ export const DASS = tabelle(`
   3|k|Es stimmt, ___ das Seil gerissen ist.
   3|r|Das Seil, ___ gerissen ist, war alt.
   3|k|Der Troll schläft, anstatt ___ er uns hilft.
+  3|k|Der Wind heult so laut, ___ niemand schlafen kann.
+  3|k|Der Bote ist traurig, weil er weiß, ___ er zu spät kommt.
+  3|r|Das Dorf, in ___ wir reiten, ist verlassen.
+  3|r|Das Pferd, ___ Eadrun gerufen hat, kommt sofort.
+  3|a|Ich hoffe, ___ Seil hält uns alle.
+  3|d|Die Brücke ist zerstört, aber ___ stört den Riesen nicht.
   3|d|Der Ork lügt, und ___ weiß jeder.`, ['stufe', 'art', 'satz']);
 export const DASS_MERKE = {
   k: '„Dieses“ oder „welches“ passt hier nicht. Also steht die Konjunktion „dass“.',

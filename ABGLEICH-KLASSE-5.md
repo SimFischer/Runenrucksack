@@ -72,6 +72,7 @@ Durchgesehen: „Richtig schreiben“ (15 Einheiten, Test 1, Klassenarbeit), „
 | Nomen deklinieren | **neu:** Die vier Fälle Stufe 3 |
 | Doppelkonsonanten, s-Laute, i oder ie, Großschreibung | schon da |
 | weil, da, denn mit Komma | schon da (Satzreihe und Satzgefüge) |
+| das oder dass (Schöningh-Blätter) | **neu ab 5/6** (Wunsch vom 22.12.2026), mit Übung zur Ersatzprobe |
 | Präsens und Präteritum | schon da (Zeitformen) |
 
-**Nicht übernommen:** Wörterbucharbeit und freies Schreiben (passen nicht in kurze Aufgaben), das/dass und wörtliche Rede (im Spiel ab 7/8), Passiv, Attribute und Relativsätze aus dem gekauften Grammatikheft (geht über Klasse 5 hinaus).
+**Nicht übernommen:** Wörterbucharbeit und freies Schreiben (passen nicht in kurze Aufgaben), wörtliche Rede (im Spiel ab 7/8), Passiv, Attribute und Relativsätze aus dem gekauften Grammatikheft (geht über Klasse 5 hinaus).

@@ -16,8 +16,9 @@ const json = (f) => JSON.parse(readFileSync(new URL('../' + f, import.meta.url))
 const THEMEN = json('themen.json'), WS = mitRegeln(json('wortschatz.json'), THEMEN);
 const ids = (k) => themenDer(THEMEN, k).map((t) => t.id);
 
-test('Klasse 5 und 6 behält ihre Themen, Klasse 7 und 8 bekommt die sieben neuen', () => {
-  const neu = ['passiv', 'zeiten', 'konjunktiv', 'dass', 'nebensatz', 'adverbiale', 'attribute'];
+test('Klasse 5 und 6 behält ihre Themen, Klasse 7 und 8 bekommt eigene; das/dass gibt es in beiden', () => {
+  const neu = ['passiv', 'zeiten', 'konjunktiv', 'nebensatz', 'adverbiale', 'attribute'];
+  assert.ok(ids(5).includes('dass') && ids(7).includes('dass'));
   assert.deepEqual(KLASSENSTUFEN.map((k) => k.id), [5, 7, 11]);
   for (const id of neu) { assert.ok(!ids(5).includes(id), id); assert.ok(ids(7).includes(id), id); }
   for (const id of ['artikel', 'mehrzahl', 'ie']) { assert.ok(ids(5).includes(id)); assert.ok(!ids(7).includes(id)); }

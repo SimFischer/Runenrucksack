@@ -13,8 +13,8 @@ export const ITEM_THEMEN = {
   kompositum: ['komposita', 'wortbildung', 'artikel', 'strategien'],
   verb: ['zeitformen', 'personalformen', 'satzglieder', 'satzbau'],
   rune: ['steigerung', 'wortbildung', 'wortarten', 'wortfelder'],
-  siegel: ['faelle', 'pronomen', 'artikel'],
-  ork: ['verlaengerung', 'ableitung', 'doppel', 'ie', 'tzck', 'slaute', 'dehnung', 'laute', 'faelle'],
+  siegel: ['faelle', 'pronomen', 'artikel', 'dass'],
+  ork: ['verlaengerung', 'ableitung', 'doppel', 'ie', 'tzck', 'slaute', 'dehnung', 'laute', 'dass', 'faelle'],
 };
 // Tutorial: leichte Aufgaben zum Einstieg, immer Stufe 1
 export const ITEM_THEMEN_TUTORIAL = { nomen: ['mehrzahl', 'artikel'], kompositum: ['komposita'], verb: ['personalformen'], rune: ['steigerung'], siegel: ['artikel'] };

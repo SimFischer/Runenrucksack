@@ -189,9 +189,9 @@
         { "id": "konj-irreal", "text": "Der Konjunktiv II zeigt, dass etwas nur gedacht oder gewünscht ist: Ich hätte gern Flügel." },
         { "id": "konj-zwei", "text": "Den Konjunktiv II bildet man aus dem Präteritum, oft mit Umlaut und -e." },
         { "id": "konj-eins", "text": "In der indirekten Rede steht der Konjunktiv I: er sei, er habe, er komme." } ] },
-    { "id": "dass", "klassen": { "7": 1, "11": 3 }, "name": "das oder dass", "stufen": [
-        { "text": "Konjunktion oder Artikel", "formate": ["luecke", "fehler"] },
-        { "text": "Relativpronomen und Demonstrativpronomen", "formate": ["luecke", "fehler"] },
+    { "id": "dass", "klassen": { "5": 1, "7": 1, "11": 3 }, "name": "das oder dass", "stufen": [
+        { "text": "Konjunktion oder Artikel", "formate": ["luecke", "fehler", "auswahl"] },
+        { "text": "Relativpronomen und Demonstrativpronomen", "formate": ["luecke", "fehler", "auswahl"] },
         { "text": "schwierige Sätze", "formate": ["luecke", "fehler"] } ],
       "regeln": [
         { "id": "dass-konj", "text": "„dass“ ist eine Konjunktion und leitet einen Nebensatz ein: Ich weiß, dass du kommst." },
