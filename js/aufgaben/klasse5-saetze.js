@@ -170,6 +170,12 @@ export const GROSS_LUECKEN = tabelle(`
   Eines ___ stand ein Fremder vor dem Tor.|Morgens|z
   Die Wachen stehen ___ auf der Mauer.|nachts|z
   Der Müller steht ___ sehr früh auf.|morgens|z
+  Sehr geehrter Herr Burgvogt, ich danke ___ für die Einladung.|Ihnen|p
+  Sehr geehrte Frau Borga, darf ich ___ um Hilfe bitten?|Sie|p
+  Sehr geehrter Herr Fenwick, ___ Brief hat mich sehr gefreut.|Ihr|p
+  Sehr geehrte Frau Wirtin, haben ___ meinen Brief erhalten?|Sie|p
+  Sehr geehrter Herr Schmied, die Zwerge grüßen Sie, weil ___ Ihre Arbeit bewundern.|sie|p
+  Sehr geehrte Frau Königin, die Kinder staunten, als ich ___ von Ihrem Schloss erzählte.|ihnen|p
   Das Gasthaus öffnet erst ___.|abends|z
   Mir gefällt die rote Fahne besser als die ___.|blaue|k
   Von allen Riesen ist dieser am ___.|stärksten|k
@@ -178,6 +184,7 @@ export const GROSS_LUECKEN = tabelle(`
   Die ___ Rüstung gehört der Königin.|silberne|k
 `, ['satz', 'richtig', 'art']);
 export const GROSS_MERKE = {
+  p: 'Die höfliche Anrede „Sie“, „Ihnen“, „Ihr“ schreibt man groß. Schreibst du über andere Personen, bleiben „sie“ und „ihnen“ klein.',
   v: 'Vor dem Verb steht ein Artikel, ein Pronomen, ein Adjektiv oder eine Präposition: Es ist hier ein Nomen.',
   a: 'Nach etwas, nichts, viel, wenig und alles und nach einem Artikel wird das Adjektiv zum Nomen.',
   z: 'Tageszeiten nach „am“, „eines“ oder „heute“ schreibt man groß. Mit -s am Ende und ohne Artikel schreibt man sie klein: abends, nachts.',
@@ -498,6 +505,55 @@ export const RECHTSCHREIBUNG = {
     Verlies|Verließ|Merke dir: das Verlies (Kerker) mit s, er verließ das Haus mit ß|Tief unter der Burg liegt das Verlies.
     Zeugnis|Zeugniss|Die Nachsilbe -nis schreibt man mit einem s|Der Lehrling bekam ein gutes Zeugnis.
   `),
+  dehnung: RECHT(`
+    Gefahr|Gefar|Merkwort: Das h hört man nicht|Im Moor lauert eine große Gefahr.
+    Höhle|Höle|Merkwort: Das h hört man nicht|Am Ende der Höhle schläft der Drache.
+    erzählen|erzälen|Merkwort wie Zahl und zählen|Am Lagerfeuer erzählen alle von ihren Reisen.
+    ungefähr|ungefär|Merkwort: Das h hört man nicht|Bis zur Burg sind es ungefähr drei Meilen.
+    berühmt|berümt|Merkwort wie Ruhm|Der Schmied ist im ganzen Land berühmt.
+    stehlen|stelen|Merkwort: Das h hört man nicht|Die Kobolde stehlen gern glänzende Dinge.
+    ehrlich|erlich|Merkwort wie Ehre|Nur wer ehrlich ist, darf durch das Tor.
+    Truhe|True|Das h ist hörbar: Tru-he|In der alten Truhe liegt eine Landkarte.
+    Drohung|Droung|Das h ist hörbar: dro-hen|Die Drohung des Riesen machte niemandem Angst.
+    fröhlich|frölich|Verlängere froh: fro-he. Dann hörst du das h|Nach dem Sieg sangen alle fröhlich.
+    Moor|Mor|Merkwort mit oo|Wer vom Weg abkommt, versinkt im Moor.
+    Moos|Mohs|Merkwort mit oo|Der Igel schläft auf weichem Moos.
+    Speer|Sper|Merkwort mit ee|Die Jägerin wirft ihren Speer sehr weit.
+    Armee|Armeh|Merkwort mit ee am Ende|Eine ganze Armee lagert vor der Stadt.
+    Idee|Ideh|Merkwort mit ee am Ende|Der Lehrling hatte eine gute Idee.
+    Seele|Sehle|Merkwort mit ee|Die Wirtin ist eine gute Seele.
+    leer|lehr|leer hat ee, lehren hat eh|Der Wasserschlauch ist leider schon leer.
+    Waage|Wahge|Merkwort mit aa|Der Händler legt das Gold auf die Waage.
+    Saal|Sahl|Merkwort mit aa|Im großen Saal wird heute getanzt.
+    Strom|Strohm|Kein h: Nach „str“ steht oft kein Dehnungs-h|Ein breiter Strom teilt das Land.
+    Krone|Krohne|Kein h: Der lange Vokal wird hier nicht gekennzeichnet|Die Krone der Königin ist verschwunden.
+    nämlich|nähmlich|Kommt von: der Name, darum ohne h|Die Brücke ist nämlich eingestürzt.
+    Träne|Trähne|Kein h: Der lange Vokal wird hier nicht gekennzeichnet|Eine Träne lief über das Gesicht des Riesen.
+  `),
+  laute: RECHT(`
+    Vorrat|Forrat|Die Vorsilbe vor- schreibt man mit v|Der Vorrat reicht noch für drei Tage.
+    versprechen|fersprechen|Die Vorsilbe ver- schreibt man mit v|Wir versprechen dir unsere Hilfe.
+    vollständig|follständig|Merkwort: voll schreibt man mit v|Die Karte ist nicht vollständig.
+    vielleicht|fielleicht|Merkwort: viel schreibt man mit v|Morgen kommt vielleicht der Bote.
+    Volk|Folk|Merkwort mit v|Das Volk feiert die Rückkehr der Königin.
+    brav|braf|Verlängere: der brave Hund. Trotzdem ein Merkwort mit v|Das Pony wartet brav vor dem Gasthaus.
+    Vulkan|Wulkan|Merkwort: v klingt hier wie w|Aus dem Vulkan steigt schwarzer Rauch.
+    Vampir|Wampir|Merkwort: v klingt hier wie w|Im Turm soll ein Vampir wohnen.
+    Kurve|Kurwe|Merkwort: v klingt hier wie w|Hinter der Kurve beginnt der Wald.
+    Klavier|Klawier|Merkwort: v klingt hier wie w|Die Wirtin spielt abends Klavier.
+    Hexe|Hekse|Merkwort mit x|Die Hexe braut einen Trank gegen Husten.
+    Axt|Akst|Merkwort mit x|Mit einer scharfen Axt fällt Borga den Baum.
+    Lexikon|Leksikon|Merkwort mit x|Im Lexikon steht nichts über Trolle.
+    Fuchs|Fuks|Merkwort mit chs|Ein junger Fuchs folgt uns seit gestern.
+    wachsen|waksen|Merkwort mit chs|Am Fluss wachsen seltene Kräuter.
+    Ochse|Okse|Merkwort mit chs|Ein kräftiger Ochse zieht den Karren.
+    wechseln|wekseln|Merkwort mit chs|An der Brücke wechseln die Reiter ihre Pferde.
+    unterwegs|unterweks|Verlängere: die Wege, also gs|Wir sind seit drei Tagen unterwegs.
+    mittags|mittaks|Verlängere: die Mittage, also gs|Der Markt schließt schon mittags.
+    links|lings|Verlängere: der linke Weg, also ks|Am großen Stein müsst ihr nach links gehen.
+    Glücksbringer|Glüksbringer|Zerlege: Glück + s + Bringer, also cks|Der kleine Stein ist mein Glücksbringer.
+    Klecks|Kleks|Verwandt: kleckern, also cks|Auf dem Brief ist ein Klecks aus Tinte.
+  `),
 };
 export const SLAUT_VERBEN = tabelle(`
   Gestern ___ der Bote den Brief liegen.|ließ|liess|lies|lassen: Nach ie steht ß
@@ -815,3 +871,88 @@ export const GERICHTE = tabelle(`
   Gemüseauflauf||
   Bohneneintopf||
 `, ['wort', 'falsch', 'hilfe', 'thema']);
+
+// ---------- Wörter mit h: hört man das h beim Verlängern (silbenöffnend) oder ist es ein Merkwort? ----------
+export const H_WOERTER = { hoerbar: ['drohen', 'ruhig', 'Mühe', 'fliehen', 'krähen', 'Reihe', 'Schuhe', 'ziehen', 'glühen', 'Truhe'], stumm: ['Fahne', 'Höhle', 'zählen', 'Mühle', 'fühlen', 'wohnen', 'Söhne', 'stehlen', 'Lehrer', 'zahme'] };
+// ---------- v klingt wie f oder wie w ----------
+export const V_WOERTER = { f: ['Vogel', 'Vater', 'Vieh', 'Vetter', 'Vollmond', 'Vorrat', 'Versteck', 'Volk'], w: ['Vase', 'Vulkan', 'Vampir', 'Klavier', 'Kurve', 'Ventil', 'Violine', 'Villa'] };
+// ---------- Rechtschreibstrategien ----------
+export const ERSTE_SILBE = { offen: ['Krone', 'Riese', 'Feder', 'Nebel', 'Besen', 'Wagen', 'Ofen', 'Rabe', 'Löwe', 'Flügel', 'Straße', 'Igel'], geschlossen: ['Ritter', 'Burgen', 'Kessel', 'Flamme', 'Winter', 'Wolke', 'Mantel', 'Hütte', 'Lampe', 'Felsen', 'Kanne', 'Gipfel'] };
+// Silben schwingen: In den falschen Fassungen fehlt eine Silbe oder ein Teil davon
+export const SCHWINGEN = tabelle(`
+  Marmeladenbrot|Marmladenbrot|Marmeladbrot|Mar-me-la-den-brot
+  Petersiliensuppe|Petersilensuppe|Petersiliesuppe|Pe-ter-si-li-en-sup-pe
+  Pergamentrolle|Pergamtrolle|Permentrolle|Per-ga-ment-rol-le
+  Karawanenführer|Karawaneführer|Karwanenführer|Ka-ra-wa-nen-füh-rer
+  Regenbogenfarben|Regenbogfarben|Regbogenfarben|Re-gen-bo-gen-far-ben
+  Schokoladenkuchen|Schokladenkuchen|Schokoladkuchen|Scho-ko-la-den-ku-chen
+  Zitronenlimonade|Zitronlimonade|Zitronenlimnade|Zi-tro-nen-li-mo-na-de
+  Bibliothekarin|Bibliothekrin|Biblothekarin|Bib-li-o-the-ka-rin
+  Salamanderfeuer|Salmanderfeuer|Salamandfeuer|Sa-la-man-der-feu-er
+  Orientierung|Orientrung|Orierung|O-ri-en-tie-rung
+`, ['wort', 'f1', 'f2', 'silben']);
+// Welche Strategie hilft an der {markierten} Stelle? V verlängern, Z zerlegen und verlängern, A ableiten, M merken
+export const STRATEGIEN = tabelle(`
+  Ber{g}|V|die Berge
+  gesun{d}|V|gesünder
+  Kor{b}|V|die Körbe
+  Zwer{g}|V|die Zwerge
+  mil{d}|V|milder
+  Schil{d}|V|die Schilde
+  gel{b}|V|gelber
+  Han{d}schuh|Z|Hand + Schuh, die Hände
+  Stau{b}wolke|Z|Staub + Wolke, staubig
+  Ber{g}spitze|Z|Berg + Spitze, die Berge
+  Lan{d}karte|Z|Land + Karte, die Länder
+  Gol{d}münze|Z|Gold + Münze, golden
+  Gra{b}stein|Z|Grab + Stein, die Gräber
+  Zu{g}brücke|Z|Zug + Brücke, die Züge
+  H{äu}ser|A|das Haus
+  tr{äu}men|A|der Traum
+  B{ä}cker|A|backen
+  K{ä}lte|A|kalt
+  R{äu}ber|A|rauben
+  gl{ä}nzen|A|der Glanz
+  Gel{äu}t|A|laut
+  {V}ogel|M|Vogel mit V
+  Sp{ee}r|M|Speer mit ee
+  M{oo}r|M|Moor mit oo
+  He{x}e|M|Hexe mit x
+  Fu{chs}|M|Fuchs mit chs
+  T{i}ger|M|Tiger mit i
+  W{aa}ge|M|Waage mit aa
+`, ['wort', 'art', 'beweis']);
+// Welches Wort beweist die Schreibung?
+export const BEWEISE = tabelle(`
+  Handschuh|d|Hände|Handtuch|Schuhe
+  Bergspitze|g|Berge|Bergwerk|Spitzen
+  Staubwolke|b|staubig|Staubtuch|Wolken
+  Landkarte|d|Länder|Landweg|Karten
+  Abendstern|d|Abende|Abendrot|Sterne
+  Grabstein|b|Gräber|Grabmal|Steine
+  Goldmünze|d|golden|Goldstück|Münzen
+  Raubtier|b|rauben|Raubzug|Tiere
+  Zugbrücke|g|Züge|Zugluft|Brücken
+  Kälte|ä|kalt|Kältewelle|Kelle
+  Räuber|äu|rauben|Räuberhöhle|Reue
+  er gräbt|b|graben|ihr grabt|das Grab
+  er liegt|g|liegen|du liegst|sie lag
+  er droht|h|drohen|du drohst|gedroht
+`, ['wort', 'stelle', 'richtig', 'f1', 'f2']);
+// ---------- Nomen deklinieren: Artikel, Nominativ, Genitiv (auch), Dativ/Akkusativ, Plural, Dativ Plural ----------
+export const DEKLINATION = tabelle(`
+  der|Ritter|Ritters||Ritter|Ritter|Rittern
+  der|Zwerg|Zwerges|Zwergs|Zwerg|Zwerge|Zwergen
+  das|Schwert|Schwertes|Schwerts|Schwert|Schwerter|Schwertern
+  das|Geheimnis|Geheimnisses||Geheimnis|Geheimnisse|Geheimnissen
+  das|Bündnis|Bündnisses||Bündnis|Bündnisse|Bündnissen
+  der|Riese|Riesen||Riesen|Riesen|Riesen
+  der|Drache|Drachen||Drachen|Drachen|Drachen
+  der|Bär|Bären||Bären|Bären|Bären
+  der|Name|Namens||Namen|Namen|Namen
+  die|Burg|Burg||Burg|Burgen|Burgen
+  die|Tochter|Tochter||Tochter|Töchter|Töchtern
+  das|Haus|Hauses||Haus|Häuser|Häusern
+  der|Wald|Waldes|Walds|Wald|Wälder|Wäldern
+  der|Vogel|Vogels||Vogel|Vögel|Vögeln
+`, ['artikel', 'wort', 'gen', 'auch', 'obl', 'pl', 'datpl']);

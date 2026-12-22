@@ -39,14 +39,15 @@
     { "id": "grossklein", "klassen": { "5": 2, "7": 3, "11": 3 }, "name": "Groß- und Kleinschreibung", "emoji": "🔠", "stufen": [
         { "text": "Nomen erkennen", "formate": ["auswahl", "sortieren"] },
         { "text": "Nomen im Satz, auch Gefühle und Gedanken", "formate": ["fehler"] },
-        { "text": "Verben und Adjektive als Nomen, Tageszeiten", "formate": ["sortieren", "luecke", "fehler"] } ],
+        { "text": "Verben und Adjektive als Nomen, Tageszeiten, Anrede im Brief", "formate": ["sortieren", "luecke", "fehler"] } ],
       "regeln": [
         { "id": "gross-nomen", "text": "Nomen schreibt man groß. Probe: Kann man „der, die oder das“ davorsetzen?" },
         { "id": "gross-satzanfang", "text": "Das erste Wort eines Satzes schreibt man immer groß." },
         { "id": "gross-nominalisierung", "text": "Steht „das“ oder „beim“ vor einem Verb, wird es zum Nomen und groß geschrieben: das Lesen." },
         { "id": "gross-abstrakt", "text": "Auch Wörter für Gefühle, Gedanken und Zustände sind Nomen: der Mut, die Angst, das Glück. Probe: Kann man einen Artikel davorsetzen?" },
         { "id": "gross-adjektiv", "text": "Nach etwas, nichts, viel, wenig und alles wird ein Adjektiv zum Nomen: etwas Gutes, nichts Neues, alles Schöne." },
-        { "id": "gross-zeit", "text": "Tageszeiten: am Abend, heute Abend, eines Morgens schreibt man groß. Abends, morgens und nachts schreibt man klein." } ] },
+        { "id": "gross-zeit", "text": "Tageszeiten: am Abend, heute Abend, eines Morgens schreibt man groß. Abends, morgens und nachts schreibt man klein." },
+        { "id": "gross-anrede", "text": "In Briefen schreibt man die höfliche Anrede groß: Sie, Ihnen, Ihr. Sprichst du von anderen Personen, schreibst du klein: Ich helfe ihnen." } ] },
     { "id": "personalformen", "name": "Personalformen", "emoji": "🙋", "klassen": { "5": 2 }, "stufen": [
         { "text": "regelmäßige Verben", "formate": ["luecke", "paare", "buchstaben"] },
         { "text": "Vokalwechsel (du fährst) und Imperativ (Lies!)", "formate": ["buchstaben", "eintippen", "luecke", "auswahl"] },
@@ -94,13 +95,13 @@
         { "text": "schwierige Wörter: Galopp, Terrasse, Appetit", "formate": ["buchstaben", "fehler", "luecke"] },
         { "text": "ganze Wörter und Sätze", "formate": ["eintippen", "fehler"] } ],
       "regeln": [
-        { "id": "doppel-kurz", "text": "Nach einem kurzen, betonten Vokal folgen oft zwei gleiche Mitlaute: Ham-mer, Kis-sen, Bet-ten. Sprich langsam in Silben." } ] },
+        { "id": "doppel-kurz", "text": "Ist die erste Silbe geschlossen und hörst du an der Silbengrenze nur einen Konsonanten, wird er verdoppelt: Ham-mer, Kis-sen, Bet-ten. Der Vokal davor ist kurz." } ] },
     { "id": "ie", "name": "Langes i: ie", "emoji": "🐝", "klassen": { "5": 2 }, "stufen": [
         { "text": "häufige Wörter", "formate": ["auswahl"] },
         { "text": "Verben auf -ieren und Ausnahmen wie Maschine", "formate": ["buchstaben", "fehler", "luecke"] },
         { "text": "ganze Wörter und Sätze", "formate": ["eintippen", "fehler"] } ],
       "regeln": [
-        { "id": "ie-lang", "text": "Ein lang gesprochenes i schreibt man meistens ie: Frieden, marschieren. Ausnahmen sind viele Fremdwörter: Maschine, Ruine, Medizin." } ] },
+        { "id": "ie-lang", "text": "Ist die Silbe offen und das i lang, schreibt man meistens ie: Frie-den, mar-schie-ren. Ausnahmen sind viele Fremdwörter: Maschine, Ruine, Medizin." } ] },
     { "id": "tzck", "name": "tz und ck", "emoji": "🪝", "klassen": { "5": 2 }, "stufen": [
         { "text": "häufige Wörter", "formate": ["auswahl"] },
         { "text": "tz und ck, auch nach l, n, r: merken, winzig", "formate": ["buchstaben", "fehler", "luecke"] },
@@ -137,7 +138,7 @@
     { "id": "faelle", "klassen": { "5": 1, "7": 2, "11": 3 }, "name": "Die vier Fälle", "emoji": "🔍", "stufen": [
         { "text": "Fall-Fragen: Wer oder was? Wessen? Wem? Wen oder was?", "formate": ["auswahl", "ordnen"] },
         { "text": "Den Fall im Satz bestimmen", "formate": ["auswahl", "ordnen"] },
-        { "text": "Artikel im richtigen Fall, auch nach Präpositionen (Wo? Wohin?)", "formate": ["luecke", "fehler"] } ],
+        { "text": "Artikel im richtigen Fall, auch nach Präpositionen, Nomen deklinieren", "formate": ["luecke", "fehler", "eintippen", "paare"] } ],
       "regeln": [
         { "id": "fall-fragen", "text": "Den Fall findest du mit einer Frage: Wer oder was? – Nominativ. Wessen? – Genitiv. Wem? – Dativ. Wen oder was? – Akkusativ." },
         { "id": "fall-bestimmen", "text": "Stell die Fall-Frage. Sie verrät dir den Fall: Wem hilft die Ritterin? – dem Schmied. Das ist der Dativ." },
@@ -146,7 +147,8 @@
         { "id": "fall-genitiv", "text": "Genitiv, der 2. Fall: Wessen? Er zeigt oft, wem etwas gehört: der Helm des Ritters." },
         { "id": "fall-dativ", "text": "Dativ, der 3. Fall: Wem? Wem hilft man, wem gibt man etwas? Ich helfe dem Zwerg." },
         { "id": "fall-akkusativ", "text": "Akkusativ, der 4. Fall: Wen oder was? Wir besiegen den Ork." },
-        { "id": "fall-praeposition", "text": "Nach in, an, auf, unter, neben, vor und über fragt man: Wohin? Dann steht der Akkusativ (in den Wald). Wo? Dann steht der Dativ (in dem Wald)." } ] },
+        { "id": "fall-praeposition", "text": "Nach in, an, auf, unter, neben, vor und über fragt man: Wohin? Dann steht der Akkusativ (in den Wald). Wo? Dann steht der Dativ (in dem Wald)." },
+        { "id": "fall-deklination", "text": "Deklinieren heißt: ein Nomen in die vier Fälle setzen. Im Genitiv steht meist -s oder -es, im Dativ Plural fast immer ein -n: den Zwergen, den Rittern. Manche Nomen haben überall -n oder -en: dem Drachen, den Bären." } ] },
     { "id": "wortfelder", "name": "Wortfelder und Wortfamilien", "emoji": "🌳", "klassen": { "5": 2 }, "stufen": [
         { "text": "Wort passt nicht ins Wortfeld", "formate": ["passtnicht"] },
         { "text": "Wortfelder und das genaue Wort", "formate": ["passtnicht", "luecke"] },
@@ -307,7 +309,33 @@
         { "text": "Buchstaben ergänzen und Fehler finden", "formate": ["buchstaben", "fehler", "luecke"] },
         { "text": "Verbformen: fließen, floss, geflossen", "formate": ["luecke", "fehler"] } ],
       "regeln": [
-        { "id": "slaut-regel", "text": "Nach einem kurzen Vokal steht ss: Engpass. Nach einem langen Vokal und nach ei, ie, au, äu und eu steht ß: Straße, draußen. Klingt das s beim Verlängern weich, schreibt man s: Beweis – Beweise." },
-        { "id": "slaut-wechsel", "text": "In einer Wortfamilie wechseln ss und ß, wenn der Vokal kurz oder lang wird: fließen – floss – geflossen, essen – aß – gegessen." } ] }
+        { "id": "slaut-regel", "text": "Nach einem kurzen Vokal steht ss, die Silbe ist geschlossen: Päs-se. Nach einem langen Vokal und nach ei, ie, au, äu und eu ist die Silbe offen, dort steht ß: Stra-ße, drau-ßen. Klingt das s beim Verlängern weich, schreibt man s: Beweis – Beweise." },
+        { "id": "slaut-wechsel", "text": "In einer Wortfamilie wechseln ss und ß, wenn der Vokal kurz oder lang wird: fließen – floss – geflossen, essen – aß – gegessen." } ] },
+    { "id": "dehnung", "klassen": { "5": 1 }, "name": "Wörter mit h, aa, ee, oo", "stufen": [
+        { "text": "hörbares h oder Merkwort", "formate": ["sortieren", "auswahl"] },
+        { "text": "h, Doppelvokal oder keins von beiden", "formate": ["buchstaben", "fehler", "luecke"] },
+        { "text": "ganze Wörter und Sätze", "formate": ["eintippen", "fehler"] } ],
+      "regeln": [
+        { "id": "dehnung-h", "text": "Steht das h am Anfang der zweiten Silbe, hörst du es beim Verlängern: froh, fro-he. Steht es am Ende der ersten Silbe, hörst du es nicht: Höh-le. Diese Wörter musst du dir merken." },
+        { "id": "dehnung-doppelvokal", "text": "Nur wenige Wörter haben einen Doppelvokal. Merke sie dir: Saal, Waage, Speer, Idee, Moor, Moos." },
+        { "id": "dehnung-ohne", "text": "Die meisten langen Vokale haben kein Zeichen: Krone, Strom, Träne. Schreibe nur dann ein h oder einen Doppelvokal, wenn du das Wort so kennst." } ] },
+    { "id": "laute", "klassen": { "5": 1 }, "name": "Schwierige Laute: v und ks", "stufen": [
+        { "text": "v klingt wie f oder wie w", "formate": ["sortieren", "auswahl"] },
+        { "text": "v, f, w, x, chs, gs und cks", "formate": ["buchstaben", "fehler", "luecke"] },
+        { "text": "ganze Wörter und Sätze", "formate": ["eintippen", "fehler"] } ],
+      "regeln": [
+        { "id": "laut-v", "text": "Wörter mit v sind Merkwörter. Das v klingt wie f (Vogel) oder wie w (Vulkan). Die Vorsilben ver- und vor- schreibt man immer mit v." },
+        { "id": "laut-ks", "text": "Den Laut ks schreibt man x, chs, ks, cks oder gs. Bei ks, cks und gs hilft das Verlängern: unterwegs, die Wege. Wörter mit x und chs merkst du dir: Hexe, Fuchs." } ] },
+    { "id": "strategien", "klassen": { "5": 1 }, "name": "Rechtschreibstrategien", "stufen": [
+        { "text": "Silben schwingen, offene und geschlossene Silbe", "formate": ["auswahl", "sortieren"] },
+        { "text": "die passende Strategie finden", "formate": ["auswahl", "sortieren"] },
+        { "text": "das Beweiswort finden", "formate": ["auswahl"] } ],
+      "regeln": [
+        { "id": "strategie-schwingen", "text": "Sprich lange Wörter langsam in Silben. So vergisst du keine Silbe und keinen Buchstaben." },
+        { "id": "strategie-silbe", "text": "Eine offene Silbe endet mit einem Vokal: Kro-ne. Eine geschlossene Silbe endet mit einem Konsonanten: Rit-ter." },
+        { "id": "strategie-verlaengern", "text": "Verlängern: Am Wortende klingen d und t, b und p, g und k gleich. Verlängere das Wort, dann hörst du den Laut: Berg, die Berge." },
+        { "id": "strategie-zerlegen", "text": "Zerlegen und verlängern: Teile ein zusammengesetztes Wort und verlängere den ersten Teil: Handschuh, Hand, die Hände." },
+        { "id": "strategie-ableiten", "text": "Ableiten: Suche ein verwandtes Wort mit a oder au. Dann schreibst du ä oder äu: Häuser, das Haus." },
+        { "id": "strategie-merken", "text": "Merken: Bei manchen Wörtern hilft keine Strategie. Diese Merkwörter lernst du auswendig: Vogel, Hexe, Speer." } ] }
   ]
 }

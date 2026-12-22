@@ -220,7 +220,7 @@ Das Werkzeug hängt neue Einträge **nur hinten an**. Nie Einträge umsortieren,
 
 ## Aufgaben und Lernstand
 
-Die Aufgaben entstehen aus `wortschatz.json` (508 Nomen, 137 Verben, 93 Adjektive, 47 Komposita, 41 Wortfamilien, 44 Sätze, Wortfelder der Gebiete) und `themen.json` (15 Themen mit je drei Stufen und Regelkarten). Der Code dazu steht in `js/aufgaben/`.
+Die Aufgaben entstehen aus `wortschatz.json` (508 Nomen, 137 Verben, 93 Adjektive, 47 Komposita, 41 Wortfamilien, 44 Sätze, Wortfelder der Gebiete) und `themen.json` (Themen mit je drei Stufen und Regelkarten). Der Code dazu steht in `js/aufgaben/`.
 
 - **Das Item bestimmt das Thema, nicht das Wort:** siehe `ITEM_THEMEN` in `js/aufgaben/wahl.js`. In Klasse 5/6 zum Beispiel Nomen → Fälle, Mehrzahl, Großschreibung, Pronomen; Verben → Zeitformen, Personalformen, Satzglieder, Satzbau; Ork-Rüstung → Rechtschreibung. Das Wort ist zufällig, bevorzugt aus dem Wortfeld des Gebiets.
 - **Der Lernstand bestimmt die Stufe, das Item die Untergrenze:** ★★ ab Stufe 1, ★★★ ab Stufe 2, ★★★★ = Stufe 3 (ist Stufe 3 nicht erlaubt: zwei Aufgaben). Wer ein Thema sicher kann, bekommt auch bei ★★-Items schwere Aufgaben.

@@ -55,5 +55,23 @@ Abgeglichen mit den Fachanforderungen Deutsch (Sek I, Jahrgang 5/6) und dem Rech
 - **Nach dem Tutorial beginnen 13 Themen auf Stufe 2:** Artikel, Mehrzahl, Wortarten, Großschreibung, Personalformen, Steigerung, Komposita, Wortfelder und fünf Rechtschreib-Themen.
 - **Vier neue Themen:** Satzreihe und Satzgefüge (mit Satzarten und Kommas), Pronomen, Wortbausteine, s/ss/ß.
 - **Neu in bekannten Themen:** Nachsilben und Genus, Fremdwort-Plurale, Imperativ, finites und infinites Verb, Futur I, „als“ und „wie“, Adjektivendungen, Verben und Adjektive als Nomen, Tageszeiten, Wo?/Wohin?, das genaue Wort.
-- **Erledigt aus Abschnitt 3:** Punkte 1 bis 7 (Ausrufesatz sowie Entscheidungs- und Ergänzungsfrage fehlen noch). Offen: 8 Deklinationstabelle.
+- **Erledigt aus Abschnitt 3:** Punkte 1 bis 7 (Ausrufesatz sowie Entscheidungs- und Ergänzungsfrage fehlen noch). Punkt 8 (Deklinationstabelle) kam mit Abschnitt 7 dazu.
 - **Bewusst nicht:** Wörtliche Rede steht in den Fachanforderungen für 5/6, bleibt im Spiel aber bei 7/8 (Entscheidung vom 19.12.2026). Plusquamperfekt und Futur II kommen erst ab 7.
+
+## 7. Abgleich mit dem ganzen Ordner der 5. Klasse (22.12.2026)
+
+Durchgesehen: „Richtig schreiben“ (15 Einheiten, Test 1, Klassenarbeit), „Briefe schreiben“, „Meinung begründen“, „Über Texte im Präsens“, die beiden Grammatik-Ordner und die Schöningh-Blätter zu Wortarten, Satzgliedern und Rechtschreibung. Nur Themen und Begriffe wurden übernommen, keine Sätze.
+
+| Im Unterricht | Im Spiel |
+|---|---|
+| Silben schwingen, verlängern, zerlegen und verlängern, ableiten (Test 1, Klassenarbeit) | **neu:** Rechtschreibstrategien |
+| Offene und geschlossene Silben | **neu:** Rechtschreibstrategien Stufe 1, dazu in den Regeln zu Doppelkonsonant, ie und s-Lauten |
+| Wörter mit h (hörbar oder Merkwort), Doppelvokale | **neu:** Wörter mit h, aa, ee, oo |
+| V/v und ks-Laute | **neu:** Schwierige Laute |
+| Anredepronomen im Brief | **neu:** Großschreibung Stufe 3 (Sie, Ihnen, Ihr) |
+| Nomen deklinieren | **neu:** Die vier Fälle Stufe 3 |
+| Doppelkonsonanten, s-Laute, i oder ie, Großschreibung | schon da |
+| weil, da, denn mit Komma | schon da (Satzreihe und Satzgefüge) |
+| Präsens und Präteritum | schon da (Zeitformen) |
+
+**Nicht übernommen:** Wörterbucharbeit und freies Schreiben (passen nicht in kurze Aufgaben), das/dass und wörtliche Rede (im Spiel ab 7/8), Passiv, Attribute und Relativsätze aus dem gekauften Grammatikheft (geht über Klasse 5 hinaus).

@@ -747,6 +747,22 @@
   "regel:bildung-vorsilbe",
   "thema:slaute",
   "regel:slaut-regel",
-  "regel:slaut-wechsel"
+  "regel:slaut-wechsel",
+  "regel:gross-anrede",
+  "regel:fall-deklination",
+  "thema:dehnung",
+  "regel:dehnung-h",
+  "regel:dehnung-doppelvokal",
+  "regel:dehnung-ohne",
+  "thema:laute",
+  "regel:laut-v",
+  "regel:laut-ks",
+  "thema:strategien",
+  "regel:strategie-schwingen",
+  "regel:strategie-silbe",
+  "regel:strategie-verlaengern",
+  "regel:strategie-zerlegen",
+  "regel:strategie-ableiten",
+  "regel:strategie-merken"
  ]
 }

@@ -1,5 +1,5 @@
 // Aufgaben für Klasse 5 und 6 auf Gymnasialniveau: ersetzt die leichten Erzeuger aus themen.js ab Stufe 2 und ergänzt
-// Satzreihe und Satzgefüge, Pronomen, Wortbausteine und s-Laute. Wörter und Sätze: klasse5-saetze.js.
+// Satzreihe und Satzgefüge, Pronomen, Wortbausteine, s-Laute, lange Vokale, v und ks und die Rechtschreibstrategien. Wörter und Sätze: klasse5-saetze.js.
 // Jede Funktion: (stufe, format, ctx) → Inhalt, wie in themen.js; null heißt: weiter mit dem Erzeuger aus themen.js.
 import { zufall, mische, nimm, waehle, optionen } from './zufall.js';
 import { hilfsverbForm, praeteritum } from './saetze.js';
@@ -119,7 +119,7 @@ export const AB_STUFE = {
     const { ws, rng } = ctx;
     if (stufe === 1) return null;
     if (format === 'sortieren') {
-      const z = waehle(D.GROSS_LUECKEN, (x) => 'g:' + x.satz, ctx), istGross = (x) => /^[A-ZÄÖÜ]/.test(x.richtig), rest = mische(D.GROSS_LUECKEN.filter((x) => x !== z), rng);
+      const liste = D.GROSS_LUECKEN.filter((x) => x.art !== 'p'), z = waehle(liste, (x) => 'g:' + x.satz, ctx), istGross = (x) => /^[A-ZÄÖÜ]/.test(x.richtig), rest = mische(liste.filter((x) => x !== z), rng);
       const l = [z, ...rest.filter((x) => istGross(x) === istGross(z)).slice(0, 1), ...rest.filter((x) => istGross(x) !== istGross(z)).slice(0, 2)];
       return { format, frage: 'Groß oder klein? Entscheide für das markierte Wort.', kisten: kisten({ gross: 'groß', klein: 'klein' }), karten: mische(l.map((x) => ({ text: setze(x.satz, fett(klein(x.richtig))), kiste: istGross(x) ? 'gross' : 'klein' })), rng),
         wort: 'g:' + z.satz, regel: { v: 'gross-nominalisierung', a: 'gross-adjektiv', z: 'gross-zeit', k: 'gross-adjektiv' }[z.art], merke: `${D.GROSS_MERKE[z.art]} Richtig: ${setze(z.satz, z.richtig)}` };
@@ -130,7 +130,7 @@ export const AB_STUFE = {
         ziele: w.map((x, i) => (/^[A-ZÄÖÜ]/.test(x) ? i : -1)).filter((i) => i >= 0), wort: 's:' + s, regel: 'gross-abstrakt', merke: `${ws.regelText('gross-abstrakt')} Richtig: ${s}.` };
     }
     const z = waehle(format === 'fehler' ? D.GROSS_LUECKEN.filter((x) => x.art !== 'k') : D.GROSS_LUECKEN, (x) => 'g:' + x.satz, ctx), f = /^[A-ZÄÖÜ]/.test(z.richtig) ? klein(z.richtig) : gross(z.richtig), satz = setze(z.satz, z.richtig);
-    const regel = { v: 'gross-nominalisierung', a: 'gross-adjektiv', z: 'gross-zeit', k: 'gross-adjektiv' }[z.art], basis = { wort: 'g:' + z.satz, regel, merke: `${D.GROSS_MERKE[z.art]} Richtig: ${satz}` };
+    const regel = { v: 'gross-nominalisierung', a: 'gross-adjektiv', z: 'gross-zeit', k: 'gross-adjektiv', p: 'gross-anrede' }[z.art], basis = { wort: 'g:' + z.satz, regel, merke: `${D.GROSS_MERKE[z.art]} Richtig: ${satz}` };
     if (format === 'fehler') return { ...basis, ...verbessern(satz, z.richtig, f, rng, 'Ein Wort ist falsch geschrieben: groß oder klein? Tippe es an und verbessere es.') };
     return { ...basis, format: 'luecke', frage: 'Groß oder klein?', satz: z.satz, optionen: mische([z.richtig, f], rng), richtig: z.richtig };
   },
@@ -237,6 +237,16 @@ export const AB_STUFE = {
 
   faelle(stufe, format, ctx) {
     const { ws, rng } = ctx;
+    if (stufe === 3 && format === 'paare') {
+      const n = waehle(D.DEKLINATION.filter((x) => x.artikel === 'der'), (x) => 'n:' + x.wort, ctx);
+      return { format, frage: 'Verbinde jeden Fall mit der passenden Form.', paare: [['Nominativ', `der ${n.wort}`], ['Genitiv', `des ${n.gen}`], ['Dativ', `dem ${n.obl}`], ['Akkusativ', `den ${n.obl}`]], wort: 'n:' + n.wort, regel: 'fall-deklination',
+        merke: `der ${n.wort}, des ${n.gen}, dem ${n.obl}, den ${n.obl}. ${ws.regelText('fall-deklination')}` };
+    }
+    if (stufe === 3 && format === 'eintippen') {
+      const n = waehle(D.DEKLINATION, (x) => 'n:' + x.wort, ctx), schwach = n.obl !== n.wort, die = n.artikel === 'die';
+      const [fall, art, loesung] = zufall([!die && ['Genitiv Singular', 'des', n.gen], ['Dativ Plural', 'den', n.datpl], ['Genitiv Plural', 'der', n.pl], schwach && ['Dativ Singular', 'dem', n.obl], schwach && ['Akkusativ Singular', 'den', n.obl]].filter(Boolean), rng);
+      return { format, frage: `Dekliniere „${n.artikel} ${n.wort}“: ${fall}, ${art} …`, loesung, auch: loesung === n.gen && n.auch ? [n.auch] : [], wort: 'n:' + n.wort, regel: 'fall-deklination', merke: `${fall}: ${art} ${loesung}. ${ws.regelText('fall-deklination')}` };
+    }
     if (stufe !== 3 || format !== 'luecke' || rng() < 0.6) return null;
     const z = waehle(D.WECHSEL, (x) => 'f:' + x.satz, ctx), wohin = z.frage === 'Wohin?';
     return { format, frage: `Welcher Artikel passt? Frage: ${z.frage}`, satz: z.satz, optionen: mische(z.genus === 'f' ? ['die', 'der', 'dem'] : ['der', 'den', 'dem'], rng), richtig: z.richtig, wort: 'f:' + z.satz, regel: 'fall-praeposition', merke: `${ws.regelText('fall-praeposition')} Hier: ${z.frage} ${wohin ? 'Akkusativ' : 'Dativ'}. ${setze(z.satz, z.richtig)}` };
@@ -252,7 +262,46 @@ export const AB_STUFE = {
 const PRON_ART = { p: 'Personalpronomen', b: 'Possessivpronomen', d: 'Demonstrativpronomen' };
 const satzbau = (z) => `${z.a}${['und', 'oder'].includes(z.konj) ? '' : ','} ${z.konj} ${z.b}.`;
 
+// Zwei Kisten mit je drei Wörtern
+function zweiKisten(namen, woerter, frage, regel, ctx) {
+  const karten = Object.keys(namen).flatMap((id) => nimm(woerter[id], 3, ctx.rng).map((text) => ({ text, kiste: id })));
+  return { format: 'sortieren', frage, kisten: kisten(namen), karten: mische(karten, ctx.rng), wort: 'z:' + karten.map((k) => k.text).join(), regel, merke: ctx.ws.regelText(regel) };
+}
+const STRATEGIE = { V: 'verlängern', Z: 'zerlegen und verlängern', A: 'ableiten', M: 'merken' };
+
 export const KLASSE5 = {
+  dehnung(stufe, format, ctx) {
+    if (format === 'sortieren') return zweiKisten({ hoerbar: 'h ist hörbar', stumm: 'Merkwort mit h' }, D.H_WOERTER, 'Sprich in Silben: Hörst du das h am Anfang der zweiten Silbe?', 'dehnung-h', ctx);
+    const x = recht('dehnung', 'dehnung-h', stufe, format, ctx), w = x.wort.slice(2), regel = /aa|ee|oo/.test(w) ? 'dehnung-doppelvokal' : /(^|[^cs])h/.test(w) ? 'dehnung-h' : 'dehnung-ohne';
+    return { ...x, regel, merke: x.merke.replace(ctx.ws.regelText('dehnung-h'), ctx.ws.regelText(regel)) };
+  },
+
+  laute(stufe, format, ctx) {
+    if (format === 'sortieren') return zweiKisten({ f: 'v klingt wie f', w: 'v klingt wie w' }, D.V_WOERTER, 'Sprich die Wörter deutlich. Wie klingt das v?', 'laut-v', ctx);
+    const x = recht('laute', 'laut-v', stufe, format, ctx), regel = /v/i.test(x.wort.slice(2)) ? 'laut-v' : 'laut-ks';
+    return { ...x, regel, merke: x.merke.replace(ctx.ws.regelText('laut-v'), ctx.ws.regelText(regel)) };
+  },
+
+  strategien(stufe, format, ctx) {
+    const { ws, rng } = ctx;
+    if (stufe === 1) {
+      if (format === 'sortieren') return zweiKisten({ offen: 'offene erste Silbe', geschlossen: 'geschlossene erste Silbe' }, D.ERSTE_SILBE, 'Schwinge die Silben. Endet die erste Silbe mit einem Vokal oder mit einem Konsonanten?', 'strategie-silbe', ctx);
+      const z = waehle(D.SCHWINGEN, (x) => 's:' + x.wort, ctx);
+      return { format: 'auswahl', frage: 'Schwinge die Silben. In welchem Wort fehlt nichts?', optionen: mische([z.wort, z.f1, z.f2], rng), richtig: z.wort, wort: 's:' + z.wort, regel: 'strategie-schwingen', merke: `${z.silben}. ${ws.regelText('strategie-schwingen')}` };
+    }
+    if (stufe === 2) {
+      const regel = (a) => ({ V: 'strategie-verlaengern', Z: 'strategie-zerlegen', A: 'strategie-ableiten', M: 'strategie-merken' }[a]);
+      if (format === 'sortieren') {
+        const arten = nimm(['V', 'Z', 'A', 'M'], 3, rng), karten = arten.flatMap((a) => nimm(D.STRATEGIEN.filter((x) => x.art === a), 2, rng));
+        return { format, frage: 'Welche Strategie hilft dir an der markierten Stelle?', kisten: kisten(Object.fromEntries(arten.map((a) => [a, STRATEGIE[a]]))), karten: mische(karten.map((x) => ({ text: markiert(x.wort), kiste: x.art })), rng), wort: 's:' + karten.map((x) => x.wort).join(), regel: regel(arten[0]), merke: arten.map((a) => ws.regelText(regel(a))).join(' ') };
+      }
+      const z = waehle(D.STRATEGIEN, (x) => 's:' + x.wort, ctx);
+      return { format: 'auswahl', frage: 'Welche Strategie hilft dir an der markierten Stelle?', text: markiert(z.wort), optionen: Object.values(STRATEGIE), richtig: STRATEGIE[z.art], wort: 's:' + z.wort, regel: regel(z.art), merke: `Hier: ${z.beweis}. ${ws.regelText(regel(z.art))}` };
+    }
+    const z = waehle(D.BEWEISE, (x) => 's:' + x.wort, ctx), regel = /ä/.test(z.stelle) ? 'strategie-ableiten' : z.wort.startsWith('er ') ? 'strategie-verlaengern' : 'strategie-zerlegen';
+    return { format: 'auswahl', frage: `Welches Wort beweist, dass man „${z.wort}“ mit ${z.stelle} schreibt?`, optionen: mische([z.richtig, z.f1, z.f2], rng), richtig: z.richtig, wort: 's:' + z.wort, regel, merke: `Beweiswort: ${z.richtig}. ${ws.regelText(regel)}` };
+  },
+
   slaute(stufe, format, ctx) {
     const { ws, rng } = ctx;
     if (stufe < 3) return recht('slaute', 'slaut-regel', stufe, format, ctx);

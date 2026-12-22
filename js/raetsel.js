@@ -50,6 +50,12 @@ export const RAETSEL = [
   R('wortbildung-2', 'wortbildung', 'Welches Adjektiv gehört zu „der Neid“?', ['neidisch', 'neidig', 'neidlich'], 'Es endet wie „regnerisch“ und „stürmisch“.'),
   R('slaute-1', 'slaute', 'Ich bin ein Kerker tief unter der Burg. Wie schreibt man mich?', ['das Verlies', 'das Verließ', 'das Verliess'], '„Er verließ das Haus“ ist ein anderes Wort. Der Plural klingt weich: die Verliese.'),
   R('slaute-2', 'slaute', 'Das Wasser fließt. Gestern … es auch.', ['floss', 'floß', 'flos'], 'Im Präteritum ist das o kurz.'),
+  R('dehnung-1', 'dehnung', 'Der Händler legt Gold auf mich, um es zu wiegen. Wie schreibt man mich?', ['die Waage', 'die Wage', 'die Wahge'], 'Ich bin ein Merkwort mit Doppelvokal, wie „der Saal“.'),
+  R('dehnung-2', 'dehnung', 'In welchem Wort hörst du das h, wenn du es verlängerst?', ['froh', 'kühl', 'zahm'], 'Verlängere alle drei Wörter und sprich sie in Silben: fro-he, küh-le, zah-me.'),
+  R('laute-1', 'laute', 'Aus mir kommen Rauch und Feuer. Wie schreibt man mich?', ['der Vulkan', 'der Wulkan', 'der Fulkan'], 'Mein erster Buchstabe klingt wie in „die Vase“.'),
+  R('laute-2', 'laute', 'Ich bin auf Reisen. Wie schreibt man das?', ['unterwegs', 'unterweks', 'unterwecks'], 'Verlängere das Wort: die Wege.'),
+  R('strategien-1', 'strategien', 'Warum schreibt man „Räuber“ mit äu? Welches Wort beweist es?', ['rauben', 'die Räuberin', 'die Reue'], 'Suche ein verwandtes Wort mit au.'),
+  R('strategien-2', 'strategien', 'Welches Wort hat eine offene erste Silbe?', ['die Feder', 'der Felsen', 'die Flamme'], 'Eine offene Silbe endet mit einem Vokal.'),
   // Klasse 7 und 8
   R('passiv-1', 'passiv', 'Bei mir ist wichtig, was geschieht, und nicht, wer es tut. Wer bin ich?', ['das Passiv', 'das Aktiv', 'das Präteritum'], 'Ein Beispiel: „Das Tor wird geöffnet.“ Wer das Tor öffnet, steht nicht da.'),
   R('passiv-2', 'passiv', '„Der Gang wird gegraben.“ Wie heißt das im Perfekt?', ['Der Gang ist gegraben worden.', 'Der Gang hat gegraben.', 'Der Gang wurde gegraben.'], 'Das Passiv im Perfekt endet auf „worden“.'),
