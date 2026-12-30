@@ -124,7 +124,7 @@ const UI_EINZELN = [
   { datei: 'laufen-tier-rabe.png', id: 'laufen/tier-rabe', breite: 768, qualitaet: 0.85 },
   { datei: 'laufen-tier-falke.png', id: 'laufen/tier-falke', breite: 768, qualitaet: 0.85 },
   // Helfer im Satzzauber: je Figur ein Streifen mit vier Posen (steht, greift an, hilft, wird getroffen)
-  ...[['fuchs', 'igel', 'zauberer', 'zwerg'], ['rabe', 'falke', 'eule', 'pony'], ['adler', 'baer', 'elfe', 'baumriese']].flatMap((r, b) => r.map((id, i) => ({ datei: `helfer-${b + 1}.png`, id: 'helfer/' + id, breite: 1600, qualitaet: 0.82, zeile: [i * 512, 512] }))),
+  ...[['fuchs', 'igel', 'zauberer', 'zwerg'], ['rabe', 'falke', 'eule', 'pony'], ['adler', 'baer', 'elfe', 'baumriese']].flatMap((r, b) => r.map((id, i) => ({ datei: `helfer-${b + 1}.png`, id: 'helfer/' + id, breite: 2048, qualitaet: 0.82, zeile: [i * 512, 512] }))),
   // Effekte als Bildfolgen: je Effekt ein Streifen mit sechs Bildern
   ...['hieb', 'einschlag', 'schutz', 'heilung', 'blitz', 'portal'].map((id, i) => ({ datei: 'effekte-folgen.png', id: 'folge/' + id, breite: 1920, qualitaet: 0.8, zeile: [i * 512, 512] })),
   ...['feuer', 'eis', 'gift', 'tempo', 'verschmelzen', 'glueck'].map((id, i) => ({ datei: 'effekte-folgen-2.png', id: 'folge/' + id, breite: 1920, qualitaet: 0.8, zeile: [i * 512, 512] })),
@@ -236,11 +236,23 @@ const SEITE = String.raw`async (b64, reihen, groessen, typ) => {
   return { gefunden: out.length, out };
 }`;
 
+const helferZeile = (id) => [id === 'eule-sternenhut' ? 44 : 56, 400]; // der hohe Hut soll ganz bleiben
 const chrome = await openChrome();
 if (['duramar', 'aldamar'].includes(process.argv[2])) {
   const z = JSON.parse(readFileSync('assets/zuordnung.json', 'utf8'));
   await schneideEinzeln(UI_EINZELN.filter((e) => e.datei.startsWith('kampf-' + process.argv[2])), z);
   await schneideFelder(process.argv[2] === 'aldamar' ? ALDAMAR_EINZEL : DURAMAR_EINZEL, z);
+  writeFileSync('assets/zuordnung.json', JSON.stringify(z, null, 2) + '\n');
+  chrome.close();
+  process.exit(0);
+}
+// Nur die Helfer im Satzzauber: node tools/zerschneide.mjs helfer. Jede Pose ist quadratisch, sonst wird sie im Kampf verzerrt.
+// Skins und Adler haben Zellen von 400 × 512, davon gilt der mittlere Teil (400 × 400).
+if (process.argv[2] === 'helfer') {
+  const z = JSON.parse(readFileSync('assets/zuordnung.json', 'utf8'));
+  const skins = [...SKINS.filter((s) => s.fuer !== 'held').map((s) => s.id), 'adler'].filter((id) => existsSync(ROH + `ui/helfer-${id}.png`));
+  await schneideEinzeln([...UI_EINZELN.filter((e) => e.id.startsWith('helfer/') && e.id !== 'helfer/adler'),
+    ...skins.map((id) => ({ datei: `helfer-${id}.png`, id: 'helfer/' + id, breite: 1600, qualitaet: 0.82, zeile: helferZeile(id) }))], z);
   writeFileSync('assets/zuordnung.json', JSON.stringify(z, null, 2) + '\n');
   chrome.close();
   process.exit(0);
@@ -254,9 +266,9 @@ if (process.argv[2] === 'skins') {
       { datei: `kampf2-${s.id}.png`, id: 'kampf2/' + s.id, breite: 1920, qualitaet: 0.8, zeile: [0, 640] }]
     : [{ datei: `laufen-tier-${s.id}.png`, id: 'laufen/tier-' + s.id, breite: 768, qualitaet: 0.85 },
       // Satzzauber: ein Streifen mit vier Posen (steht, greift an, hilft, wird getroffen), wie assets/ui/helfer/<tier>.webp
-      { datei: `helfer-${s.id}.png`, id: 'helfer/' + s.id, breite: 1600, qualitaet: 0.82 }]))
+      { datei: `helfer-${s.id}.png`, id: 'helfer/' + s.id, breite: 1600, qualitaet: 0.82, zeile: helferZeile(s.id) }]))
     // Neuer Adler-Streifen (ohne gehobenen Flügel): helfer-adler.png ersetzt helfer/adler
-    .concat([{ datei: 'helfer-adler.png', id: 'helfer/adler', breite: 1600, qualitaet: 0.82 }])
+    .concat([{ datei: 'helfer-adler.png', id: 'helfer/adler', breite: 1600, qualitaet: 0.82, zeile: helferZeile('adler') }])
     .filter((e) => existsSync(ROH + 'ui/' + e.datei));
   // Begleiter-Bild der Tier-Skins: assets/roh/begleiter-<skin-id>.png → ui/begleiter/<skin-id>.webp
   const tiere = SKINS.filter((s) => s.fuer !== 'held' && existsSync(ROH + `begleiter-${s.id}.png`))

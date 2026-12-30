@@ -11,4 +11,4 @@ Einmal pro Kampf (ab Tag 2) hält die Zeit an. Das Kind legt aus Karten einen Sa
 - **Balance:** Gegner tragen 5 % mehr im Rucksack. Geprüft in `tests/satzzauber.test.mjs`.
 
 Regeln: `js/satzzauber.js`, Bühne: `js/satzzauber-ui.js`. Zwölf Helfer mit je vier Posen (steht, greift an, hilft, wird getroffen) liegen als Streifen in `assets/ui/helfer/<id>.webp`,
-zugeschnitten aus `assets/roh/ui/helfer-1.png` bis `-3.png`. Elfe und Zauberer schießen aus der Ferne, Vögel kommen im Bogen von oben.
+zugeschnitten aus `assets/roh/ui/helfer-1.png` bis `-3.png` (`node tools/zerschneide.mjs helfer`, 512 Pixel je Pose; Größe auf der Bühne: `masse` in `js/satzzauber.js`). Elfe und Zauberer schießen aus der Ferne, Vögel kommen im Bogen von oben.

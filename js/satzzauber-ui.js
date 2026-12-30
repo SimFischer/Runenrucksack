@@ -130,12 +130,12 @@ async function spiele(box, k, satz, d, beimTreffer) {
   const boden = Math.min(innerHeight - 24, Math.max(H.y, O.y) - 6);
 
   // Der Helfer erscheint in einem Lichtkreis zwischen Held und Ork; im Plural kommen gleich drei
-  const anzahl = k.plural ? 3 : 1, start = innerWidth * 0.4;
+  const anzahl = k.plural ? 3 : 1, start = innerWidth * 0.46;
   const helfer = [];
   const braucht = [satz.erst, satz.zweit].some((n) => n.wer === 'helfer');
   for (let i = 0; braucht && i < anzahl; i++) {
     const el = document.createElement('div');
-    const g = hoch * k.helfer.masse * (anzahl > 1 ? 0.74 : 1);
+    const g = hoch * k.helfer.masse * (anzahl > 1 ? 0.66 : 1);
     el.className = 'zb-figur';
     el.style.cssText = `left:${start + (i - (anzahl - 1) / 2) * g * 0.56}px;top:${boden - (i % 2) * 26}px;height:${g}px;width:${g}px;z-index:${3 - (i % 2)}`;
     el.innerHTML = `<i class="zb-kreis"></i><b class="zb-pose" data-figur="helfer/${k.helfer.id}" style="background-image:url('${posen(k.helfer)}')"></b>`;
