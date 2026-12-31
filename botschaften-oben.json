@@ -691,14 +691,14 @@
         },
         {
           "art": "sprache",
-          "frage": "Welches rhetorische Mittel ist „umgestaltet“?",
+          "frage": "Warum schreibt Edwin, die Orks hätten etwas „umgestaltet“?",
           "antworten": [
-            "ein Euphemismus",
-            "eine Anapher",
-            "eine Hyperbel",
-            "eine Personifikation"
+            "Er lobt die Orks für ihre Arbeit.",
+            "Er plant einen Neubau des Dorfes.",
+            "Er redet die Zerstörung schön.",
+            "Er kennt den Schaden noch nicht."
           ],
-          "richtig": "ein Euphemismus",
+          "richtig": "Er redet die Zerstörung schön.",
           "textstelle": "Zwar haben die Orks das Tor, die Scheune und den Brunnen umgestaltet, doch der Dorfplatz wirkt dadurch angenehm weitläufig.",
           "belohnung": {
             "typ": "gold",

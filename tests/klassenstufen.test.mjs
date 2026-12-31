@@ -63,6 +63,7 @@ test('Oberstufe: sieben eigene Themen, jede Aufgabe ist vollständig und eindeut
   }));
   for (const s of KOMMA_SAETZE) assert.ok(kommaFassungen(s).length >= 2, s);
   const namen = MITTEL.map((m) => m.name);
+  assert.equal(namen.length, 12, "nur die häufigsten Mittel, keine seltenen");
   for (const m of namen) assert.ok(MITTEL_BEISPIELE.some((b) => b.name === m), m);
   for (const b of MITTEL_BEISPIELE) for (const n of [b.name, ...b.nicht.split(';').filter(Boolean)]) assert.ok(namen.includes(n), n);
 });

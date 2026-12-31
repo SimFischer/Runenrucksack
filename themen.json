@@ -228,8 +228,8 @@
         { "id": "attr-relativ", "text": "Das Relativpronomen richtet sich nach dem Nomen davor. Sein Fall hängt vom Verb im Relativsatz ab." } ] },
     { "id": "stilmittel", "klassen": { "11": 1 }, "name": "Rhetorische Mittel", "stufen": [
         { "text": "Vergleich, Metapher, Anapher und andere häufige Mittel", "formate": ["auswahl", "paare", "sortieren"] },
-        { "text": "Antithese, Klimax, Ironie und andere", "formate": ["auswahl", "paare"] },
-        { "text": "Chiasmus, Metonymie, Synästhesie und andere", "formate": ["auswahl", "paare"] } ],
+        { "text": "Antithese, Klimax, Parallelismus, Ellipse, Ironie", "formate": ["auswahl", "paare"] },
+        { "text": "alle zwölf Mittel gemischt, mit Beispielen", "formate": ["auswahl", "paare"] } ],
       "regeln": [
         { "id": "mittel-bild", "text": "Der Vergleich nennt das Bild mit „wie“ oder „als“: stark wie ein Bär. Die Metapher überträgt es ohne „wie“: ein Herz aus Stein." },
         { "id": "mittel-name", "text": "Rhetorische Mittel gestalten die Sprache. Bestimme zuerst, was auffällt: Klang, Satzbau oder Bedeutung. Danach fragst du nach der Wirkung." } ] },

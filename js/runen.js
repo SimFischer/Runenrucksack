@@ -42,8 +42,8 @@ export const STATIONEN = {
   Metapher: { art: 'Metapher', figur: 'farben', frage: 'Bild ohne „wie“', eins: 'eine Metapher', hin: 'zur Metapher' },
   Vergleich: { art: 'Vergleich', figur: 'siegel', frage: 'Bild mit „wie“', eins: 'ein Vergleich', hin: 'zum Vergleich' },
   Alliteration: { art: 'Alliteration', figur: 'schmiede', frage: 'gleicher Anlaut', eins: 'eine Alliteration', hin: 'zur Alliteration' },
-  Oxymoron: { art: 'Oxymoron', figur: 'truhe', frage: 'Widerspruch', eins: 'ein Oxymoron', hin: 'zum Oxymoron' },
-  Pleonasmus: { art: 'Pleonasmus', figur: 'wegweiser', frage: 'doppelt gesagt', eins: 'ein Pleonasmus', hin: 'zum Pleonasmus' },
+  Personifikation: { art: 'Personifikation', figur: 'truhe', frage: 'handelt wie ein Mensch', eins: 'eine Personifikation', hin: 'zur Personifikation' },
+  Frage: { art: 'Rhetorische Frage', figur: 'wegweiser', frage: 'Frage ohne Antwort', eins: 'eine rhetorische Frage', hin: 'zur rhetorischen Frage' },
 };
 
 // Stufen der höheren Klassen, in der Reihenfolge der Besuche. thema: muss eingeschaltet sein; satz: der Stein zeigt seinen Satz
@@ -67,18 +67,18 @@ const MITTEL_RUNEN = {
   Metapher: ['Herz aus Stein', 'Strom der Zeit', 'Berg von Sorgen', 'Meer aus Fackeln', 'Mauer des Schweigens'],
   Vergleich: ['hart wie Stein', 'kalt wie Eis', 'stark wie ein Bär', 'rot wie Blut', 'schlau wie ein Fuchs'],
   Alliteration: ['Nacht und Nebel', 'Haus und Hof', 'Wind und Wetter', 'Kind und Kegel', 'Mann und Maus'],
-  Oxymoron: ['beredtes Schweigen', 'bittersüß', 'offenes Geheimnis', 'Hassliebe'],
-  Pleonasmus: ['weißer Schimmel', 'alter Greis', 'nasser Regen', 'runde Kugel', 'schwarzer Rabe'],
+  Personifikation: ['Der Wind flüstert', 'Der Berg ruft', 'Die Sonne lacht', 'Das Glück lächelt'],
+  Frage: ['Wer mag schon Regen?', 'Bin ich ein Esel?', 'Muss das sein?', 'Kennt das nicht jeder?'],
 };
 const MITTEL_WIE = {
   Metapher: 'Ein Bild ersetzt die eigentliche Aussage, ohne das Wort „wie“.', Vergleich: 'Zwei Dinge werden mit „wie“ verglichen.',
-  Alliteration: 'Die betonten Wörter beginnen mit demselben Laut.', Oxymoron: 'Zwei Begriffe widersprechen sich und stehen doch zusammen.',
-  Pleonasmus: 'Das Adjektiv sagt etwas, das im Nomen schon steckt.',
+  Alliteration: 'Die betonten Wörter beginnen mit demselben Laut.',
+  Personifikation: 'Ein Ding oder die Natur handelt wie ein Mensch.', Frage: 'Niemand erwartet eine Antwort, denn sie ist schon klar.',
 };
 const STATIONEN_OBEN = {
   adv: ['advT', 'advL', 'advM', 'advK'], attr: ['attrA', 'attrG', 'attrP', 'attrR', 'attrX'],
   advsatz: ['Kausalsatz', 'Konditionalsatz', 'Konzessivsatz', 'Finalsatz', 'Temporalsatz'], gliedsatz: ['Subjektsatz', 'Objektsatz', 'Attributsatz', 'Adverbialsatz'],
-  mittel: ['Metapher', 'Vergleich', 'Alliteration', 'Oxymoron', 'Pleonasmus'],
+  mittel: ['Metapher', 'Vergleich', 'Alliteration', 'Personifikation', 'Frage'],
 };
 // Steine der höheren Klassen. {…} im Satz ist der Text auf dem Stein
 function obereSteine(stufe) {

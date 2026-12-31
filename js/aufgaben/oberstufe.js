@@ -27,17 +27,17 @@ export function kommaFassungen(richtig) {
 
 export const OBERSTUFE = {
   stilmittel(stufe, format, ctx) {
-    const { ws, rng } = ctx, alle = aufStufe(MITTEL, stufe);
+    const { ws, rng } = ctx, alle = stufe === 3 ? MITTEL : aufStufe(MITTEL, stufe); // Stufe 3 mischt alle Mittel
     if (format === 'sortieren') {
       const s = zweiKisten(BILD_KARTEN.wie, BILD_KARTEN.ohne, ['Vergleich', 'Metapher'], rng);
       return { format, frage: 'Vergleich oder Metapher?', ...s, wort: 'm:' + s.karten[0].text, regel: 'mittel-bild', merke: ws.regelText('mittel-bild') };
     }
     if (format === 'paare') {
       const l = nimm(alle, 4, rng);
-      return { format, frage: 'Verbinde das rhetorische Mittel mit seiner Erklärung.', paare: l.map((x) => [x.name, x.was]), wort: 'm:' + l[0].name, regel: 'mittel-name', merke: ws.regelText('mittel-name') };
+      return { format, frage: `Verbinde das rhetorische Mittel mit ${stufe === 3 ? 'seinem Beispiel' : 'seiner Erklärung'}.`, paare: l.map((x) => [x.name, stufe === 3 ? x.kurz : x.was]), wort: 'm:' + l[0].name, regel: 'mittel-name', merke: ws.regelText('mittel-name') };
     }
     const z = waehle(MITTEL_BEISPIELE.filter((x) => alle.some((m) => m.name === x.name)), (x) => 'm:' + x.satz, ctx), nicht = z.nicht.split(';');
-    return { format: 'auswahl', frage: 'Welches rhetorische Mittel erkennst du?', text: z.satz, optionen: optionen(z.name, alle.map((m) => m.name).filter((n) => !nicht.includes(n)), rng), richtig: z.name,
+    return { format: 'auswahl', frage: 'Welches rhetorische Mittel erkennst du?', text: z.satz, optionen: optionen(z.name, (stufe > 1 ? MITTEL : alle).map((m) => m.name).filter((n) => !nicht.includes(n)), rng), richtig: z.name,
       wort: 'm:' + z.satz, regel: 'mittel-name', merke: `${z.name}: ${alle.find((m) => m.name === z.name).was}.` };
   },
 

@@ -43,4 +43,6 @@ Das Spiel ist öffentlich. Darum stehen darin keine Sätze aus den Blättern, al
 
 **Abweichung:** Das Kapitel „Kommasetzung“ stellt das Komma bei manchen Infinitivgruppen frei. Seit 2024 ist es bei erweiterten Infinitivgruppen wieder Pflicht. Das Spiel folgt der neuen Regel.
 
+**Rhetorische Mittel gekürzt:** Nur noch die zwölf häufigsten (Vergleich, Metapher, Personifikation, Alliteration, Anapher, Hyperbel, rhetorische Frage, Antithese, Parallelismus, Ellipse, Klimax, Ironie). Seltene wie Chiasmus, Synästhesie, Epipher oder Neologismus kommen nicht mehr vor, auch wenn die Abschnitte oben sie noch nennen.
+
 **Weiter offen:** Zitierregeln, Semikolon, Gedankenstrich, Bindestrich, Plural von Fremdwörtern. Von „Zeichensetzung Teil 1“, „Groß- und Kleinschreibung“, „Getrennt- und Zusammenschreibung“ und „Einzelphänomene“ habe ich die letzten Seiten (meist Übungen und Lösungen) nicht gelesen.

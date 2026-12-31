@@ -14,6 +14,8 @@ test('Jedes Rätsel hat ein echtes Thema, drei verschiedene Antworten und einen 
     assert.ok(themen.has(r.t), r.id);
     assert.equal(new Set(r.a).size, 3, r.id);
     assert.ok(r.h.length > 10 && r.h.length < 110, `${r.id}: Tipp`);
+    assert.match(r.f, /\?$|^(Forme|„.+Wandle) .+/, `${r.id}: Klare Frage oder klarer Auftrag`);
+    assert.doesNotMatch(r.f, /(Wer|Was) bin ich/, `${r.id}: Die Frage sagt nicht, was gesucht ist`);
     assert.ok(r.f.length <= 110, `${r.id}: ${r.f.length} Zeichen`);
   }
 });

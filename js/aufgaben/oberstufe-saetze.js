@@ -3,93 +3,59 @@
 const zeilen = (text) => text.trim().split('\n').map((z) => z.trim());
 const tabelle = (text, felder) => zeilen(text).map((z) => Object.fromEntries(z.split('|').map((w, i) => [felder[i], w])));
 
-// Rhetorische Mittel: Stufe, Name, kurze Erklärung
+// Rhetorische Mittel: Stufe, Name, kurze Erklärung, kurzes Beispiel (Stufe 3 verbindet Name und Beispiel).
+// Nur die häufigsten: Seltene wie Chiasmus, Synästhesie oder Metonymie kennen die Klassen nicht (Simon, 31.12.2026).
 export const MITTEL = tabelle(`
-  1|Vergleich|Bild mit „wie“ oder „als“
-  1|Metapher|Bild ohne „wie“
-  1|Personifikation|Dinge handeln wie Menschen
-  1|Alliteration|gleicher Anlaut
-  1|Anapher|gleicher Satzanfang
-  1|Hyperbel|starke Übertreibung
-  1|rhetorische Frage|Frage ohne Antwort
-  2|Antithese|Gegenüberstellung
-  2|Parallelismus|gleicher Satzbau
-  2|Ellipse|unvollständiger Satz
-  2|Klimax|Steigerung
-  2|Euphemismus|Beschönigung
-  2|Ironie|Gegenteil des Gemeinten
-  2|Oxymoron|Widerspruch in einem Begriff
-  2|Litotes|Verneinung des Gegenteils
-  2|Neologismus|neu gebildetes Wort
-  2|Epipher|gleiches Satzende
-  2|Tautologie|zwei Wörter, dieselbe Bedeutung
-  3|Chiasmus|Überkreuzstellung
-  3|Paradoxon|scheinbarer Widerspruch
-  3|Pleonasmus|überflüssiger Zusatz
-  3|Synästhesie|vermischte Sinne
-  3|Pars pro toto|ein Teil für das Ganze
-  3|Metonymie|verwandter Begriff als Ersatz
-  3|Asyndeton|Reihung ohne Konjunktion
-  3|Polysyndeton|Reihung mit vielen Konjunktionen`, ['stufe', 'name', 'was']);
+  1|Vergleich|Bild mit „wie“ oder „als“|stark wie ein Bär
+  1|Metapher|Bild ohne „wie“|ein Herz aus Stein
+  1|Personifikation|Dinge handeln wie Menschen|Der Wind flüstert.
+  1|Alliteration|gleicher Anlaut|bei Nacht und Nebel
+  1|Anapher|gleicher Satzanfang|Wir kämpfen. Wir siegen.
+  1|Hyperbel|starke Übertreibung|tausendmal gesagt
+  1|rhetorische Frage|Frage ohne Antwort|Wer mag schon Regen?
+  2|Antithese|Gegenüberstellung|arm an Gold, reich an Mut
+  2|Parallelismus|gleicher Satzbau|Zwerge graben, Elfen singen.
+  2|Ellipse|unvollständiger Satz|Je früher, desto besser.
+  2|Klimax|Steigerung|Stunden, Tage, Jahre
+  2|Ironie|Gegenteil des Gemeinten|Du bist mir ja ein Held!`, ['stufe', 'name', 'was', 'kurz']);
 // Name, Beispiel, andere Mittel, die man hier auch vertreten könnte (kommen nicht als falsche Antwort vor)
 export const MITTEL_BEISPIELE = tabelle(`
   Vergleich|Der Drache schnaubt wie ein alter Blasebalg.|
   Vergleich|Das Tor ist härter als jeder Drachenzahn.|Hyperbel
   Vergleich|Eadrun reitet schnell wie der Wind.|Hyperbel
-  Metapher|Seine Worte waren Pfeile.|Hyperbel
+  Metapher|Seine Worte waren Pfeile.|Hyperbel;Alliteration
   Metapher|Die alte Königin steht im Herbst ihres Lebens.|
   Metapher|Ein Meer aus Fackeln umgab die Stadt.|Hyperbel
   Personifikation|Der Wind flüstert in den Mauern.|Metapher
   Personifikation|Die Nacht legt ihren Mantel um die Stadt.|Metapher
+  Personifikation|Der Berg ruft nach den Zwergen.|Metapher
   Alliteration|Wilde Wölfe wandern durch den Wald.|
   Alliteration|Rasch ritten die Reiter durch den Regen.|
-  Anapher|Wir halten die Mauer. Wir halten das Tor. Wir halten durch.|
-  Anapher|Nie kam ein Brief. Nie kam ein Bote. Nie kam Hilfe.|Hyperbel
+  Alliteration|Kleine Kobolde klauen Kuchen.|
+  Anapher|Wir halten die Mauer. Wir halten das Tor. Wir halten durch.|Parallelismus;Klimax
+  Anapher|Nie kam ein Brief. Nie kam ein Bote. Nie kam Hilfe.|Hyperbel;Parallelismus;Klimax
+  Anapher|Wir warten auf Nachricht. Wir warten auf Hilfe. Wir warten auf den Morgen.|Parallelismus;Klimax
   Hyperbel|Ich habe dir das schon tausendmal gesagt.|
   Hyperbel|Vor Hunger könnte ich einen ganzen Ochsen essen.|
-  rhetorische Frage|Wer will schon im Kerker schlafen?|
-  rhetorische Frage|Wozu haben wir denn die Mauer gebaut?|
-  Antithese|Der Einband ist alt, der Inhalt ist neu.|Parallelismus
-  Antithese|Sein Geist ist stark, doch sein Körper ist schwach.|Parallelismus
-  Ellipse|Je früher der Aufbruch, desto besser.|Parallelismus;Antithese
-  Ellipse|Ende gut, alles gut.|Parallelismus;Antithese;Epipher
-  Klimax|Erst ein Funke, dann eine Flamme, dann ein Flächenbrand.|Ellipse;Parallelismus
-  Klimax|Der Wiederaufbau dauert Wochen, Monate, ja Jahre.|Ellipse
-  Euphemismus|Der alte König ist sanft entschlafen.|
-  Euphemismus|Die Orks haben das Dorf um sein Gold erleichtert.|Ironie
-  Ironie|Du hast das Tor offen gelassen? Das hast du ja toll gemacht!|Euphemismus
-  Ironie|Es regnet seit drei Tagen. Herrliches Wetter für eine Wanderung!|Ellipse;Euphemismus;Antithese
-  Oxymoron|Im Saal herrschte beredtes Schweigen.|Antithese
-  Oxymoron|Es war ein bittersüßer Abschied.|Antithese
-  Litotes|Der Plan ist nicht übel.|Euphemismus;Ironie
-  Litotes|Borga ist keine schlechte Schmiedin.|Euphemismus;Ironie
-  Neologismus|Der Riese ist ein echter Bergverschieber.|Hyperbel
-  Neologismus|Nach dem Fest waren alle völlig übertanzt.|Hyperbel;Euphemismus
-  Neologismus|Heute ist wieder ein richtiger Drachentag.|Ironie
-  Epipher|Der Rat ist müde. Die Wache ist müde. Das ganze Land ist müde.|Parallelismus;Klimax
-  Epipher|Er wollte Gold. Sie hatten Gold. Am Ende blieb nur Gold.|Parallelismus;Klimax
-  Tautologie|Die Stadt lag still und leise im Mondlicht.|
-  Tautologie|Nie und nimmer gibt die Königin auf.|
-  Tautologie|Das Versprechen gilt für immer und ewig.|
-  Parallelismus|Die Zwerge graben im Berg, die Elfen singen im Wald.|Antithese
+  Hyperbel|Auf dich warte ich schon eine Ewigkeit.|Metapher;Ironie
+  rhetorische Frage|Wer will schon im Kerker schlafen?|Ironie
+  rhetorische Frage|Wozu haben wir denn die Mauer gebaut?|Ironie
+  rhetorische Frage|Haben wir nicht alle schon einmal Fehler gemacht?|
+  Antithese|Der Einband ist alt, der Inhalt ist neu.|Parallelismus;Anapher
+  Antithese|Sein Geist ist stark, doch sein Körper ist schwach.|Parallelismus;Anapher
+  Antithese|Draußen tobt der Sturm, drinnen herrscht Stille.|Parallelismus;Personifikation;Metapher
+  Ellipse|Je früher der Aufbruch, desto besser.|Parallelismus;Antithese;Vergleich
+  Ellipse|Ende gut, alles gut.|Parallelismus;Antithese
+  Ellipse|Und jetzt? Erst einmal schlafen.|rhetorische Frage
+  Klimax|Erst ein Funke, dann eine Flamme, dann ein Flächenbrand.|Ellipse;Parallelismus;Anapher;Alliteration;Metapher;Hyperbel
+  Klimax|Der Wiederaufbau dauert Wochen, Monate, ja Jahre.|Ellipse;Hyperbel
+  Klimax|Er bat, er flehte, er schrie um Hilfe.|Parallelismus;Anapher;Hyperbel
+  Ironie|Du hast das Tor offen gelassen? Das hast du ja toll gemacht!|rhetorische Frage
+  Ironie|Es regnet seit drei Tagen. Herrliches Wetter für eine Wanderung!|Ellipse;Antithese;Hyperbel
+  Ironie|Drei Töpfe zerbrochen! Du bist wirklich ein geschickter Koch.|Ellipse;Antithese;Hyperbel
+  Parallelismus|Die Zwerge graben im Berg, die Elfen singen im Wald.|Antithese;Anapher
   Parallelismus|Das Tor war verschlossen, die Brücke war zerstört.|Antithese;Klimax
-  Chiasmus|Groß war die Not, die Hilfe war klein.|Asyndeton
-  Chiasmus|Kurz ist die Nacht, der Weg ist lang.|Asyndeton
-  Chiasmus|Er liebte den Frieden, den Kampf hasste er.|Asyndeton
-  Paradoxon|Ich weiß, dass ich nichts weiß.|
-  Paradoxon|Je mehr er trank, desto durstiger wurde er.|
-  Pleonasmus|Auf der Wiese stand ein weißer Schimmel.|
-  Pleonasmus|Am Wegrand saß ein alter Greis.|
-  Synästhesie|Das schreiende Rot der Banner blendete ihn.|
-  Synästhesie|Sie sang mit warmer, dunkler Stimme.|Asyndeton
-  Pars pro toto|Unter diesem Dach ist jeder willkommen.|Metonymie
-  Pars pro toto|Die Truppe zählte hundert Köpfe.|Metonymie
-  Metonymie|Ganz Aldamar jubelt über den Sieg.|Pars pro toto
-  Metonymie|Nach dem Essen tranken sie noch ein Glas.|Pars pro toto
-  Asyndeton|Die Reiter kamen, kämpften, siegten.|Klimax
-  Asyndeton|Helme, Schilde, Speere lagen im Staub.|
-  Polysyndeton|Es regnet und stürmt und donnert und blitzt.|
-  Polysyndeton|Sie hatten weder Brot noch Wasser noch Feuer.|`, ['name', 'satz', 'nicht']);
+  Parallelismus|Borga schürt das Feuer, Theron liest die Karte.|Antithese`, ['name', 'satz', 'nicht']);
 export const BILD_KARTEN = {
   wie: ['hart wie Stein', 'kalt wie Eis', 'stark wie ein Bär', 'rot wie Blut'],
   ohne: ['Herz aus Stein', 'Strom der Zeit', 'Berg von Sorgen', 'Flut von Fragen'],
