@@ -71,6 +71,12 @@ export const RAETSEL = [
   R('adverbiale-2', 'adverbiale', '„Der Zwerg gräbt mit großer Mühe.“ Was gibt „mit großer Mühe“ an?', ['die Art und Weise', 'den Ort', 'den Grund'], 'Frage: Wie gräbt der Zwerg?'),
   R('attribute-1', 'attribute', 'Ich bin kein eigenes Satzglied. Ich beschreibe ein Nomen genauer. Wer bin ich?', ['das Attribut', 'das Prädikat', 'das Objekt'], 'Bei „das alte Tor“ bin ich das Wort „alte“.'),
   R('attribute-2', 'attribute', '„Der Hammer des Schmieds ist schwer.“ Was für ein Attribut ist „des Schmieds“?', ['ein Genitivattribut', 'ein Adjektivattribut', 'ein Relativsatz'], 'Frage: Wessen Hammer ist schwer?'),
+  R('grossfaelle-1', 'grossfaelle', '„Mir wird angst und bange.“ Warum schreibt man „angst“ hier klein?', ['Es steht mit „werden“.', 'Es ist ein Verb.', 'Es steht im Dativ.'], 'Dieselbe Regel gilt bei „sein“ und „bleiben“.'),
+  R('grossfaelle-2', 'grossfaelle', 'Welche Schreibung ist richtig?', ['im Allgemeinen', 'im allgemeinen', 'Im allgemeinen'], 'In „im“ steckt ein Artikel: in dem.'),
+  R('getrennt-1', 'getrennt', 'Der Richter hält jemanden für unschuldig. Was tut er?', ['Er will ihn freisprechen.', 'Er will ihn frei sprechen.', 'Er will ihn Frei sprechen.'], 'Beide Teile haben zusammen eine neue Bedeutung.'),
+  R('getrennt-2', 'getrennt', 'Welches Wort schreibt man zusammen?', ['irgend + jemand', 'gar + nicht', 'zu + viel'], 'Verbindungen mit „irgend“ sind immer ein Wort.'),
+  R('schwierig-1', 'schwierig', 'Ich bedeute „gegen“ und stecke in „Widerspruch“. Wie schreibt man mich?', ['wider', 'wieder', 'widder'], 'Mein Zwilling mit ie bedeutet „noch einmal“.'),
+  R('schwierig-2', 'schwierig', 'Welches Wort ist richtig geschrieben?', ['der Rhythmus', 'der Rythmus', 'der Rhytmus'], 'Das Wort hat zweimal ein h.'),
   // Oberstufe
   R('stilmittel-1', 'stilmittel', 'Ich übertrage ein Bild und brauche dafür kein „wie“. Wer bin ich?', ['die Metapher', 'der Vergleich', 'die Anapher'], 'Ein Beispiel für mich: „Der Berg hat ein Herz aus Gold.“'),
   R('stilmittel-2', 'stilmittel', '„Der Berg schläft und atmet schwer.“ Welches rhetorische Mittel steckt darin?', ['die Personifikation', 'die Hyperbel', 'die Ellipse'], 'Wer kann eigentlich schlafen und atmen?'),

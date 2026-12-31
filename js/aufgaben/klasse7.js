@@ -4,7 +4,7 @@
 import { zufall, mische, nimm, waehle, optionen } from './zufall.js';
 import { hilfsverbForm, praeteritum, rahmenSatz, PRONOMEN } from './saetze.js';
 import {
-  PASSIV, IRREAL, GEDACHT, KONJ2, INDIREKT, REDE_UM, DASS, DASS_MERKE, HAUPT, NEBEN, KONJUNKTION, KONJ_SINN, KOMMA, KOMMA_LUECKE,
+  PASSIV, ZUSTAND, VERBPAARE, PRAEP_OBJEKT, IRREAL, GEDACHT, KONJ2, INDIREKT, REDE_UM, DASS, DASS_MERKE, HAUPT, NEBEN, KONJUNKTION, KONJ_SINN, KOMMA, KOMMA_LUECKE,
   ADV, ADV_SAETZE, ADV_KARTEN, ATTR, ATTR_WIE, ATTR_SAETZE, MIT_ATTR, OHNE_ATTR, ATTR_KARTEN, ATTR_ADV, RELATIV, ZEITFOLGE,
 } from './klasse7-saetze.js';
 
@@ -80,12 +80,21 @@ export const KLASSE7 = {
       const m = z.wasM === 'm', r = m ? 'wurden' : 'wurde', satz = passivSatz(z, 'Präteritum');
       return { ...basis, format, frage: 'Setze den Passivsatz ins Präteritum.', satz: satz.replace(r, '___'), optionen: mische([r, m ? 'werden' : 'wird', m ? 'würden' : 'würde', 'worden'], rng), richtig: r, merke: `${ws.regelText('passiv-zeit')} Richtig: ${satz}` };
     }
+    if (rng() < 0.4) {
+      const s = waehle(ZUSTAND, (x) => 'pz:' + x.satz, ctx);
+      return { format: 'auswahl', frage: 'Vorgang oder Zustand? Achte auf „werden“ und „sein“.', text: s.satz, optionen: ['Vorgangspassiv', 'Zustandspassiv'], richtig: s.art === 'v' ? 'Vorgangspassiv' : 'Zustandspassiv',
+        wort: 'pz:' + s.satz, regel: 'passiv-zustand', merke: `${ws.regelText('passiv-zustand')}${/worden/.test(s.satz) ? ' „Worden“ zeigt das Vorgangspassiv im Perfekt.' : ''}` };
+    }
     const alle = ['Präsens', 'Präteritum', 'Perfekt', 'Futur I'], zeit = zufall(alle, rng);
     return { ...basis, format: 'auswahl', frage: 'In welcher Zeitform steht der Passivsatz?', text: passivSatz(z, zeit), optionen: alle, richtig: zeit, merke: `Hier: ${zeit}. ${ws.regelText('passiv-zeit')}` };
   },
 
   zeiten(stufe, format, ctx) {
     const { ws, rng } = ctx;
+    if (stufe >= 2 && format === 'luecke' && rng() < 0.35) {
+      const z = waehle(VERBPAARE, (x) => 'zp:' + x.satz, ctx);
+      return { format, frage: 'Welche Form im Präteritum passt?', satz: z.satz, optionen: mische([z.r, z.f1, z.f2], rng), richtig: z.r, wort: 'zp:' + z.satz, regel: 'zeiten-paare', merke: `${z.merke} Richtig: ${eingesetzt(z.satz, z.r)}` };
+    }
     if (stufe === 3 && format === 'luecke') {
       const z = waehle(ZEITFOLGE, (x) => 'z:' + x.satz, ctx);
       return { format, frage: 'Welche Form passt zur Zeitenfolge?', satz: z.satz, optionen: mische([z.r, z.f1, z.f2], rng), richtig: z.r, wort: 'z:' + z.satz, regel: 'zeiten-folge', merke: `${ws.regelText('zeiten-folge')} Richtig: ${eingesetzt(z.satz, z.r)}` };
@@ -167,7 +176,7 @@ export const KLASSE7 = {
   nebensatz(stufe, format, ctx) {
     const { ws, rng } = ctx;
     if (stufe === 1 && format === 'sortieren') {
-      const i = mische([0, 1, 2, 3, 4, 5], rng);
+      const i = mische(HAUPT.map((_, k) => k), rng);
       return { format, frage: 'Hauptsatz oder Nebensatz? Achte auf die Stellung des Verbs.', kisten: kisten({ haupt: 'Hauptsatz', neben: 'Nebensatz' }), wort: 'n:' + NEBEN[i[0]], regel: 'neben-verb', merke: ws.regelText('neben-verb'),
         karten: mische([...i.slice(0, 2).map((k) => ({ text: NEBEN[k], kiste: 'neben' })), ...i.slice(2, 4).map((k) => ({ text: HAUPT[k], kiste: 'haupt' }))], rng) };
     }
@@ -196,6 +205,11 @@ export const KLASSE7 = {
       const karten = arten.flatMap((a) => nimm(ADV_KARTEN[a], je, rng).map((text) => ({ text, kiste: a })));
       return { format, frage: 'Was gibt die adverbiale Bestimmung an?', kisten: arten.map((a) => ({ id: a, name: ADV[a].kurz })), karten: mische(karten, rng), wort: 'a:' + karten[0].text,
         regel: 'adv-fragen', merke: arten.map((a) => `${ADV[a].kurz}: ${ADV[a].frage}`).join(' ') };
+    }
+    if (stufe === 3 && format === 'auswahl') {
+      const z = waehle(PRAEP_OBJEKT, (x) => 'po:' + x.satz, ctx), o = z.art === 'o';
+      return { format, frage: 'Was ist der markierte Teil? Lässt sich die Präposition austauschen?', text: markiert(z.satz), optionen: ['Präpositionalobjekt', 'adverbiale Bestimmung'], richtig: o ? 'Präpositionalobjekt' : 'adverbiale Bestimmung', wort: 'po:' + z.satz, regel: 'adv-objekt',
+        merke: o ? `Das Verb verlangt genau diese Präposition: „${z.probe}“. Es ist ein Präpositionalobjekt.` : `Die Präposition lässt sich austauschen: ${z.probe}. Es ist eine adverbiale Bestimmung.` };
     }
     const art = zufall(stufe === 1 ? ['T', 'L'] : ['T', 'L', 'M', 'K'], rng);
     const s = waehle(ADV_SAETZE.filter((x) => x.some((g) => g.art === art)), (x) => 'a:' + satz(x), ctx), g = s.find((x) => x.art === art);

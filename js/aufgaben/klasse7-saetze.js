@@ -24,6 +24,22 @@ export const PASSIV = tabelle(`
   Faelith|Faelith|sieht|sah|gesehen|sehen||die Späher|m
   Die Späherin|der Späherin|öffnet|öffnete|geöffnet|öffnen||die Truhe|`,
 ['wer', 'von', 'praes', 'praet', 'part', 'inf', 'werM', 'was', 'wasM']);
+// v: Vorgangspassiv (werden), z: Zustandspassiv (sein)
+export const ZUSTAND = tabelle(`
+  v|Das Tor wird geschlossen.
+  z|Das Tor ist geschlossen.
+  v|Der Brief wird versiegelt.
+  z|Der Brief ist versiegelt.
+  v|Die Brücke wurde gesperrt.
+  z|Die Brücke war gesperrt.
+  v|Die Pferde werden gesattelt.
+  z|Die Pferde sind gesattelt.
+  v|Der Tisch wurde gedeckt.
+  z|Der Tisch war gedeckt.
+  v|Der Schatz ist vergraben worden.
+  z|Der Schatz ist unter der Eiche vergraben.
+  v|Die Truhe ist geöffnet worden.
+  z|Die Truhe ist seit gestern geöffnet.`, ['art', 'satz']);
 
 // Konjunktiv II: nur gedacht (r: richtig, f1 und f2: falsch)
 export const IRREAL = tabelle(`
@@ -93,6 +109,12 @@ export const REDE_UM = tabelle(`
   Die Wache sagt: „Ich sehe nichts.“|Die Wache sagt, sie sehe nichts.|Die Wache sagt, ich sehe nichts.|Die Wache sagt, sie sah nichts.
   Eadrun ruft: „Mein Pferd kann nicht mehr.“|Eadrun ruft, ihr Pferd könne nicht mehr.|Eadrun ruft, mein Pferd könne nicht mehr.|Eadrun ruft, ihr Pferd konnte nicht mehr.
   Der Händler sagt: „Ich komme aus dem Süden.“|Der Händler sagt, er komme aus dem Süden.|Der Händler sagt, ich komme aus dem Süden.|Der Händler sagt, er kam aus dem Süden.
+  Theron sagt: „Ich finde meinen Stab nicht.“|Theron sagt, er finde seinen Stab nicht.|Theron sagt, er finde meinen Stab nicht.|Theron sagt, er fand seinen Stab nicht.
+  Die Köchin ruft: „Das Essen ist fertig!“|Die Köchin ruft, das Essen sei fertig.|Die Köchin ruft, das Essen ist fertig.|Die Köchin ruft, das Essen war fertig.
+  Der Zwerg sagt: „Ich habe den Gang gegraben.“|Der Zwerg sagt, er habe den Gang gegraben.|Der Zwerg sagt, ich habe den Gang gegraben.|Der Zwerg sagt, er grabe den Gang.
+  Faelith sagt: „Der Fluss wird steigen.“|Faelith sagt, der Fluss werde steigen.|Faelith sagt, der Fluss wird steigen.|Faelith sagt, der Fluss sei gestiegen.
+  Der Müller fragt: „Wer hilft mir?“|Der Müller fragt, wer ihm helfe.|Der Müller fragt, wer mir helfe.|Der Müller fragt, wer ihm half.
+  Eadrun fragt: „Ist der Weg frei?“|Eadrun fragt, ob der Weg frei sei.|Eadrun fragt, dass der Weg frei sei.|Eadrun fragt, ob der Weg frei war.
   Der Bote sagt: „Ich brauche Wasser.“|Der Bote sagt, er brauche Wasser.|Der Bote sagt, ich brauche Wasser.|Der Bote sagt, sie brauchten Wasser.`, ['direkt', 'r', 'f1', 'f2']);
 
 // das oder dass. art: k = Konjunktion, a = Artikel, r = Relativpronomen, d = Demonstrativpronomen
@@ -167,8 +189,10 @@ export const DASS_MERKE = {
 };
 
 // Nebensätze und Kommas
-export const HAUPT = ['es ist kalt', 'Borga hat Zeit', 'wir haben Hunger', 'der Ork ist weg', 'das Tor ist zu', 'sie ruft laut'];
-export const NEBEN = ['weil es kalt ist', 'obwohl Borga Zeit hat', 'wenn wir Hunger haben', 'dass der Ork weg ist', 'bis das Tor zu ist', 'ob sie laut ruft'];
+export const HAUPT = ['es ist kalt', 'Borga hat Zeit', 'wir haben Hunger', 'der Ork ist weg', 'das Tor ist zu', 'sie ruft laut',
+  'darum schweigt der Bote', 'gestern kam ein Brief', 'trotzdem reitet er los', 'im Wald brennt Licht', 'nun ruht das Heer', 'dort steht ein Turm'];
+export const NEBEN = ['weil es kalt ist', 'obwohl Borga Zeit hat', 'wenn wir Hunger haben', 'dass der Ork weg ist', 'bis das Tor zu ist', 'ob sie laut ruft',
+  'warum der Bote schweigt', 'nachdem ein Brief kam', 'bevor er losreitet', 'wo ein Licht brennt', 'während das Heer ruht', 'der am Turm steht'];
 export const KONJUNKTION = tabelle(`
   Die Reiter rasten|weil|der Nebel dicht ist|damit|ob
   Borga arbeitet weiter|obwohl|sie sehr müde ist|damit|ob
@@ -213,6 +237,14 @@ export const KOMMA_LUECKE = tabelle(`
   Die Eule kennt einen Weg___ den sonst niemand kennt.|j|Hier beginnt ein Relativsatz.
   Eadrun ist schneller___ als der Wind.|n|Nach „als“ folgt nur ein Vergleich ohne Verb.
   Eadrun ist schneller___ als alle dachten.|j|Nach „als“ folgt ein Nebensatz mit dem Verb „dachten“.
+  Eadrun sattelt das Pferd___ um nach Norden zu reiten.|j|Mit „um“ beginnt eine Infinitivgruppe. Man trennt sie mit Komma ab.
+  Die Wache hat vergessen___ das Tor zu schließen.|j|„Das Tor zu schließen“ ist eine Infinitivgruppe. Man trennt sie mit Komma ab.
+  Theron___ der alte Zauberer, schweigt.|j|Hier beginnt eine Apposition. Sie steht zwischen zwei Kommas.
+  Trotz der Kälte___ schlafen die Zwerge draußen.|n|„Trotz der Kälte“ ist ein Satzglied ohne Verb, kein Nebensatz.
+  Wir nehmen entweder das Boot___ oder die Brücke.|n|Verbindet „entweder … oder“ nur Satzteile, steht kein Komma.
+  Kommst du mit___ Borga?|j|Die Anrede trennt man mit einem Komma ab.
+  Die Brücke ist nicht alt___ sondern neu.|j|Vor „sondern“ steht immer ein Komma.
+  Während des Essens___ erzählt die Wirtin Geschichten.|n|„Während des Essens“ ist ein Satzglied ohne Verb, kein Nebensatz.
   Der Ork ist so stark___ wie ein Bär.|n|Nach „wie“ folgt nur ein Vergleich ohne Verb.`, ['satz', 'komma', 'merke']);
 
 // Adverbiale Bestimmungen. Satzglieder durch | getrennt, T: Zeit, L: Ort, M: Art und Weise, K: Grund
@@ -317,6 +349,12 @@ export const RELATIV = tabelle(`
   Die Burg, ___ auf dem Hügel steht, ist sehr alt.|die|der|das
   Der Ork, ___ der Helm gehört, sucht ihn überall.|dem|den|der
   Der Zauberer, ___ Stab zerbrochen ist, flucht.|dessen|dem|deren
+  Der Turm, in ___ das Licht brennt, gehört einer Hexe.|dem|den|der
+  Die Mine, durch ___ wir gehen, ist verlassen.|die|der|den
+  Die Freunde, mit ___ Borga reist, sind mutig.|denen|den|die
+  Die Elfe, ___ Lied alle kennen, verlässt den Wald.|deren|dessen|der
+  Der Drache, ___ die Zwerge fürchten, schläft.|den|dem|der
+  Das Dorf, aus ___ der Bote kommt, liegt am Meer.|dem|das|den
   Das Pferd, ___ Eadrun reitet, ist schnell.|das|dass|dem`, ['satz', 'r', 'f1', 'f2']);
 
 // Zeitenfolge
@@ -328,4 +366,42 @@ export const ZEITFOLGE = tabelle(`
   Als wir ankamen, ___ die Orks die Brücke schon zerstört.|hatten|haben|waren
   In hundert Jahren ___ niemand mehr von der Schlacht sprechen.|wird|wurde|ist
   Theron war müde, weil er die ganze Nacht gelesen ___.|hatte|hat|war
+  Sobald der Regen aufgehört ___, brachen sie auf.|hatte|hat|war
+  Nachdem die Wache das Tor geöffnet hat, ___ die Händler in die Stadt.|gehen|gingen|gegangen
+  Der Bote war erschöpft, weil er zu schnell gelaufen ___.|war|ist|hatte
+  Morgen um diese Zeit ___ wir das Gebirge überquert haben.|werden|wurden|sind
   Bis zum Abend ___ Borga den Helm fertiggestellt haben.|wird|wurde|hat`, ['satz', 'r', 'f1', 'f2']);
+
+// Verben mit zwei Reihen von Formen: etwas hängen (hängte), irgendwo hängen (hing)
+export const VERBPAARE = tabelle(`
+  Borga ___ gestern den Helm an den Haken.|hängte|hing|hang|Jemand hängt etwas auf: hängte, gehängt.
+  Der Helm ___ gestern am Haken.|hing|hängte|hang|Etwas hängt irgendwo: hing, gehangen.
+  Das Feuer ___ mitten in der Nacht.|erlosch|löschte|erlöschte|Das Feuer geht von selbst aus: erlosch, erloschen.
+  Die Wache ___ gestern das Feuer.|löschte|erlosch|losch|Jemand löscht etwas: löschte, gelöscht.
+  Der Ork ___ gestern vor der Eule.|erschrak|erschreckte|erschrakte|Man erschrickt selbst: erschrak, erschrocken.
+  Die Eule ___ gestern den Ork.|erschreckte|erschrak|erschrakte|Man erschreckt einen anderen: erschreckte, erschreckt.
+  Die Künstlerin ___ damals ein großes Werk.|schuf|schaffte|schuff|„Schaffen“ heißt hier „neu gestalten“: schuf, geschaffen.
+  Der Bote ___ den Weg gestern in zwei Stunden.|schaffte|schuf|schafft|„Schaffen“ heißt hier „fertig werden“: schaffte, geschafft.
+  Der Brief ___ gestern auf dem Tisch.|lag|legte|liegte|Etwas liegt irgendwo: lag, gelegen.
+  Theron ___ den Brief gestern auf den Tisch.|legte|lag|liegte|Jemand legt etwas hin: legte, gelegt.
+  Das Schiff ___ damals im Sturm.|sank|senkte|sinkte|Etwas sinkt: sank, gesunken.
+  Der Ritter ___ gestern die Lanze.|senkte|sank|sinkte|Jemand senkt etwas: senkte, gesenkt.`, ['satz', 'r', 'f1', 'f2', 'merke']);
+// Präpositionalobjekt (o, mit Verb und fester Präposition) oder adverbiale Bestimmung (a, mit Tauschprobe)
+export const PRAEP_OBJEKT = tabelle(`
+  o|Theron wartet {auf den Boten}.|warten auf
+  a|Theron wartet {auf der Mauer}.|auf der Mauer, hinter der Mauer
+  o|Eadrun denkt {an ihr Pferd}.|denken an
+  a|Das Seil hängt {an der Wand}.|an der Wand, neben der Wand
+  o|Borga freut sich {über das Lob}.|sich freuen über
+  a|Der Adler kreist {über dem Tal}.|über dem Tal, in dem Tal
+  o|Die Zwerge streiten {um das Gold}.|streiten um
+  a|Die Kinder laufen {um den Brunnen}.|um den Brunnen, zu dem Brunnen
+  o|Der Ork fürchtet sich {vor der Eule}.|sich fürchten vor
+  a|Der Ork schläft {vor der Höhle}.|vor der Höhle, in der Höhle
+  o|Die Elfen glauben {an den alten Zauber}.|glauben an
+  a|Der Bote kommt {nach dem Essen}.|nach dem Essen, vor dem Essen
+  o|Der Riese fragt {nach dem Weg}.|fragen nach
+  a|Die Katze schläft {auf dem Ofen}.|auf dem Ofen, unter dem Ofen
+  o|Der König verlässt sich {auf die Wache}.|sich verlassen auf
+  a|Die Boten treffen sich {in der Mühle}.|in der Mühle, vor der Mühle
+  o|Faelith kümmert sich {um den Verletzten}.|sich kümmern um`, ['art', 'satz', 'probe']);

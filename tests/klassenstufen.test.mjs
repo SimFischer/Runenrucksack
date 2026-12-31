@@ -9,6 +9,7 @@ import { runenStufe } from '../js/runen.js';
 import { PASSIV, KOMMA, DASS, ATTR_SAETZE, KONJ_SINN, KONJUNKTION } from '../js/aufgaben/klasse7-saetze.js';
 import { aktivSatz, passivSatz } from '../js/aufgaben/klasse7.js';
 import { MITTEL, MITTEL_BEISPIELE, KOMMA_SAETZE } from '../js/aufgaben/oberstufe-saetze.js';
+import { GROSS_KLEIN, GROSS_KLEIN_MERKE, GETRENNT, SCHWIERIG } from '../js/aufgaben/schreiben-saetze.js';
 import { kommaFassungen } from '../js/aufgaben/oberstufe.js';
 import { seededRng } from '../js/logic.js';
 
@@ -61,6 +62,22 @@ test('Oberstufe: sieben eigene Themen, jede Aufgabe ist vollständig und eindeut
   const namen = MITTEL.map((m) => m.name);
   for (const m of namen) assert.ok(MITTEL_BEISPIELE.some((b) => b.name === m), m);
   for (const b of MITTEL_BEISPIELE) for (const n of [b.name, ...b.nicht.split(';').filter(Boolean)]) assert.ok(namen.includes(n), n);
+});
+
+test('Klasse 7 und 8 und die neuen Rechtschreibthemen: jede Aufgabe ist vollständig und eindeutig', () => {
+  for (const id of ['grossfaelle', 'getrennt', 'schwierig']) assert.ok(ids(7).includes(id) && ids(11).includes(id) && !ids(5).includes(id), id);
+  for (const t of THEMEN.themen.filter((x) => minStufe(x, 7))) t.stufen.forEach((s, i) => s.formate.forEach((format) => {
+    for (let seed = 1; seed <= 60; seed++) {
+      const a = erzeugeInhalt(THEMEN, t.id, i + 1, { ws: WS, rng: seededRng(seed), felder: [], benutzt: new Set() }, format), wo = `${t.id} ${i + 1} ${format}: ${JSON.stringify(a)}`;
+      assert.ok(t.regeln.some((r) => r.id === a.regel) && !/undefined|___|[{}|]/.test(a.merke), wo);
+      if (a.optionen) assert.equal(new Set(a.optionen).size, a.optionen.length, wo);
+      if (a.richtig !== undefined && a.optionen) assert.ok(a.optionen.includes(a.richtig), wo);
+    }
+  }));
+  for (const z of [...GROSS_KLEIN, ...GETRENNT, ...SCHWIERIG]) assert.ok(z.satz.split('___').length === 2 && /[.!?]$/.test(z.satz), z.satz);
+  for (const z of [...GROSS_KLEIN, ...SCHWIERIG]) assert.ok(/___( |[.!?]$)/.test(z.satz), 'Im Format fehler darf kein Komma am Wort hängen: ' + z.satz);
+  for (const z of GROSS_KLEIN) assert.ok(GROSS_KLEIN_MERKE[z.art], z.satz);
+  for (const z of GETRENNT) assert.ok('gz'.includes(z.r) && z.g.replace(' ', '').toLowerCase() === z.z.toLowerCase(), z.satz);
 });
 
 test('Einstellungen der Lehrkraft gelten auch in Klasse 7 und 8', () => {

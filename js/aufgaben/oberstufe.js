@@ -3,7 +3,7 @@
 // Jede Funktion: (stufe, format, ctx) → Inhalt, wie in themen.js.
 import { zufall, mische, nimm, waehle, optionen } from './zufall.js';
 import {
-  MITTEL, MITTEL_BEISPIELE, BILD_KARTEN, ADVERBIAL, ADV_SINN, KONJ_KARTEN, GLIEDSATZ, STILWECHSEL, VERB_NOMEN, STIL_KARTEN, GEFUEGE,
+  MITTEL, MITTEL_BEISPIELE, BILD_KARTEN, ADVERBIAL, ADV_SINN, ADV_AUCH, KONJ_KARTEN, GLIEDSATZ, STILWECHSEL, VERB_NOMEN, STIL_KARTEN, GEFUEGE,
   INDIREKT_11, FORM_KARTEN, UMFORMEN, KOMMA_11, KOMMA_SAETZE, FREMD, SCHREIBUNG, STIL,
 } from './oberstufe-saetze.js';
 
@@ -54,7 +54,7 @@ export const OBERSTUFE = {
         wort: 'g:' + z.satz, regel: 'gefuege-funktion', merke: `${z.probe} ${ws.regelText('gefuege-funktion')}` };
     }
     const z = waehle(aufStufe(ADVERBIAL, stufe), (x) => 'g:' + x.satz, ctx);
-    return { format: 'auswahl', frage: 'Was für ein Adverbialsatz ist markiert?', text: markiert(z.satz), optionen: optionen(z.art, stufe === 1 ? [...new Set(aufStufe(ADVERBIAL, 1).map((x) => x.art))] : Object.keys(ADV_SINN), rng), richtig: z.art,
+    return { format: 'auswahl', frage: 'Was für ein Adverbialsatz ist markiert?', text: markiert(z.satz), optionen: optionen(z.art, stufe === 1 ? [...new Set(aufStufe(ADVERBIAL, 1).map((x) => x.art))] : Object.keys(ADV_SINN).filter((a) => a !== ADV_AUCH[z.art]), rng), richtig: z.art,
       wort: 'g:' + z.satz, regel: 'gefuege-sinn', merke: `${z.art} bedeutet: Der Nebensatz gibt ${ADV_SINN[z.art]} an.` };
   },
 

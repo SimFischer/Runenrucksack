@@ -22,21 +22,21 @@ export const ITEM_THEMEN_TUTORIAL = { nomen: ['mehrzahl', 'artikel'], kompositum
 // Klasse 7 und 8: dieselben Gegenstände, andere Themen
 export const ITEM_THEMEN_7 = {
   nomen: ['attribute', 'faelle'],
-  kompositum: ['attribute', 'grossklein'],
+  kompositum: ['attribute', 'getrennt', 'grossfaelle'],
   verb: ['passiv', 'zeiten', 'konjunktiv'],
   rune: ['adverbiale', 'attribute'],
   siegel: ['faelle', 'dass'],
-  ork: ['dass', 'faelle', 'grossklein'],
+  ork: ['dass', 'faelle', 'grossklein', 'grossfaelle', 'schwierig'],
 };
 
 // Oberstufe
 export const ITEM_THEMEN_11 = {
   nomen: ['fremdwort', 'stilmittel'],
-  kompositum: ['nominalstil', 'fremdwort'],
+  kompositum: ['nominalstil', 'fremdwort', 'getrennt'],
   verb: ['indirekt', 'satzgefuege'],
   rune: ['stilmittel', 'stil'],
   siegel: ['satzgefuege', 'nominalstil'],
-  ork: ['komma', 'stil', 'dass', 'grossklein'],
+  ork: ['komma', 'stil', 'dass', 'grossklein', 'grossfaelle', 'schwierig'],
 };
 const itemThemen = (klasse) => (klasse >= 11 ? ITEM_THEMEN_11 : klasse >= 7 ? ITEM_THEMEN_7 : ITEM_THEMEN);
 
@@ -44,7 +44,7 @@ const itemThemen = (klasse) => (klasse >= 11 ? ITEM_THEMEN_11 : klasse >= 7 ? IT
 // welcher Klassenstufe vorkommt: klassen { "5": 1, "7": 2 }. Ohne Angabe gehört es nur zu Klasse 5 und 6.
 export const KLASSENSTUFEN = [
   { id: 5, name: 'Klasse 5 und 6', text: 'Fälle, Satzglieder, Satzgefüge, Zeitformen, Pronomen, Rechtschreibung' },
-  { id: 7, name: 'Klasse 7 und 8', text: 'Aktiv und Passiv, Zeitformen, Konjunktiv, das oder dass, Kommas' },
+  { id: 7, name: 'Klasse 7 und 8', text: 'Aktiv und Passiv, Zeitformen, Konjunktiv, Kommas, Rechtschreibung' },
   { id: 11, name: 'Oberstufe', text: 'Rhetorische Mittel, Satzgefüge, Nominalstil, indirekte Rede, Fremdwörter' },
 ];
 export const STANDARD_KLASSE = 5;

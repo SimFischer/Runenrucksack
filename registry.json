@@ -763,6 +763,21 @@
   "regel:strategie-verlaengern",
   "regel:strategie-zerlegen",
   "regel:strategie-ableiten",
-  "regel:strategie-merken"
+  "regel:strategie-merken",
+  "regel:passiv-zustand",
+  "regel:zeiten-paare",
+  "regel:adv-objekt",
+  "thema:grossfaelle",
+  "regel:fall-verblasst",
+  "regel:fall-nomen",
+  "regel:fall-name",
+  "thema:getrennt",
+  "regel:getrennt-verb",
+  "regel:getrennt-fest",
+  "regel:getrennt-sinn",
+  "thema:schwierig",
+  "regel:schwer-paare",
+  "regel:schwer-fremd",
+  "regel:schwer-merken"
  ]
 }

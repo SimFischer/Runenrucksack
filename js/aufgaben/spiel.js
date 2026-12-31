@@ -39,6 +39,7 @@ export const REGEL_GRUPPE = {
   grossklein: 'rechtschreibung', wortarten: 'wortarten', satzglieder: 'satzglieder', rede: 'rede', wortfelder: 'wortfelder',
   passiv: 'personalform', konjunktiv: 'personalform', zeiten: 'praeteritum', dass: 'rechtschreibung', nebensatz: 'satzglieder', adverbiale: 'satzglieder', attribute: 'satzglieder',
   stilmittel: 'wortfelder', fremdwort: 'wortfelder', satzgefuege: 'satzglieder', nominalstil: 'satzglieder', indirekt: 'personalform', komma: 'rechtschreibung', stil: 'rechtschreibung',
+  grossfaelle: 'rechtschreibung', getrennt: 'rechtschreibung', schwierig: 'rechtschreibung',
 };
 
 // Eine Aufgabe auswählen (oder einen fertigen Inhalt nehmen) und stellen.

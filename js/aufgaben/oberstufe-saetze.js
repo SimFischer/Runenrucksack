@@ -5,7 +5,7 @@ const tabelle = (text, felder) => zeilen(text).map((z) => Object.fromEntries(z.s
 
 // Rhetorische Mittel: Stufe, Name, kurze Erklärung
 export const MITTEL = tabelle(`
-  1|Vergleich|Bild mit „wie“ oder „als ob“
+  1|Vergleich|Bild mit „wie“ oder „als“
   1|Metapher|Bild ohne „wie“
   1|Personifikation|Dinge handeln wie Menschen
   1|Alliteration|gleicher Anlaut
@@ -20,6 +20,9 @@ export const MITTEL = tabelle(`
   2|Ironie|Gegenteil des Gemeinten
   2|Oxymoron|Widerspruch in einem Begriff
   2|Litotes|Verneinung des Gegenteils
+  2|Neologismus|neu gebildetes Wort
+  2|Epipher|gleiches Satzende
+  2|Tautologie|zwei Wörter, dieselbe Bedeutung
   3|Chiasmus|Überkreuzstellung
   3|Paradoxon|scheinbarer Widerspruch
   3|Pleonasmus|überflüssiger Zusatz
@@ -31,6 +34,7 @@ export const MITTEL = tabelle(`
 // Name, Beispiel, andere Mittel, die man hier auch vertreten könnte (kommen nicht als falsche Antwort vor)
 export const MITTEL_BEISPIELE = tabelle(`
   Vergleich|Der Drache schnaubt wie ein alter Blasebalg.|
+  Vergleich|Das Tor ist härter als jeder Drachenzahn.|Hyperbel
   Vergleich|Eadrun reitet schnell wie der Wind.|Hyperbel
   Metapher|Seine Worte waren Pfeile.|Hyperbel
   Metapher|Die alte Königin steht im Herbst ihres Lebens.|
@@ -48,7 +52,7 @@ export const MITTEL_BEISPIELE = tabelle(`
   Antithese|Der Einband ist alt, der Inhalt ist neu.|Parallelismus
   Antithese|Sein Geist ist stark, doch sein Körper ist schwach.|Parallelismus
   Ellipse|Je früher der Aufbruch, desto besser.|Parallelismus;Antithese
-  Ellipse|Ende gut, alles gut.|Parallelismus;Antithese
+  Ellipse|Ende gut, alles gut.|Parallelismus;Antithese;Epipher
   Klimax|Erst ein Funke, dann eine Flamme, dann ein Flächenbrand.|Ellipse;Parallelismus
   Klimax|Der Wiederaufbau dauert Wochen, Monate, ja Jahre.|Ellipse
   Euphemismus|Der alte König ist sanft entschlafen.|
@@ -59,9 +63,18 @@ export const MITTEL_BEISPIELE = tabelle(`
   Oxymoron|Es war ein bittersüßer Abschied.|Antithese
   Litotes|Der Plan ist nicht übel.|Euphemismus;Ironie
   Litotes|Borga ist keine schlechte Schmiedin.|Euphemismus;Ironie
+  Neologismus|Der Riese ist ein echter Bergverschieber.|Hyperbel
+  Neologismus|Nach dem Fest waren alle völlig übertanzt.|Hyperbel;Euphemismus
+  Neologismus|Heute ist wieder ein richtiger Drachentag.|Ironie
+  Epipher|Der Rat ist müde. Die Wache ist müde. Das ganze Land ist müde.|Parallelismus;Klimax
+  Epipher|Er wollte Gold. Sie hatten Gold. Am Ende blieb nur Gold.|Parallelismus;Klimax
+  Tautologie|Die Stadt lag still und leise im Mondlicht.|
+  Tautologie|Nie und nimmer gibt die Königin auf.|
+  Tautologie|Das Versprechen gilt für immer und ewig.|
   Parallelismus|Die Zwerge graben im Berg, die Elfen singen im Wald.|Antithese
   Parallelismus|Das Tor war verschlossen, die Brücke war zerstört.|Antithese;Klimax
-  Chiasmus|Groß war die Not, die Hilfe war klein.|
+  Chiasmus|Groß war die Not, die Hilfe war klein.|Asyndeton
+  Chiasmus|Kurz ist die Nacht, der Weg ist lang.|Asyndeton
   Chiasmus|Er liebte den Frieden, den Kampf hasste er.|Asyndeton
   Paradoxon|Ich weiß, dass ich nichts weiß.|
   Paradoxon|Je mehr er trank, desto durstiger wurde er.|
@@ -73,7 +86,7 @@ export const MITTEL_BEISPIELE = tabelle(`
   Pars pro toto|Die Truppe zählte hundert Köpfe.|Metonymie
   Metonymie|Ganz Aldamar jubelt über den Sieg.|Pars pro toto
   Metonymie|Nach dem Essen tranken sie noch ein Glas.|Pars pro toto
-  Asyndeton|Die Reiter kamen, kämpften, siegten.|
+  Asyndeton|Die Reiter kamen, kämpften, siegten.|Klimax
   Asyndeton|Helme, Schilde, Speere lagen im Staub.|
   Polysyndeton|Es regnet und stürmt und donnert und blitzt.|
   Polysyndeton|Sie hatten weder Brot noch Wasser noch Feuer.|`, ['name', 'satz', 'nicht']);
@@ -104,12 +117,25 @@ export const ADVERBIAL = tabelle(`
   3|Modalsatz|Sie öffnete das Schloss, {indem sie die Rune berührte}.
   3|Modalsatz|Er schützte seine Freunde, {indem er schwieg}.
   3|Adversativsatz|Borga liebt den Lärm, {wohingegen Faelith die Stille sucht}.
+  3|Adversativsatz|Der Norden hungert, {während der Süden im Überfluss lebt}.
+  3|Komparativsatz|Der Kampf dauerte länger, {als alle gedacht hatten}.
+  3|Komparativsatz|Sie ritt davon, {als ob Wölfe sie jagten}.
+  3|Lokalsatz|{Wo einst der Palast stand}, wächst heute Gras.
+  3|Lokalsatz|Sie bauten das Lager, {wo der Fluss sich teilt}.
+  3|Konsekutivsatz|Er sprach so leise, {dass ihn niemand verstand}.
+  3|Modalsatz|{Ohne dass es jemand merkte}, verließ er den Saal.
+  3|Konditionalsatz|{Bricht der Damm}, ist die Stadt verloren.
+  3|Konzessivsatz|{So klug er auch ist}, dieses Rätsel löst er nicht.
+  3|Finalsatz|Er verbarg die Karte, {auf dass niemand sie finde}.
+  3|Kausalsatz|Sie misstraut ihm, {zumal er schon einmal log}.
   3|Konditionalsatz|{Hätte er gewartet}, wäre die Falle leer geblieben.
   3|Konzessivsatz|{Wenngleich er alt ist}, führt er das Heer selbst.`, ['stufe', 'art', 'satz']);
 export const ADV_SINN = {
   Kausalsatz: 'den Grund', Konditionalsatz: 'die Bedingung', Konzessivsatz: 'einen Gegengrund', Finalsatz: 'die Absicht', Temporalsatz: 'die Zeit',
-  Konsekutivsatz: 'die Folge', Modalsatz: 'die Art und Weise', Adversativsatz: 'einen Gegensatz',
+  Konsekutivsatz: 'die Folge', Modalsatz: 'die Art und Weise', Adversativsatz: 'einen Gegensatz', Komparativsatz: 'einen Vergleich', Lokalsatz: 'den Ort',
 };
+// Diese Bezeichnung wäre hier auch vertretbar und kommt darum nicht als falsche Antwort vor
+export const ADV_AUCH = { Komparativsatz: 'Modalsatz', Adversativsatz: 'Temporalsatz' };
 export const KONJ_KARTEN = {
   Grund: ['weil', 'zumal'], Bedingung: ['falls', 'sofern'], Gegengrund: ['obwohl', 'obgleich'], Zeit: ['nachdem', 'sobald'], Absicht: ['damit', 'um … zu'],
 };
@@ -125,6 +151,10 @@ export const GLIEDSATZ = tabelle(`
   Attributsatz|Der Brief, {den Theron fand}, war gefälscht.|Was für ein Brief?
   Attributsatz|Die Hoffnung, {dass Hilfe kommt}, bleibt.|Welche Hoffnung?
   Attributsatz|Die Frage, {ob der Krieg nötig war}, blieb offen.|Welche Frage?
+  Subjektsatz|Es ist unklar, {wer den Brief geschrieben hat}.|Wer oder was ist unklar? „Es“ ist nur der Platzhalter.
+  Objektsatz|{Ob die Mauer hält}, bezweifelt der Rat.|Wen oder was bezweifelt der Rat?
+  Attributsatz|Der Gedanke, {dass sie versagt hat}, quält sie.|Welcher Gedanke?
+  Adverbialsatz|{Obwohl er lügt}, glauben ihm alle.|Trotz welchen Umstands glauben ihm alle?
   Adverbialsatz|{Als der Mond aufging}, brach das Heer auf.|Wann brach das Heer auf?
   Adverbialsatz|Die Glocke läutet, {falls der Damm bricht}.|Unter welcher Bedingung läutet die Glocke?
   Adverbialsatz|Sie schweigt, {weil sie ihr Wort gab}.|Warum schweigt sie?`, ['art', 'satz', 'probe']);
@@ -138,7 +168,11 @@ export const STILWECHSEL = tabelle(`
   Bevor die Sonne aufging, ritten sie los.|Vor Sonnenaufgang ritten sie los.|Bei Sonnenaufgang ritten sie los.|Nach Sonnenaufgang ritten sie los.|Als|Weil
   Damit die Stadt geschützt ist, baut man Mauern.|Zum Schutz der Stadt baut man Mauern.|Trotz des Schutzes der Stadt baut man Mauern.|Nach dem Schutz der Stadt baut man Mauern.|Obwohl|Seit
   Wenn Gefahr droht, läutet die Glocke.|Bei drohender Gefahr läutet die Glocke.|Trotz drohender Gefahr läutet die Glocke.|Vor drohender Gefahr läutet die Glocke.|Obwohl|Bevor
-  Indem sie hart arbeitete, wurde sie Meisterin.|Durch harte Arbeit wurde sie Meisterin.|Trotz harter Arbeit wurde sie Meisterin.|Vor harter Arbeit wurde sie Meisterin.|Obwohl|Bevor`, ['verbal', 'nominal', 'n1', 'n2', 'k1', 'k2']);
+  Indem sie hart arbeitete, wurde sie Meisterin.|Durch harte Arbeit wurde sie Meisterin.|Trotz harter Arbeit wurde sie Meisterin.|Vor harter Arbeit wurde sie Meisterin.|Obwohl|Bevor
+  Weil er krank war, blieb er im Turm.|Wegen seiner Krankheit blieb er im Turm.|Trotz seiner Krankheit blieb er im Turm.|Vor seiner Krankheit blieb er im Turm.|Obwohl|Bevor
+  Obwohl alle warnten, brach er auf.|Trotz aller Warnungen brach er auf.|Wegen aller Warnungen brach er auf.|Vor allen Warnungen brach er auf.|Weil|Bis
+  Als der König starb, begann der Streit.|Beim Tod des Königs begann der Streit.|Vor dem Tod des Königs begann der Streit.|Trotz des Todes des Königs begann der Streit.|Obwohl|Bevor
+  Wenn man übt, wird man besser.|Durch Übung wird man besser.|Trotz Übung wird man besser.|Vor der Übung wird man besser.|Obwohl|Bevor`, ['verbal', 'nominal', 'n1', 'n2', 'k1', 'k2']);
 export const VERB_NOMEN = tabelle(`
   entscheiden|die Entscheidung
   verlieren|der Verlust
@@ -178,6 +212,17 @@ export const INDIREKT_11 = tabelle(`
   1|Der Verfasser meint, jeder ___ die Folgen.|kenne|kennt|kannte
   1|Die Forscherin betont, die Sprache ___ sich ständig.|wandle|wandelt|wandelte
   1|Der Text behauptet, Freiheit ___ Mut.|erfordere|erfordert|erforderte
+  1|Der Autor meint, Krieg ___ niemandem.|nütze|nützt|nützte
+  1|Die Verfasserin betont, Bildung ___ Zeit.|brauche|braucht|brauchte
+  1|Der Kritiker urteilt, der Roman ___ gut enden.|könne|kann|konnte
+  1|Der Bericht besagt, der Damm ___ gebrochen.|sei|ist|war
+  1|Die Chronik behauptet, der König ___ nie gelacht.|habe|hat|hatte
+  1|Der Redner fordert, der Rat ___ handeln.|müsse|muss|musste
+  2|Die Boten sagen, sie ___ nichts zu essen.|bekämen|bekommen|bekamen
+  2|Die Autoren schreiben, viele Menschen ___ zu wenig.|läsen|lesen|lasen
+  2|Die Schüler sagen, sie ___ den Text gelesen.|hätten|haben|hatten
+  2|Die Alten erzählen, früher ___ hier Riesen gelebt.|hätten|haben|hatten
+  2|Die Forscher betonen, sie ___ noch am Anfang.|stünden|stehen|standen
   2|Die Zwerge sagen, sie ___ keine Zeit.|hätten|haben|hatten
   2|Die Boten berichten, die Orks ___ näher.|kämen|kommen|kamen
   2|Die Wachen behaupten, sie ___ nichts davon.|wüssten|wissen|wussten
@@ -195,6 +240,14 @@ export const UMFORMEN = tabelle(`
   Eadrun ruft den Wachen zu: „Öffnet das Tor!“|Eadrun ruft, sie sollten das Tor öffnen.|Eadrun ruft, sie öffnen das Tor.|Eadrun ruft, öffnet das Tor.
   Theron sagte: „Ich reise morgen ab.“|Theron sagte, er reise am nächsten Tag ab.|Theron sagte, ich reise am nächsten Tag ab.|Theron sagte, er reiste am Vortag ab.
   Borga sagte: „Ich war gestern hier.“|Borga sagte, sie sei am Vortag dort gewesen.|Borga sagte, ich sei am Vortag dort gewesen.|Borga sagte, sie sei am nächsten Tag dort.
+  Borga sagte: „Hätte ich Flügel, flöge ich heim.“|Borga sagte, hätte sie Flügel, flöge sie heim.|Borga sagte, habe sie Flügel, fliege sie heim.|Borga sagte, hätte ich Flügel, flöge ich heim.
+  Der Bote sagte: „Ich habe hier niemanden gesehen.“|Der Bote sagte, er habe dort niemanden gesehen.|Der Bote sagte, er sehe dort niemanden.|Der Bote sagte, ich habe dort niemanden gesehen.
+  Die Königin sagt: „Geh nach Hause, Bote!“|Die Königin sagt, der Bote solle nach Hause gehen.|Die Königin sagt, der Bote gehe nach Hause.|Die Königin sagt, geh nach Hause, Bote.
+  Theron fragte: „Wer hat den Brief geschrieben?“|Theron fragte, wer den Brief geschrieben habe.|Theron fragte, wer den Brief schreibe.|Theron fragte, ob den Brief geschrieben habe.
+  Die Zwerge sagen: „Wir finden den Weg.“|Die Zwerge sagen, sie fänden den Weg.|Die Zwerge sagen, wir fänden den Weg.|Die Zwerge sagen, sie hätten den Weg gefunden.
+  Faelith sagte: „Das Heer wird morgen kommen.“|Faelith sagte, das Heer werde am nächsten Tag kommen.|Faelith sagte, das Heer sei am Vortag gekommen.|Faelith sagte, das Heer kam am nächsten Tag.
+  Die Wache sagte: „Gestern brannte es hier.“|Die Wache sagte, am Vortag habe es dort gebrannt.|Die Wache sagte, am nächsten Tag brenne es dort.|Die Wache sagte, gestern brenne es dort.
+  Der Wirt bat: „Zahlen Sie bitte sofort!“|Der Wirt bat, man möge sofort zahlen.|Der Wirt bat, man zahlte sofort.|Der Wirt bat, zahlen Sie sofort.
   Faelith fragt: „Kommt Hilfe?“|Faelith fragt, ob Hilfe komme.|Faelith fragt, dass Hilfe komme.|Faelith fragt, ob Hilfe kam.
   Der Rat sagt: „Wir haben keine Wahl.“|Der Rat sagt, er habe keine Wahl.|Der Rat sagt, wir haben keine Wahl.|Der Rat sagt, er hatte keine Wahl.`, ['direkt', 'r', 'f1', 'f2']);
 
@@ -208,6 +261,20 @@ export const KOMMA_11 = tabelle(`
   1|Der Trupp zog weder nach Norden___ noch nach Süden.|n|Verbindet „weder … noch“ nur Satzteile, steht kein Komma.
   1|Einerseits will er Frieden___ andererseits rüstet er auf.|j|Bei „einerseits … andererseits“ steht ein Komma.
   1|Der Plan ist nicht nur kühn___ sondern auch klug.|j|Vor „sondern“ steht immer ein Komma.
+  1|Wir nehmen entweder den Pass___ oder den Tunnel.|n|Verbindet „entweder … oder“ nur Satzteile, steht kein Komma.
+  1|Je höher sie stiegen___ desto dünner wurde die Luft.|j|Bei „je … desto“ steht ein Komma.
+  1|Der Trupp besteht teils aus Zwergen___ teils aus Elfen.|j|Bei „teils … teils“ steht ein Komma.
+  1|Der Rat beriet lange___ und zwar bis Mitternacht.|j|Vor einer Erläuterung mit „und zwar“ steht ein Komma.
+  1|Das Heer ist größer___ als man uns berichtet hat.|j|Nach „als“ folgt ein Nebensatz mit eigenem Verb.
+  1|Wegen der Unruhen im Norden___ bleibt das Tor geschlossen.|n|„Wegen der Unruhen im Norden“ ist ein Satzglied, kein Nebensatz.
+  1|Der Zauber wirkt nur bei Vollmond___ beziehungsweise bei Nebel.|n|Vor „beziehungsweise“ steht kein Komma, wenn es nur Satzteile verbindet.
+  2|Theron bedauert___ den König nicht überzeugt zu haben.|j|„Den König nicht überzeugt zu haben“ ist ein infiniter Nebensatz. Er wird mit Komma abgetrennt.
+  2|Die Elfe riet dem Boten___ den Wald zu meiden.|j|„Den Wald zu meiden“ ist ein infiniter Nebensatz. Er wird mit Komma abgetrennt.
+  2|Sie waren froh___ dem Sturm entkommen zu sein.|j|Die Infinitivgruppe hängt von dem Adjektiv „froh“ ab. Dann steht ein Komma.
+  2|Niemand rechnete damit___ die Stadt lebend zu erreichen.|j|Das Wort „damit“ weist auf die Infinitivgruppe hin. Dann steht ein Komma.
+  2|Die Alten pflegen___ abends am Feuer zu sitzen.|n|„Pflegen zu sitzen“ ist ein mehrteiliges Prädikat. Darum steht kein Komma.
+  2|Der Ork hat___ hier nichts zu befehlen.|n|„Hat zu befehlen“ ist ein mehrteiliges Prädikat. Darum steht kein Komma.
+  2|Der Plan verspricht___ ein Erfolg zu werden.|n|„Verspricht zu werden“ ist hier ein mehrteiliges Prädikat. Darum steht kein Komma.
   2|Theron hat die Hoffnung___ den Brief zu finden.|j|Die Infinitivgruppe hängt von dem Nomen „Hoffnung“ ab. Dann steht ein Komma.
   2|Eadrun liebt es___ allein durch den Wald zu reiten.|j|Das Wort „es“ weist auf die Infinitivgruppe hin. Dann steht ein Komma.
   2|Er denkt daran___ das Land zu verlassen.|j|Das Wort „daran“ weist auf die Infinitivgruppe hin. Dann steht ein Komma.
@@ -224,6 +291,13 @@ export const KOMMA_SAETZE = zeilen(`
   Die Frage, ob er schuldig sei, blieb offen.
   Er glaubte, was man ihm sagte, und folgte dem Boten.
   Anstatt zu fliehen, stellte sie sich dem Drachen.
+  Er zögerte, weil er wusste, dass der Rat ihn beobachtete.
+  Der Bote, ein junger Mann aus dem Süden, brachte schlechte Nachrichten.
+  Ob die Brücke hält, weiß niemand, der sie je betreten hat.
+  Sie kam nicht, um zu kämpfen, sondern um zu verhandeln.
+  Das Buch, in dem der Zauber steht, ist verschwunden.
+  Den Brief zu verbrennen, das war sein größter Fehler.
+  Wenn der Damm, wie viele fürchten, bricht, sinkt die Stadt.
   Wer das Rätsel löst, darf das Tor öffnen.`);
 
 // Fremdwörter: Stufe, Wort, Bedeutung
@@ -238,6 +312,18 @@ export const FREMD = tabelle(`
   1|relevant|bedeutsam
   1|prägnant|kurz und treffend
   1|pragmatisch|an der Praxis orientiert
+  1|authentisch|echt
+  1|konstruktiv|hilfreich und aufbauend
+  1|kontrovers|umstritten
+  1|kontinuierlich|fortlaufend
+  2|akribisch|äußerst genau
+  2|eloquent|redegewandt
+  2|legitim|berechtigt
+  2|apathisch|teilnahmslos
+  3|indifferent|gleichgültig
+  3|kongruent|deckungsgleich
+  3|lethargisch|träge und antriebslos
+  3|pathetisch|übertrieben feierlich
   2|evident|offensichtlich
   2|obsolet|veraltet
   2|kohärent|zusammenhängend
@@ -284,6 +370,26 @@ export const STIL = tabelle(`
   1|Wegen ___ kehrten sie um.|des Sturms|dem Sturm|den Sturm|Nach „wegen“ steht in der Schriftsprache der Genitiv.
   1|Das ist das Beste, ___ ich je gelesen habe.|was|das|dass|Nach einem substantivierten Superlativ steht „was“.
   1|Er tut, als ___ er von nichts.|wüsste|weiß|wisst|Nach „als“ im Sinn von „als ob“ steht meist der Konjunktiv II.
+  1|Trotz ___ zogen sie weiter.|des Regens|den Regen|der Regen|Nach „trotz“ steht in der Schriftsprache der Genitiv.
+  1|Statt ___ kam nur ein Brief.|des Königs|dem König|den König|Nach „statt“ steht in der Schriftsprache der Genitiv.
+  1|Borga schmiedet besser ___ ich.|als|wie|als wie|„Besser“ ist ein Komparativ. Danach steht „als“.
+  1|Der Sommer war so heiß ___ nie zuvor.|wie|als|als wie|Nach „so“ und der Grundform steht „wie“.
+  1|Das ist alles, ___ wir wissen.|was|das|dass|Nach „alles“, „nichts“ und „etwas“ steht „was“.
+  1|Ihr ___ mutiger, als ihr denkt.|seid|seit|sein|„Seid“ ist eine Form von „sein“, „seit“ gibt eine Zeit an.
+  1|Das ist die ___ Lösung.|einzige|einzigste|einzigeste|„Einzig“ lässt sich nicht steigern.
+  2|Infolge ___ blieb das Tor zu.|des Angriffs|dem Angriff|den Angriff|„Infolge“ verlangt den Genitiv.
+  2|Angesichts ___ schwiegen sie.|des Feuers|dem Feuer|das Feuer|„Angesichts“ verlangt den Genitiv.
+  2|Mithilfe ___ öffnete sie das Schloss.|eines Drahtes|einem Draht|einen Draht|„Mithilfe“ verlangt den Genitiv.
+  2|Entgegen ___ blieb es trocken.|den Vorhersagen|der Vorhersagen|die Vorhersagen|„Entgegen“ verlangt den Dativ, nicht den Genitiv.
+  2|Gemäß ___ wird heute gewählt.|dem Gesetz|des Gesetzes|das Gesetz|„Gemäß“ verlangt den Dativ, nicht den Genitiv.
+  2|Er ist sich ___ bewusst.|seines Fehlers|seinem Fehler|seinen Fehler|„Sich bewusst sein“ verlangt den Genitiv.
+  2|Der Zauber wirkte nur ___. In Wahrheit war nichts geschehen.|scheinbar|anscheinend|anscheinbar|„Scheinbar“: Es sieht nur so aus. „Anscheinend“: Es ist vermutlich so.
+  3|Die Hoffnung der Flüchtlinge ___ mit jedem Tag.|wächst|wachsen|wachst|Das Verb richtet sich nach dem Subjekt „die Hoffnung“, also Singular.
+  3|Jeder der Ritter ___ ein Pferd.|hat|haben|habt|„Jeder“ ist das Subjekt und steht im Singular.
+  3|Er half dem ___ über den Fluss.|Boten|Bote|Botens|„Bote“ gehört zur n-Deklination: des Boten, dem Boten, den Boten.
+  3|Sie begegnet im Wald einem ___.|Bären|Bär|Bärs|„Bär“ gehört zur n-Deklination: des Bären, dem Bären, den Bären.
+  3|Das Dorf, ___ Brunnen vergiftet war, lag verlassen.|dessen|deren|derer|„Dessen“ ersetzt den Genitiv „des Dorfes“.
+  3|Die Königin, ___ Rat alle suchten, schwieg.|deren|derer|dessen|„Deren“ ersetzt den Genitiv „der Königin“.
   2|Während ___ schwiegen alle.|des Mahls|dem Mahl|das Mahl|Nach der Präposition „während“ steht der Genitiv.
   2|Die Wache schläft nur ___. In Wahrheit lauscht sie.|scheinbar|anscheinend|anscheinbar|„Scheinbar“: Es sieht nur so aus. „Anscheinend“: Es ist vermutlich so.
   2|Das Feuer ist aus. Es hat ___ geregnet.|anscheinend|scheinbar|anscheinbar|„Anscheinend“: Es ist vermutlich so. „Scheinbar“: Es sieht nur so aus.

@@ -168,11 +168,12 @@
     { "id": "passiv", "klassen": { "7": 1 }, "name": "Aktiv und Passiv", "stufen": [
         { "text": "Aktiv und Passiv unterscheiden", "formate": ["auswahl", "sortieren"] },
         { "text": "Passiv bilden: werden + Partizip II", "formate": ["luecke", "auswahl"] },
-        { "text": "Passiv in verschiedenen Zeitformen", "formate": ["auswahl", "luecke"] } ],
+        { "text": "Passiv in verschiedenen Zeitformen, Vorgang und Zustand", "formate": ["auswahl", "luecke"] } ],
       "regeln": [
         { "id": "passiv-erkennen", "text": "Aktiv: Jemand tut etwas. Passiv: Mit jemandem oder etwas wird etwas getan." },
         { "id": "passiv-bilden", "text": "Das Passiv bildet man mit „werden“ und dem Partizip II. Das Akkusativobjekt wird zum Subjekt." },
-        { "id": "passiv-zeit", "text": "Die Form von „werden“ zeigt die Zeitform: wird gebaut, wurde gebaut, ist gebaut worden, wird gebaut werden." } ] },
+        { "id": "passiv-zeit", "text": "Die Form von „werden“ zeigt die Zeitform: wird gebaut, wurde gebaut, ist gebaut worden, wird gebaut werden." },
+        { "id": "passiv-zustand", "text": "Das Vorgangspassiv mit „werden“ zeigt, was geschieht: Das Tor wird geschlossen. Das Zustandspassiv mit „sein“ zeigt das Ergebnis: Das Tor ist geschlossen." } ] },
     { "id": "zeiten", "klassen": { "7": 1 }, "name": "Die sechs Zeitformen", "stufen": [
         { "text": "Zeitformen erkennen", "formate": ["auswahl", "sortieren"] },
         { "text": "Plusquamperfekt und Futur I bilden", "formate": ["luecke", "paare"] },
@@ -180,7 +181,8 @@
       "regeln": [
         { "id": "zeiten-erkennen", "text": "Perfekt: hat gerufen. Plusquamperfekt: hatte gerufen. Futur I: wird rufen." },
         { "id": "zeiten-bilden", "text": "Plusquamperfekt: „hatte“ oder „war“ und Partizip II. Futur I: „werden“ und Infinitiv. Futur II: „werden“, Partizip II und „haben“ oder „sein“." },
-        { "id": "zeiten-folge", "text": "Vorzeitigkeit: Was vor dem Präteritum geschah, steht im Plusquamperfekt. Was bis zu einem Zeitpunkt fertig sein wird, steht im Futur II." } ] },
+        { "id": "zeiten-folge", "text": "Vorzeitigkeit: Was vor dem Präteritum geschah, steht im Plusquamperfekt. Was bis zu einem Zeitpunkt fertig sein wird, steht im Futur II." },
+        { "id": "zeiten-paare", "text": "Manche Verben haben zwei Reihen von Formen: Sie hängte das Bild auf. Das Bild hing an der Wand." } ] },
     { "id": "konjunktiv", "klassen": { "7": 1 }, "name": "Konjunktiv I und II", "stufen": [
         { "text": "Wirklich oder nur gedacht?", "formate": ["luecke", "sortieren", "auswahl"] },
         { "text": "Konjunktiv II bilden", "formate": ["auswahl", "paare", "sortieren"] },
@@ -207,11 +209,12 @@
     { "id": "adverbiale", "klassen": { "7": 1 }, "name": "Adverbiale Bestimmungen", "stufen": [
         { "text": "Zeit und Ort", "formate": ["auswahl", "sortieren"] },
         { "text": "Zeit, Ort, Art und Weise, Grund", "formate": ["auswahl", "sortieren"] },
-        { "text": "Im Satz finden", "formate": ["ordnen"] } ],
+        { "text": "Im Satz finden, vom Präpositionalobjekt unterscheiden", "formate": ["ordnen", "auswahl"] } ],
       "regeln": [
         { "id": "adv-fragen", "text": "Adverbiale Bestimmungen findest du mit Fragen: Wann? Wo? Wie? Warum?" },
         { "id": "adv-arten", "text": "Temporal: Zeit. Lokal: Ort. Modal: Art und Weise. Kausal: Grund." },
-        { "id": "adv-umstellen", "text": "Eine adverbiale Bestimmung kann beim Umstellen allein am Satzanfang stehen." } ] },
+        { "id": "adv-umstellen", "text": "Eine adverbiale Bestimmung kann beim Umstellen allein am Satzanfang stehen." },
+        { "id": "adv-objekt", "text": "Beim Präpositionalobjekt verlangt das Verb eine feste Präposition: warten auf, denken an. Bei der adverbialen Bestimmung lässt sie sich austauschen: auf der Mauer, hinter der Mauer." } ] },
     { "id": "attribute", "klassen": { "7": 1 }, "name": "Attribute", "stufen": [
         { "text": "Attribute finden", "formate": ["ordnen", "sortieren"] },
         { "text": "Adjektiv, Genitiv, Präposition und Relativsatz", "formate": ["auswahl", "sortieren"] },
@@ -226,14 +229,14 @@
         { "text": "Antithese, Klimax, Ironie und andere", "formate": ["auswahl", "paare"] },
         { "text": "Chiasmus, Metonymie, Synästhesie und andere", "formate": ["auswahl", "paare"] } ],
       "regeln": [
-        { "id": "mittel-bild", "text": "Der Vergleich nennt das Bild mit „wie“: stark wie ein Bär. Die Metapher überträgt es ohne „wie“: ein Herz aus Stein." },
+        { "id": "mittel-bild", "text": "Der Vergleich nennt das Bild mit „wie“ oder „als“: stark wie ein Bär. Die Metapher überträgt es ohne „wie“: ein Herz aus Stein." },
         { "id": "mittel-name", "text": "Rhetorische Mittel gestalten die Sprache. Bestimme zuerst, was auffällt: Klang, Satzbau oder Bedeutung. Danach fragst du nach der Wirkung." } ] },
     { "id": "satzgefuege", "klassen": { "11": 1 }, "name": "Arten von Nebensätzen", "stufen": [
         { "text": "Grund, Bedingung, Gegengrund, Absicht und Zeit", "formate": ["auswahl", "sortieren"] },
         { "text": "Subjektsatz, Objektsatz, Attributsatz, Adverbialsatz", "formate": ["auswahl"] },
         { "text": "seltene Adverbialsätze", "formate": ["auswahl"] } ],
       "regeln": [
-        { "id": "gefuege-sinn", "text": "Adverbialsätze: kausal (Grund), konditional (Bedingung), konzessiv (Gegengrund), final (Absicht), temporal (Zeit), konsekutiv (Folge), modal (Art und Weise), adversativ (Gegensatz)." },
+        { "id": "gefuege-sinn", "text": "Adverbialsätze: kausal (Grund), konditional (Bedingung), konzessiv (Gegengrund), final (Absicht), temporal (Zeit), konsekutiv (Folge), modal (Art und Weise), adversativ (Gegensatz), komparativ (Vergleich), lokal (Ort)." },
         { "id": "gefuege-funktion", "text": "Ein Nebensatz kann Subjekt, Objekt, Attribut oder Adverbiale sein. Das zeigt die Frage, auf die er antwortet." } ] },
     { "id": "nominalstil", "klassen": { "11": 1 }, "name": "Nominalstil und Verbalstil", "stufen": [
         { "text": "Verben und Nomen zuordnen, Stile erkennen", "formate": ["paare", "sortieren"] },
@@ -250,14 +253,14 @@
       "regeln": [
         { "id": "indirekt-eins", "text": "Was andere sagen oder schreiben, gibt man im Konjunktiv I wieder: Der Autor schreibt, er habe recht." },
         { "id": "indirekt-ersatz", "text": "Sieht der Konjunktiv I wie der Indikativ aus, nimmt man den Konjunktiv II oder „würde“: sie haben – sie hätten." },
-        { "id": "indirekt-umformen", "text": "In der indirekten Rede ändern sich Pronomen und Angaben: ich – er, morgen – am nächsten Tag. Fragen ohne Fragewort beginnen mit „ob“." } ] },
+        { "id": "indirekt-umformen", "text": "In der indirekten Rede ändern sich Pronomen und Angaben: ich – er, morgen – am nächsten Tag. Fragen ohne Fragewort beginnen mit „ob“. Was nur gedacht ist, bleibt im Konjunktiv II." } ] },
     { "id": "komma", "klassen": { "11": 1 }, "name": "Schwierige Kommas", "stufen": [
         { "text": "Infinitivgruppen mit um, ohne, statt; Wortpaare wie „weder … noch“", "formate": ["luecke"] },
-        { "text": "Infinitivgruppen nach Nomen und Verweiswörtern", "formate": ["luecke"] },
+        { "text": "Infinitivgruppen und mehrteilige Prädikate", "formate": ["luecke"] },
         { "text": "Einschübe und verschachtelte Sätze", "formate": ["auswahl"] } ],
       "regeln": [
         { "id": "komma-paare", "text": "Mit „um“, „ohne“ oder „statt“ bekommt die Infinitivgruppe ein Komma. Bei „sowohl … als auch“ und „weder … noch“ steht zwischen Satzteilen keines." },
-        { "id": "komma-infinitiv", "text": "Ein Komma steht, wenn die Infinitivgruppe von einem Nomen oder einem Verweiswort wie „es“ oder „daran“ abhängt." },
+        { "id": "komma-infinitiv", "text": "Erweiterte Infinitivgruppen trennt man immer mit Komma ab. Kein Komma steht, wenn sie mit scheinen, pflegen, brauchen, haben oder sein das Prädikat bilden." },
         { "id": "komma-einschub", "text": "Einschübe und eingeschobene Nebensätze werden vorn und hinten mit Komma abgetrennt." } ] },
     { "id": "fremdwort", "klassen": { "11": 1 }, "name": "Fremdwörter und Fachsprache", "stufen": [
         { "text": "häufige Wörter aus Aufsätzen", "formate": ["auswahl", "paare"] },
@@ -336,6 +339,30 @@
         { "id": "strategie-verlaengern", "text": "Verlängern: Am Wortende klingen d und t, b und p, g und k gleich. Verlängere das Wort, dann hörst du den Laut: Berg, die Berge." },
         { "id": "strategie-zerlegen", "text": "Zerlegen und verlängern: Teile ein zusammengesetztes Wort und verlängere den ersten Teil: Handschuh, Hand, die Hände." },
         { "id": "strategie-ableiten", "text": "Ableiten: Suche ein verwandtes Wort mit a oder au. Dann schreibst du ä oder äu: Häuser, das Haus." },
-        { "id": "strategie-merken", "text": "Merken: Bei manchen Wörtern hilft keine Strategie. Diese Merkwörter lernst du auswendig: Vogel, Hexe, Speer." } ] }
+        { "id": "strategie-merken", "text": "Merken: Bei manchen Wörtern hilft keine Strategie. Diese Merkwörter lernst du auswendig: Vogel, Hexe, Speer." } ] },
+    { "id": "grossfaelle", "klassen": { "7": 1, "11": 2 }, "name": "Groß oder klein: schwierige Fälle", "stufen": [
+        { "text": "angst oder Angst, dank oder Dank", "formate": ["luecke", "fehler"] },
+        { "text": "im Allgemeinen, das Beste, am besten", "formate": ["luecke", "fehler"] },
+        { "text": "Eigennamen und Ableitungen auf -er und -isch", "formate": ["luecke", "fehler"] } ],
+      "regeln": [
+        { "id": "fall-verblasst", "text": "Manche Nomen sind verblasst. Mit sein, bleiben und werden schreibt man klein: Mir ist angst. Auch als Präposition schreibt man sie klein: dank deiner Hilfe." },
+        { "id": "fall-nomen", "text": "Mit Artikel wird fast jedes Wort zum Nomen: im Folgenden, das Beste, ein klares Ja. Klein bleiben Superlative mit „am“ und Wörter wie beide, niemand, ein bisschen." },
+        { "id": "fall-name", "text": "Eigennamen schreibt man groß: der Stille Ozean. Ableitungen von Orten auf -er schreibt man groß, auf -isch klein: Kölner Dom, indischer Tee." } ] },
+    { "id": "getrennt", "klassen": { "7": 1, "11": 3 }, "name": "Getrennt oder zusammen", "stufen": [
+        { "text": "Verbindungen mit Verben", "formate": ["luecke", "sortieren"] },
+        { "text": "Adjektive, verblasste Nomen, kleine Wörter", "formate": ["luecke", "sortieren"] },
+        { "text": "Die Bedeutung entscheidet", "formate": ["luecke"] } ],
+      "regeln": [
+        { "id": "getrennt-verb", "text": "Getrennt: Rad fahren, fliegen lernen, fertig sein. Zusammen: zurückkommen, wegrollen. Als Nomen schreibt man alles zusammen und groß: das Radfahren." },
+        { "id": "getrennt-fest", "text": "Zusammen: steinhart, bitterkalt, teilnehmen, irgendwo, stromabwärts. Immer getrennt: gar nicht, zu viel, wie viele." },
+        { "id": "getrennt-sinn", "text": "Bilden beide Teile eine neue Bedeutung, schreibt man zusammen: jemanden freisprechen. Behält jeder Teil seine Bedeutung, schreibt man getrennt: ohne Zettel frei sprechen." } ] },
+    { "id": "schwierig", "klassen": { "7": 1, "11": 3 }, "name": "Schwierige Wörter", "stufen": [
+        { "text": "ähnliche Wörter: wieder und wider, Tod und tot", "formate": ["luecke", "fehler"] },
+        { "text": "Fremdwörter mit th, ph und rh", "formate": ["luecke", "fehler"] },
+        { "text": "häufige Fehlerwörter", "formate": ["luecke", "fehler"] } ],
+      "regeln": [
+        { "id": "schwer-paare", "text": "Gleich klingende Wörter unterscheidet die Bedeutung: wieder (noch einmal) und wider (gegen), Lied und Lid, Saite und Seite." },
+        { "id": "schwer-fremd", "text": "Viele Fremdwörter schreibt man mit th, ph oder rh: Theater, Strophe, Rhythmus. Verben auf -ieren haben immer ie." },
+        { "id": "schwer-merken", "text": "Suche ein verwandtes Wort: wahrscheinlich kommt von wahr, nämlich von Name. Hilft das nicht, merke dir das Wortbild." } ] }
   ]
 }

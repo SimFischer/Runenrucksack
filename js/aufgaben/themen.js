@@ -9,6 +9,7 @@ import { mitLuecke, rahmenSatz, praeteritum, hilfsverbForm, artikelSatz, woerter
 import { zufall, mische, nimm, waehle, optionen } from './zufall.js';
 import { KLASSE7 } from './klasse7.js';
 import { OBERSTUFE } from './oberstufe.js';
+import { SCHREIBEN } from './schreiben.js';
 import { KLASSE5, AB_STUFE } from './klasse5.js';
 import { GLIEDER_5, FAELLE_5, GERICHTE, UMSTELLEN } from './klasse5-saetze.js';
 
@@ -678,7 +679,7 @@ export function fehlerSatz(n, falsch, rng) {
   return { woerter: w, ziele: [i], korrektur: { [i]: n.wort }, optionen: mische([n.wort, falsch], rng), satzEnde: ende };
 }
 
-Object.assign(THEMEN, KLASSE7, OBERSTUFE, KLASSE5);
+Object.assign(THEMEN, KLASSE7, OBERSTUFE, SCHREIBEN, KLASSE5);
 // Klasse 5 und 6: schwierigere Fassungen; gibt eine Fassung null zurück, gilt der Erzeuger von oben
 for (const [id, neu] of Object.entries(AB_STUFE)) { const alt = THEMEN[id]; THEMEN[id] = (s, f, c) => neu(s, f, c) || alt(s, f, c); }
 
