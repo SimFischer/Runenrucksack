@@ -1,6 +1,7 @@
 // Aufgaben für Klasse 7 und 8: Passiv, Zeitformen, Konjunktiv, das/dass, Nebensätze und Kommas, adverbiale
 // Bestimmungen, Attribute. Die Sätze stehen in klasse7-saetze.js; nur die Zeitformen nutzen die Satzrahmen der Verben
 // aus dem Wortschatz. Jede Funktion: (stufe, format, ctx) → Inhalt, wie in themen.js.
+import { dassOben, dassKomma } from './dass.js';
 import { zufall, mische, nimm, waehle, optionen } from './zufall.js';
 import { hilfsverbForm, praeteritum, rahmenSatz, PRONOMEN } from './saetze.js';
 import {
@@ -157,6 +158,10 @@ export const KLASSE7 = {
   },
 
   dass(stufe, format, ctx) {
+    // Ab Klasse 7: Komma und „dass“ zusammen entscheiden (häufigster Fehler)
+    if (ctx.klasse >= 7 && Math.max(stufe, ctx.klasse >= 11 ? 2 : 1) >= 2 && format !== 'auswahl' && ctx.rng() < 0.5) return dassKomma(Math.max(2, stufe), format, ctx);
+    // Oberstufe: eigene Sätze; Klasse 7 und 8: auf Stufe 3 auch Sätze mit mehreren Lücken
+    if (ctx.klasse >= 11 || (ctx.klasse >= 7 && stufe === 3 && ctx.rng() < 0.5)) return dassOben(Math.max(2, stufe), format, ctx);
     const konj = ctx.rng() < 0.5; // „das“ und „dass“ gleich oft
     const z = waehle(DASS.filter((x) => +x.stufe === stufe && (x.art === 'k') === konj), (x) => 'd:' + x.satz, ctx);
     const richtig = konj ? 'dass' : 'das';

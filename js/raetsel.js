@@ -65,6 +65,8 @@ export const RAETSEL = [
   R('konjunktiv-2', 'konjunktiv', 'Indirekte Rede: „Der Zwerg sagt, er … müde.“ Welches Wort fehlt?', ['sei', 'ist', 'war'], 'Die indirekte Rede steht im Konjunktiv I.'),
   R('dass-1', 'dass', 'Vor mir steht ein Komma, und „welches“ passt nicht an meine Stelle. Wie schreibt man mich?', ['dass', 'das', 'daß'], 'Passt „dieses“ oder „welches“ nicht, bist du bei der Konjunktion.'),
   R('dass-2', 'dass', '„Das Tor, … im Berg liegt, ist alt.“ Welches Wort fehlt?', ['das', 'dass', 'daß'], 'Mach die Ersatzprobe: Passt „welches“?'),
+  R('dass-3', 'dass', '„Ich weiß, … … stimmt.“ Welche zwei Wörter fehlen?', ['dass das', 'das dass', 'das das'], 'Zuerst kommt die Konjunktion, danach das Pronomen.'),
+  R('dass-4', 'dass', '„Ich verstehe … du müde bist.“ Was fehlt?', [', dass', 'das', 'dass'], 'Hier beginnt ein Nebensatz.'),
   R('nebensatz-1', 'nebensatz', 'Bei mir steht die Personalform am Ende, und allein kann ich nicht stehen. Wer bin ich?', ['der Nebensatz', 'der Hauptsatz', 'das Subjekt'], 'Ein Beispiel: „…, weil der Zwerg müde ist“.'),
   R('nebensatz-2', 'nebensatz', 'Welches Wort leitet einen Nebensatz ein?', ['obwohl', 'und', 'denn'], 'Bilde einen Satz und achte darauf, ob das Verb ans Ende rückt.'),
   R('adverbiale-1', 'adverbiale', 'Nach mir fragt man mit „Warum?“. Welche adverbiale Bestimmung bin ich?', ['die des Grundes', 'die des Ortes', 'die der Zeit'], 'Ein Beispiel: „Wegen des Sturms bleibt das Tor zu.“'),

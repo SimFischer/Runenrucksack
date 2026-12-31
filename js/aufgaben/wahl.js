@@ -33,10 +33,10 @@ export const ITEM_THEMEN_7 = {
 export const ITEM_THEMEN_11 = {
   nomen: ['fremdwort', 'stilmittel'],
   kompositum: ['nominalstil', 'fremdwort', 'getrennt'],
-  verb: ['indirekt', 'satzgefuege'],
+  verb: ['indirekt', 'satzgefuege', 'dass'],
   rune: ['stilmittel', 'stil'],
-  siegel: ['satzgefuege', 'nominalstil'],
-  ork: ['komma', 'stil', 'dass', 'grossklein', 'grossfaelle', 'schwierig'],
+  siegel: ['satzgefuege', 'nominalstil', 'dass'],
+  ork: ['dass', 'komma', 'dass', 'stil', 'grossklein', 'grossfaelle', 'schwierig'], // „dass“ zweimal: häufigster Fehler der Oberstufe
 };
 const itemThemen = (klasse) => (klasse >= 11 ? ITEM_THEMEN_11 : klasse >= 7 ? ITEM_THEMEN_7 : ITEM_THEMEN);
 
@@ -45,7 +45,7 @@ const itemThemen = (klasse) => (klasse >= 11 ? ITEM_THEMEN_11 : klasse >= 7 ? IT
 export const KLASSENSTUFEN = [
   { id: 5, name: 'Klasse 5 und 6', text: 'Fälle, Satzglieder, Satzgefüge, Zeitformen, Pronomen, Rechtschreibung' },
   { id: 7, name: 'Klasse 7 und 8', text: 'Aktiv und Passiv, Zeitformen, Konjunktiv, Kommas, Rechtschreibung' },
-  { id: 11, name: 'Oberstufe', text: 'Rhetorische Mittel, Satzgefüge, Nominalstil, indirekte Rede, Fremdwörter' },
+  { id: 11, name: 'Oberstufe', text: 'das oder dass, Rhetorische Mittel, Satzgefüge, Nominalstil, indirekte Rede' },
 ];
 export const STANDARD_KLASSE = 5;
 export const minStufe = (thema, klasse = STANDARD_KLASSE) => (thema.klassen || { 5: 1 })[klasse] || 0;
@@ -151,7 +151,7 @@ export function waehleAufgabe(opts) {
   // Dasselbe Format höchstens zweimal hintereinander
   const zuletzt = stand.formate || [];
   const ohneFormat = zuletzt.length >= 2 && zuletzt.at(-1) === zuletzt.at(-2) ? zuletzt.at(-1) : null;
-  const ctx = { ws, rng, felder: opts.felder || [], benutzt, itemNomen: opts.itemNomen, nichtFormat: wiederholung?.format || opts.nichtFormat, ohneFormat };
+  const ctx = { klasse: einst?.klassenstufe, ws, rng, felder: opts.felder || [], benutzt, itemNomen: opts.itemNomen, nichtFormat: wiederholung?.format || opts.nichtFormat, ohneFormat };
   let inhalt = erzeugeInhalt(themen, thema, stufe, ctx, format);
   for (let i = 0; i < 4 && !format && ohneFormat && inhalt.format === ohneFormat; i++) inhalt = erzeugeInhalt(themen, thema, stufe, ctx);
   stand.formate = [...zuletzt, inhalt.format].slice(-4);

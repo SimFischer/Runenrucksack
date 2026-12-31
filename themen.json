@@ -191,13 +191,15 @@
         { "id": "konj-irreal", "text": "Der Konjunktiv II zeigt, dass etwas nur gedacht oder gewünscht ist: Ich hätte gern Flügel." },
         { "id": "konj-zwei", "text": "Den Konjunktiv II bildet man aus dem Präteritum, oft mit Umlaut und -e." },
         { "id": "konj-eins", "text": "In der indirekten Rede steht der Konjunktiv I: er sei, er habe, er komme." } ] },
-    { "id": "dass", "klassen": { "5": 1, "7": 1, "11": 3 }, "name": "das oder dass", "stufen": [
+    { "id": "dass", "klassen": { "5": 1, "7": 1, "11": 2 }, "name": "das oder dass", "stufen": [
         { "text": "Konjunktion oder Artikel", "formate": ["luecke", "fehler", "auswahl"] },
-        { "text": "Relativpronomen und Demonstrativpronomen", "formate": ["luecke", "fehler", "auswahl"] },
-        { "text": "schwierige Sätze", "formate": ["luecke", "fehler"] } ],
+        { "text": "Relativpronomen und Demonstrativpronomen, ab Klasse 7 mit Komma", "formate": ["luecke", "fehler", "auswahl"] },
+        { "text": "schwierige Sätze, auch mit mehreren Lücken", "formate": ["luecke", "fehler", "auswahl"] } ],
       "regeln": [
         { "id": "dass-konj", "text": "„dass“ ist eine Konjunktion und leitet einen Nebensatz ein: Ich weiß, dass du kommst." },
-        { "id": "dass-ersatz", "text": "Ersatzprobe: Passt „dieses“, „dies“ oder „welches“, schreibt man „das“." } ] },
+        { "id": "dass-ersatz", "text": "Ersatzprobe: Passt „dieses“, „dies“ oder „welches“, schreibt man „das“." },
+        { "id": "dass-doppel", "text": "Prüfe jedes Wort einzeln. Folgen beide aufeinander, steht zuerst die Konjunktion: Ich weiß, dass das stimmt." },
+        { "id": "dass-komma", "text": "Vor einem Nebensatz mit „dass“ steht ein Komma: Ich verstehe, dass du das anders siehst. Ist „das“ nur ein Satzglied, steht kein Komma: Ich verstehe das." } ] },
     { "id": "nebensatz", "klassen": { "7": 1 }, "name": "Nebensätze und Kommas", "stufen": [
         { "text": "Hauptsatz und Nebensatz unterscheiden", "formate": ["sortieren", "auswahl"] },
         { "text": "Die passende Konjunktion", "formate": ["luecke"] },
@@ -255,13 +257,15 @@
         { "id": "indirekt-ersatz", "text": "Sieht der Konjunktiv I wie der Indikativ aus, nimmt man den Konjunktiv II oder „würde“: sie haben – sie hätten." },
         { "id": "indirekt-umformen", "text": "In der indirekten Rede ändern sich Pronomen und Angaben: ich – er, morgen – am nächsten Tag. Fragen ohne Fragewort beginnen mit „ob“. Was nur gedacht ist, bleibt im Konjunktiv II." } ] },
     { "id": "komma", "klassen": { "11": 1 }, "name": "Schwierige Kommas", "stufen": [
-        { "text": "Infinitivgruppen mit um, ohne, statt; Wortpaare wie „weder … noch“", "formate": ["luecke"] },
+        { "text": "Infinitivgruppen mit um, ohne, statt; Wortpaare wie „weder … noch“; Nebensätze", "formate": ["luecke"] },
         { "text": "Infinitivgruppen und mehrteilige Prädikate", "formate": ["luecke"] },
         { "text": "Einschübe und verschachtelte Sätze", "formate": ["auswahl"] } ],
       "regeln": [
         { "id": "komma-paare", "text": "Mit „um“, „ohne“ oder „statt“ bekommt die Infinitivgruppe ein Komma. Bei „sowohl … als auch“ und „weder … noch“ steht zwischen Satzteilen keines." },
         { "id": "komma-infinitiv", "text": "Erweiterte Infinitivgruppen trennt man immer mit Komma ab. Kein Komma steht, wenn sie mit scheinen, pflegen, brauchen, haben oder sein das Prädikat bilden." },
-        { "id": "komma-einschub", "text": "Einschübe und eingeschobene Nebensätze werden vorn und hinten mit Komma abgetrennt." } ] },
+        { "id": "komma-einschub", "text": "Einschübe und eingeschobene Nebensätze werden vorn und hinten mit Komma abgetrennt." },
+        { "id": "komma-nebensatz", "text": "Das Komma schließt den Nebensatz auch vor „und“ ab: Sie sagt, dass sie müde ist, und geht. Vor „und dass“ steht keines." },
+        { "id": "komma-adjektiv", "text": "Zwischen Adjektiven steht ein Komma, wenn „und“ dazwischen passt: ein kluger, mutiger Bote." } ] },
     { "id": "fremdwort", "klassen": { "11": 1 }, "name": "Fremdwörter und Fachsprache", "stufen": [
         { "text": "häufige Wörter aus Aufsätzen", "formate": ["auswahl", "paare"] },
         { "text": "gehobene Wörter", "formate": ["auswahl", "paare"] },
@@ -342,12 +346,13 @@
         { "id": "strategie-merken", "text": "Merken: Bei manchen Wörtern hilft keine Strategie. Diese Merkwörter lernst du auswendig: Vogel, Hexe, Speer." } ] },
     { "id": "grossfaelle", "klassen": { "7": 1, "11": 2 }, "name": "Groß oder klein: schwierige Fälle", "stufen": [
         { "text": "angst oder Angst, dank oder Dank", "formate": ["luecke", "fehler"] },
-        { "text": "im Allgemeinen, das Beste, am besten", "formate": ["luecke", "fehler"] },
+        { "text": "im Allgemeinen, das Beste, heute Abend", "formate": ["luecke", "fehler"] },
         { "text": "Eigennamen und Ableitungen auf -er und -isch", "formate": ["luecke", "fehler"] } ],
       "regeln": [
         { "id": "fall-verblasst", "text": "Manche Nomen sind verblasst. Mit sein, bleiben und werden schreibt man klein: Mir ist angst. Auch als Präposition schreibt man sie klein: dank deiner Hilfe." },
         { "id": "fall-nomen", "text": "Mit Artikel wird fast jedes Wort zum Nomen: im Folgenden, das Beste, ein klares Ja. Klein bleiben Superlative mit „am“ und Wörter wie beide, niemand, ein bisschen." },
-        { "id": "fall-name", "text": "Eigennamen schreibt man groß: der Stille Ozean. Ableitungen von Orten auf -er schreibt man groß, auf -isch klein: Kölner Dom, indischer Tee." } ] },
+        { "id": "fall-name", "text": "Eigennamen schreibt man groß: der Stille Ozean. Ableitungen von Orten auf -er schreibt man groß, auf -isch klein: Kölner Dom, indischer Tee." },
+        { "id": "fall-zeit", "text": "Tageszeiten und Wochentage schreibt man groß: heute Abend, am Dienstagmorgen. Mit -s am Ende und ohne Artikel schreibt man klein: abends, montags." } ] },
     { "id": "getrennt", "klassen": { "7": 1, "11": 3 }, "name": "Getrennt oder zusammen", "stufen": [
         { "text": "Verbindungen mit Verben", "formate": ["luecke", "sortieren"] },
         { "text": "Adjektive, verblasste Nomen, kleine Wörter", "formate": ["luecke", "sortieren"] },

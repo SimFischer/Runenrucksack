@@ -28,5 +28,19 @@ Das Spiel ist öffentlich. Darum stehen darin keine Sätze aus den Blättern, al
 
 - Erzählperspektive, Metrum, Reimschema und Textanalyse: Das braucht Textauszüge und passt schlecht in kurze Aufgaben.
 - Feldermodell, Valenz- und generative Grammatik: Das ist Hochschulstoff.
-- Semikolon, Gedankenstrich und Zitierregeln.
+- Semikolon, Gedankenstrich und Zitierregeln (siehe auch Abschnitt 5).
 - Finale, konditionale und konzessive adverbiale Bestimmungen in Klasse 7/8 (TeKaMoLo-Erweiterung).
+
+## 5. Nachtrag: das oder dass, Komma und neun weitere PDFs (31.12.2026)
+
+**Schwerpunkt der Oberstufe.** Der häufigste Fehler in der 11. Klasse sind zwei Fehler auf einmal: „versteht das“ statt „versteht, dass“.
+
+- Neue Aufgabenform: Komma und Schreibung zugleich wählen (vier Möglichkeiten) oder die falsche Stelle im Satz finden. Es gibt Gegenbeispiele ohne Komma („Ich verstehe das nicht“), dazu Relativsätze, „und dass“ und „ohne dass“. Auch in Klasse 7/8.
+- Eigene Sätze für die Oberstufe (Textanalyse, Erörterung, bekannte Dramen), auch mit zwei oder drei Lücken („dass das …“), und die Bestimmung der Wortart.
+- Das Thema kommt jetzt bei Verben, Siegeln und der Ork-Rüstung vor, dort doppelt so oft wie andere, und in jedem Fehlertext der Oberstufe.
+
+**Aus den PDFs ergänzt:** Komma am Ende des Nebensatzes vor „und“, Nebensätze ohne Konjunktion, indirekte Fragen, gleichrangige Adjektive; Tageszeiten und Wochentage; seit/seid, todmüde/totgelacht; sofern, soweit, zurzeit, zu Recht.
+
+**Abweichung:** Das Kapitel „Kommasetzung“ stellt das Komma bei manchen Infinitivgruppen frei. Seit 2024 ist es bei erweiterten Infinitivgruppen wieder Pflicht. Das Spiel folgt der neuen Regel.
+
+**Weiter offen:** Zitierregeln, Semikolon, Gedankenstrich, Bindestrich, Plural von Fremdwörtern. Von „Zeichensetzung Teil 1“, „Groß- und Kleinschreibung“, „Getrennt- und Zusammenschreibung“ und „Einzelphänomene“ habe ich die letzten Seiten (meist Übungen und Lösungen) nicht gelesen.

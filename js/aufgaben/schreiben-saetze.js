@@ -42,6 +42,14 @@ export const GROSS_KLEIN = tabelle(`
   2|Die alten Stiefel drücken, die ___ passen gut.|neuen|k
   2|Von den Truhen ist nur die ___ verschlossen.|große|k
   2|Borga trägt den leichten Helm, Theron den ___.|schweren|k
+  2|Morgen ___ treffen wir uns am Tor.|Abend|t
+  2|Seit gestern ___ schneit es.|Mittag|t
+  2|Am ___ brechen wir auf.|Dienstagmorgen|t
+  2|Theron übt jeden ___ einen Zauber.|Morgen|t
+  2|Die Wache trinkt ___ nur Wasser.|nachts|u
+  2|Der Markt öffnet nur ___.|samstags|u
+  2|Die Händler kommen ___ ins Dorf.|montagabends|u
+  2|Wir reiten erst ___ weiter.|übermorgen|u
   3|Karl der ___ ließ viele Burgen bauen.|Große|e
   3|Der ___ Ozean ist größer als alle Kontinente zusammen.|Stille|e
   3|Am Nordhimmel leuchtet der ___ Wagen.|Große|e
@@ -67,6 +75,8 @@ export const GROSS_KLEIN_MERKE = {
   n: ['fall-nomen', 'Das Wort wird wie ein Nomen gebraucht. Oft steckt der Artikel in „im“, „am“ oder „zum“.'],
   s: ['fall-nomen', 'Frage: „Wie?“ Beim Superlativ mit „am“ bleibt das Adjektiv klein.'],
   k: ['fall-nomen', 'Das Nomen wurde schon genannt und lässt sich ergänzen. Das Adjektiv bleibt klein.'],
+  t: ['fall-zeit', 'Tageszeiten und Wochentage sind Nomen, auch nach „heute“, „gestern“ und „morgen“.'],
+  u: ['fall-zeit', 'Das ist ein Adverb, denn es steht kein Artikel davor. Viele dieser Wörter enden auf -s.'],
   e: ['fall-name', 'Das Adjektiv gehört zu einem Eigennamen. Darum schreibt man es groß.'],
   r: ['fall-name', 'Ableitungen von Ortsnamen auf -er schreibt man immer groß.'],
   i: ['fall-name', 'Ableitungen auf -isch schreibt man klein, wenn sie nicht zu einem Eigennamen gehören.'],
@@ -131,6 +141,14 @@ export const GETRENNT = tabelle(`
   3|Komm bitte ___ wie möglich zurück.|so bald|sobald|g|„So … wie“ ist ein Vergleich.
   3|Das Tor ist zu, ___ ich weiß.|so viel|soviel|z|Die Konjunktion „soviel“ leitet einen Nebensatz ein.
   3|Iss nicht ___ Kuchen vor der Reise!|so viel|soviel|g|„So viel“ nennt hier eine Menge.
+  3|Wir helfen dir gern, ___ wir Zeit haben.|so fern|sofern|z|Die Konjunktion „sofern“ heißt „falls“ und leitet einen Nebensatz ein.
+  3|Die Berge sind noch ___.|so fern|sofern|g|„So fern“ heißt: so weit weg.
+  3|Das Dorf ist sicher, ___ man es sehen kann.|so weit|soweit|z|Die Konjunktion „soweit“ leitet einen Nebensatz ein.
+  3|Der Weg war ___, dass alle hinkten.|so weit|soweit|g|„So weit“ nennt hier eine Entfernung.
+  3|Der Pass ist ___ gesperrt.|zur Zeit|zurzeit|z|„Zurzeit“ heißt: im Moment.
+  3|Der Turm entstand ___ der ersten Könige.|zur Zeit|zurzeit|g|„Zur Zeit“ nennt hier eine Epoche. Danach folgt ein Genitiv.
+  3|Der Rat lobt sie ___.|zu Recht|zurecht|g|„Zu Recht“ heißt: mit gutem Grund.
+  3|Im Nebel findet sich niemand ___.|zu Recht|zurecht|z|„Sich zurechtfinden“ ist ein zusammengesetztes Verb.
   3|Der Rat will den König auf sein Wort ___.|fest nageln|festnageln|z|„Festnageln“ heißt hier: auf etwas verpflichten.`, ['stufe', 'satz', 'g', 'z', 'r', 'art']);
 export const GETRENNT_MERKE = {
   nv: 'Nomen und Verb schreibt man meist getrennt: Rad fahren, Feuer machen.',
@@ -173,6 +191,13 @@ export const SCHWIERIG = tabelle(`
   1|Das alte Buch hat hundert ___.|Seiten|Saiten|Ein Buch hat Seiten. Harfe und Geige haben Saiten.
   1|Der Wächter verzog keine ___.|Miene|Mine|Die Miene ist der Gesichtsausdruck. In der Mine arbeiten Zwerge.
   1|Die Quelle ist sehr ___.|ergiebig|ergibig|„Ergiebig“ und „nachgiebig“ schreibt man mit ie, aber „er gibt“ nur mit i.
+  1|Der Pass ist ___ drei Tagen gesperrt.|seit|seid|„Seit“ nennt eine Zeit. „Seid“ gehört zu „sein“: ihr seid.
+  1|Ihr ___ schneller als der Wind.|seid|seit|„Seit“ nennt eine Zeit. „Seid“ gehört zu „sein“: ihr seid.
+  1|Alles ist anders, ___ der König fort ist.|seit|seid|„Seit“ nennt eine Zeit. „Seid“ gehört zu „sein“: ihr seid.
+  1|Nach dem Marsch waren alle ___.|todmüde|totmüde|t
+  1|Der Riese hat sich fast ___.|totgelacht|todgelacht|Verben schreibt man mit t: totlachen, totärgern.
+  2|Der Aufsatz endet mit einer kurzen ___.|Reflexion|Reflektion|„Reflexion“ schreibt man mit x, das Verb „reflektieren“ mit k.
+  2|Im ___ des Romans steht eine Familie.|Fokus|Focus|„Fokus“ schreibt man im Deutschen mit k.
   2|Im ___ läuft ein Stück über Drachen.|Theater|Teater|h
   2|Der Rat spricht über ein schwieriges ___.|Thema|Tema|h
   2|In der ___ liegen tausend Bücher.|Bibliothek|Bibliotek|h

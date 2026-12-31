@@ -778,6 +778,11 @@
   "thema:schwierig",
   "regel:schwer-paare",
   "regel:schwer-fremd",
-  "regel:schwer-merken"
+  "regel:schwer-merken",
+  "regel:dass-doppel",
+  "regel:dass-komma",
+  "regel:komma-nebensatz",
+  "regel:komma-adjektiv",
+  "regel:fall-zeit"
  ]
 }

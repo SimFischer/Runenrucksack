@@ -9,6 +9,9 @@ import { runenStufe } from '../js/runen.js';
 import { PASSIV, KOMMA, DASS, ATTR_SAETZE, KONJ_SINN, KONJUNKTION } from '../js/aufgaben/klasse7-saetze.js';
 import { aktivSatz, passivSatz } from '../js/aufgaben/klasse7.js';
 import { MITTEL, MITTEL_BEISPIELE, KOMMA_SAETZE } from '../js/aufgaben/oberstufe-saetze.js';
+import { DASS_OBEN, DASS_KOMMA, DASS_KOMMA_MERKE } from '../js/aufgaben/dass-saetze.js';
+import { zerlege, dassKomma } from '../js/aufgaben/dass.js';
+import { erzeugeFehlertext } from '../js/fehlertext.js';
 import { GROSS_KLEIN, GROSS_KLEIN_MERKE, GETRENNT, SCHWIERIG } from '../js/aufgaben/schreiben-saetze.js';
 import { kommaFassungen } from '../js/aufgaben/oberstufe.js';
 import { seededRng } from '../js/logic.js';
@@ -78,6 +81,43 @@ test('Klasse 7 und 8 und die neuen Rechtschreibthemen: jede Aufgabe ist vollstä
   for (const z of [...GROSS_KLEIN, ...SCHWIERIG]) assert.ok(/___( |[.!?]$)/.test(z.satz), 'Im Format fehler darf kein Komma am Wort hängen: ' + z.satz);
   for (const z of GROSS_KLEIN) assert.ok(GROSS_KLEIN_MERKE[z.art], z.satz);
   for (const z of GETRENNT) assert.ok('gz'.includes(z.r) && z.g.replace(' ', '').toLowerCase() === z.z.toLowerCase(), z.satz);
+});
+
+test('das/dass ist Schwerpunkt der Oberstufe: eigene Sätze, mehrere Lücken, in jedem Fehlertext', () => {
+  assert.equal(Object.values(ITEM_THEMEN_11).filter((l) => l.includes('dass')).length, 3);
+  for (const z of DASS_OBEN) {
+    const { klar, stellen } = zerlege(z.satz);
+    assert.ok(stellen.length === (z.stufe === 2 ? 1 : Math.max(2, stellen.length)) && !klar.includes('/') && /[.]$/.test(klar), z.satz);
+    for (const s of stellen) assert.equal(s.wort.endsWith('ss'), s.art === 'k', z.satz);
+    assert.equal(z.stufe === 3 && [...klar.matchAll(/\b[Dd]ass?\b/g)].length !== stellen.length, false, 'alle „das“ sind bestimmt: ' + klar);
+  }
+  const einst = einstellungenFuer(THEMEN, null, 11);
+  for (const [stufe, format] of [[2, 'luecke'], [2, 'fehler'], [2, 'auswahl'], [3, 'luecke'], [3, 'fehler'], [3, 'auswahl']]) for (let seed = 1; seed <= 200; seed++) {
+    const a = erzeugeInhalt(THEMEN, 'dass', stufe, { klasse: 11, ws: WS, rng: seededRng(seed), felder: [], benutzt: new Set() }, format), wo = JSON.stringify(a);
+    const quelle = zerlege(a.wort.slice(3).replace('#', ''));
+    assert.ok(!/undefined|\/[krda]/.test(JSON.stringify({ ...a, wort: '' })), wo);
+    if (format === 'luecke') assert.equal(a.satz.replace('___', a.richtig), quelle.klar, wo);
+    if (format === 'auswahl') assert.ok(a.optionen.includes(a.richtig) && new Set(a.optionen).size === a.optionen.length, wo);
+    if (format === 'fehler') {
+      assert.notEqual(a.woerter[a.ziele[0]], a.korrektur[a.ziele[0]], wo);
+      assert.equal(a.woerter.map((w, i) => a.korrektur[i] ?? w).join(' ') + '.', quelle.klar, wo);
+    }
+  }
+  for (let seed = 1; seed <= 60; seed++) assert.ok(erzeugeFehlertext({ themen: THEMEN, ws: WS, rng: seededRng(seed), profil: {}, einst }).saetze.some((s) => s.thema === 'dass'), 'seed ' + seed);
+});
+
+test('Komma vor „dass“: vier Schreibweisen, genau eine richtig, auch Gegenbeispiele ohne Komma', () => {
+  for (const z of DASS_KOMMA) {
+    assert.ok(/^[^#]+ #dass? [^#]+\.$/.test(z.satz) && DASS_KOMMA_MERKE[z.art], z.satz);
+    assert.equal(/#dass /.test(z.satz), 'kuv'.includes(z.art), z.satz);
+    assert.equal(/, #/.test(z.satz), 'krh'.includes(z.art), z.satz);
+  }
+  for (const klasse of [7, 11]) for (const stufe of [2, 3]) for (const format of ['luecke', 'fehler']) for (let seed = 1; seed <= 150; seed++) {
+    const a = dassKomma(stufe, format, { klasse, rng: seededRng(seed), benutzt: new Set() }), wo = JSON.stringify(a), klar = a.wort.slice(3).replace('#', '');
+    assert.equal(new Set(a.optionen).size, 4, wo);
+    if (format === 'luecke') assert.ok(a.optionen.includes(a.richtig) && a.satz.replace('___', a.richtig) === klar, wo);
+    else assert.ok(a.optionen.includes(a.woerter[a.ziele[0]]) && a.woerter[a.ziele[0]] !== a.korrektur[a.ziele[0]] && a.woerter.map((w, i) => a.korrektur[i] ?? w).join(' ') + '.' === klar, wo);
+  }
 });
 
 test('Einstellungen der Lehrkraft gelten auch in Klasse 7 und 8', () => {

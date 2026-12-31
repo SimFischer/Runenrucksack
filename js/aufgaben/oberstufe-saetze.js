@@ -268,6 +268,17 @@ export const KOMMA_11 = tabelle(`
   1|Das Heer ist größer___ als man uns berichtet hat.|j|Nach „als“ folgt ein Nebensatz mit eigenem Verb.
   1|Wegen der Unruhen im Norden___ bleibt das Tor geschlossen.|n|„Wegen der Unruhen im Norden“ ist ein Satzglied, kein Nebensatz.
   1|Der Zauber wirkt nur bei Vollmond___ beziehungsweise bei Nebel.|n|Vor „beziehungsweise“ steht kein Komma, wenn es nur Satzteile verbindet.
+  1|Sie sagt, dass sie müde ist___ und geht schlafen.|j|Der Nebensatz mit „dass“ ist hier zu Ende. Darum steht auch vor „und“ ein Komma.|komma-nebensatz
+  1|Er schloss das Tor, weil es stürmte___ und legte sich hin.|j|Der Nebensatz mit „weil“ ist hier zu Ende. Darum steht auch vor „und“ ein Komma.|komma-nebensatz
+  1|Sie hofft, dass er lebt___ und dass er heimkehrt.|n|„Und“ verbindet hier zwei gleichrangige Nebensätze. Darum steht kein Komma.|komma-nebensatz
+  1|Dass der König lügt___ weiß inzwischen jeder.|j|Der Nebensatz mit „dass“ steht vorn und ist hier zu Ende.|komma-nebensatz
+  1|Siegt der Norden___ ist der Krieg vorbei.|j|„Siegt der Norden“ heißt: „Wenn der Norden siegt“. Es ist ein Nebensatz ohne Konjunktion.|komma-nebensatz
+  1|Niemand weiß___ wie alt der Turm ist.|j|Hier beginnt eine indirekte Frage. Sie ist ein Nebensatz.|komma-nebensatz
+  1|Vor allem im tiefen Winter___ ist der Pass gefährlich.|n|„Vor allem im tiefen Winter“ ist ein Satzglied ohne Verb, kein Nebensatz.|komma-nebensatz
+  1|Vor uns lag ein langer___ beschwerlicher Weg.|j|Die Adjektive sind gleichrangig: Du kannst „und“ einsetzen.|komma-adjektiv
+  1|Ein kluger___ mutiger Bote trat vor den Rat.|j|Die Adjektive sind gleichrangig: Du kannst „und“ einsetzen.|komma-adjektiv
+  1|Die wichtigsten___ politischen Fragen blieben offen.|n|„Politische Fragen“ gehört eng zusammen. „Und“ passt nicht dazwischen.|komma-adjektiv
+  1|Das war ihr erster___ großer Sieg über die Orks.|n|„Großer Sieg“ gehört eng zusammen. „Und“ passt nicht dazwischen.|komma-adjektiv
   2|Theron bedauert___ den König nicht überzeugt zu haben.|j|„Den König nicht überzeugt zu haben“ ist ein infiniter Nebensatz. Er wird mit Komma abgetrennt.
   2|Die Elfe riet dem Boten___ den Wald zu meiden.|j|„Den Wald zu meiden“ ist ein infiniter Nebensatz. Er wird mit Komma abgetrennt.
   2|Sie waren froh___ dem Sturm entkommen zu sein.|j|Die Infinitivgruppe hängt von dem Adjektiv „froh“ ab. Dann steht ein Komma.
@@ -282,7 +293,7 @@ export const KOMMA_11 = tabelle(`
   2|Die Eule scheint___ alles zu wissen.|n|„Scheint zu wissen“ ist ein mehrteiliges Prädikat. Darum steht kein Komma.
   2|Der Bote braucht___ nicht zu warten.|n|„Braucht zu warten“ ist ein mehrteiliges Prädikat. Darum steht kein Komma.
   2|Das alte Tor ist___ kaum zu öffnen.|n|„Ist zu öffnen“ ist ein mehrteiliges Prädikat. Darum steht kein Komma.
-  2|Die Mauer droht___ jeden Moment einzustürzen.|n|„Droht einzustürzen“ ist hier ein mehrteiliges Prädikat. Darum steht kein Komma.`, ['stufe', 'satz', 'komma', 'merke']);
+  2|Die Mauer droht___ jeden Moment einzustürzen.|n|„Droht einzustürzen“ ist hier ein mehrteiliges Prädikat. Darum steht kein Komma.`, ['stufe', 'satz', 'komma', 'merke', 'regel']);
 export const KOMMA_SAETZE = zeilen(`
   Der König, alt und müde geworden, dankt ab.
   Sie hofft, dass er, sobald der Krieg endet, zurückkehrt.

@@ -17,7 +17,7 @@ function satzZu(themen, t, { ws, rng, profil, einst, benutzt }) {
   for (const s of stufen) {
     for (let v = 0; v < 3; v++) {
       try {
-        const x = erzeugeInhalt(themen, t.id, s, { ws, rng, felder: [], benutzt: new Set(benutzt[t.id] || []) }, 'fehler');
+        const x = erzeugeInhalt(themen, t.id, s, { ws, rng, klasse: einst?.klassenstufe, felder: [], benutzt: new Set(benutzt[t.id] || []) }, 'fehler');
         if (x.format === 'fehler' && x.modus === 'verbessern' && x.woerter?.length && x.ziele?.length === 1 && x.optionen?.length >= 2) return x;
       } catch { /* dieses Wort passt nicht – nächster Versuch */ }
     }
@@ -31,6 +31,8 @@ export function erzeugeFehlertext(opts) {
   const { themen, rng = Math.random, einst } = opts;
   const anzahl = opts.anzahl || FEHLERTEXT.saetze;
   const kandidaten = mische(themen.themen.filter((t) => !t.spiel && themaAn(einst, t.id) && t.stufen.some((s) => s.formate.includes('fehler'))), rng);
+  // Oberstufe: In jedem Fehlertext steckt ein Satz mit „das“ oder „dass“ (häufigster Fehler)
+  if (einst?.klassenstufe >= 11) kandidaten.sort((a, b) => (b.id === 'dass') - (a.id === 'dass'));
   const saetze = [];
   // erst jedes Thema einmal, dann notfalls ein Thema doppelt
   for (const runde of [0, 1]) {
@@ -41,13 +43,13 @@ export function erzeugeFehlertext(opts) {
       if (!x || saetze.some((s) => s.wort === x.wort)) continue;
       const i = x.ziele[0], richtig = x.korrektur[i], w = x.woerter[i];
       // Satzzeichen am falschen Wort (z. B. „anscheinend.“) bleibt stehen, verbessert wird nur das Wort
-      const falsch = x.optionen.find((o) => o !== richtig && w.includes(o)) || w, k = w.indexOf(falsch);
+      const falsch = x.optionen.find((o) => o === w) || x.optionen.find((o) => o !== richtig && w.includes(o)) || w, k = w.indexOf(falsch);
       const woerter = [...x.woerter]; woerter[i] = falsch;
       saetze.push({ thema: x.thema, stufe: x.stufe, regel: x.regel, merke: x.merke, wort: x.wort, woerter, ziel: i, richtig, optionen: x.optionen,
         vor: k > 0 ? w.slice(0, k) : '', nach: k >= 0 ? w.slice(k + falsch.length) : '', satzEnde: x.satzEnde || '.' });
     }
   }
-  return saetze.length >= 2 ? { saetze } : null;
+  return saetze.length >= 2 ? { saetze: mische(saetze, rng) } : null;
 }
 
 // Gold für einen fertigen Fehlertext: je Fehler, der gleich beim ersten Versuch verbessert wurde, und alles fehlerlos

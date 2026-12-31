@@ -101,7 +101,7 @@ export const OBERSTUFE = {
     }
     const ja = rng() < 0.5 ? 'j' : 'n', z = waehle(aufStufe(KOMMA_11, stufe).filter((x) => x.komma === ja), (x) => 'c:' + x.satz, ctx);
     return { format: 'luecke', frage: 'Muss in der Lücke ein Komma stehen?', satz: z.satz, optionen: ['Komma', 'kein Komma'], richtig: ja === 'j' ? 'Komma' : 'kein Komma',
-      wort: 'c:' + z.satz, regel: stufe === 1 ? 'komma-paare' : 'komma-infinitiv', merke: `${z.merke} Richtig: ${z.satz.replace('___', ja === 'j' ? ',' : '')}` };
+      wort: 'c:' + z.satz, regel: z.regel || (stufe === 1 ? 'komma-paare' : 'komma-infinitiv'), merke: `${z.merke} Richtig: ${z.satz.replace('___', ja === 'j' ? ',' : '')}` };
   },
 
   fremdwort(stufe, format, ctx) {
